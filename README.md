@@ -1,0 +1,85 @@
+# Cloze
+
+「空格會說話」：學測英文綜合測驗與文意選填的複習網站。25 節觀念、146 題練習，每個選項都有詳解。
+
+第一篇教你看空格判斷詞性：選項分類、看空格位置、對單複數和時態，還有 113～115 學測文意選填的逐格示範和一篇互動文意選填。第二篇整理句型後面接什麼：使役動詞、感官動詞、with 的句型、to V 還是 V-ing、to 是介系詞、助動詞、形容詞句型、分詞構句、that 子句用原形、假設語氣、倒裝、比較和主詞動詞一致。附錄有速查總表和考前檢核表。
+
+外觀和 [solunar](https://github.com/lucashsu0718/solunar.github.io)、[Tides](https://github.com/lucashsu0718/tides) 同一套：首頁往下滑是介紹，各節一次顯示一節，作答紀錄、錯題本、搜尋和夜間配色都一樣。全站沒有外部服務，開過一次之後，離線也能用。
+
+## 打開網站
+
+第一次要在 GitHub 打開網頁功能，用瀏覽器操作一次就好：
+
+1. **Settings → Pages**，Branch 選 `main`、資料夾選 `/ (root)`，按 **Save**。
+2. 等幾分鐘，打開 <https://lucashsu0718.github.io/English-/>。
+
+用手機的瀏覽器打開後，選「加到主畫面」，就會像 App 一樣有自己的圖示。
+
+## 改內容
+
+文字和題目都在 `src/content/`。改完執行下面這行，再把變動推上 GitHub：
+
+```
+python3 src/build.py
+```
+
+只需要 Python 3。`index.html`、`sw.js`、`assets/cloze.css`、`assets/cloze.js`、`assets/sims.js` 是產生出來的，不要直接改。標題出現新的字時，程式會重做標題字型，需要 `pip install fonttools brotli`；沒裝也能用，新字會先用系統字型顯示。
+
+一節的第一行：
+
+```
+#S 9|使役動詞：~make、have、let、get、help|2a
+```
+
+依序是節次、標題（`~` 是可以換行的地方）、單元（`1`、`2a`、`2b`、`2c`、`附錄`）、近三年學測考過的年度（可省略）。
+
+題目的寫法：
+
+```
+#Q 新編|single|B|core
+The teacher made the students {_} the essay again.
+A. to rewrite :: 主動的 make 後面不加 to
+B. rewrite :: make＋受詞＋原形
+C. rewriting :: make 叫人去做事時，後面不接 V-ing
+D. rewritten :: 學生是自己重寫，不是被重寫
+```
+
+行內的記號：
+
+| 寫法 | 變成 |
+|---|---|
+| `**粗體**` | 粗體 |
+| `*He made me cry.*` | 英文例句（斜體） |
+| `==cry==` | 螢光筆標出決定詞形的字 |
+| `{n:名詞}`、`{v:原形}`、`{adj:形容詞}`、`{adv:副詞}`、`{p:p.p.}`、`{ph:片語}` | 詞性標籤 |
+| `{_}`、`{_21}` | 空格（可以帶題號） |
+| `{s9}`、`{s9:使役動詞}` | 連到第 9 節 |
+
+區塊：`[table 標題]…[/table]`（用 `|` 分欄）、`[box key|標題]`／`[box trap|標題]`／`[box note|標題]`…`[/box]`、`[eq]公式[/eq]`、`[ex]`…`[/ex]`（例句，一行一句，`✓` 對、`✗` 錯，` :: ` 後面是說明）、`[wk]`…`[/wk]`（逐格示範：題號|句子|位置|答案|為什麼）、`[steps 標題]`…`[/steps]`、`[fig 圖名]`（圖在 `src/figs/`）、`[sim cloze {"set":"roof"}|圖說]`（第 7 節的互動文意選填，題目在 `src/sims/cloze-data.js`）。
+
+換年度時，改 `src/ui/95-cover.js` 開頭的 `EXAM`（學測第一天），首頁的倒數就會跟著換。
+
+## 檔案
+
+| 位置 | 內容 |
+|---|---|
+| `src/content/` | 各節觀念、題目、附錄 |
+| `src/figs/` | 圖：都是排好的字和格子，不畫插畫 |
+| `src/sims/` | 第 7 節的互動文意選填 |
+| `src/ui/` | 首頁的每一段、內頁樣式；`96-cloze.css` 是詞性標籤、空格、例句這些英文專用的元件 |
+| `src/config.py` | 網站名稱、網址、單元 |
+| `src/build.py`、`src/layout.py` | 組成 `index.html`，挑出標題字型要用的字 |
+| `assets/app.js` | 換節、作答、錯題本、搜尋 |
+| `tests/check.py` | 整站檢查 |
+
+## 檢查
+
+```
+python3 tests/check.py
+```
+
+會真的打開瀏覽器：每一節都打開、每一題都作答一次、互動文意選填做一次，也檢查四種螢幕寬度和主控台錯誤。需要 `pip install playwright && playwright install chromium`。
+
+## 來源
+
+第 6 節的例句節錄自大學入學考試中心 113～115 學年度學科能力測驗英文考科，只節錄空格所在的句子，供非營利學習使用。其他文章、例句和練習題都是這個網站自己編寫的。字型是 Inter 和 Noto Sans TC（SIL Open Font License），授權全文在 `assets/licenses.txt`。

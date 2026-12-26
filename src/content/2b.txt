@@ -1,0 +1,420 @@
+#S 14|動詞後面：~to V 還是 V-ing|2b
+>to V 多半指向還沒做的事；V-ing 多半是正在做、做過或習慣的事。有些動詞兩種都能接，意思卻不一樣。
+## 只接 to V：想要、決定、答應、努力
+to 有「朝著某個方向」的味道，所以表示意圖、計畫、未來的動詞，後面接 **to V**。
+[table 只接 to V 的動詞]
+意思|動詞|例句
+想要、期待|want、hope、wish、expect、long、can't wait|*I can't wait ==to see== you.*
+計畫、決定|plan、intend、decide、choose、determine、arrange、aim|*She decided ==to study== abroad.*
+答應、拒絕|agree、promise、refuse、offer、threaten|*He refused ==to answer==.*
+努力、成敗|attempt、manage、fail、strive、struggle|*We managed ==to finish== on time.*
+負擔、假裝|afford、pretend|*I can't afford ==to buy== it.*
+似乎、傾向|seem、appear、tend、happen|*Prices tend ==to rise== in winter.*
+其他|learn、deserve、hesitate、prepare|*Don't hesitate ==to ask==.*
+[/table]
+## 只接 V-ing：喜惡、完成、避免、建議、承認
+[table 只接 V-ing 的動詞]
+意思|動詞|例句
+喜歡、介意|enjoy、mind、dislike、can't stand、feel like、appreciate|*Would you mind ==closing== the window?*
+完成、停止|finish、quit、give up|*He gave up ==smoking==.*
+避免、延後|avoid、escape、resist、put off、postpone、delay|*Don't put off ==doing== your homework.*
+想法、建議|consider、imagine、suggest、recommend、mention|*Have you considered ==moving==?*
+承認、否認|admit、deny|*He denied ==taking== the money.*
+持續、練習|keep (on)、practice|*Keep ==trying==.*
+冒險、錯過|risk、miss|*I missed ==seeing== the fireworks.*
+牽涉、需要|involve|*The job involves ==traveling== a lot.*
+[/table]
+## 兩種都行，意思不一樣
+[table to V 和 V-ing 意思不同的動詞]
+動詞|＋to V|＋V-ing
+remember|記得要去做（還沒做）|記得做過
+forget|忘了要去做|忘了做過
+regret|遺憾要（說壞消息）|後悔做過
+stop|停下來，去做另一件事|停止正在做的事
+try|努力、設法做到|試試看（做做看有沒有用）
+mean|打算、有意|意味著
+go on|接著做另一件事|繼續做同一件事
+need|需要去做（主動）|需要被做（＝need to be p.p.）
+[/table]
+[fig time]
+[ex]
+✓ Remember to lock the door. :: 還沒鎖，提醒去鎖
+✓ I remember locking the door. :: 鎖過了，記得這件事
+✓ She stopped to buy some bread. :: 停下腳步，為了去買麵包
+✓ She stopped buying bread. :: 不再買麵包了
+✓ The roof needs repairing. :: ＝needs to be repaired
+[/ex]
+## 兩種都行，意思差不多
+like、love、hate、prefer、begin、start、continue、intend、can't bear 接 to V 或 V-ing 都可以，意思幾乎相同：*It started ==to rain==.*＝*It started ==raining==.*
+[box trap|最容易錯的]
+- suggest 接 V-ing 或 that 子句，不接「人＋to V」：*He suggested ==going== home.*
+- consider 接 V-ing：*consider ==moving== abroad*。
+- stop to V 的 to V 是目的：停下來，是為了去做某件事。
+- need V-ing 是被動的意思：*My bike needs ==fixing==.*＝needs to be fixed。
+- want、hope、decide 後面不能接 V-ing：✗ *decide moving*。
+[/box]
+#Q 新編|single|C|core
+Would you mind {_} the window? It's getting cold in here.
+A. close :: mind 後面不接原形。
+B. to close :: mind 只接 V-ing，不接 to V。
+C. closing :: mind＋V-ing：介意做某事。
+D. closed :: mind 後面不接 p.p.。
+#Q 新編|single|B|core
+With prices going up, many families can't afford {_} a car this year.
+A. buy :: afford 不是助動詞，後面不能直接接原形。
+B. to buy :: afford＋to V：負擔得起做某事。
+C. buying :: afford 不接 V-ing。
+D. bought :: afford 後面不接過去式。
+#Q 新編|single|C|core
+I remember {_} this cartoon when I was little, but I can't recall how it ends.
+A. watch :: remember 後面不接原形。
+B. to watch :: remember to V 是記得「要去做」還沒做的事，但這部卡通已經看過了。
+C. watching :: remember V-ing：記得做過某事。
+D. watched :: remember 後面不接過去式。
+#Q 新編|single|A|core
+Please remember {_} off the lights before you leave the classroom.
+A. to turn :: remember to V：記得要去做。
+B. turning :: remember V-ing 是記得做過；燈還沒關，是提醒要去關。
+C. turn :: remember 後面不接原形。
+D. turned :: remember 後面不接過去式。
+#Q 新編|single|D|core
+On the way home, she stopped {_} some bread at the bakery.
+A. buying :: stop V-ing 是不再買麵包了，不合「在麵包店」的情境。
+B. buy :: stop 後面不接原形。
+C. bought :: stop 後面不接過去式。
+D. to buy :: stop to V：停下來去做另一件事（買麵包）。
+#Q 新編|single|B|core
+This old bike needs {_} before you ride it again.
+A. repair :: need 當一般動詞時，後面不直接接原形。
+B. repairing :: need V-ing 是被動的意思：腳踏車需要被修理。
+C. to repair :: need to repair 的主詞要是去修理的人；腳踏車不會修理東西。
+D. repaired :: need 後面不接 p.p.。
+#Q 新編|single|A|core
+My uncle has finally given up {_} after twenty years.
+A. smoking :: give up V-ing：放棄、戒掉做某事。
+B. smoke :: give up 的 up 是副詞，後面接名詞或 V-ing，不接原形。
+C. to smoke :: give up 不接 to V。
+D. smoked :: give up 後面不接過去式。
+
+#S 15|to 是介系詞：~後面接 V-ing|2b
+>to 後面不一定接原形。to 如果是介系詞，後面要放名詞，動詞就要變成 V-ing。
+## 判斷法：to 後面放得進名詞嗎
+把空格換成一個名詞試試看。放得進去，to 就是介系詞，動詞要用 V-ing；放不進去，to 是不定詞，接原形。
+[fig to]
+[ex]
+✓ I look forward to the trip. → I look forward to seeing you. :: 名詞放得進去，to 是介系詞
+✗ I want to the trip. → I want to see you. :: 名詞放不進去，to 是不定詞
+[/ex]
+## 常考的「介系詞 to」
+[table 後面接 V-ing 的 to]
+片語|意思|例句
+look forward to|期待|*I look forward to ==hearing== from you.*
+be／get used to＝be accustomed to|習慣於|*She is used to ==getting== up early.*
+object to＝be opposed to|反對|*They object to ==working== on Sundays.*
+be devoted／dedicated／committed to|致力於|*He is committed to ==protecting== wildlife.*
+devote oneself to|致力於|*She devoted herself to ==teaching==.*
+contribute to|促成、有助於|*Exercise contributes to ==staying== healthy.*
+lead to|導致|*Skipping meals can lead to ==gaining== weight.*
+when it comes to|說到|*When it comes to ==cooking==, my dad is the best.*
+in addition to|除了…之外還|*In addition to ==singing==, she plays the guitar.*
+with a view to|為了|*He saved money with a view to ==buying== a house.*
+the key to|…的關鍵|*The key to ==learning== English is practice.*
+adjust／adapt to|適應|*It took me weeks to adjust to ==living== alone.*
+admit／confess to|承認|*He admitted to ==cheating==.*
+prefer A to B|比起 B 更喜歡 A|*I prefer ==walking== to ==driving==.*
+come close to|差一點就|*We came close to ==winning== the game.*
+[/table]
+## 三個長得很像的 used to
+[table used to 的三種意思]
+句型|意思|後面接|例句
+used to|過去常常（現在不了）|原形|*I used to ==live== in Tainan.*
+be／get used to|習慣於|V-ing 或名詞|*I'm used to ==living== alone.*
+be used to|被用來|原形（被動＋不定詞）|*This knife is used to ==cut== bread.*
+[/table]
+分辨的方法：主詞是物、意思是「被拿來用」，就是被動的 be used to＋原形；主詞是人、意思是「習慣」，就是介系詞 to＋V-ing。
+## 其他介系詞後面也接 V-ing
+所有介系詞後面的動詞都要變成 V-ing：*by ==taking== the MRT*、*without ==saying== goodbye*、*instead of ==complaining==*、*before ==going== to bed*、*in spite of ==being== tired*、*On ==hearing== the news, she burst into tears.*（一聽到消息）
+[box trap|to 的陷阱]
+- ✗ *I'm looking forward to hear from you.* → *to ==hearing==*。
+- be used to 有兩個意思：習慣（＋V-ing）和被用來（＋原形），看主詞是人還是物。
+- 被動的 V-ing 是 being p.p.：*She objects to ==being treated== like a child.*
+[/box]
+#Q 新編|single|C|core
+I'm looking forward to {_} you at the graduation ceremony next week.
+A. see :: look forward to 的 to 是介系詞，後面不接原形。
+B. seen :: 介系詞後面不接 p.p.。
+C. seeing :: 介系詞 to＋V-ing。
+D. be seen :: 不但形不對，意思也變成「被看見」。
+#Q 新編|single|D|core
+After living in Taipei for five years, she is used to {_} crowded MRT trains every day.
+A. take :: 這裡的 be used to 是「習慣於」，to 是介系詞，不接原形。
+B. took :: 介系詞後面不接過去式。
+C. be taken :: 她是去搭車的人，不是被搭；而且介系詞後面不接原形。
+D. taking :: be used to＋V-ing：習慣做某事。
+#Q 新編|single|C|core
+This machine is used to {_} plastic bottles into small pieces for recycling.
+A. cutting :: be used to V-ing 是「習慣於」，機器不會習慣。
+B. be cut :: 被切的是瓶子，不是機器。
+C. cut :: 主詞是機器，be used to 是「被用來」，後面接原形。
+D. cuts :: to 後面不接有時態的動詞。
+#Q 新編|single|A|core
+My grandfather used to {_} for an hour in the park every morning.
+A. jog :: used to＋原形：過去常常做。
+B. jogging :: used to 表示過去常常，後面接原形。
+C. jogged :: used to 已經表示過去，後面接原形。
+D. be jogging :: used to 後面接原形動詞，這裡不需要進行式。
+#Q 新編|single|D|core
+When it comes to {_} a speech in public, Tom always gets nervous.
+A. give :: when it comes to 的 to 是介系詞，不接原形。
+B. given :: 介系詞後面不接 p.p.。
+C. gave :: 介系詞後面不接過去式。
+D. giving :: 介系詞 to＋V-ing。
+#Q 新編|single|B|core
+The volunteers are committed to {_} the beach clean all year round.
+A. keep :: be committed to 的 to 是介系詞，不接原形。
+B. keeping :: be committed to＋V-ing：致力於做某事。
+C. kept :: 介系詞後面不接 p.p.。
+D. be kept :: 志工是去保持海灘乾淨的人，不是被保持。
+#Q 新編|single|A|core
+She is fifteen now, and she objects to {_} like a little child.
+A. being treated :: 介系詞 to＋being p.p.：反對被當成小孩對待。
+B. treat :: object to 的 to 是介系詞，不接原形。
+C. treating :: treating 是她去對待別人；她是被對待的一方。
+D. be treated :: 被動的意思對了，但介系詞後面要 V-ing 形。
+
+#S 16|後面接原形：~助動詞與慣用語|2b
+>can、must、would rather、had better 後面一律是原形。最常錯的是把 to 或 -s 加回去。
+## 助動詞＋原形
+助動詞已經負責時態和人稱，後面的動詞一律用**原形**。
+[eq]can／could／may／might／must／shall／should／will／would／do　＋{v:原形}[/eq]
+[ex]
+✓ He can swim very fast.
+✗ He can swims very fast. :: 第三人稱的 -s 已經不需要
+✗ She must to leave now. :: 助動詞後面不加 to
+✓ You needn't come if you're busy. :: need 當助動詞（否定、疑問）時也接原形
+[/ex]
+## 慣用語＋原形
+[table 後面接原形的慣用語]
+句型|意思|例句
+had better (not)|最好（不要）|*You had better ==leave== now.* *You'd better ==not be== late.*
+would rather A than B|寧願 A 也不要 B|*I'd rather ==stay== home than ==go== out.*
+may／might as well|不妨、乾脆|*We might as well ==go== home.*
+cannot but|不得不、忍不住（＝cannot help V-ing）|*I cannot but ==admire== her courage.*
+do nothing but|只做、除了…什麼都不做|*He did nothing but ==complain==.*
+All you have to do is (to)|你只要…就好|*All you have to do is ==press== the button.*
+Why not／Why don't you|何不|*Why not ==try== again?*
+rather than|而不是|*I'll walk rather than ==take== a taxi.*
+used to|過去常常|*She used to ==play== the piano.*
+[/table]
+## 助動詞＋have p.p.：推測或後悔過去的事
+說到過去，助動詞後面不能放過去式，要用 **have＋p.p.**。
+[table 助動詞＋have p.p.]
+句型|意思|例句
+must have p.p.|一定是…了（很有把握）|*The ground is wet. It must have ==rained==.*
+may／might have p.p.|可能已經|*She might have ==missed== the bus.*
+can't／couldn't have p.p.|不可能已經|*He can't have ==finished== so soon.*
+should have p.p.|早該…（卻沒做）|*You should have ==told== me.*
+shouldn't have p.p.|不該…（卻做了）|*I shouldn't have ==eaten== so much.*
+needn't have p.p.|其實不必…（卻做了）|*You needn't have ==bought== flowers.*
+could have p.p.|本來可以…|*We could have ==won==.*
+[/table]
+## 助動詞＋be V-ing、be p.p.
+進行、被動也放在原形 be 裡：*He must ==be sleeping==.*（一定正在睡）*The bridge will ==be finished== next year.*（將被完成）
+[box trap|原形的陷阱]
+- had better 後面直接原形，否定放在 better 後面：*had better ==not go==*。
+- would rather 後面原形，比較的那一邊用 than，也接原形。
+- 對過去的推測與後悔：*should have ==studied==*，不是 *should studied*。
+- cannot help＋V-ing，cannot but＋原形，cannot help but＋原形，意思都是「忍不住」。
+[/box]
+#Q 新編|single|D|core
+It looks like rain. You had better {_} an umbrella with you.
+A. to take :: had better 後面不加 to。
+B. taking :: had better 後面不接 V-ing。
+C. took :: had 雖然是過去式的形，had better 後面仍然接原形。
+D. take :: had better＋原形。
+#Q 新編|single|C|core
+I'd rather {_} at home than go to the crowded night market tonight.
+A. staying :: would rather 後面不接 V-ing。
+B. to stay :: would rather 後面不加 to。
+C. stay :: would rather A than B，A、B 都用原形。
+D. stayed :: would rather 後面接自己做的事用原形；接「別人＋過去式」是假設語氣的另一種用法。
+#Q 新編|single|B|core
+The road is completely wet. It must {_} heavily last night.
+A. rain :: must rain 是現在或未來的推測，不能配 last night。
+B. have rained :: must have p.p.：對過去很有把握的推測。
+C. be raining :: 這是「現在一定正在下雨」，不合 last night。
+D. had rained :: 助動詞後面要原形 have，不能用 had。
+#Q 新編|single|B|core
+I failed the math test. I should {_} harder last week.
+A. study :: should study 是「現在應該讀」，不合 last week。
+B. have studied :: should have p.p.：過去早該做卻沒做，表示後悔。
+C. studied :: 助動詞後面不能接過去式。
+D. be studying :: 這是「現在應該正在讀」。
+#Q 新編|single|D|core
+The concert has been canceled, so we might as well {_} home.
+A. going :: might as well 後面不接 V-ing。
+B. to go :: might as well 後面不加 to。
+C. went :: might 是助動詞，後面接原形。
+D. go :: might as well＋原形：乾脆、不妨。
+#Q 新編|single|A|core
+When she heard the joke, she couldn't help {_}.
+A. laughing :: cannot help＋V-ing：忍不住。
+B. laugh :: cannot help 後面直接接原形是錯的，要說 cannot help but laugh。
+C. to laugh :: cannot help 不接 to V。
+D. laughed :: cannot help 後面不接過去式。
+
+#S 17|形容詞句型：~be＋形容詞＋to V 或介系詞|2b
+>形容詞後面也有固定的接法：有些接 to V，有些接介系詞，再接名詞或 V-ing。
+## be＋形容詞＋to V
+[table 後面接 to V 的形容詞]
+意思|形容詞|例句
+能力、意願|able／unable、willing／unwilling、ready、eager、anxious、reluctant|*He is eager ==to help==.*
+可能、一定|likely／unlikely、sure、certain、bound|*It is likely ==to rain==.*
+應該、即將|supposed、about|*The train is about ==to leave==.*
+傾向|apt、inclined、liable|*He is apt ==to forget== things.*
+情緒（因為…而）|happy、glad、sorry、surprised、proud、sad|*I'm glad ==to hear== that.*
+其他|afraid（不敢）、determined、free、quick、slow、careful、lucky|*Feel free ==to ask==.*
+[/table]
+## It is＋形容詞＋for／of＋人＋to V
+形容詞描述「這件事」時用 for；描述「這個人的個性」時用 of。判斷法：把人當主詞說說看。
+[table for 還是 of]
+用|形容詞|例句|檢查
+for|easy、difficult、hard、important、necessary、possible、impossible、dangerous、convenient|*It is important ==for== students to sleep enough.*|*Students are important* 意思不對 → for
+of|kind、nice、careless、foolish、clever、wise、rude、thoughtful、brave、generous|*It was kind ==of== you to help me.*|*You were kind* 說得通 → of
+[/table]
+## 形容詞＋介系詞：後面接名詞或 V-ing
+[table 常考的形容詞＋介系詞]
+介系詞|搭配|例句
+at|good at、bad at、surprised at|*She is good at ==drawing==.*
+in|interested in、engaged in、involved in、absorbed in|*He is interested in ==collecting== stamps.*
+of|afraid of、capable of、aware of、proud of、ashamed of、tired of、fond of、full of|*He is capable of ==running== a company.*
+for|famous for、known for、noted for、responsible for|*Tainan is famous ==for== its food.*（114 學測第 21 題 is ==noted== for）
+with|familiar with、satisfied with、filled with、pleased with|*I'm familiar ==with== this song.*
+about|worried about、anxious about、concerned about、excited about|*She is excited about ==going== abroad.*
+on|keen on、dependent on、based on|*He is keen on ==playing== tennis.*
+to|similar to、related to、devoted to、used to|*This is similar ==to== my idea.*
+from|different from、absent from、free from|*The new phone is different ==from== the old one.*
+[/table]
+## too、enough、so、such
+[table 程度與結果]
+句型|意思|例句
+too＋形容詞＋to V|太…而不能|*The box is too heavy for me ==to carry==.*
+形容詞＋enough＋to V|夠…可以|*He is old ==enough== to drive.*
+so＋形容詞＋that 子句|如此…以致於|*It was so cold that we stayed inside.*
+such＋(a)＋形容詞＋名詞＋that 子句|如此…的（名詞）|*It was such a cold day that we stayed inside.*
+so as to／in order to＋原形|為了|*He left early so as ==to catch== the train.*
+[/table]
+[box trap|形容詞句型的陷阱]
+- be able to V 和 be capable of V-ing 意思一樣，接法不同。
+- be worth＋V-ing（主動的形、被動的意思）；be worthy of＋名詞：*worth ==visiting==*、*worthy of ==praise==*。
+- enough 放在形容詞後面、名詞前面：*old ==enough==*、*==enough== money*。
+- be likely 接 to V：✗ *be likely raining*。
+[/box]
+#Q 新編|single|C|core
+According to the latest poll, Mr. Lin is very likely {_} the election.
+A. win :: be likely 後面要 to，不能直接接原形。
+B. winning :: be likely 不接 V-ing。
+C. to win :: be likely to V：很可能會。
+D. won :: be likely 後面不接過去式。
+#Q 新編|single|A|core
+It was careless {_} you to leave the door unlocked.
+A. of :: *You were careless* 說得通，所以用 of。
+B. for :: careless 描述的是人的個性，不是這件事。
+C. to :: It is＋形容詞＋to＋人 不是這個句型。
+D. with :: careless with 是「不小心處理某物」，不是這個句型。
+#Q 新編|single|B|core
+It is necessary {_} every driver to wear a seat belt.
+A. of :: of 用在描述人的個性的形容詞。
+B. for :: necessary 描述這件事，用 for；*Drivers are necessary* 意思不對。
+C. to :: 這個句型是 for＋人＋to V。
+D. with :: necessary 不搭 with。
+#Q 新編|single|C|core
+Lisa is capable {_} three languages fluently.
+A. to speak :: to V 是 be able 的接法，capable 要接 of。
+B. speaking :: capable 和 V-ing 中間要有 of。
+C. of speaking :: be capable of＋V-ing。
+D. in speaking :: capable 不搭 in。
+#Q 新編|single|D|core
+The old temple in Lukang is well worth {_} if you are interested in history.
+A. visit :: be worth 後面不接原形。
+B. to visit :: be worth 不接 to V。
+C. visited :: be worth 不接 p.p.。
+D. visiting :: be worth＋V-ing：值得被參觀（主動的形、被動的意思）。
+#Q 新編|single|B|core
+My little brother is not old {_} to watch that movie alone.
+A. too :: too 要放在形容詞前面，而且後面接 to V 是「太…而不能」，句子已經有 not。
+B. enough :: 形容詞＋enough＋to V：夠大可以。
+C. so :: so＋形容詞後面接 that 子句，不接 to V。
+D. very :: very old to watch 不是英文的說法。
+
+#S 18|慣用 V-ing：~spend、have trouble、It takes|2b
+>有一批句型固定接 V-ing，最容易和 It takes sb time to V 搞混。
+## 固定接 V-ing 的句型
+[table 後面固定接 V-ing]
+句型|意思|例句
+spend＋時間／錢＋(in) V-ing|花時間、錢做|*She spent two hours ==doing== her homework.*
+spend＋時間／錢＋on＋名詞|花在某物上|*He spends a lot of money on games.*
+waste＋時間＋(in) V-ing|浪費時間做|*Don't waste time ==complaining==.*
+have trouble／difficulty／a hard time＋(in) V-ing|做…有困難|*I had trouble ==finding== the station.*
+have fun／a good time＋V-ing|做…很開心|*We had fun ==playing== in the snow.*
+be busy (in) V-ing|忙著做|*Mom is busy ==cooking==.*
+It's no use／no good＋V-ing|做…沒有用|*It's no use ==crying== over spilled milk.*
+There is no point (in) V-ing|做…沒有意義|*There's no point ==arguing==.*
+There is no＋V-ing|不可能…|*There is no ==telling== what will happen.*
+feel like V-ing|想要|*I feel like ==having== noodles.*
+end up V-ing|最後落得|*We ended up ==taking== a taxi.*
+go＋V-ing|去做（活動）|*go ==shopping==、go ==swimming==*
+on／upon V-ing|一…就…|*On ==arriving==, he called me.*
+How／What about V-ing?|…如何？|*How about ==eating== out?*
+[/table]
+## It takes＋人＋時間＋to V
+同樣是「花時間」，主詞是人用 spend＋V-ing，主詞是 It 用 take＋to V。花錢也一樣，看主詞決定用哪個字。
+[table 花時間、花錢的四個字]
+字|主詞|句型|例句
+spend|人|人 spend 時間／錢 (in) V-ing|*I spent two hours ==finishing== the report.*
+take|It（或事情）|It takes 人 時間 to V|*It took me two hours ==to finish== the report.*
+cost|東西|東西 cost 人 錢|*The bag cost me NT$500.*
+pay|人|人 pay 錢 for 東西|*I paid NT$500 for the bag.*
+[/table]
+[box trap|慣用 V-ing 的陷阱]
+- spend 不接 to V：✗ *spend two hours to finish*。
+- have difficulty 後面 V-ing：✗ *have difficulty to understand*。
+- It takes 後面 to V：✗ *It takes me an hour finishing*。
+- cost 的主詞是東西，pay 的主詞是人。
+[/box]
+#Q 新編|single|C|core
+She spent the whole afternoon {_} for her lost dog in the neighborhood.
+A. to look :: spend 不接 to V。
+B. look :: spend 後面不接原形。
+C. looking :: spend＋時間＋V-ing。
+D. looked :: spend 後面不接過去式。
+#Q 新編|single|A|core
+It took the workers three months {_} the old bridge.
+A. to repair :: It takes＋人＋時間＋to V。
+B. repairing :: It takes＋人＋時間 後面要 to V。
+C. repair :: 後面要有 to。
+D. repaired :: 後面不接過去式。
+#Q 新編|single|D|core
+Many first-year students have trouble {_} new friends in the first few weeks.
+A. make :: have trouble 後面不接原形。
+B. to make :: have trouble 不接 to V。
+C. made :: have trouble 後面不接過去式。
+D. making :: have trouble (in)＋V-ing：做…有困難。
+#Q 新編|single|D|core
+It's no use {_} about the result. Let's prepare for the next test.
+A. to worry :: It's no use 後面接 V-ing。
+B. worry :: 後面不接原形。
+C. worried :: 後面不接過去式。
+D. worrying :: It's no use＋V-ing：做…沒有用。
+#Q 新編|single|A|core
+We couldn't find a parking space, so we ended up {_} the MRT.
+A. taking :: end up＋V-ing：最後落得做某事。
+B. take :: end up 後面不接原形。
+C. to take :: end up 不接 to V。
+D. took :: end up 後面不接過去式。
+#Q 新編|single|C|core
+The new phone {_} me NT$20,000, so I can't buy anything else this month.
+A. spent :: spend 的主詞要是人。
+B. took :: take 用在時間，句型是 It takes 人 時間 to V。
+C. cost :: 東西 cost 人 錢。
+D. paid :: pay 的主詞要是人：I paid NT$20,000 for the phone.

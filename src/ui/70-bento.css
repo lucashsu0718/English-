@@ -1,0 +1,30 @@
+/* 第二篇的十二個句型：一格一個，大字是句型本身，螢光的是決定詞形的那個字 */
+.bento{--bento-land:color-mix(in srgb,var(--fg) 13%,var(--card));--bento-sea:color-mix(in srgb,var(--accent) 10%,var(--card));--bento-p:1.1rem}
+.bento-g{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:0;padding:0;list-style:none}
+.bento-g>li{display:grid;min-width:0}
+.bento-w{grid-column:span 2}
+.bento-t{position:relative;display:flex;flex-direction:column;overflow:hidden;isolation:isolate;min-width:0;min-height:13.5rem;padding:var(--bento-p) var(--bento-p) 0;border-radius:var(--r);background:var(--card);color:var(--fg);-webkit-tap-highlight-color:transparent;transition:transform .35s var(--ease)}
+.bento-t:hover{text-decoration:none}.bento-t:active{transform:scale(.985)}
+.bento-t.dark{background:#04070b}.bento-t.dark::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(235,242,250,.08);pointer-events:none}      /* 深色畫面裡，深色的格子靠這條細線看得出邊界 */
+.bento-t small{display:flex;align-items:center;gap:.4em;margin:0 0 .4rem;font-size:.84rem;line-height:1.35;letter-spacing:0;color:var(--fg2)}
+.bento-t small::after{content:"";flex:none;width:.42em;height:.42em;border:solid currentColor;border-width:1.7px 1.7px 0 0;transform:rotate(45deg);transition:translate .25s var(--ease)}
+.bento-t h3{font-size:clamp(1rem,5.1vw,1.3rem);line-height:1.24;letter-spacing:-.014em}
+.bento-t p{margin:.45rem 0 0;font-size:clamp(.72rem,3.55vw,.84rem);line-height:1.52;color:var(--fg2);word-break:keep-all}
+.bento-w h3{font-size:1.75rem;line-height:1.18}.bento-w p{font-size:.93rem}
+/* 圖：大多墊在字的後面、貼著底邊 */
+.bento-art{position:absolute;z-index:-1;inset:0}
+.bento-art svg{position:absolute;max-width:none;overflow:visible}
+.bento-art text{font:600 14px/1 var(--sans);fill:var(--fg)}
+.bento-art text.d{font-family:var(--display);font-weight:700}
+.bento-land{fill:var(--bento-land)}.bento-sea{fill:var(--bento-sea)}
+.bento-dim{stroke:color-mix(in srgb,var(--fg) 20%,transparent)}
+
+/* 格子裡的大字：句型本身 */
+.bk-p{margin:auto 0 var(--bento-p)!important;font:700 clamp(1.25rem,5.4vw,1.75rem)/1.18 var(--sans)!important;letter-spacing:-.025em;color:var(--fg)!important;word-break:normal!important}
+.bk-p mark{background:none;color:inherit;box-shadow:inset 0 -.38em 0 var(--hl-s);border-radius:.06em}
+.bento-t.dark .bk-p mark{box-shadow:inset 0 -.38em 0 rgba(255,214,10,.45)}
+.bento-w .bk-p{font-size:clamp(1.6rem,7.4vw,2.6rem)!important}
+.bk-p small{display:block!important;margin:.35rem 0 0!important;font:600 .8rem/1.4 var(--sans)!important;color:var(--fg2)!important;letter-spacing:0}
+.bk-p small::after{display:none!important}
+.bk-tall .bento-t{min-height:17rem}
+@media (min-width:44rem){.bento-g{grid-template-columns:repeat(4,1fr)}.bento-w{grid-column:span 2}}

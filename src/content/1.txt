@@ -1,0 +1,547 @@
+#S 1|文意選填：~題型與七步流程|1|113、114、115
+>考的不是你認不認得這個字，是這個字能不能放進這個位置。
+大部分空格只要看一眼前後的字，就能把候選縮到兩、三個；剩下的才需要比語意。
+## 題型速覽
+[table]
+項目|內容
+位置|學測英文第三大題，第 21–30 題，排在綜合測驗後面、篇章結構前面
+形式|一篇文章挖 10 個空格，文章後面給 (A)–(J) 十個選項（單字或片語）
+配分|每題 1 分，共 10 分；答錯、沒作答以零分計算，不倒扣
+關鍵|10 個選項對 10 個空格，每個選項剛好用一次 → 填錯一格，通常會連帶錯第二格
+時間|一篇大約 5 分鐘；卡住的格子先跳過，最後用剩下的選項回頭填
+[/table]
+## 七步解題流程
+[fig flow]
+## 為什麼先看詞性
+十個選項同時看會很亂，但它們的詞性通常是平均分配的：大約三、四個名詞，兩、三個動詞（含片語），兩、三個形容詞，偶爾一個副詞或分詞。先分類以後，每個空格只要和「同詞性」的兩、三個選項比，判斷量一下子少很多。
+[table 113–115 學測文意選填的選項分布：每年都是四大詞性平均出]
+年份|名詞|動詞／動詞片語|形容詞|分詞或兩用
+113|bridge、sorrow、hope、mechanism|passed on、brought forth、housed|manageable、fateful|departed
+114|reference、celebration、restoration|bearing、retained、survived|familiar、faithful、silent|noted
+115|atmosphere、risk、function|retain、delay、depend on、point to|unproductive、minimal、dramatic|（無）
+[/table]
+[box key|要記住的事]
+詞性只負責「刪掉不可能的」，不負責「選出對的」。同詞性的候選剩兩、三個時，一定要回到文意：前後句的線索、搭配詞、正反對比。
+[/box]
+#Q 新編|single|B|core
+學測英文的文意選填是什麼形式？
+A. 10 個空格、12 個選項，有兩個用不到 :: 學測的文意選填沒有多餘選項；10 個選項全部都是某一格的答案。
+B. 10 個空格、10 個選項，每個選項剛好用一次 :: 第 21–30 題共 10 格，配 (A)–(J) 十個選項，答案是十個選項各用一次。
+C. 5 個空格、6 個選項 :: 學測沒有這種題型設計。
+D. 4 個空格、5 個選項（句子） :: 這是篇章結構：115 學年度起改成 4 個空格配 5 個「句子」選項（5 選 4），不是文意選填。
+#Q 新編|single|C|core
+拿到文意選填，看完首尾句之後第一件事應該做什麼？
+A. 從第 21 題開始，把 10 個選項一個一個帶進去 :: 每格帶 10 個選項太花時間，而且容易被看起來通順的錯誤選項騙。
+B. 先找自己最不熟的單字查意思 :: 考場不能查字典；不熟的字先看字形判斷詞性，不必先懂意思。
+C. 先把 10 個選項依詞性分類 :: 分類以後，每格只要和同詞性的兩、三個選項比。
+D. 先把最長的片語填進第一格 :: 片語不一定在第一格，長度和位置沒有關係。
+#Q 新編|single|A|core
+分類完以後，通常哪一種空格最好先填？
+A. 名詞格（冠詞、介系詞、所有格後面） :: 名詞格的位置訊號最明顯（a、the、of、in 後面），候選也最好排除。
+B. -ed／-ing 分詞格 :: 分詞可以當動詞、也可以當形容詞，身分最多，留到最後候選變少時再放。
+C. 句首的副詞格 :: 句首副詞多半是轉折語，要讀懂前後兩句才能判斷，不適合先填。
+D. 完全看不懂的格子 :: 看不懂的先跳過，等其他選項用掉以後再回頭，剩下的候選會很少。
+#Q 新編|single|D|core
+因為每個選項只能用一次，填錯一格最可能造成什麼結果？
+A. 只錯那一格，不會影響別格 :: 選項是共用的，A 格用掉了 B 格的答案，B 格一定也錯。
+B. 答錯倒扣 1/4 分 :: 學測選擇題答錯以零分計算，不倒扣。
+C. 整個題組都不計分 :: 每格獨立計分，錯一格不會讓整組歸零。
+D. 把別格的答案用掉，通常變成至少錯兩格 :: 這就是「連鎖效應」，所以沒把握的格子不要急著先填。
+#Q 新編|single|D|core
+最後剩 27、29 兩格和 (C)、(F) 兩個選項，你完全分不出誰放哪裡。如果想「保證」拿到 1 分，可以怎麼做？
+A. 兩格都空著 :: 空著一定 0 分。
+B. 隨便各畫一個 :: 各猜一個有一半機率 2 分、一半機率 0 分，不是「保證」。
+C. 兩格都同時畫 (C) 和 (F) :: 一格畫兩個選項，那一格直接零分。
+D. 27、29 兩格都畫同一個選項，例如都畫 (C) :: (C) 一定是其中一格的答案，所以保證 1 分。期望值和亂猜一樣，差別是「穩拿 1 分」，只在真的完全分不出來時用。
+
+#S 2|選項分類：~從字形看詞性|1
+>分類時不用先懂意思。字尾和變化形，大多已經告訴你它是什麼詞性。
+## 字尾表：看到這個尾巴，多半是這個詞性
+[table 常見詞性字尾]
+詞性|常見字尾|例子
+{n:名詞}|-tion／-sion、-ment、-ness、-ity、-ance／-ence、-ism、-ship、-ure、-age、-th、-dom|restoration、celebration、reference、distraction、shrinkage、perseverance
+{n:名詞（人）}|-er／-or、-ist、-ant／-ent、-ee、-ian|explorer、specialist、participant、survivor
+{v:動詞}|-ize／-ise、-ify、-ate、-en；字首 en-／em-|facilitate、strengthen、minimize、enable
+{adj:形容詞}|-ful、-less、-ous、-ive、-able／-ible、-al、-ic、-ary、-ant／-ent、-ish、-y|fateful、faithful、manageable、unproductive、minimal、dramatic、habitual
+{adv:副詞}|形容詞 ＋ -ly；-ward(s)、-wise|gradually、significantly、surprisingly、collectively
+[/table]
+[box trap|字尾的例外]
+-ly 不一定是副詞：friendly、lovely、lonely、costly、likely 多半是形容詞。-al 也可能是名詞：arrival、proposal、survival。-ant／-ent 有形容詞（pleasant、dependent）也有名詞（assistant、resident）。看到例外字，回到句子位置去判斷。
+[/box]
+## 變化形：-s、-ed、-ing、原形各有幾種身分
+文意選填的選項是「定型」的：考卷給 housed，你就只能把它當 housed 用，不能改成 house 或 housing。所以分類時要看清楚選項現在的「形」可以扮演什麼角色。
+[table 選項「形狀」決定它能放的位置]
+選項的形|可能的身分|判斷方法
+原形（risk、delay、hope、bridge）|單數名詞；原形動詞；有些是形容詞|前面有 a／the → 名詞；前面有 may、to、主詞是複數或 I／you → 動詞
+-s／-es（benefits、indicates）|複數名詞；第三人稱單數現在式動詞|前面有 many、several、these → 名詞；主詞是單數、句子是現在式 → 動詞
+-ed（housed、retained、departed）|過去式動詞；過去分詞（完成式、被動）；分詞形容詞|子句缺動詞 → 過去式；前面有 have／be → 過去分詞；夾在冠詞和名詞中間 → 形容詞
+-ing（bearing、devastating）|進行式；動名詞（名詞）；現在分詞（形容詞、分詞構句）|前面有 be → 進行式；介系詞後、當主詞 → 動名詞；修飾名詞 → 形容詞
+動詞片語（passed on、point to）|動詞；要看時態和主被動|後面接受詞的介系詞要對：point to ＋ 名詞、depend on ＋ 名詞
+[/table]
+[fig tri]
+## 一字多性：中文意思會騙人
+很多字同時是名詞和動詞，只記中文「橋」「希望」「風險」會讓你以為它只能當名詞。
+[table 考過的一字多性選項]
+選項|名詞用法|動詞用法|出處
+bridge|a bridge between the living and the dead（橋梁）|bridge the gap（彌補差距）|113 第 28 題
+hope|hope is always there（希望）|We hope to win.（希望）|113 第 30 題
+house|a house（房子）|The booth housed an old phone.（容納）|113 第 25 題
+risk|dementia risk（風險）|risk one’s life（冒…的險）|115 第 23 題
+delay|a long delay（延誤）|delay brain shrinkage（延緩）|115 第 24 題
+function|brain size and function（功能）|The machine functions well.（運作）|115 第 22 題
+state|a state of shock（狀態）|Sasaki stated…（陳述）|113 第 26 題句中
+[/table]
+## 分類示範：113 學測選項
+在考卷上，直接在選項旁邊寫小字：名、動、形、副、分。113 年的十個選項分完是這樣：
+[table 113 學測文意選填選項分類]
+詞性|選項|提示
+{n:名詞}|(B) bridge、(C) sorrow、(D) hope、(F) mechanism|bridge、hope 也能當動詞，但沒有 -s、-ed，先放名詞組
+{v:動詞}|(A) passed on、(G) housed、(J) brought forth|都是過去式或過去分詞 → 文章多半用過去式
+{adj:形容詞}|(H) manageable、(I) fateful|-able、-ful 是形容詞字尾
+{p:分詞兩用}|(E) departed|可當過去式，也可當形容詞（已故的）
+[/table]
+#Q 新編|single|B|core
+下列哪一個選項「只能」當名詞用？
+A. bridge :: bridge 也是動詞（bridge the gap 彌補差距）。
+B. mechanism :: -ism 是名詞字尾，mechanism（機制）沒有動詞用法。
+C. housed :: housed 是 house（容納）的過去式／過去分詞，是動詞形。
+D. manageable :: -able 是形容詞字尾：manageable 可應付的。
+#Q 新編|single|C|core
+選項 departed 在文意選填裡可能是什麼身分？
+A. 只能是過去式動詞 :: 它也可以是過去分詞或形容詞，只想到過去式會漏掉 113 第 21 題的用法。
+B. 只能是名詞 :: departed 本身不是名詞；the departed（已故的人）是「the ＋ 形容詞」指一群人。
+C. 過去式、過去分詞，也可以當形容詞（已故的） :: their departed loved ones 的 departed 就是放在名詞前的形容詞。
+D. 只能是副詞 :: 副詞多半是 -ly 結尾，departed 沒有副詞用法。
+#Q 新編|single|A|core
+下列哪一個字尾通常表示形容詞？
+A. -ous :: -ous 是形容詞字尾：dangerous、various、previous。
+B. -ment :: -ment 是名詞字尾：development、movement。
+C. -ize :: -ize 是動詞字尾：minimize、realize。
+D. -ward :: -ward(s) 多半是副詞或形容詞的方向字：toward、backward，不是最典型的形容詞字尾。
+#Q 新編|single|A|core
+選項 risk 可以放進哪些空格？
+A. 名詞格；也能放「to、助動詞後」或主詞是複數的現在式動詞格 :: 原形的 risk 可當單數名詞，也可當原形動詞或非三單現在式。
+B. 只能放名詞格 :: risk 也是動詞（risk one’s life 冒生命危險）。
+C. 只能放形容詞格 :: 形容詞是 risky（有風險的），不是 risk。
+D. 只能放副詞格 :: risk 沒有副詞用法。
+#Q 新編|single|D|core
+下列哪一個 -ly 結尾的字是形容詞？
+A. quickly :: quickly 是 quick ＋ -ly 的副詞。
+B. recently :: recently 是 recent ＋ -ly 的副詞。
+C. surprisingly :: surprisingly 是 surprising ＋ -ly 的副詞（115 第 28 題 surprisingly dramatic）。
+D. friendly :: friendly 是名詞 friend ＋ -ly 變成的形容詞：a friendly smile。
+#Q 新編|single|C|core
+選項 benefits 帶 -s，它可能是什麼？
+A. 只能是複數名詞 :: benefit 也是動詞（受益、使受益），-s 也可能是三單。
+B. 過去式動詞 :: 過去式要 -ed：benefited。
+C. 複數名詞，或第三人稱單數現在式動詞 :: several benefits 是名詞；Exercise benefits everyone. 是動詞。
+D. 形容詞 :: 形容詞是 beneficial。
+#Q 新編|single|B|core
+下列哪一組全部都是名詞字尾？
+A. -ful、-less、-ous :: 這組都是形容詞字尾：fateful、careless、dangerous。
+B. -tion、-ness、-ity :: restoration、darkness、reality 都是名詞。
+C. -ize、-ify、-en :: 這組都是動詞字尾：minimize、clarify、strengthen。
+D. -ly、-ward、-wise :: 這組多半是副詞字尾：gradually、backward、clockwise。
+#Q 新編|single|D|core
+選項 point to 應該歸在哪一類？
+A. 名詞 :: point 雖然可以當名詞（重點），但 point to 是「動詞 ＋ 介系詞」的片語。
+B. 形容詞 :: point to 不能修飾名詞。
+C. 介系詞片語 :: to 只是片語的一部分，整個片語當動詞用。
+D. 動詞片語：要看主詞單複數和時態 :: 115 第 26 題 others point to shorter naps：主詞 others 是複數，用原形 point to。
+
+#S 3|看空格位置：~四大詞性~各坐哪裡|1
+>空格坐在句子骨架的哪個位置，就決定它要什麼詞性。
+英文句子有固定的骨架：主詞（名詞）＋動詞＋受詞或補語。形容詞黏在名詞旁邊，副詞黏在動詞、形容詞旁邊。
+[fig tagged]
+## 名詞格：十個位置訊號
+[table 名詞格]
+空格前後長這樣|為什麼要名詞|例子
+a／an／the ＋ {_} ＋ 標點、介系詞或動詞|冠詞後面一定要有名詞；空格後面沒有別的名詞，空格自己就是那個名詞|create a relaxing {_30} → atmosphere（115）
+所有格 ＋ {_}|my、his、their、Sasaki’s 後面接名詞|their {_} → 後面沒有名詞時填名詞
+限定詞、數量詞 ＋ {_}|this、these、some、many、much、no、every、each、several、a few、a little|several {_} → 複數名詞
+形容詞 ＋ {_}|形容詞是拿來修飾名詞的|a natural {_29} for coping with loss → mechanism（113）
+介系詞 ＋ {_}|介系詞的受詞是名詞（或動名詞 V-ing）|in times of {_28} and of mourning → celebration（114）
+及物動詞 ＋ {_}|當受詞|increases dementia {_23} → risk（115）
+{_} ＋ 動詞（句首、子句開頭）|當主詞|{_30} is always there → hope（113）
+be／become ＋ a ＋ {_}|主詞補語是名詞時，前面通常有冠詞|has become a {_28} between the living and the dead → bridge（113）
+the ＋ {_} ＋ of|of 前面常是名詞（A of B）|the {_} of a green roof → temperature
+名詞 and {_}|對等連接詞前後詞性相同|brain size and {_22} → function（115）
+[/table]
+[box key|名詞還是形容詞？看空格「後面」]
+a {_} day：空格後面還有名詞 day → 空格修飾 day，是形容詞（113 第 22 題 fateful）。a {_} between…：空格後面直接接介系詞 → 空格就是名詞（113 第 28 題 bridge）。冠詞只告訴你「後面有名詞」，要看名詞到底在哪裡。
+[/box]
+## 動詞格：先問「這個子句有動詞了沒」
+每一個子句都要有一個「有時態的動詞」（限定動詞）。如果空格所在的子句還沒有動詞，空格就是動詞；如果已經有了，空格就不會是第二個限定動詞，要改想 to V、V-ing、p.p. 或其他詞性。
+[table 動詞格]
+空格前後長這樣|要填|例子
+主詞 ＋ {_} ＋（受詞）|限定動詞：時態要對，主詞第三人稱單數現在式要加 -s|The booth he built {_25} only an old dial phone → housed（113）
+can／will／may／must／should ＋ {_}|原形動詞|may significantly {_24} brain shrinkage → delay（115）
+to ＋ {_}（不定詞）|原形動詞|help (to) {_25} acquired knowledge → retain（115）
+do／does／did（not）＋ {_}|原形動詞|They did not {_} the offer.
+have／has／had ＋ {_}|過去分詞（完成式）|have {_} an unexpected place → turned to
+be ＋ {_} ＋ by／後面沒受詞|過去分詞（被動）|was first {_23} by a garden designer → brought forth（113）
+be ＋ {_} ＋ 受詞|V-ing（進行式）|is {_} a new plan → making
+make／let／have ＋ 受詞 ＋ {_}|原形動詞（使役）|let the bells {_} → ring
+see／hear／watch ＋ 受詞 ＋ {_}|原形或 V-ing（感官）|heard the bells {_} → ring／ringing
+{_} and lower（和另一個動詞對等）|和對等的動詞同形|may significantly {_24} … and thus lower → delay（115）
+[/table]
+[box trap|to 不一定接原形]
+look forward to、be used to、object to、when it comes to、devote oneself to 的 to 是介系詞，後面接名詞或 V-ing：I look forward to seeing you.
+[/box]
+## 形容詞格：貼著名詞，或放在連綴動詞後面
+[table 形容詞格]
+空格前後長這樣|為什麼要形容詞|例子
+冠詞／所有格 ＋ {_} ＋ 名詞|修飾後面的名詞|on that {_22} day → fateful（113）；a {_26} part of life → familiar（114）
+be、become、seem、remain、stay、look、sound、feel、get、grow、turn、fall、prove ＋ {_}|連綴動詞後面的主詞補語|is by no means {_21} → unproductive（115）；the bells fell {_29} → silent（114）
+make／keep／find／leave／render ＋ 受詞 ＋ {_}|受詞補語，說明受詞的狀態|renders the grieving process more {_27} → manageable（113）
+very／so／too／quite／more／surprisingly ＋ {_} ＋ 名詞|程度副詞修飾形容詞，形容詞再修飾名詞|surprisingly {_28} benefits → dramatic（115）
+with ＋ {_} ＋ 名詞|介系詞後的名詞片語裡，名詞前要形容詞|with {_29} light → minimal（115）
+the ＋ {_}（指一群人）|the ＋ 形容詞 ＝ 那一群人|call the {_27} to prayer → faithful（114）
+something／anything／nothing ＋ {_}|-thing 字的形容詞放後面|something new
+be ＋ {_} ＋ for／of／to|形容詞 ＋ 固定介系詞|is {_21} for its architecture → noted（114）
+[/table]
+## 副詞格：句子已經完整，還有一格
+[table 副詞格]
+空格前後長這樣|修飾誰|例子
+主詞 ＋ {_} ＋ 動詞|修飾動詞|News about the phone {_} spread → gradually
+助動詞／be／have ＋ {_} ＋ 動詞或 p.p.|夾在動詞片語中間|napping may {_} delay shrinkage → significantly
+{_} ＋ 形容詞／副詞|修飾形容詞或另一個副詞|{_} dramatic benefits → surprisingly
+句首 {_}，＋ 完整的句子|修飾整句（常是轉折語）|{_}, the restaurant became a hit. → Ultimately
+動詞 ＋ 受詞 ＋ {_}|句尾補充方式、程度|The team finished the work {_}. → quickly
+[/table]
+[box key|副詞的快速判斷]
+把空格整個拿掉，句子文法還是完整的 → 空格多半是副詞。拿掉後少了主詞、動詞、受詞或補語 → 空格不是副詞。
+[/box]
+## 分詞格：-ing 主動、-ed 被動
+[table 分詞格]
+空格前後長這樣|怎麼選|例子
+名詞 ＋ {_} ＋ 其他字（後位修飾）|名詞「做」這個動作 → V-ing；名詞「被」做 → p.p.|the man standing at the door；a booth housed in a garden
+句首 {_} …，主詞 ＋ 動詞|分詞構句：主詞主動做 → V-ing；主詞被做 → p.p.|Mounted in the two tall towers, the bells…（114）
+…，each {_} a name|獨立分詞構句：分詞自己帶主詞 each；後面有受詞 → V-ing|each {_23} a name → bearing（114）
+冠詞／所有格 ＋ {_} ＋ 名詞|分詞當形容詞|their {_21} loved ones → departed（113）
+情緒動詞（surprise、bore、excite）|人「感到」→ -ed；事物「令人」→ -ing|excited fans／an exciting game
+[/table]
+## 速查表：看空格前一個字
+考場上沒時間翻表，記這一張就好：先看空格「前一個字」，再看「後一個字」確認。
+[fig grid]
+#Q 新編|single|C|core
+The booth has become a {_} between the living and the dead. 空格要填什麼詞性？
+A. 動詞 :: 子句已經有動詞 has become，不能再放一個限定動詞。
+B. 副詞 :: 副詞不能接在冠詞 a 後面當補語。
+C. 名詞 :: a 後面直接接空格，空格後是介系詞 between，沒有別的名詞 → 空格就是名詞（答案 bridge）。
+D. 過去分詞 :: a 後面不接過去分詞；has become 後面要的是補語。
+#Q 新編|single|A|core
+She was {_} annoyed by the noise. 空格要填什麼詞性？
+A. 副詞 :: 空格修飾 annoyed，修飾形容詞要用副詞，例如 extremely、clearly。
+B. 形容詞 :: annoyed 已經是形容詞（分詞形容詞），兩個形容詞不能這樣直接疊在 be 後面。
+C. 名詞 :: be 後面已有補語 annoyed，再放名詞會變成兩個補語。
+D. 原形動詞 :: was 後面不接原形動詞。
+#Q 新編|single|B|core
+Napping may significantly {_} age-related brain shrinkage. 空格要填什麼？
+A. 過去分詞 :: may 後面不接過去分詞（may have p.p. 才有）。
+B. 原形動詞 :: may 是助動詞，後面接原形動詞；significantly 只是夾在中間的副詞（115 答案 delay）。
+C. 名詞 :: 子句缺的是動詞，brain shrinkage 才是受詞。
+D. 形容詞 :: 助動詞 may 後面不能直接接形容詞（要 may be ＋ 形容詞）。
+#Q 新編|single|D|core
+After the fire, the bells fell {_}. 空格要填什麼詞性？
+A. 副詞 :: fall 在這裡不是「掉下來」，而是連綴動詞「變成」，後面要形容詞，不是副詞。
+B. 名詞 :: fall 當連綴動詞時不接名詞當補語。
+C. 動詞 :: 已經有動詞 fell。
+D. 形容詞 :: fall silent／fall asleep／fall ill：fall ＋ 形容詞（114 答案 silent）。
+#Q 新編|single|B|core
+The wind phone renders the grieving process more {_} for him. 空格要填什麼？
+A. 副詞 :: 副詞不能當受詞補語：render it more easily 不對。
+B. 形容詞 :: render ＋ 受詞 ＋ 形容詞（受詞補語），說明 process 變得怎樣；more 是比較級（113 答案 manageable）。
+C. 名詞 :: more ＋ 名詞（more time）可以，但意思是「更多的時間」，這裡要描述 process 的狀態。
+D. V-ing :: render 後面不接 V-ing 當補語。
+#Q 新編|single|C|core
+{_}, the project was finished on time. 空格要填什麼詞性？
+A. 名詞 :: 逗號後面已經有主詞 the project，名詞放在句首會沒有角色。
+B. 形容詞 :: 形容詞不能單獨放在句首、用逗號隔開修飾整句。
+C. 副詞 :: 逗號後面是完整的句子 → 句首的空格修飾整句，例如 Fortunately、Ultimately。
+D. 原形動詞 :: 原形動詞放句首是祈使句，後面不會再接完整句子。
+#Q 新編|single|A|core
+The man {_} next to me is my teacher. 空格要填哪一個？
+A. standing :: 現在分詞後位修飾 the man：那個「站在」我旁邊的人（主動）。
+B. stands :: 句子的動詞已經是 is；要再放 stands 必須加 who（who stands）。
+C. stood :: 過去分詞 stood 表示被動，人不會「被站」；當過去式又和 is 衝突。
+D. stand :: 原形不能直接修飾名詞，子句也已經有動詞 is。
+#Q 新編|single|A|core
+Every package is carefully {_} before it leaves the factory. 空格要填哪一個？
+A. examined :: be ＋ p.p. 被動：包裹「被」檢查；carefully 只是夾在中間的副詞。
+B. examine :: is 後面不接原形動詞。
+C. examining :: is examining 是進行式「正在檢查（別的東西）」，後面要有受詞。
+D. examination :: carefully 是副詞，後面不能接名詞。
+#Q 新編|single|B|core
+Hidden in the mountains, the village {_} few visitors. 空格要填哪一個？
+A. attracting :: 只放 attracting，主要子句就沒有限定動詞。
+B. attracts :: Hidden in the mountains 是分詞構句，主要子句 the village {_} 還缺動詞，few visitors 是受詞。
+C. attractive :: 形容詞後面接不了受詞 few visitors。
+D. attraction :: 名詞放這裡，句子沒有動詞。
+#Q 新編|single|D|core
+There is a strong {_} between sleep and memory. 空格要填哪一個？
+A. connect :: a strong 後面要名詞，connect 是動詞。
+B. connected :: connected 是形容詞，後面沒有名詞給它修飾。
+C. connectedly :: 副詞不能接在形容詞 strong 後面。
+D. connection :: a ＋ 形容詞 strong ＋ 名詞，空格後是介系詞 between → 名詞 connection。
+
+#S 4|對「形」：~單複數、時態、主被動|1
+>同一個詞性的候選剩兩、三個時，再用「形」刪一次。
+名詞看單複數，動詞看時態、主被動和主詞一致，形容詞看比較級和 -ing／-ed。
+## 名詞：單數、複數、不可數
+[table 名詞的單複數訊號]
+空格前面是|名詞要用|例子
+a／an、one、each、every、another、either|單數可數名詞|each {_} → stone（不能 stones）
+many、several、a few、few、these、those、both、various、numerous、a number of|複數名詞|several {_} → benefits
+much、a little、little、a great deal of、an amount of|不可數名詞|with little {_} → distraction（115 文章）
+the、some、any、no、所有格|三種都可以 → 看後面的動詞|the {_} is／are… 用動詞的單複數反推
+the number of ＋ 複數名詞|整個主詞是單數|The number of visitors has increased.
+a number of ＋ 複數名詞|整個主詞是複數|A number of visitors have complained.
+[/table]
+## 動詞：時態、主被動、主詞一致
+[table 動詞形的檢查項目]
+要檢查的|怎麼看|例子
+時態|看時間詞（in 2010、since、now、tomorrow）和前後句的時態。整篇用過去式時，過去式選項多半是主要動詞|113 全篇過去式：The booth he built housed an old phone
+主動或被動|空格後面有受詞 → 主動；沒受詞、後面接 by 或介系詞 → 被動 be ＋ p.p.|was first brought forth by…；couldn’t be passed on through…（113）
+主詞一致|現在式、主詞第三人稱單數 → 動詞加 -s；主詞複數 → 原形|others point to（115，others 是複數）
+非限定動詞|want／hope／decide ＋ to V；enjoy／avoid／finish ＋ V-ing；介系詞 ＋ V-ing|look forward to seeing you
+一個子句一個限定動詞|子句已有動詞，空格就不是第二個限定動詞|The man standing there is…（不能 stands）
+[/table]
+## 形容詞：比較、-ing／-ed、the ＋ 形容詞
+[table 形容詞形]
+情況|規則|例子
+比較|後面有 than → 比較級；前面有 the、後面是範圍 → 最高級；as {_} as → 原級|more manageable（113）、the largest one（114）
+-ing／-ed|事物「令人」… → -ing；人「感到」… → -ed|a surprising result／surprised students
+the ＋ 形容詞|指一群人，當複數|the faithful 信徒、the rich、the young
+形容詞後位|-thing、-one、-body 字；或形容詞自己帶修飾語|something useful；a box full of toys
+[/table]
+## 副詞：-ly 與幾組易混字
+[table 副詞易混字]
+字|意思|例子
+hard／hardly|努力地、用力地／幾乎不|work hard／can hardly breathe
+late／lately|晚／最近|stay up late／I haven’t seen him lately.
+near／nearly|近／幾乎|live near／nearly 800 years
+high／highly|高／非常、高度地|jump high／highly recommended
+friendly、lovely、lonely、likely|-ly 結尾但多半是形容詞|a friendly host
+[/table]
+#Q 新編|single|C|core
+Several {_} have reported similar results. 空格要填哪一個？
+A. study :: several 後面要複數名詞，study 是單數。
+B. studying :: studying 是動名詞，不接在 several 後面。
+C. studies :: several ＋ 複數名詞，動詞 have 也是複數。
+D. studied :: studied 是動詞過去式或過去分詞，不能當主詞。
+#Q 新編|single|A|core
+The number of visitors {_} increased this year. 空格要填哪一個？
+A. has :: the number of ＋ 複數名詞 → 整個主詞是單數 → has increased。
+B. have :: 主詞是 the number（數量），是單數，不能用 have。
+C. are :: are increased 是被動，意思不對，而且主詞是單數。
+D. being :: being 不是限定動詞，句子會沒有動詞。
+#Q 新編|single|C|core
+The museum {_} in 1890. 空格要填哪一個？
+A. built :: 博物館不會自己蓋東西，而且 built 後面也沒有受詞。
+B. has built :: has built 是現在完成式主動，和 in 1890 衝突，也缺受詞。
+C. was built :: 博物館「被」蓋，in 1890 是過去 → 過去式被動 was built。
+D. building :: building 不是限定動詞，句子缺動詞。
+#Q 新編|single|D|core
+I was {_} by the ending of the movie. 空格要填哪一個？
+A. surprising :: surprising 是「令人驚訝的」，用來形容事物；我不是令人驚訝的。
+B. surprise :: was surprise 不合文法（要 was a surprise，意思也不同）。
+C. surprisingly :: 副詞不能單獨當 be 動詞的補語。
+D. surprised :: 人「感到」驚訝 → -ed；by 後面是讓我驚訝的原因。
+#Q 新編|single|B|core
+The ending of the movie was {_}. 空格要填哪一個？
+A. surprised :: surprised 是「感到驚訝的」，結局不會感到驚訝。
+B. surprising :: 結局「令人」驚訝 → -ing。
+C. surprise :: was surprise 缺冠詞，要 was a surprise。
+D. surprisingly :: 副詞不能當補語。
+#Q 新編|single|A|core
+She is looking forward to {_} you again. 空格要填哪一個？
+A. seeing :: 介系詞 to ＋ V-ing。
+B. see :: look forward to 的 to 是介系詞，不接原形。
+C. saw :: 介系詞後面不接過去式。
+D. seen :: seen 是過去分詞，不能當介系詞的受詞。
+#Q 新編|single|B|core
+Each of the students {_} a laptop. 空格要填哪一個？
+A. have :: 主詞是 each（每一個），是單數。
+B. has :: each of ＋ 複數名詞，動詞跟 each 走 → 單數 has。
+C. having :: having 不是限定動詞，句子會缺動詞。
+D. to have :: to have 不能當主要動詞。
+#Q 新編|single|D|core
+The government should do more to help the {_}. 空格要填哪一個？
+A. poorly :: 副詞不能接在 the 後面當名詞用。
+B. poverty :: poverty（貧窮）是名詞，但「幫助貧窮」語意不對，要幫助的是人。
+C. poors :: poor 是形容詞，沒有 poors 這種複數。
+D. poor :: the ＋ 形容詞 ＝ 一群人：the poor 窮人。
+#Q 新編|single|C|core
+He worked {_} all night to finish the report. 空格要填哪一個？
+A. hardly :: hardly 是「幾乎不」，worked hardly all night 意思變成整晚幾乎沒工作，和 to finish the report 矛盾。
+B. hardness :: 名詞不能修飾動詞 worked。
+C. hard :: hard 本身就能當副詞：努力地。
+D. harden :: harden（使變硬）是動詞，句子已經有動詞 worked。
+
+#S 5|詞性家族：~同一個字的~四種樣子|1
+>認得一個字的家族，一眼就看得出選項的詞性。
+文意選填不會讓你自己改字，但知道「這格如果要名詞，應該長什麼樣」，刪選項就快很多。下面整理 113～115 學測文意選填的選項家族（加上文章裡的 grieve；pass on、bring forth、depend on、point to 這類片語只有動詞用法，不另列）。
+[table 113–115 學測文意選填選項的詞性家族（— 表示沒有常用形）]
+字|{n:名詞}|{v:動詞}|{adj:形容詞}|{adv:副詞}|年份
+**hope**|hope|hope|hopeful／hopeless|hopefully|113
+**sorrow**|sorrow|sorrow|sorrowful|sorrowfully|113
+**grieve**|grief|grieve|grieving|—|113
+**manage**|management|manage|manageable|—|113
+**fate**|fate|—|fateful／fatal|fatally|113
+**mechanism**|mechanism／mechanic|mechanize|mechanical|mechanically|113
+**depart**|departure|depart|departed|—|113
+**house**|house／housing|house|—|—|113
+**bridge**|bridge|bridge（彌補）|—|—|113
+**refer**|reference|refer (to)|—|—|114
+**bear**|bearing|bear|bearable／unbearable|—|114
+**familiar**|familiarity|familiarize|familiar|familiarly|114
+**retain**|retention|retain|—|—|114／115
+**faith**|faith|—|faithful|faithfully|114
+**survive**|survival／survivor|survive|surviving|—|114
+**celebrate**|celebration|celebrate|celebrated|—|114
+**restore**|restoration|restore|restorative|—|114
+**note**|note|note|noted／notable|notably|114
+**silence**|silence|silence|silent|silently|114
+**produce**|product／production|produce|productive／unproductive|productively|115
+**function**|function|function|functional|functionally|115
+**risk**|risk|risk|risky|—|115
+**delay**|delay|delay|delayed|—|115
+**depend**|dependence|depend (on)|dependent／dependable|—|115
+**minimum**|minimum|minimize|minimal|minimally|115
+**drama**|drama|dramatize|dramatic|dramatically|115
+**atmosphere**|atmosphere|—|atmospheric|—|115
+[/table]
+[box key|怎麼用這張表]
+看到不熟的選項，先找它的「尾巴」屬於哪一欄：-tion、-ance、-ity 在名詞欄，-ful、-able、-al、-ic 在形容詞欄，-ize、-ify 在動詞欄，-ly 在副詞欄。再回到空格位置（第 3 節）確認。
+[/box]
+#Q 新編|single|B|core
+Grieving is a natural {_} for coping with loss. 空格要填哪一個？
+A. mechanic :: mechanic 是名詞，但意思是「技工」，悲傷不是一個人。
+B. mechanism :: a natural ＋ 名詞，mechanism（機制）：悲傷是面對失去的自然機制（113 第 29 題）。
+C. mechanical :: mechanical 是形容詞，後面沒有名詞給它修飾。
+D. mechanically :: 副詞不能接在形容詞 natural 後面。
+#Q 新編|single|C|core
+The bells have become a {_} part of life in Paris. 空格要填哪一個？
+A. familiarity :: familiarity 是名詞，a familiarity part 兩個名詞接不起來。
+B. familiarize :: familiarize 是動詞，不能放在冠詞和名詞中間。
+C. familiar :: a ＋ 形容詞 ＋ 名詞 part：熟悉的一部分（114 第 26 題）。
+D. familiarly :: 副詞不能修飾名詞 part。
+#Q 新編|single|A|core
+Emmanuel was the only bell that {_} the French Revolution. 空格要填哪一個？
+A. survived :: 關係子句 that {_} 缺動詞，事件在過去 → survived（熬過）。
+B. survival :: survival 是名詞，that 子句缺的是動詞。
+C. survivor :: survivor（倖存者）是名詞，同樣缺動詞。
+D. surviving :: surviving 不是限定動詞，that 子句會沒有動詞。
+#Q 新編|single|D|core
+A dark space with little {_} is ideal for napping. 空格要填哪一個？
+A. distract :: distract 是動詞，介系詞 with 後面要名詞。
+B. distracted :: distracted 是形容詞（分心的），little 後面要不可數名詞。
+C. distracting :: distracting 是形容詞（令人分心的），後面沒有名詞。
+D. distraction :: with little ＋ 不可數名詞：很少干擾。
+#Q 新編|single|B|core
+Even a five-minute nap can bring about {_} dramatic benefits. 空格要填哪一個？
+A. surprise :: surprise 是名詞或動詞，不能修飾形容詞 dramatic。
+B. surprisingly :: 副詞 surprisingly 修飾形容詞 dramatic，dramatic 再修飾 benefits（115 第 28 題的句子）。
+C. surprised :: surprised 是「感到驚訝的」，形容人。
+D. surprising :: surprising 是形容詞，形容詞不修飾另一個形容詞。
+#Q 新編|single|A|core
+The cathedral went through a long process of {_}. 空格要填哪一個？
+A. restoration :: process of ＋ 名詞：修復的過程（114 第 30 題）。
+B. restore :: restore 是動詞，介系詞 of 後面要名詞。
+C. restored :: restored 是過去分詞或形容詞，後面沒有名詞。
+D. restorative :: restorative 是形容詞（有恢復作用的），後面沒有名詞。
+
+#S 6|113～115 學測：~逐格示範|1|113、114、115
+>三年、三十格，每一格都走一次「位置 → 詞性 → 候選 → 語意」。
+你會發現大部分格子在比語意之前，就只剩一、兩個候選。
+## 113 學測：風之電話（The Wind Phone）
+**選項**　(A) passed on (B) bridge (C) sorrow (D) hope (E) departed (F) mechanism (G) housed (H) manageable (I) fateful (J) brought forth
+[table 先分類]
+詞性|選項
+{n:名詞}|bridge、sorrow、hope、mechanism
+{v:動詞}|passed on、housed、brought forth
+{adj:形容詞}|manageable、fateful
+{p:分詞兩用}|departed
+[/table]
+[wk]
+21|…connect family members to their {_21} loved ones who died in the tsunami…|their ＋ {_} ＋ 名詞 loved ones → {adj:形容詞}（分詞形容詞也行）→ 候選 manageable、fateful、departed|(E) departed|已故的；後面 who died in the tsunami 直接呼應「過世」。
+22|…to say the words they never got to say on that {_22} day.|that ＋ {_} ＋ 名詞 day → {adj:形容詞} → 候選 manageable、fateful|(I) fateful|決定命運的（不幸的）那一天，指海嘯那天；manageable（可應付的）不能形容那天。
+23|The idea for the wind phone was first {_23} by a Japanese garden designer…|was ＋ {_} ＋ by → 被動 {p:p.p.} → 候選 passed on、housed、brought forth|(J) brought forth|點子「被提出」。
+24|…a private space to help him navigate through the {_24}, Sasaki positioned a booth…|the ＋ {_} ＋ 逗號 → {n:名詞} → 候選 bridge、sorrow、hope、mechanism|(C) sorrow|前一句 grieving over the death of his cousin → 要熬過的是悲傷。
+25|The booth he built {_25} only an old dial phone with a disconnected phone line.|主詞 The booth（he built 只是修飾）還缺動詞，後面有受詞 → 主動過去式 {v:動詞} → 候選 housed、passed on|(G) housed|電話亭「容納」一支舊電話；passed on 後面要接 to 或表示傳遞，不通。
+26|…my thoughts couldn’t be {_26} through a regular phone line…|be ＋ {_} → 被動 {p:p.p.} → 剩 passed on|(A) passed on|思念「被傳遞」，和後半句 carried on the wind 呼應。
+27|…and renders the grieving process more {_27} for him.|render ＋ 受詞 ＋ {_} → 受詞補語 {adj:形容詞}|(H) manageable|讓悲傷的過程比較「能承受」。
+28|…the booth has become a {_28} between the living and the dead.|a ＋ {_} ＋ between → {n:名詞}|(B) bridge|between A and B 是「連接兩者」的橋梁。
+29|Grieving is a natural {_29} for coping with loss of a loved one…|a natural ＋ {_} ＋ for → {n:名詞}|(F) mechanism|悲傷是面對失去的自然「機制」。
+30|For those who speak into the wind phone, {_30} is always there…|{_} ＋ is → 主詞 {n:名詞} → 剩 hope|(D) hope|後面說他們相信訊息會傳到逝者那裡 → 希望一直都在。
+[/wk]
+這篇的動詞選項全是過去式或過去分詞，因為全文用過去式敘事；兩個被動格（23、26）先用 be ＋ p.p. 鎖定範圍，再比語意。
+## 114 學測：聖母院的鐘（Notre-Dame’s Bells）
+**選項**　(A) reference (B) bearing (C) familiar (D) retained (E) faithful (F) survived (G) celebration (H) restoration (I) noted (J) silent
+[table 先分類]
+詞性|選項
+{n:名詞}|reference、celebration、restoration
+{v:動詞形}|bearing、retained、survived、noted
+{adj:形容詞}|familiar、faithful、silent
+[/table]
+[wk]
+21|…this medieval cathedral is {_21} for its intricate architecture…|be ＋ {_} ＋ for → {adj:形容詞}；noted 是過去分詞當形容詞用|(I) noted|be noted for ＝ be famous for 以…聞名。
+22|In fact, there is documented {_22} to the ringing of bells…|there is ＋ 形容詞 documented ＋ {_} ＋ to → {n:名詞} → 候選 reference、celebration、restoration|(A) reference|reference to ＋ N ＝ 提到…：有文獻記載提到鐘聲。
+23|The 10 bells vary in size, each {_23} a name.|逗號後沒有連接詞也沒有動詞 → 獨立分詞構句；後面有受詞 a name → {p:V-ing}|(B) bearing|each bearing a name ＝ and each bears a name，每一口都帶有名字。
+24|…the only one … that {_24} the French Revolution, while the rest were melted down…|that 子句缺動詞、後面有受詞、時間在過去 → 過去式 {v:動詞} → 候選 survived、retained|(F) survived|survive ＋ 事件 ＝ 熬過；和 the rest were melted down（其他被熔掉）對比。
+25|…except for Emmanuel, which {_25} its renowned, excellent sound.|which 子句缺動詞 → 過去式 {v:動詞} → 剩 retained|(D) retained|保留了原本有名的好聲音。
+26|Over centuries, the bells have become a {_26} part of life in Paris…|a ＋ {_} ＋ 名詞 part → {adj:形容詞} → 候選 familiar、faithful、silent|(C) familiar|熟悉的一部分；silent 和「教堂的聲音」矛盾，faithful 形容人的忠誠。
+27|…to call the {_27} to prayer…|the ＋ {_} ＋ to → the ＋ {adj:形容詞} ＝ 一群人|(E) faithful|the faithful 信徒；被召喚去禱告的是信徒。
+28|They have also rung in times of {_28} and of mourning…|of ＋ {_}，和 mourning 對等 → {n:名詞} → 候選 celebration、restoration|(G) celebration|後面舉 royal weddings（慶祝）和 funerals（哀悼），celebration ↔ mourning 是一組。
+29|…after the devastating fire that damaged the cathedral in 2019, the bells fell {_29}.|fall ＋ {_} → 連綴動詞後 {adj:形容詞}|(J) silent|fall silent 安靜下來；However ＋ 大火 → 鐘聲沉默。
+30|The building went through a complex and time-consuming process of {_30}…|process of ＋ {_} → {n:名詞} → 剩 restoration|(H) restoration|後面 was finally reopened → 經過的是修復。
+[/wk]
+這篇考了兩個進階位置：the ＋ 形容詞（27）和 fall ＋ 形容詞（29）。只背「be 後面接形容詞」的人會在這兩格卡住。
+## 115 學測：午睡的好處（Napping）
+**選項**　(A) retain (B) depend on (C) atmosphere (D) delay (E) unproductive (F) risk (G) function (H) minimal (I) dramatic (J) point to
+[table 先分類]
+詞性|選項
+{n:名詞}|atmosphere、risk、function
+{v:動詞}|retain、delay；片語 depend on、point to
+{adj:形容詞}|unproductive、minimal、dramatic
+[/table]
+[wk]
+21|Taking a nap in the middle of the day is by no means {_21}.|be ＋ {_} → {adj:形容詞} → 候選 unproductive、minimal、dramatic|(E) unproductive|by no means（絕不）＋ 負面字 ＝ 正面意思；下一句 In fact 說午睡在充電。
+22|…napping is linked with brain size and {_22}; specifically, it can boost our cognition and memory.|名詞 brain size and {_} → 對等 {n:名詞} → 候選 atmosphere、risk、function|(G) function|specifically 後面舉認知和記憶 → 大腦的功能。
+23|…which gradually slows cognition and increases dementia {_23} in later life.|increases ＋ 受詞 → {n:名詞}（dementia 是修飾它的名詞）|(F) risk|increase the risk 是固定搭配：增加失智風險。
+24|…napping may significantly {_24} age-related brain shrinkage, and thus lower…|may ＋（副詞）＋ {_} → 原形 {v:動詞}，和 lower 對等 → 候選 retain、delay|(D) delay|延緩萎縮；retain shrinkage 意思反了。
+25|…napping will help {_25} acquired knowledge and learned skills.|help ＋ 原形 {v:動詞} → 剩 retain|(A) retain|記住學過的知識和技能。
+26|Some studies recommend napping for 20 to 40 minutes, while others {_26} shorter naps…|主詞 others（複數）缺動詞 → 原形 {v:動詞} → 候選 depend on、point to|(J) point to|while 前後對比兩種研究：有的建議 20–40 分鐘，有的主張更短。
+27|The best nap length, however, may {_27} a person’s physical condition and fatigue level.|may ＋ 原形 {v:動詞} → 剩 depend on|(B) depend on|最佳長度取決於身體狀況和疲勞程度。
+28|For some people, even a five-minute nap can bring about surprisingly {_28} benefits.|副詞 surprisingly ＋ {_} ＋ 名詞 → {adj:形容詞} → 候選 minimal、dramatic|(I) dramatic|even a five-minute nap 的語氣是「連五分鐘都有驚人效果」。
+29|So, find yourself a quiet place with {_29} light or with blackout curtains.|with ＋ {_} ＋ 名詞 light → {adj:形容詞} → 剩 minimal|(H) minimal|前一句說黑暗的空間最理想 → 光線極少。
+30|…add some soothing nature sounds to create a relaxing {_30}…|a relaxing ＋ {_} ＋ 逗號 → {n:名詞} → 剩 atmosphere|(C) atmosphere|create a relaxing atmosphere 營造放鬆的氣氛。
+[/wk]
+這篇的動詞選項全是原形：因為它們都放在 may、help、助動詞後面，或主詞是複數的現在式。看到選項全是原形，就去找 may、to、help 這類訊號。
+題目出處：大學入學考試中心 113、114、115 學年度學科能力測驗英文考科（僅節錄空格所在句子，供非營利學習使用）。
+
+#S 7|自己做一篇：~十格文意選填|1
+>照學測格式寫的一篇：十格、十個選項，每個選項用一次。
+先自己把選項分類，再用下拉選單作答，按「對答案」看結果和每一格的判斷。
+[sim cloze {"set":"roof"}|自編的文意選填，十格十個選項，每個選項用一次。每一格先選答案，全部選完再按「對答案」；答錯的格子會標出來，詳解在最下面。]
+
+#S 8|考場技巧與~常見陷阱|1
+>考場上最常丟分的，不是不會的字，是看錯位置。
+[steps 十二個考場技巧]
+**先讀首尾句**　30 秒抓主題和時態：全篇過去式，過去式選項多半是主要動詞（113）；全篇現在式，原形和 -s 選項會出現在 may、to、複數主詞後面（115）。
+**在選項旁寫詞性**　名、動、形、副、分，寫在考卷上，比在腦中記可靠。
+**先填只剩一個候選的格子**　用過的選項劃掉，剩下的格子候選會越來越少。
+**子句有沒有動詞**　一個子句只能有一個限定動詞；已經有動詞了，空格就去想分詞、不定詞、形容詞或副詞。
+**冠詞後面看「名詞在哪」**　a {_} ＋ 名詞 → 形容詞；a {_} ＋ 介系詞／標點 → 名詞。
+**連綴動詞不只 be**　become、seem、remain、look、sound、feel、get、turn、fall、prove 後面都接形容詞：fall silent（114）。
+**the ＋ 形容詞 ＝ 一群人**　the faithful、the rich、the young（114 第 27 題）。
+**and／or 前後同詞性**　brain size and function（115 第 22 題）；food and shelter。
+**否定字會翻轉語意**　by no means、hardly、never ＋ 負面字 ＝ 正面意思（115 第 21 題 by no means unproductive）。
+**搭配詞**　be noted for、increase the risk、create an atmosphere、depend on、point to、bring forth、pass on。
+**一字多性**　bridge、hope、risk、delay、function 都能當名詞也能當動詞，看「形」和位置，不要只看中文。
+**填完回讀**　整篇唸一遍，確認語意連貫、每個選項只用一次；最後兩格真的分不出來，可以兩格畫同一個選項保底 1 分。
+[/steps]
+[box trap|三個最常見的錯法]
+① 只看中文意思就填，沒看位置要什麼詞性（例：把 silent 想成「安靜地」去找動詞）。② 看到冠詞就填名詞，沒注意後面其實還有名詞（a fateful day）。③ 看到 to 就填原形，沒想到 look forward to 這種 to 是介系詞。
+[/box]

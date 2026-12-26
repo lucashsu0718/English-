@@ -1,0 +1,504 @@
+#S 19|分詞構句：~V-ing、p.p.、Having p.p.|2c
+>兩個子句的主詞相同時，可以把其中一個縮成分詞。縮完用 V-ing 還是 p.p.，看主詞是自己做還是被做。
+## 三個步驟
+[steps 把副詞子句縮成分詞構句]
+去掉連接詞（when、because、after、if…；想保留語意時可以留著）
+去掉和主要子句相同的主詞
+動詞改形：主動 → V-ing；被動 → p.p.（being 省略）；比主要子句先發生 → Having p.p.
+[/steps]
+[fig part]
+[ex]
+✓ When he saw the police, he ran away. → Seeing the police, he ran away. :: 主動 → V-ing
+✓ Because it is written in simple English, the book is easy to read. → Written in simple English, the book is easy to read. :: 被動 → p.p.
+✓ After she had finished her homework, she went to bed. → Having finished her homework, she went to bed. :: 先發生 → Having p.p.
+[/ex]
+## 主動還是被動：問主要子句的主詞
+分詞構句沒有自己的主詞，它的主詞就是逗號後面那個主要子句的主詞。拿那個主詞去問：是它去做，還是它被做？
+[table 同一個動詞，主詞不同]
+句子|主要子句的主詞|判斷|分詞
+*==Seen== from the mountain, the city looks like a toy.*|the city|城市是被看的|p.p.
+*==Seeing== the city from the mountain, we took many photos.*|we|我們去看|V-ing
+*==Written== in 1990, the song is still popular.*|the song|歌是被寫的|p.p.
+*==Writing== the song, she thought of her mother.*|she|她在寫|V-ing
+[/table]
+## 否定、獨立分詞構句與慣用語
+- 否定：not 放在分詞前面。*==Not knowing== what to do, she called her mom.*
+- 獨立分詞構句：兩個子句的主詞不同，分詞前面要留著自己的主詞。*The weather ==being== nice, we went hiking.* *The work ==done==, we went home.*
+- 慣用語，不必管主詞：*Generally speaking*（一般來說）、*Frankly speaking*（老實說）、*Judging from*（從…判斷）、*Considering*（考慮到）、*Given (that)*（有鑑於）、*Compared with*（和…比起來）、*Weather permitting*（天氣允許的話）、*All things considered*（全部考慮進去）。
+## 名詞後面的分詞：形容詞子句的簡化
+名詞後面跟著分詞片語，就是把「who／which＋be」省掉了。主動用 V-ing，被動用 p.p.。
+[ex]
+✓ The man standing at the door is my uncle. :: ＝who is standing
+✓ This is a letter written in English. :: ＝which was written
+✓ The students invited to the party were excited. :: 被邀請的學生
+✓ The students inviting us to the party were excited. :: 邀請我們的學生
+[/ex]
+[box trap|分詞構句的陷阱]
+- 分詞構句的主詞就是主要子句的主詞。✗ *Walking down the street, the rain started.*（雨在走路？）→ *Walking down the street, ==I== got caught in the rain.*
+- Having p.p. 表示比主要子句先發生；被動是 Having been p.p.。
+- 名詞後面：主動 V-ing、被動 p.p.。*the products ==made== in Taiwan*（被製造的產品）。
+[/box]
+#Q 新編|single|B|core
+{_} from the top of Taipei 101, the city looks amazing at night.
+A. Seeing :: 主要子句的主詞是 the city，城市不會自己去看。
+B. Seen :: 城市是被看的，用 p.p.。
+C. To see :: To see 表示目的「為了看」，主詞也不對。
+D. Having seen :: 這是「城市已經看過了」，主動而且先發生，不合理。
+#Q 新編|single|D|core
+{_} her keys, Amy couldn't get into the house.
+A. Lose :: 原形不能放在句首當分詞構句。
+B. Lost :: p.p. 表示 Amy 被弄丟了，不合理。
+C. Being lost :: 這是「Amy 迷路了」，意思不對。
+D. Having lost :: 弄丟鑰匙發生在進不了門之前，主動，用 Having p.p.。
+#Q 新編|single|C|core
+{_} what to say, he just stood there quietly.
+A. Knowing not :: not 要放在分詞前面。
+B. Not known :: p.p. 表示他被知道，意思不對。
+C. Not knowing :: 否定的分詞構句：not 放在分詞前面。
+D. Didn't know :: 這是有時態的動詞，前面又沒有主詞和連接詞，不能放在這裡。
+#Q 新編|single|B|core
+The weather {_} fine, we decided to have a picnic by the river.
+A. is :: 逗號後面還有一個完整子句，兩個子句之間沒有連接詞，這裡不能放有時態的動詞。
+B. being :: 獨立分詞構句：主詞 the weather 和主要子句的 we 不同，所以留著，動詞改成 being。
+C. was :: 理由同上，沒有連接詞時不能有兩個有時態的動詞。
+D. been :: 只有 p.p. 不合文法，be 動詞的分詞構句要用 being。
+#Q 新編|single|A|core
+The girl {_} next to the window is my cousin.
+A. sitting :: 名詞後面的 V-ing 片語＝who is sitting。
+B. sits :: 句子的動詞是 is，這裡不能再放一個有時態的動詞。
+C. sat :: 女孩是自己坐，不是被坐，不用 p.p.。
+D. is sitting :: 句子已經有動詞 is，不能再放一個。
+#Q 新編|single|C|core
+Most of the bicycles {_} in this factory are sold overseas.
+A. making :: 腳踏車不會自己製造東西。
+B. make :: 名詞後面不放原形。
+C. made :: 腳踏車是被製造的，名詞後面用 p.p.＝which are made。
+D. are made :: 後面已經有動詞 are sold，不能再放一個。
+#Q 新編|single|B|core
+下列哪一句的分詞構句是對的？
+A. Walking into the room, the lights went out. :: 主詞是 the lights，燈不會走進房間。
+B. Walking into the room, I found the lights out. :: 主詞 I 自己走進房間，用 V-ing。
+C. Walked into the room, I found the lights out. :: 我是自己走進去，要用 V-ing。
+D. Having walked into the room, the lights were off. :: 主詞是 the lights，燈不會走路。
+
+#S 20|that 子句用原形：~suggest、insist、It is important that|2c
+>表示建議、要求、命令的字後面，that 子句的動詞用原形，因為前面省略了 should。主詞是 he、she 也一樣。
+## 建議、要求、命令的動詞
+記法：**一堅持、二命令、三要求、四建議**。這些動詞後面的 that 子句，用「（should）＋原形」。
+[table 後面的 that 子句用原形]
+類別|動詞|例句
+堅持|insist|*She insisted that he ==apologize==.*
+命令|order、command|*The officer ordered that the gate ==be== closed.*
+要求|demand、require、request、ask|*The rule requires that every student ==wear== a uniform.*
+建議|suggest、recommend、propose、advise|*The doctor suggested that he ==stop== smoking.*
+其他|urge、move（提議）|*They urged that the plan ==be== changed.*
+[/table]
+[eq]insist／suggest／demand…　＋that＋主詞　＋（should）＋{v:原形}[/eq]
+## It is＋形容詞＋that…原形
+表示「重要、必要」的形容詞，後面的 that 子句也用原形。
+[ex]
+✓ It is important that every student be on time. :: be，不是 is
+✓ It is necessary that he see a doctor. :: see，不是 sees
+[/ex]
+這類形容詞有 important、necessary、essential、vital、crucial、urgent、imperative、advisable、desirable。
+## 名詞也一樣
+suggestion、advice、demand、requirement、proposal、order、request 後面接 that 子句時，也用原形：*His suggestion that we ==leave== early was accepted.*
+## 不是建議、要求時，用一般的時態
+insist 當「堅稱」、suggest 當「暗示、顯示」的時候，說的是事實，用一般的時態。
+[ex]
+✓ He insisted that he was innocent. :: 堅稱，說的是事實
+✓ The smile suggested that she was happy. :: 暗示、看得出來
+[/ex]
+[box trap|that 子句用原形的陷阱]
+- 主詞是第三人稱也不加 -s：*insisted that she ==go==*，不是 *goes*，也不是 *went*。
+- 被動：*suggested that the meeting ==be postponed==*。
+- 否定：not 放在原形前面：*suggested that he ==not be== late*。
+[/box]
+#Q 新編|single|D|core
+The teacher insisted that every student {_} the assignment by Friday.
+A. hands in :: insist 當「堅持要求」時，that 子句用原形，不加 -s。
+B. handed in :: 這是一般的過去式，只有「堅稱事實」時才用。
+C. handing in :: that 子句裡要有動詞，不能只有 V-ing。
+D. hand in :: insist that＋主詞＋（should）＋原形。
+#Q 新編|single|A|core
+It is important that he {_} to the doctor as soon as possible.
+A. go :: It is important that＋主詞＋（should）＋原形。
+B. goes :: It is important that 後面用原形，不加 -s。
+C. went :: 不用過去式。
+D. going :: that 子句要有動詞，不能只有 V-ing。
+#Q 新編|single|B|core
+The manager demanded that the report {_} before noon.
+A. finish :: 報告是被完成的，要用被動。
+B. be finished :: demand that＋主詞＋（should）＋be＋p.p.。
+C. finished :: 被動要有 be，而且 demand 後面用原形。
+D. is finished :: demand 後面不用一般的現在式。
+#Q 新編|single|A|core
+My mom suggested that I {_} a jacket because it might get cold at night.
+A. bring :: suggest that＋主詞＋（should）＋原形。
+B. brought :: suggest 當「建議」時，不用過去式。
+C. brings :: 主詞是 I，而且也不能用一般的現在式。
+D. to bring :: that 子句要有主詞和動詞，不用 to V。
+#Q 新編|single|D|core
+The witness insisted that he {_} the suspect near the bank that night.
+A. see :: 這裡的 insist 是「堅稱」一件過去的事實，不是要求別人去做。
+B. seeing :: that 子句要有動詞，不能只有 V-ing。
+C. be seen :: 意思變成他被看見，也不是事實的時態。
+D. saw :: 堅稱過去的事實，用一般的過去式。
+#Q 新編|single|C|core
+The doctor's advice that she {_} more rest really helped her recover.
+A. gets :: advice that 後面用原形，不加 -s。
+B. got :: 不用過去式。
+C. get :: advice 是「建議」的名詞，that 子句用原形。
+D. getting :: that 子句要有動詞。
+
+#S 21|假設語氣：~時態~往過去推一格|2c
+>和事實相反的時候，動詞要往過去退一格：現在的假設用過去式，過去的假設用 had p.p.。
+## 三種假設~和一種真實條件
+[table if 的四種句型]
+類型|if 子句|主要子句|例句
+與現在事實相反|過去式（be 用 were）|would／could／might＋原形|*If I ==were== you, I ==would apologize==.*
+與過去事實相反|had p.p.|would／could／might＋have p.p.|*If she ==had studied==, she ==would have passed==.*
+未來不太可能|should＋原形／were to＋原形|would＋原形，或命令句|*If it ==should rain==, the game ==would be== canceled.*
+真實條件（不是假設）|現在式|will＋原形|*If it ==rains== tomorrow, we ==will stay== home.*
+[/table]
+[fig shift]
+兩邊的時間不一樣時，各自往過去推一格：*If I ==had taken== the medicine yesterday, I ==would feel== better now.*（昨天沒吃藥，現在不舒服）
+## wish、as if、would rather、It's time
+[table 其他假設的句型]
+句型|與現在相反|與過去相反
+wish|*I wish I ==were== taller.*|*I wish I ==had listened== to you.*
+as if／as though|*He talks as if he ==knew== everything.*|*She looked as if she ==had seen== a ghost.*
+would rather＋人|*I'd rather you ==stayed== here.*|*I'd rather you ==hadn't told== him.*
+It's (high／about) time|*It's time we ==left==.*（也可以說 It's time to leave.）|—
+[/table]
+## 省略 if：助動詞搬到句首
+if 子句裡有 were、had、should 時，可以把 if 拿掉，把這三個字搬到主詞前面。
+[ex]
+✓ Were I you, I would accept the offer. :: ＝If I were you
+✓ Had I known, I would have called you. :: ＝If I had known
+✓ Should you need help, please let me know. :: ＝If you should need help
+[/ex]
+## without、but for、otherwise
+without、but for＝要不是：*Without your help, I ==would have failed==.*（過去）otherwise＝否則：*I was sick; otherwise I ==would have come==.*
+[box trap|假設語氣的陷阱]
+- 與現在相反，be 動詞考試一律用 were。
+- 與過去相反：if 子句 had p.p.，主要子句 would have p.p.。✗ *would had*。
+- 真實條件的 if 子句不用 will：*If it ==rains== tomorrow*，不是 *will rain*。
+- 先找時間線索：now、today 是現在；yesterday、last year、then 是過去。
+[/box]
+#Q 新編|single|A|core
+If I {_} a bird, I would fly to you right now.
+A. were :: 與現在事實相反，be 動詞用 were。
+B. am :: 我不是鳥，與現在事實相反，要往過去推一格。
+C. had been :: had been 是與過去事實相反，但這裡是 right now。
+D. will be :: 假設語氣的 if 子句不用 will。
+#Q 新編|single|B|core
+If you had told me about the problem earlier, I {_} you.
+A. will help :: 這是真實條件的句型，但 if 子句是 had told。
+B. would have helped :: 與過去事實相反：if＋had p.p.，主要子句 would have p.p.。
+C. would help :: would＋原形配的是與現在相反的假設。
+D. had helped :: 主要子句要有 would。
+#Q 新編|single|D|core
+I wish I {_} harder when I was in junior high school.
+A. study :: wish 後面要往過去推，而且說的是國中時期。
+B. studied :: 過去式是與現在相反的願望。
+C. would study :: 這是對未來的期望，不是對過去的後悔。
+D. had studied :: 對過去的後悔：wish＋had p.p.。
+#Q 新編|single|C|core
+He talks as if he {_} the boss, but he is just a new employee.
+A. is :: 用 is 表示他可能真的是老闆，和後面的 but 矛盾。
+B. has been :: 現在完成式不是假設語氣的形。
+C. were :: 他不是老闆，與現在事實相反，as if＋過去式，be 用 were。
+D. be :: as if 後面不用原形。
+#Q 新編|single|C|core
+{_} I known about the traffic jam, I would have taken the MRT.
+A. If :: If 後面要接主詞＋had p.p.，If I known 少了 had。
+B. Have :: 與過去相反要用 had，不是 have。
+C. Had :: 省略 if 的倒裝：Had I known＝If I had known。
+D. Should :: Should 開頭是對未來的假設，後面要接原形。
+#Q 新編|single|B|core
+It's almost midnight. It's time we {_} home.
+A. go :: It's time＋子句 時，動詞用過去式。
+B. went :: It's time＋主詞＋過去式：早該做了。
+C. going :: 子句裡要有動詞。
+D. will go :: It's time 後面的子句不用 will。
+#Q 新編|single|A|core
+If it {_} tomorrow, the baseball game will be canceled.
+A. rains :: 真實的條件，if 子句用現在式代替未來。
+B. will rain :: if 子句不用 will。
+C. rained :: 主要子句是 will be，是真實條件，不是假設。
+D. had rained :: had p.p. 是與過去相反的假設。
+
+#S 22|倒裝：~否定的字放句首，助動詞往前|2c
+>否定或限定的字搬到句首時，後面的主詞和助動詞要交換位置，像問句一樣。
+## 否定副詞放句首
+[eq]Never／Seldom／Rarely／Hardly／Little／Not only　＋助動詞　＋主詞　＋{v:原形}／{p:p.p.}[/eq]
+[fig inv]
+[ex]
+✓ Never have I seen such a beautiful sunset. :: ＝I have never seen…
+✓ Little did he know the truth. :: did＋原形 know
+✓ Not only does she sing well, but she also dances. :: 原句沒有助動詞時，補 do／does／did
+[/ex]
+## Not until 和 Only
+*==Not until== he lost his job ==did he realize== the value of money.* 倒裝的是後面的主要子句，until 子句本身不倒裝。
+*==Only== then ==did I understand== what she meant.* *Only by working hard ==can you succeed==.*
+用 It is not until … that 的強調句時不倒裝：*It was not until he lost his job that he realized the value of money.*
+## 一…就…：Hardly…when、No sooner…than
+[ex]
+✓ Hardly had I arrived home when it began to rain.
+✓ No sooner had I arrived home than it began to rain.
+✓ As soon as I arrived home, it began to rain. :: 三句意思一樣
+[/ex]
+hardly 搭 when，no sooner 搭 than，不能交換；前半句通常用過去完成式 had p.p.。
+## 其他倒裝
+- 我也是、我也不：*I like jazz. ==So do I==.* *He can't swim. ==Neither can I==.*（Nor can I 也可以）
+- so＋形容詞放句首：*==So beautiful was== the view that we stopped the car.*
+- 地方副詞放句首：*Here ==comes the bus==.* *On the hill ==stands an old temple==.*
+- 省略 if 的假設語氣：*==Had I known==, …*，見 {s21}。
+[box trap|倒裝的陷阱]
+- 補了 do、does、did，後面的動詞要還原：*Little ==did== he ==know==*，不是 *knew*。
+- Not until 倒裝的是後面的子句：*Not until midnight ==did the party end==.*
+- So do I 是「我也是」，Neither do I 是「我也不」，看前一句是肯定還是否定。
+[/box]
+#Q 新編|single|D|core
+Never {_} such a delicious bowl of beef noodles.
+A. I have eaten :: Never 放句首要倒裝，助動詞 have 要搬到主詞前面。
+B. I ate :: 沒有倒裝。
+C. did I ate :: 補了 did，後面要用原形 eat。
+D. have I eaten :: Never＋助動詞＋主詞＋p.p.。
+#Q 新編|single|C|core
+Not until the teacher walked in {_} talking.
+A. the students stopped :: Not until 後面的主要子句要倒裝。
+B. stopped the students :: 倒裝不是把動詞整個搬到主詞前面，要補助動詞 did。
+C. did the students stop :: Not until…＋did＋主詞＋原形。
+D. the students did stop :: 助動詞 did 要放在主詞前面。
+#Q 新編|single|A|core
+Hardly had I sat down on the bus {_} my phone rang.
+A. when :: Hardly…when：一…就…。
+B. than :: than 搭配的是 no sooner。
+C. then :: then 不能當這個句型的連接詞。
+D. that :: hardly 不搭 that。
+#Q 新編|single|D|core
+Only after the exam {_} how important sleep is.
+A. I realized :: Only＋副詞片語放句首，要倒裝。
+B. realized I :: 倒裝要補助動詞 did，不是把動詞搬到前面。
+C. I did realize :: did 要放在主詞前面。
+D. did I realize :: Only＋副詞片語＋did＋主詞＋原形。
+#Q 新編|single|B|core
+"I don't like horror movies." "{_} They're too scary."
+A. So do I. :: So do I 是「我也喜歡」，用來回應肯定句。
+B. Neither do I. :: 回應否定句「我也不」。
+C. So don't I. :: 沒有這種說法。
+D. Neither I do. :: Neither 後面要倒裝：Neither do I。
+#Q 新編|single|D|core
+Little {_} that his life was about to change forever.
+A. he knew :: Little 放句首要倒裝。
+B. did he knew :: 補了 did，後面要用原形 know。
+C. he did know :: did 要放在主詞前面。
+D. did he know :: Little 放句首倒裝，did＋主詞＋原形。
+
+#S 23|比較句型：~原級、比較級、最高級|2c
+>空格前後有 as、than、the 的時候，先決定要原級、比較級還是最高級，再決定是形容詞還是副詞。
+## 原級：as＋形容詞／副詞＋as
+兩邊一樣的時候用原級。as 中間放形容詞還是副詞，看它修飾什麼：修飾名詞或接在連綴動詞後面用形容詞，修飾動作用副詞。
+[ex]
+✓ She is as tall as her mother.
+✓ She drives as carefully as her father. :: 修飾 drives，用副詞
+✓ This room is three times as big as mine. :: 倍數＋as…as
+✗ She is as taller as her mother. :: as…as 中間用原級
+[/ex]
+## 比較級＋than
+[table 比較級的寫法]
+規則|例子
+短的字加 -er|tall → taller、big → bigger、easy → easier
+長的字加 more|important → more important、carefully → more carefully
+不規則|good／well → better → best；bad／badly → worse → worst；many／much → more → most；little → less → least；far → farther／further
+強調比較級|much、far、even、still、a lot＋比較級：*==much== better*（不用 very）
+[/table]
+## 最高級
+- the＋最高級＋of／in：*the ==tallest== building in Taiwan*
+- one of the＋最高級＋複數名詞：*one of the ==most famous== temples*
+- 用比較級表示最高級：*Taipei 101 is taller than any other ==building== in Taiwan.*（any other＋單數名詞）
+## 越…越…
+[eq]the＋比較級…，　the＋比較級…[/eq]
+*==The more== you practice, ==the better== you become.* *The ==sooner==, the ==better==.* 一直變化用「比較級 and 比較級」：*It's getting ==colder and colder==.* *more and more popular*。
+[box trap|比較句型的陷阱]
+- 不要雙重比較：✗ *more better*、✗ *most tallest*。
+- 比較的東西要對等：*The weather in Taipei is wetter than ==that== in Kaohsiung.*（that＝the weather）
+- one of the＋最高級＋複數名詞，動詞看 one：*One of the best players ==is== injured.*
+- 強調比較級用 much、far、even，不用 very。
+[/box]
+#Q 新編|single|C|core
+This year's typhoon was much {_} than last year's.
+A. strong :: than 前面要比較級。
+B. strongest :: 最高級不配 than。
+C. stronger :: much 強調比較級，much stronger than。
+D. more strong :: strong 是短的字，比較級是 stronger。
+#Q 新編|single|A|core
+The {_} you exercise, the healthier you will be.
+A. more :: the more…, the healthier…：越…越…。
+B. much :: 「越…越…」要 the＋比較級。
+C. most :: 最高級不用在這個句型。
+D. many :: many 是原級。
+#Q 新編|single|B|core
+Yushan is higher than any other {_} in Taiwan.
+A. mountains :: any other 後面接單數名詞。
+B. mountain :: than any other＋單數名詞。
+C. the mountains :: any other 後面不加 the，也不用複數。
+D. mountain's :: 所有格放在這裡不通。
+#Q 新編|single|D|core
+This is one of the {_} books I have ever read.
+A. interesting :: one of the 後面要最高級。
+B. more interesting :: 比較級不配 one of the。
+C. much interesting :: much 不能直接修飾原級形容詞。
+D. most interesting :: one of the＋最高級＋複數名詞。
+#Q 新編|single|A|core
+The weather in Taipei is wetter than {_} in Kaohsiung.
+A. that :: that＝the weather，比較的兩邊都是天氣。
+B. it :: 要代替前面的 the weather，用 that。
+C. those :: those 代替複數名詞，weather 是不可數的單數。
+D. one :: one 代替可數名詞，weather 不可數。
+#Q 新編|single|C|core
+My brother can run twice as {_} as I can.
+A. faster :: as…as 中間用原級。
+B. fastest :: as…as 中間用原級。
+C. fast :: 倍數＋as＋原級＋as；fast 修飾 run，形容詞和副詞同形。
+D. more fast :: as…as 中間用原級。
+
+#S 24|連接詞~還是介系詞：~後面接子句~還是名詞|2c
+>意思一樣的兩個字，一個後面接整個子句，一個只能接名詞或 V-ing。空格後面有沒有「主詞＋動詞」，就是答案。
+## 意思相同、接法不同
+[table 連接詞和介系詞]
+意思|連接詞（＋子句）|介系詞（＋名詞／V-ing）
+雖然|although、though、even though|despite、in spite of
+因為|because、since、as|because of、due to、owing to、thanks to
+當…的時候|while、when|during
+如果沒有、除非|unless、if…not|without、but for
+為了|so that、in order that|so as to、in order to（＋原形）
+不管|no matter what、whatever|regardless of
+以防|in case|in case of
+[/table]
+## 判斷法：看空格後面
+空格後面有「主詞＋有時態的動詞」→ 連接詞；只有名詞片語或 V-ing → 介系詞。
+[ex]
+✓ Although it rained, the game went on. :: it rained 是子句
+✓ Despite the rain, the game went on. :: the rain 是名詞
+✓ Despite being tired, she kept working. :: 介系詞＋V-ing
+✓ While I was sleeping, someone called. :: 子句
+✓ During the night, someone called. :: 名詞
+[/ex]
+## and、but、or 前後同詞性、同形
+對等連接詞連起來的東西，詞性和形要一樣：*She likes ==reading==, ==swimming==, and ==cooking==.* *not only ==to save== money but also ==to protect== the earth*。文意選填看到 and 旁邊的空格，先看另一邊是什麼詞性。
+[box trap|連接詞和介系詞的陷阱]
+- despite 後面不加 of：✗ *despite of*；in spite of 才有 of。
+- during 後面不接子句：✗ *during I was in Japan* → *while I was in Japan*。
+- because of 後面不接子句：✗ *because of it rained*。
+- so that 後面接子句，so as to 後面接原形。
+[/box]
+#Q 新編|single|B|core
+{_} the heavy rain, the baseball game went on as planned.
+A. Although :: although 是連接詞，後面要接子句，the heavy rain 只是名詞。
+B. Despite :: despite 是介系詞，後面接名詞。
+C. Because :: because 後面要接子句，而且意思也不對。
+D. Even though :: even though 後面要接子句。
+#Q 新編|single|C|core
+{_} she was very tired, she finished the report before midnight.
+A. Despite :: despite 是介系詞，後面不能接子句。
+B. In spite of :: in spite of 是介系詞，後面不能接子句。
+C. Although :: although 是連接詞，後面接子句 she was very tired。
+D. Because of :: because of 後面不接子句，意思也不對。
+#Q 新編|single|A|core
+The flight was delayed for three hours {_} the typhoon.
+A. because of :: because of＋名詞。
+B. because :: because 後面要接子句。
+C. although :: 意思不對，後面也要接子句。
+D. since :: since 當「因為」時是連接詞，後面要接子句。
+#Q 新編|single|B|core
+I fell asleep {_} the movie, so I don't know how it ended.
+A. while :: while 是連接詞，後面要接子句。
+B. during :: during＋名詞：在…期間。
+C. when :: when 後面要接子句。
+D. as :: as 當「當…時」是連接詞，後面要接子句。
+#Q 新編|single|D|core
+Please speak louder {_} everyone in the back can hear you.
+A. so as to :: so as to 後面接原形，不接子句。
+B. in order to :: in order to 後面接原形。
+C. because of :: 意思不對，後面也不接子句。
+D. so that :: so that＋子句：為了讓…。
+#Q 新編|single|D|core
+She enjoys painting, singing, and {_}.
+A. dance :: and 前面是 painting、singing，要同形。
+B. to dance :: and 前後要同形。
+C. danced :: and 前後要同形。
+D. dancing :: 對等連接詞前後同形：V-ing、V-ing、V-ing。
+
+#S 25|主詞動詞一致：~誰決定動詞的形|2c
+>動詞用單數還是複數，要先找到真正的主詞。中間插進來的片語不算。
+## 插進來的片語不算
+[fig agree]
+- A as well as B、A along with B、A together with B、A like B、A, accompanied by B → 動詞看 A。*The teacher, along with her students, ==is== going to the museum.*
+- the＋名詞＋of＋名詞：看 of 前面。*The quality of these products ==is== good.*
+- 主詞後面跟著形容詞子句：*The man who lives next to my parents ==is== a doctor.*
+## 看比較近的那一個
+either A or B、neither A nor B、not only A but also B、not A but B → 動詞看 B。*Neither my parents nor ==my brother is== at home.* There is／are 也看後面的名詞：*There ==are== two cats on the roof.*
+## 固定單數、固定複數，或看 of 後面
+[table 主詞是這些時]
+動詞|主詞|例句
+單數|each／every＋單數名詞、each of＋複數名詞、one of＋複數名詞|*Each of the players ==has== a new uniform.*
+單數|the number of＋複數名詞（…的數目）|*The number of students ==is== decreasing.*
+單數|V-ing、to V、名詞子句當主詞|*Reading novels ==is== fun.*
+單數|時間、金錢、距離當一個整體|*Ten years ==is== a long time.*
+單數|news、mathematics、physics、economics|*The news ==is== true.*
+複數|a number of＋複數名詞（許多）|*A number of tourists ==are== here.*
+複數|the＋形容詞（一群人）、police、people|*The elderly ==need== more care.*
+看 of 後面|some、most、all、half、the rest、percent of＋名詞|*Most of the water ==is== gone.* *Most of the students ==are== here.*
+[/table]
+## 關係代名詞的動詞~看先行詞
+*He is one of the students who ==are== good at math.*（who 指 the students）*He is the only one of the students who ==is== good at math.*（who 指 the only one）
+[box trap|主詞動詞一致的陷阱]
+- a number of 是「許多」，複數；the number of 是「…的數目」，單數。
+- 動名詞當主詞是單數：*Playing video games ==is== fun.*
+- some of、most of、all of 看 of 後面的名詞是單數還是複數。
+[/box]
+#Q 新編|single|C|core
+The number of students in this school {_} decreasing every year.
+A. are :: 主詞是 number，不是 students。
+B. be :: 動詞要有時態。
+C. is :: the number of＝「…的數目」，主詞是 number，單數。
+D. have :: 後面是 decreasing，要 be 動詞的進行式。
+#Q 新編|single|B|core
+A number of tourists {_} visiting Jiufen every weekend.
+A. is :: a number of 是「許多」，後面的 tourists 才是主詞，複數。
+B. are :: a number of＋複數名詞＋複數動詞。
+C. was :: 主詞是複數，而且 every weekend 是現在的習慣。
+D. has :: 主詞是複數，後面也要 be 動詞。
+#Q 新編|single|A|core
+The singer, together with her dancers, {_} on stage now.
+A. is :: 動詞看 together with 前面的 the singer。
+B. are :: together with her dancers 是插進來的片語，主詞是 the singer。
+C. were :: 主詞是單數，而且 now 是現在。
+D. have been :: 主詞是單數，要 has。
+#Q 新編|single|B|core
+Neither the students nor the teacher {_} the answer to this question.
+A. know :: neither A nor B 看 B，the teacher 是單數。
+B. knows :: 動詞看比較近的 the teacher。
+C. are knowing :: know 不用進行式，數也不對。
+D. have known :: 主詞看 the teacher，要 has。
+#Q 新編|single|D|core
+Each of the players {_} a new uniform for the final game.
+A. get :: 主詞是 each，要單數動詞。
+B. are getting :: 主詞是單數。
+C. have got :: 主詞是單數，要 has。
+D. gets :: each of＋複數名詞，主詞是 each，單數。
+#Q 新編|single|A|core
+Most of the money {_} spent on food and rent last month.
+A. was :: money 是不可數名詞，單數；last month 用過去式。
+B. were :: most of 看 of 後面，money 不可數，是單數。
+C. are :: 數不對，而且 last month 是過去。
+D. have been :: 數不對，last month 也不用現在完成式。
+#Q 新編|single|C|core
+Playing video games for hours {_} bad for your eyes.
+A. are :: 動名詞片語當主詞是單數。
+B. were :: 動名詞主詞是單數，而且說的是現在的事實。
+C. is :: V-ing 片語當主詞，用單數動詞。
+D. be :: 動詞要有時態。

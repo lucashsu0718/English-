@@ -1,0 +1,412 @@
+#S 9|使役動詞：~make、have、let、get、help|2a
+>叫別人做事的動詞，後面接什麼，看是哪一個字，也看受詞是自己做還是被做。
+## make、have、let：受詞後面接原形
+這三個字的意思都是「叫、讓某人去做」。受詞是去做事的人，後面直接放**原形動詞**，不加 to，也不加 -s、-ed。
+[eq]make／have／let　＋受詞　＋{v:原形}[/eq]
+[table 三個字意思不一樣，接法一樣]
+字|意思|例句
+make|叫、使（常常是不得不）|*The coach made us ==run== ten laps.*
+have|請、叫人去做（交辦）|*I'll have the waiter ==bring== the menu.*
+let|讓、允許|*My parents let me ==stay== up late on Fridays.*
+[/table]
+[ex]
+✓ The movie made me cry.
+✗ The movie made me to cry. :: 主動的 make 後面不加 to
+✗ The movie made me cried. :: 時態已經在 made 上，受詞後面用原形
+[/ex]
+## get、help：一個要 to，一個可有可無
+get 的意思是「說服、設法讓某人去做」，後面要 **to V**。help 後面接原形或 to V 都可以，受詞也可以省略。
+[eq]get　＋受詞　＋{v:to V}[/eq]
+[eq]help　＋（受詞）　＋{v:（to）V}[/eq]
+[ex]
+✓ I finally got my brother to lend me his bike.
+✗ I finally got my brother lend me his bike. :: get 不是 make，要 to
+✓ This app helps students (to) review vocabulary.
+✓ She helped me with my homework. :: help＋人＋with＋名詞
+[/ex]
+意思像使役、但接 to V 的動詞還有很多：ask、tell、allow、force、cause、encourage。它們都是「動詞＋人＋to V」，整理在 {s12}。
+[fig lanes]
+## 受詞是被做的：have、get＋受詞＋p.p.
+受詞如果是東西，不會自己做，是被別人做，後面就接 **p.p.**。這個句型有兩個意思：請別人幫你做，或遭遇不好的事。
+[eq]have／get　＋物　＋{p:p.p.}[/eq]
+[table 受詞做事還是被做，接法就不同]
+受詞跟後面的動作|形|例句
+人，自己去做（主動）|have＋人＋原形；get＋人＋to V|*I had the mechanic ==check== the brakes.*
+物，被做（被動）|have／get＋物＋p.p.|*I had the brakes ==checked==.*
+遭遇（被動）|have＋物＋p.p.|*She had her phone ==stolen== on the MRT.*
+[/table]
+*make oneself ==understood==*（讓別人聽得懂自己）、*make oneself ==heard==*（讓別人聽見自己）也是同一個道理：自己是「被理解、被聽見」的那一方，所以用 p.p.。
+## make 後面~也可以接形容詞和名詞
+make 除了「叫人去做」，也可以「使受詞變成某種狀態」，這時後面接形容詞或名詞，不接副詞。前面有形式受詞 it 時，真正的受詞是後面的 to V。
+[ex]
+✓ The news made her happy.
+✗ The news made her happily. :: 說明受詞的狀態要形容詞
+✓ They made him captain of the team.
+✓ Smartphones make it easy to stay in touch.
+[/ex]
+## 改成被動：make 要把 to 補回來
+主動句的 make 後面接原形；改成被動，原形前面要補上 to。let 不用被動，要改用 be allowed to。
+[table 主動與被動]
+主動|被動
+*They made him ==wait== outside.*|*He was made ==to wait== outside.*
+*The teacher let us ==leave== early.*|*We were allowed ==to leave== early.*（不說 were let to leave）
+[/table]
+[box trap|使役動詞最常考的四個地方]
+- make、have、let 的受詞是去做事的人，後面接原形：*make him ==cry==*，不是 *make him to cry*。
+- get 是例外，要 to：*get him ==to help==*。
+- 受詞是被做的東西，接 p.p.：*have my car ==repaired==*。
+- make 改成被動，to 要補回來：*He was made ==to apologize==.*
+[/box]
+#Q 新編|single|B|core
+The teacher made the students {_} the essay because there were too many mistakes.
+A. to rewrite :: 主動的 make 後面不加 to；只有被動 were made to rewrite 才有 to。
+B. rewrite :: make＋受詞＋原形：學生自己去重寫，是主動。
+C. rewriting :: make 叫人去做事時，後面不接 V-ing。
+D. rewritten :: p.p. 表示受詞被做；學生是自己重寫，不是被重寫。
+#Q 新編|single|C|core
+My passport expires next month, so I need to get it {_} before the trip.
+A. renew :: 受詞 it 是護照，不會自己更新；原形表示受詞自己去做。
+B. to renew :: get＋受詞＋to V 是說服某人去做，受詞要是人。
+C. renewed :: get＋物＋p.p.：護照「被更新」。
+D. renewing :: V-ing 表示受詞正在做某事，護照不會自己做。
+#Q 新編|single|A|core
+After a long talk, my sister finally got our parents {_} her go to the concert.
+A. to let :: get＋人＋to V；後面的 let her go 又是 let＋受詞＋原形。
+B. let :: get 的意思是「說服」，後面要 to V，不能直接接原形。
+C. letting :: get＋受詞＋V-ing 是「讓某物開始運轉」，例如 get the engine running，這裡是說服父母。
+D. to letting :: 只有 to 是介系詞的片語才接 V-ing，get 後面的 to 是不定詞。
+#Q 新編|single|D|core
+The man was made {_} for two hours at the police station before anyone talked to him.
+A. wait :: 主動句 They made him wait 才接原形；改成被動要補 to。
+B. waiting :: be made 後面不接 V-ing。
+C. waited :: 時態已經在 was made 上，後面不會再出現過去式。
+D. to wait :: make 的被動：be made＋to V。
+#Q 新編|single|D|core
+Mom had me {_} the dishes, and then she had the kitchen floor {_}.
+A. to wash／clean :: have 叫人做事不加 to；地板不會自己清潔。
+B. washed／cleaning :: 兩格的主被動剛好放反了。
+C. washing／to clean :: have＋人＋V-ing 是「容許某人一直做」，不是交辦；地板也不會自己清潔。
+D. wash／cleaned :: me 是去洗碗的人，接原形；floor 是被清潔的東西，接 p.p.。
+#Q 新編|single|B|core
+Students {_} use their phones during the exam.
+A. are not let to :: let 沒有這種被動用法。
+B. are not allowed to :: let 的被動要改成 be allowed to。
+C. are not let :: let 不用被動，後面也少了動詞的接法。
+D. do not allowed to :: allowed 是 p.p.，前面要 be 動詞，不是 do。
+#Q 新編|single|C|core
+Online maps make it {_} to find your way in a new city.
+A. easily :: 說明受詞 it 的狀態，要形容詞，不是副詞。
+B. ease :: ease 是名詞或動詞，make it ease 不通。
+C. easy :: make＋it（形式受詞）＋形容詞＋to V；真正的受詞是 to find your way。
+D. to ease :: 後面已經有 to find，這裡要的是形容詞。
+
+#S 10|感官動詞：~看到全程~還是一瞬間|2a
+>see、hear 後面可以接原形、V-ing 或 p.p.，差別在你看到的是整件事、正在進行的那一刻，還是受詞被做。
+## 三種接法
+感官動詞（看、聽、感覺）的受詞後面，不加 to。受詞自己做的時候接原形或 V-ing，受詞被做的時候接 p.p.。
+[eq]感官動詞　＋受詞　＋{v:原形}／{p:V-ing}／{p:p.p.}[/eq]
+[table 三種接法的意思]
+接什麼|意思|例句
+原形|看到、聽到整個動作，或只是說這件事發生了|*I saw him ==cross== the street.*（看他過完了馬路）
+V-ing|看到、聽到正在進行的那一刻|*I saw him ==crossing== the street.*（看到他正在過）
+p.p.|受詞被做|*I heard my name ==called==.*（聽到名字被叫）
+[/table]
+[fig view]
+## 哪些是感官動詞
+[table 常考的感官動詞]
+類別|動詞|例句
+看|see、watch、look at、notice、observe|*We watched the sun ==set==.*
+聽|hear、listen to|*Listen to the birds ==singing==.*
+感覺|feel|*I felt the building ==shake==.*
+聞|smell（只接 V-ing）|*I can smell something ==burning==.*
+[/table]
+find（發現）和 catch（撞見）不是感官動詞，但也是「動詞＋受詞＋V-ing／p.p.」，不接原形：*The teacher caught him ==cheating==.* *I found the door ==locked==.*
+## 改成被動：原形要變成 to V
+和 make 一樣，感官動詞改成被動，原形前面要補 to；V-ing 不變。
+[table 主動與被動]
+主動|被動
+*We saw him ==enter== the building.*|*He was seen ==to enter== the building.*
+*We saw him ==entering== the building.*|*He was seen ==entering== the building.*
+[/table]
+[box trap|感官動詞要注意]
+- 受詞後面不加 to：*hear someone ==call== my name*，不是 *hear someone to call*。
+- 原形和 V-ing 都合文法時，看語意：整件事用原形，正在進行用 V-ing。考題通常只放一個合文法的選項。
+- 受詞是被做的，接 p.p.：*I saw the old house ==torn== down.*
+- 被動 be seen、be heard 後面，原形要變成 to V。
+[/box]
+#Q 新編|single|A|core
+I heard someone {_} my name in the hallway, so I turned around.
+A. call :: hear＋受詞＋原形：聽到有人叫了我的名字（整件事）。
+B. to call :: 主動的感官動詞，受詞後面不加 to。
+C. called :: 受詞 someone 是去叫人的人，不是被叫，不用 p.p.。
+D. calls :: 時態已經在 heard 上，受詞後面不能再放有時態的動詞。
+#Q 新編|single|A|core
+When I passed by the classroom, I saw the students {_} for the final exam.
+A. preparing :: 我經過時看到的是正在進行的那一刻，用 V-ing。
+B. to prepare :: 主動的 see 後面不加 to。
+C. prepared :: p.p. 表示學生被準備，不合理。
+D. prepares :: 受詞後面不能放有時態、有 -s 的動詞。
+#Q 新編|single|D|core
+In the dark, she suddenly felt her hand {_} by someone.
+A. touch :: 原形表示受詞自己做；她的手是被碰的。
+B. touching :: V-ing 也是受詞自己在做，手不會自己碰。
+C. to touch :: 主動的 feel 後面不加 to。
+D. touched :: 後面有 by someone，手是被碰的，用 p.p.。
+#Q 新編|single|C|core
+According to the police, the suspect was seen {_} the bank at midnight.
+A. leave :: 主動句 They saw him leave 才接原形；被動要補 to。
+B. left :: 時態已經在 was seen 上，後面不再放過去式。
+C. to leave :: 感官動詞的被動：be seen＋to V。
+D. leaves :: 被動 be seen 後面不能放有時態的動詞。
+#Q 新編|single|B|core
+I can smell something {_} in the kitchen. Did you leave the stove on?
+A. burn :: smell 的受詞後面只接 V-ing，不接原形。
+B. burning :: smell＋受詞＋V-ing：聞到某個東西正在燒。
+C. to burn :: smell 後面不加 to。
+D. burns :: 受詞後面不能放有時態的動詞。
+#Q 新編|single|D|core
+During the exam, the teacher caught two students {_}.
+A. cheat :: catch 不是感官動詞，後面不接原形。
+B. to cheat :: catch 後面不接 to V。
+C. cheated :: p.p. 表示學生被騙，意思不對。
+D. cheating :: catch＋人＋V-ing：撞見某人正在做壞事。
+
+#S 11|with 的句型：~with＋受詞＋補語|2a
+>with 後面先放一個名詞，再放一個說明它狀態的字。那個字用什麼形，看名詞是自己在做，還是被做。
+## with＋受詞＋補語：說明附帶的狀態
+with 後面接一個名詞（受詞），再接一個補語，說明主要動作發生時，旁邊是什麼狀態。補語有六種。
+[eq]with　＋受詞　＋{p:V-ing}／{p:p.p.}／{adj:形容詞}／{adv:副詞}／介系詞片語／{v:to V}[/eq]
+[table with 後面的六種補語]
+補語|什麼時候用|例句
+V-ing|受詞自己在做（主動、進行）|*With the sun ==shining==, we went to the beach.*
+p.p.|受詞被做（被動、完成）|*He listened with his eyes ==closed==.*
+形容詞|受詞是什麼狀態|*Don't talk with your mouth ==full==.*
+副詞|開著、關著、在不在|*She fell asleep with the lights ==on==.*
+介系詞片語|在哪裡、帶著什麼|*He came in with a book ==in his hand==.*
+to V|還沒做、等著要做|*With so much work ==to do==, I can't go out.*
+[/table]
+[fig with]
+## V-ing 還是 p.p.：問受詞會不會自己做
+受詞自己會動，用 V-ing；受詞是被人弄成那樣的，用 p.p.。身體部位常常是被自己「擺」成那樣，所以多半用 p.p.。
+[table 常見的組合]
+受詞自己做 → V-ing|受詞被做 → p.p.
+*with tears ==running== down her face*|*with his arms ==folded==*
+*with the music ==playing== loudly*|*with her legs ==crossed==*
+*with the deadline ==approaching==*|*with the work ==done==*
+*with his dog ==following== him*|*with the TV ==turned== on*
+[/table]
+## with＋抽象名詞＝副詞
+with 後面直接接一個抽象名詞，整個片語就像一個副詞。文意選填的空格在 with 後面、句子已經完整時，常常要填名詞。
+[table with＋名詞＝副詞]
+with 片語|等於|例句
+with ease|easily|*She solved the problem ==with ease==.*
+with care|carefully|*Handle the box ==with care==.*
+with confidence|confidently|*He answered ==with confidence==.*
+with patience|patiently|*She explained it ==with patience==.*
+with enthusiasm|enthusiastically|*The fans cheered ==with enthusiasm==.*
+with difficulty|吃力地|*He walked ==with difficulty==.*
+[/table]
+不用 with、主詞直接放在分詞前面的寫法，叫做獨立分詞構句，例如 *The work ==done==, we went home.* 整理在 {s19}。
+[box trap|with 的句型要注意]
+- 閉著眼要說 *with his eyes ==closed==*；*with his eyes closing* 是眼睛正在慢慢閉上。
+- with 的受詞後面不接原形：✗ *with the bell ring*。
+- with＋形容詞＋名詞時，名詞前面要形容詞：*with great ==care==*、*with ==minimal== light*（115 學測第 29 題）。
+[/box]
+#Q 新編|single|C|core
+He sat quietly on the sofa with his arms {_}.
+A. fold :: with 的受詞後面不接原形。
+B. folding :: V-ing 表示手臂自己在做事；手臂是被他交叉起來的。
+C. folded :: 手臂被交叉，用 p.p.。
+D. to fold :: to V 表示還沒做、等著要做，不合這個情境。
+#Q 新編|single|A|core
+With the deadline {_}, everyone in the office stayed late to finish the project.
+A. approaching :: 期限自己在逼近，主動、進行，用 V-ing。
+B. approached :: 期限不是被接近，而是自己一天天逼近。
+C. approach :: with 的受詞後面不接原形。
+D. to approach :: to V 表示等著要做，不合「期限快到了」的意思。
+#Q 新編|single|B|core
+She left the house in a hurry with all the windows {_}.
+A. opening :: V-ing 表示窗戶自己正在打開，不合理。
+B. open :: open 是形容詞，說明窗戶的狀態：開著。
+C. to open :: to V 表示等著要做，意思不對。
+D. opens :: with 的受詞後面不能放有時態的動詞。
+#Q 新編|single|D|core
+With so many problems {_}, the new manager didn't know where to start.
+A. solve :: with 的受詞後面不接原形。
+B. solving :: V-ing 表示問題自己在解決別的東西，不合理。
+C. solved :: p.p. 表示問題已經解決了，那就不會不知道從哪裡開始。
+D. to solve :: with＋受詞＋to V：有很多問題等著要解決。
+#Q 新編|single|B|core
+The little girl ran to her mother with tears {_} down her cheeks.
+A. rolled :: 眼淚不是被滾下來，是自己流下來。
+B. rolling :: 眼淚自己正在往下流，用 V-ing。
+C. roll :: with 的受詞後面不接原形。
+D. to roll :: to V 表示等著要做，不合畫面。
+#Q 新編|single|C|core
+The vet held the injured bird with great {_}.
+A. careful :: with 後面要名詞；great 修飾的也是名詞。
+B. carefully :: 副詞不能當 with 的受詞。
+C. care :: with care＝carefully，great 是形容詞修飾 care。
+D. cared :: cared 是過去式或 p.p.，不能放在 great 後面當名詞。
+
+#S 12|受詞後面：~to V、from V-ing、of、with|2a
+>很多動詞的句型是「動詞＋人＋…」。人後面接什麼，是這個動詞固定的搭配，要一組一組記。
+## 動詞＋人＋to V：叫、要、讓某人去做
+這一組動詞的意思都有「推某人去做」的味道，人後面接 **to V**。
+[table 動詞＋人＋to V]
+意思|動詞|例句
+要求、命令|ask、tell、order、require、request|*The doctor told me ==to rest==.*
+勸、鼓勵|advise、encourage、urge、persuade、convince、inspire、motivate|*She encouraged me ==to apply==.*
+允許、使能夠|allow、permit、enable|*The scholarship enabled him ==to study== abroad.*
+逼、使得|force、compel、cause、lead、drive|*The storm forced us ==to cancel== the trip.*
+提醒、警告|remind、warn|*Remind me ==to call== Grandma.*
+期待、想要|expect、want、would like|*I want you ==to listen==.*
+邀請、教|invite、teach|*They invited us ==to join== the club.*
+[/table]
+改成被動時，to V 留在原位：*We were asked ==to wait==.* *Visitors are not allowed ==to touch== the paintings.* *You are supposed ==to be== here at eight.*
+## 動詞＋人＋from V-ing：阻止、禁止
+這一組都是「擋住、不讓」。from 是介系詞，後面接 **V-ing**。
+[eq]prevent／stop／keep／prohibit／ban／discourage　＋人　＋from　＋{p:V-ing}[/eq]
+[ex]
+✓ The heavy rain kept us from going out.
+✓ Seat belts prevent passengers from being thrown forward.
+✗ The rule prevents students to use phones. :: prevent 要 from V-ing
+[/ex]
+keep 沒有 from 時意思相反：*keep us from waiting*（讓我們不用等）和 *keep us ==waiting==*（讓我們一直等）。
+## 動詞＋人＋介系詞＋名詞
+[table 常考的搭配]
+介系詞|動詞|例句
+of|remind、inform、warn、accuse、rob、deprive、cure、rid、convince、assure|*This song reminds me ==of== my childhood.*
+for|blame、thank、praise、punish、criticize、forgive、reward|*She thanked me ==for== helping her.*
+with|provide、supply、present、equip、fill、replace|*The school provides students ==with== laptops.*
+into|talk、persuade、trick、fool（說服、騙去做）|*He talked me ==into== buying it.*
+out of|talk、persuade（勸阻）|*She talked him ==out of== quitting.*
+as|regard、see、view、think of、treat、describe、refer to|*They regard him ==as== a hero.*
+[/table]
+provide 有兩種順序：*provide students ==with== laptops* 和 *provide laptops ==for== students*，介系詞跟著換。
+[box trap|受詞後面最常考的]
+- prevent、stop、keep＋人＋from V-ing；encourage 才是＋人＋to V，discourage 又回到 from V-ing。
+- remind A of B 是「讓 A 想起 B」；remind A to V 是「提醒 A 去做」。
+- suggest 不接「人＋to V」：✗ *He suggested me to rest.* 要寫成 *He suggested that I (should) rest.* 或 *He suggested ==resting==.*，見 {s20}。
+- accuse A of V-ing（指控），blame A for V-ing（怪罪），介系詞不同。
+[/box]
+#Q 新編|single|A|core
+The heavy rain prevented the farmers {_} their rice on time.
+A. from harvesting :: prevent＋人＋from＋V-ing：阻止某人做某事。
+B. harvest :: prevent 後面不接「人＋原形」。
+C. to harvest :: prevent 不是「推人去做」，不接 to V。
+D. harvesting from :: from 要放在 V-ing 前面。
+#Q 新編|single|A|core
+Our English teacher encouraged us {_} part in the speech contest.
+A. to take :: encourage＋人＋to V：鼓勵某人去做。
+B. take :: encourage 不是使役動詞，人後面不能直接接原形。
+C. taking :: encourage 的人後面不接 V-ing。
+D. from taking :: from V-ing 是 discourage 的接法，意思也相反。
+#Q 新編|single|B|core
+Every time I hear this song, it reminds me {_} the summer I spent in Hualien.
+A. to :: remind A to V 是提醒去做事，後面要接動詞原形。
+B. of :: remind A of B：讓 A 想起 B。
+C. for :: remind 不搭 for。
+D. with :: remind 不搭 with。
+#Q 新編|single|D|core
+The school provides every first-year student {_} a tablet.
+A. for :: for 要用在 provide 物 for 人 的順序。
+B. to :: provide 人後面不接 to。
+C. of :: provide 不搭 of。
+D. with :: provide 人 with 物。
+#Q 新編|single|C|core
+The salesman talked my father {_} a more expensive phone.
+A. to buy :: talk 不是「推人去做」的動詞，不接人＋to V。
+B. buying :: talk 和 V-ing 中間要有 into。
+C. into buying :: talk＋人＋into V-ing：說服某人去做。
+D. from buying :: talk 搭配的是 out of（勸阻），不是 from。
+#Q 新編|single|A|core
+The police accused the man {_} the jewelry store.
+A. of robbing :: accuse A of V-ing：指控某人做了某事。
+B. for robbing :: for 是 blame A for B 的介系詞。
+C. to rob :: accuse 不接人＋to V。
+D. robbing :: accuse 和 V-ing 中間要有 of。
+
+#S 13|後面接形容詞：~連綴動詞~與受詞補語|2a
+>說明「主詞怎麼樣」或「受詞變成怎麼樣」的位置，要形容詞，不要副詞。
+## 連綴動詞＋形容詞
+連綴動詞本身沒有動作，只是把主詞和它的狀態連起來，所以後面要**形容詞**（或名詞），不用副詞。
+[table 常考的連綴動詞]
+類別|動詞|例句
+狀態|be、remain、stay、keep|*Please remain ==calm==.* *Keep ==quiet==.*
+看起來、感覺|look、seem、appear、sound、feel、taste、smell|*The soup tastes ==good==.*
+變成|become、get、grow、turn、go、come、fall、run|*turn ==red==* *go ==bad==* *come ==true==* *fall ==asleep==* *run ==dry==*
+證明|prove|*The plan proved (to be) ==useful==.*
+[/table]
+114 學測第 29 題 *the bells fell ==silent==*：fall 在這裡是「變得」，後面接形容詞 silent。
+## 形容詞還是副詞：先看動詞~是連綴還是動作
+同一個動詞，可能當連綴動詞，也可能當一般動作。當連綴的時候接形容詞，當動作的時候用副詞修飾。
+[table 同一個字，兩種用法]
+連綴（＋形容詞）|動作（＋副詞）
+*She looks ==happy==.*（看起來）|*She looked at me ==happily==.*（看著我）
+*The milk smells ==sour==.*（聞起來）|*The dog smelled the food ==carefully==.*（聞）
+*He grew ==nervous==.*（變得）|*He grows vegetables ==organically==.*（種）
+*I feel ==good==.*（心情好）|*I feel ==well==.*（身體好，well 在這裡是形容詞）
+[/table]
+## 受詞補語：make、keep、find、leave＋受詞＋形容詞
+這些動詞後面先放受詞，再放一個形容詞或名詞說明受詞的狀態。
+[table 受詞補語]
+動詞|意思|例句
+make|使變得|*The news made her ==happy==.*
+keep|保持|*Keep your room ==clean==.*
+find|覺得、發現|*I found the book ==interesting==.*
+leave|讓…維持|*Don't leave the door ==open==.*
+consider、think、believe|認為（to be 可省略）|*We consider it ==important==.*
+drive、set、paint|逼得、使、漆成|*The noise drives me ==crazy==.*
+render|使變得（較正式）|*renders the process more ==manageable==*（113 學測第 27 題）
+elect、name、call|選為、取名、叫做（接名詞）|*They elected her ==class leader==.*
+[/table]
+受詞是後面的 to V 時，先放形式受詞 it：*I find it ==hard== to get up early.* *The Internet makes it ==possible== for us to work from home.*
+## seem 和 appear 的三種寫法
+[ex]
+✓ He seems (to be) tired.
+✓ He seems to know the answer.
+✓ It seems that he knows the answer.
+✗ He seems tiredly. :: seem 是連綴動詞，要形容詞
+[/ex]
+[box trap|形容詞和副詞最常考的]
+- 連綴動詞後面不用副詞：✗ *She looks beautifully.* ✗ *The idea sounds greatly.*
+- 受詞補語要形容詞：*make it ==easy==*，不是 *make it easily*。
+- 看起來是「動詞＋副詞」時，先確認動詞是不是連綴：taste、smell、feel、look 都有兩種用法。
+[/box]
+#Q 新編|single|C|core
+The fish smells {_}. I don't think we should eat it.
+A. strangely :: smell 在這裡是「聞起來」，連綴動詞後面要形容詞。
+B. strangeness :: 主詞補語可以是名詞，但 smells strangeness 不通。
+C. strange :: 連綴動詞＋形容詞：聞起來怪怪的。
+D. to strange :: strange 是形容詞，沒有 to strange 這種動詞。
+#Q 新編|single|D|core
+Please keep the gate {_} so the delivery truck can come in.
+A. openly :: 說明受詞的狀態要形容詞，不是副詞。
+B. opens :: 受詞後面不能放有時態的動詞。
+C. to open :: keep 的受詞後面不接 to V。
+D. open :: keep＋受詞＋形容詞：讓門保持開著。
+#Q 新編|single|B|core
+Many students find it {_} to concentrate after lunch.
+A. hardly :: hardly 是副詞「幾乎不」，不能當受詞補語。
+B. hard :: find＋it＋形容詞＋to V；it 是形式受詞。
+C. hardness :: 名詞放在這裡不通。
+D. harden :: 動詞不能當受詞補語。
+#Q 新編|single|A|core
+After the long hike, all of us fell {_} on the bus.
+A. asleep :: fall asleep：睡著，asleep 是形容詞。
+B. sleep :: fall 是連綴動詞，後面要形容詞，sleep 是動詞或名詞。
+C. sleepily :: 連綴動詞後面不用副詞。
+D. sleeping :: fall sleeping 不是英文的說法。
+#Q 新編|single|B|core
+Her voice sounded {_} on the phone, so I asked her if she was OK.
+A. weakly :: sound 在這裡是「聽起來」，要形容詞。
+B. weak :: 連綴動詞 sound＋形容詞。
+C. weaken :: 動詞不能放在連綴動詞後面當補語。
+D. weakness :: 名詞放在這裡不通。
+#Q 新編|single|D|core
+The volunteers' hard work made the festival a great {_}.
+A. succeed :: 動詞不能放在 a great 後面。
+B. successful :: a great 後面還缺名詞，形容詞不夠。
+C. successfully :: 副詞不能放在 a great 後面。
+D. success :: make＋受詞＋名詞；a great 後面要名詞。

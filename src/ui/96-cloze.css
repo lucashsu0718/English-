@@ -1,0 +1,176 @@
+/* 英文內容專用的小元件：詞性標籤、空格、螢光字、例句、逐格示範、第一篇與第二篇的圖、第 7 節的互動文意選填。
+   顏色只用 00-base.css 的 --n --v --adj --adv --p --ph（詞性）和 --hl（螢光筆）。 */
+
+/* ---------- 行內 ---------- */
+.pos{display:inline-block;margin:0 .18em;padding:.06em .55em .08em;border-radius:99rem;font:600 .78em/1.35 var(--sans);letter-spacing:0;vertical-align:.08em;white-space:nowrap;color:var(--pc,var(--fg2));background:color-mix(in srgb,var(--pc,var(--fg2)) 13%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pc,var(--fg2)) 28%,transparent)}
+.pos.n{--pc:var(--n)}.pos.v{--pc:var(--v)}.pos.adj{--pc:var(--adj)}.pos.adv{--pc:var(--adv)}.pos.p{--pc:var(--p)}.pos.ph{--pc:var(--ph)}
+:where(.text) .pos{color:color-mix(in srgb,var(--pc) 78%,var(--fg))}
+.blank{display:inline-block;min-width:2.6em;margin:0 .15em;padding:0 .3em;border-bottom:2px solid var(--blank);font:600 .78em/1.5 var(--sans);text-align:center;color:var(--fg2);vertical-align:.05em}
+.blank.e{min-width:2.4em;height:1.1em;vertical-align:-.1em}
+mark{background:none;color:inherit;box-shadow:inset 0 -.42em 0 var(--hl-s);border-radius:.08em;padding:0 .04em}
+i.en{font-style:italic;font-synthesis:none}
+.en{font-family:var(--sans);overflow-wrap:break-word;word-break:normal}
+:where(.text) td .en,:where(.text) td i.en{white-space:normal}
+:where(.text) :is(td,th){overflow-wrap:break-word}
+
+/* ---------- 例句：✓ 對、✗ 錯 ---------- */
+.text>.exs{margin:1.6rem 0 2.2rem;padding:0;list-style:none}
+.exs li{display:grid;grid-template-columns:1.6rem 1fr;column-gap:.5rem;padding:.7rem 0;border-top:1px solid var(--hair);font-size:1.05rem;line-height:1.55}
+.exs li:last-child{border-bottom:1px solid var(--hair)}
+.exs li:not(.ok,.bad){grid-template-columns:1fr}
+.exs .mk{font-style:normal;font-weight:700;line-height:1.55}
+.exs .ok .mk{color:var(--ok)}.exs .bad .mk{color:var(--bad)}
+.exs .bad .en{color:var(--fg2);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--bad) 55%,transparent);text-decoration-thickness:1.5px}
+.exs .en{font-weight:500;color:var(--fg)}
+.exs small{grid-column:2;display:block;margin-top:.15rem;font-size:.86rem;line-height:1.5;color:var(--fg2)}
+.exs li:not(.ok,.bad) small{grid-column:1}
+
+/* ---------- 逐格示範 ---------- */
+.text>.wks,.cz-exp .wks{list-style:none;margin:1.6rem 0 2.4rem;padding:0;display:grid;gap:.8rem}
+.wk{padding:1rem 1.1rem 1.05rem;border-radius:1.1rem;background:var(--bg2)}
+.wk p{margin:0}
+.wk-s{display:flex;gap:.7rem;align-items:baseline;font-weight:500;line-height:1.55;color:var(--fg)}
+.wk-n{flex:none;display:grid;place-items:center;min-width:2rem;height:2rem;padding:0 .3rem;border-radius:99rem;background:var(--fg);color:var(--bg);font:700 .86rem/1 var(--display)}
+.wk-c,.wk-a{display:grid;grid-template-columns:2.6rem 1fr;gap:.5rem;margin-top:.6rem!important;font-size:.95rem;line-height:1.6;color:var(--read-ink,var(--fg2))}
+.wk-c b,.wk-a b{font-size:.78rem;font-weight:600;color:var(--fg3);padding-top:.12rem}
+.wk-a strong{color:var(--fg)}
+
+/* ---------- 第一篇的圖 ---------- */
+.flow{list-style:none;margin:0;padding:.3rem .9rem;counter-reset:fl;display:grid;gap:.15rem}
+.flow li{counter-increment:fl;display:grid;grid-template-columns:2.2rem 1fr;column-gap:.7rem;padding:.65rem 0;border-top:1px solid var(--hair)}
+.flow li:first-child{border-top:0}
+.flow li::before{content:counter(fl);grid-row:span 2;display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--accent-s);color:var(--accent);font:700 .9rem/1 var(--display)}
+.flow li:nth-child(n+3):nth-child(-n+6)::before{background:var(--hl);color:#0e1318}
+.flow b{font-size:1.02rem;color:var(--fg)}
+.flow span{font-size:.9rem;line-height:1.55;color:var(--fg2)}
+.tri{display:grid;gap:.9rem;padding:.4rem .9rem}
+.tri-root{text-align:center}
+.tri-root b{display:block;font:700 1.9rem/1.1 var(--sans);letter-spacing:-.02em;color:var(--fg)}
+.tri-root span{font-size:.85rem;color:var(--fg2)}
+.tri-arms{display:grid;gap:.6rem}
+@media (min-width:40rem){.tri-arms{grid-template-columns:repeat(3,1fr)}}
+.tri-arms div{padding:.8rem .9rem;border-radius:1rem;background:var(--bg2)}
+.tri-arms b{display:block;font-size:.95rem;color:var(--fg);margin-bottom:.2rem}
+.tri-arms span{font-size:.88rem;line-height:1.55;color:var(--fg2)}
+.tagged{display:flex;flex-wrap:wrap;gap:.9rem .5rem;margin:0;padding:.6rem .9rem;justify-content:center}
+.tagged .tw{display:inline-flex;flex-direction:column;align-items:center;gap:.25rem}
+.tww{font:600 1.18rem/1.2 var(--sans);color:var(--fg)}
+.twt{font:600 .7rem/1 var(--sans);min-height:.7rem;color:var(--fg3)}
+.tw.n .tww{box-shadow:inset 0 -3px 0 var(--n)}.tw.n .twt{color:var(--n)}
+.tw.v .tww{box-shadow:inset 0 -3px 0 var(--v)}.tw.v .twt{color:var(--v)}
+.tw.adj .tww{box-shadow:inset 0 -3px 0 var(--adj)}.tw.adj .twt{color:var(--adj)}
+.tw.adv .tww{box-shadow:inset 0 -3px 0 var(--adv)}.tw.adv .twt{color:var(--adv)}
+.tw.plain .tww{color:var(--fg2)}
+.grid-look{display:grid;gap:0;padding:0 .9rem}
+.grid-look div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:.8rem;padding:.7rem 0;border-top:1px solid var(--hair);font-size:.92rem;line-height:1.5}
+.grid-look div:first-child{border-top:0}
+.grid-look b{color:var(--fg)}
+.grid-look span{color:var(--fg2)}
+.grid-look i{font-style:normal;font-weight:600}
+.grid-look i.n{color:color-mix(in srgb,var(--n) 80%,var(--fg))}.grid-look i.v{color:color-mix(in srgb,var(--v) 80%,var(--fg))}.grid-look i.adj{color:color-mix(in srgb,var(--adj) 80%,var(--fg))}.grid-look i.adv{color:color-mix(in srgb,var(--adv) 80%,var(--fg))}.grid-look i.p{color:color-mix(in srgb,var(--p) 80%,var(--fg))}
+
+/* ---------- 第二篇的圖：看到 → 接什麼 → 例子 ---------- */
+.fx{display:grid;padding:0 .9rem}
+.fx-r{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"a b" "c c";column-gap:.8rem;row-gap:.3rem;padding:.85rem 0;border-top:1px solid var(--hair)}
+.fx-r:first-child{border-top:0}
+.fx-r p{margin:0}
+.fx-a{grid-area:a;font-size:.95rem;line-height:1.5;color:var(--fg)}
+.fx-a b{font-family:var(--sans);font-weight:700}
+.fx-b{grid-area:b;align-self:start;font-size:.88rem;font-weight:600;color:var(--fg2);text-align:end}
+.fx-b .pos{margin-right:0}
+.fx-c{grid-area:c;font-size:1.05rem;font-weight:500;color:var(--fg2)}
+.fw-top{margin:.2rem .9rem .4rem;font:700 1.35rem/1.4 var(--sans);text-align:center;color:var(--fg)}
+.fw-top b{font-weight:700;color:var(--n)}
+.fv{display:grid;gap:0;padding:0 .9rem}
+.fv-r{display:grid;gap:.45rem;padding:.9rem 0;border-top:1px solid var(--hair)}
+.fv-r:first-child{border-top:0}
+.fv-r p{margin:0}
+.fv-k{font-size:.92rem;font-weight:600;color:var(--fg)}
+.fv-k .pos{margin-left:0;margin-right:.5em}
+.fv-bar{position:relative;height:1.2rem;margin:0 .4rem!important}
+.fv-bar::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--line)}
+.fv-bar i{position:absolute;top:50%}
+.fv-bar .all{left:0;right:0;height:6px;margin-top:-3px;border-radius:99rem;background:var(--hl)}
+.fv-bar .dot{left:52%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--hl);box-shadow:0 0 0 4px var(--hl-s)}
+.fv-pp{display:flex;align-items:center;gap:.5rem;font-size:.88rem;color:var(--fg2)}
+.fv-pp i{flex:1;height:2px;background:var(--line);position:relative}
+.fv-pp i::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:8px solid var(--fg3);border-right:0}
+.fv-pp .en{font-weight:600;color:var(--fg)}
+.fv-e{font-weight:500;color:var(--fg2)}
+.ft{padding:0 .9rem}
+.ft p{margin:0}
+.ft-line{position:relative;display:flex;justify-content:space-between;padding:1.4rem 0 .4rem;font-size:.8rem;color:var(--fg3)}
+.ft-line::before{content:"";position:absolute;left:0;right:0;top:.6rem;height:2px;background:linear-gradient(90deg,color-mix(in srgb,var(--p) 70%,transparent),var(--line) 45%,var(--line) 55%,color-mix(in srgb,var(--v) 70%,transparent))}
+.ft-line b{position:absolute;left:50%;top:.2rem;translate:-50% 0;padding-top:1.2rem;font-weight:700;color:var(--fg)}
+.ft-line b::before{content:"";position:absolute;left:50%;top:0;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--fg)}
+.ft-r,.ft-x{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.ft-r{padding:.4rem 0 .7rem;font-size:.86rem;font-weight:600;color:var(--fg2)}
+.ft-r .pos{margin-left:0;margin-right:.35em}
+.ft-rr{text-align:end}
+.ft-x{padding:.6rem 0;border-top:1px solid var(--hair);font-size:.95rem;line-height:1.45}
+.ft-x p:last-child{text-align:end}
+.fp{padding:.2rem .9rem}
+.fp p{margin:0}
+.fp-s{font:500 1.12rem/1.6 var(--sans);color:var(--fg)}
+.fp-s s{color:var(--fg3);text-decoration-color:var(--bad);text-decoration-thickness:2px}
+.fp-s u{text-decoration:none;box-shadow:inset 0 -2px 0 var(--n)}
+.fp-st{margin:.8rem 0;padding:.2rem 0 .2rem 1.2rem;border-left:2px solid var(--hl);font-size:.88rem;line-height:1.7;color:var(--fg2)}
+.fs{padding:0 .9rem;font-size:.9rem}
+.fs-r{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1.1fr);gap:.6rem;padding:.8rem 0;border-top:1px solid var(--hair)}
+.fs-r p{margin:0;display:flex;flex-direction:column;gap:.25rem;line-height:1.4}
+.fs-h{border-top:0;padding-top:.2rem;font-size:.78rem;font-weight:600;color:var(--fg3)}
+.fs-r b{color:var(--fg)}
+.fs-r mark{font-weight:700;color:var(--fg);align-self:flex-start}
+.fs-r span{color:var(--fg2)}
+.fi{padding:.2rem .9rem;text-align:center}
+.fi p{margin:0}
+.fi-s{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem;font:600 1.2rem/1.5 var(--sans);color:var(--fg)}
+.fi-s .aux{padding:0 .25em;border-radius:.3rem;background:var(--hl);color:#0e1318}
+.fi-s .neg{color:var(--bad)}
+.fi-m{margin:.45rem 0 .9rem!important;font-size:.84rem;color:var(--fg2)}
+.fi-m::before{content:"↓ "}
+.fg{padding:.2rem .9rem;display:grid;gap:.7rem}
+.fg p{margin:0;font:500 1.08rem/1.6 var(--sans);color:var(--fg)}
+.fg .s{font-weight:700;box-shadow:inset 0 -3px 0 var(--n)}
+.fg .x{color:var(--fg3)}
+.fg .v{font-weight:700;padding:0 .2em;border-radius:.25rem;background:var(--hl);color:#0e1318}
+
+/* ---------- 第 7 節：互動文意選填 ---------- */
+.cz-bank{list-style:none;margin:0 var(--sims-p);padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
+.cz-bank li{display:inline-flex;align-items:baseline;gap:.35rem;padding:.32rem .7rem;border-radius:99rem;background:var(--bg2);font-size:.9rem;transition:opacity .25s,background-color .25s}
+.cz-bank b{font:700 .8rem/1 var(--display);color:var(--fg3)}
+.cz-bank li.used{opacity:.38}
+.cz-bank li.twice{opacity:1;background:var(--bad-s);color:var(--bad)}
+.cz-text{margin:0 var(--sims-p)}
+.cz-text p{margin:0 0 1rem;font-size:1.06rem;line-height:2.15;color:var(--ink)}
+.cz-b{position:relative;display:inline-block;vertical-align:baseline}
+.cz-b select{-webkit-appearance:none;appearance:none;min-width:3.2rem;max-width:11.5rem;padding:.12rem .5rem;border:0;border-bottom:2px solid var(--blank);border-radius:.4rem .4rem 0 0;background:var(--bg2);color:var(--fg2);font:600 .92rem/1.5 var(--sans);text-align:center;cursor:pointer}
+.cz-b.on select{color:var(--fg);background:var(--accent-s)}
+.cz-b.twice select{border-bottom-color:var(--bad)}
+.cz-b.ok select{background:var(--ok-s);border-bottom-color:var(--ok);color:var(--ok)}
+.cz-b.bad select{background:var(--bad-s);border-bottom-color:var(--bad);color:var(--bad)}
+.cz-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin:0 var(--sims-p)}
+.cz-ctl .btn{font-size:.95rem;padding:.7em 1.3em}
+.cz-say{flex-basis:100%;margin:.2rem 0 0;font-size:.95rem;color:var(--fg2)}
+.cz-say:empty{display:none}
+.cz-exp{margin:0 var(--sims-p)}
+.cz-exp summary{cursor:pointer;font-weight:600;color:var(--accent);padding:.4rem 0}
+.cz-h{margin:.8rem 0 .4rem;font-weight:600;color:var(--fg)}
+.cz-sort{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.cz-sort li{display:flex;gap:.5rem;align-items:baseline;font-size:.92rem;line-height:1.5}
+.cz-sort .pos{margin-left:0;flex:none}
+
+/* ---------- 表格裡的詞性標籤靠左，例句不要擠 ---------- */
+:where(.text) th .pos:first-child,:where(.text) td .pos:first-child{margin-left:0}
+@media print{mark{box-shadow:none;text-decoration:underline;text-decoration-thickness:2px}.cz-ctl{display:none}}
+
+/* ---------- 手機上，欄多、字多的表疊成卡片：列名當標題，每一格上面寫欄名 ---------- */
+@media (max-width:40rem){
+ :where(.text) table.st,:where(.text) table.st tbody,:where(.text) table.st tr{display:block;width:100%}
+ :where(.text) table.st thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ :where(.text) table.st tr{padding:.85rem 0 .7rem;border-bottom:1px solid var(--hair)}
+ :where(.text) table.st :is(th,td){display:block;padding:0;border:0}
+ :where(.text) table.st tbody th{margin-bottom:.35rem;font-size:1.02rem;text-wrap:pretty}
+ :where(.text) table.st td{padding:.3rem 0;white-space:normal;overflow-wrap:break-word}
+ :where(.text) table.st td::before{content:attr(data-l);display:block;font-size:.74rem;font-weight:600;line-height:1.5;color:var(--fg3)}
+}

@@ -1,0 +1,13 @@
+/* 第一步：十個選項從散開，排成三欄 */
+.sort{--bg:#000;background:#000}
+.sort-st{position:absolute;inset:0}
+.sort-c{position:absolute;left:0;top:0;padding:.45em .85em;border-radius:99rem;font:600 clamp(.92rem,.8rem + .6vw,1.2rem)/1.15 var(--sans);white-space:nowrap;color:#f3f6f9;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);will-change:transform;transition:background-color .5s,color .5s,box-shadow .5s}
+.sort-c.on{color:#000}
+.sort-c.on[data-k=n]{background:var(--n)}.sort-c.on[data-k=v]{background:var(--v)}.sort-c.on[data-k=adj]{background:var(--adj)}
+.sort-h{position:absolute;left:0;top:0;margin:0;font:700 clamp(1rem,.9rem + .6vw,1.35rem)/1 var(--display);opacity:0;transition:opacity .5s;will-change:transform}
+.sort-h[data-k=n]{color:var(--n)}.sort-h[data-k=v]{color:var(--v)}.sort-h[data-k=adj]{color:var(--adj)}
+.sort-h.on{opacity:1}
+.sort .beat{bottom:clamp(1.6rem,6vh,4rem)}
+.sort .beat::before{content:"";position:absolute;z-index:-1;inset:-2rem -2rem -1.5rem;background:radial-gradient(closest-side,rgba(0,0,0,.85),rgba(0,0,0,.6) 60%,rgba(0,0,0,0))}
+.sort-go{margin-top:.9rem!important}
+.nojs .sort .pin{position:static;height:auto;padding:6rem 0 4rem}.nojs .sort .safe{position:static;height:auto}.nojs .sort .beat{position:static;opacity:1;visibility:visible;margin:0 0 2rem}.nojs .sort-st{display:none}

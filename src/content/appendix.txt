@@ -1,0 +1,128 @@
+#S A|速查總表：~看到這個字，後面接什麼|附錄
+>考前十分鐘翻這一頁。左邊是空格前面的字，中間是空格要的形，右邊連回講這個句型的那一節。
+## 受詞與補語那一格
+[table 受詞與補語後面接什麼]
+看到|後面接|例子|節
+make、have、let＋人|原形|make him ==cry==|{s9}
+get＋人|to V|get him ==to help==|{s9}
+help＋人|原形或 to V|help me ==(to) carry==|{s9}
+have、get＋物|p.p.|have my hair ==cut==|{s9}
+be made、be seen、be heard|to V|was made ==to wait==|{s9}
+see、hear、feel、watch＋受詞|原形、V-ing、p.p.|saw him ==cross==|{s10}
+catch、find＋受詞|V-ing、p.p.、形容詞|caught him ==cheating==|{s10}
+with＋受詞|V-ing、p.p.、形容詞、副詞、介系詞片語、to V|with his eyes ==closed==|{s11}
+with＋抽象名詞|名詞（整個片語當副詞）|with ==care==|{s11}
+ask、tell、allow、force、encourage＋人|to V|told me ==to rest==|{s12}
+prevent、stop、keep＋人＋from|V-ing|kept us from ==going==|{s12}
+remind A of、provide A with、accuse A of|名詞或 V-ing|reminds me ==of== home|{s12}
+make、keep、find、leave＋受詞|形容詞或名詞|keep the room ==clean==|{s13}
+look、seem、become、remain、fall|形容詞|fell ==silent==|{s13}
+[/table]
+## 動詞、形容詞後面那一格
+[table 動詞、形容詞後面接什麼]
+看到|後面接|例子|節
+want、decide、agree、afford、manage、refuse|to V|decided ==to go==|{s14}
+enjoy、mind、avoid、finish、consider、suggest|V-ing|mind ==closing==|{s14}
+remember、forget、regret|to V 是還沒做；V-ing 是做過了|remember ==to lock==|{s14}
+stop|to V 是停下來去做；V-ing 是不再做|stopped ==to buy==|{s14}
+need、want（物當主詞）|V-ing，意思是被動|needs ==repairing==|{s14}
+look forward to、be used to、object to|V-ing|look forward to ==seeing==|{s15}
+used to|原形|used to ==live==|{s15}
+物＋be used to（被用來）|原形|is used to ==cut==|{s15}
+by、without、before、instead of|V-ing|without ==saying== goodbye|{s15}
+can、must、should、will|原形|can ==swim==|{s16}
+had better、would rather、might as well|原形|had better ==go==|{s16}
+must、should、may＋have|p.p.|should have ==told==|{s16}
+cannot help|V-ing|couldn't help ==laughing==|{s16}
+be able、likely、willing、about、supposed|to V|is likely ==to rain==|{s17}
+It is＋形容詞＋for＋人（說事情）|to V|important for us ==to sleep==|{s17}
+It is＋形容詞＋of＋人（說個性）|to V|kind of you ==to help==|{s17}
+be capable of、interested in、good at|V-ing|capable of ==running==|{s17}
+be worth|V-ing|worth ==visiting==|{s17}
+spend 時間、have trouble、It's no use、end up|V-ing|spent hours ==looking==|{s18}
+It takes＋人＋時間|to V|took me an hour ==to finish==|{s18}
+[/table]
+## 子句與特殊句型
+[table 子句與特殊句型]
+看到|要用|例子|節
+分詞構句，主詞自己做|V-ing|==Seeing== the police, he ran.|{s19}
+分詞構句，主詞被做|p.p.|==Seen== from the hill, the city…|{s19}
+分詞構句，先發生|Having p.p.|==Having finished== it, she…|{s19}
+名詞後面的分詞|主動 V-ing；被動 p.p.|the man ==standing== there|{s19}
+insist、suggest、demand＋that＋主詞|（should）原形|insisted that she ==go==|{s20}
+It is important、necessary＋that|（should）原形|that he ==be== on time|{s20}
+與現在事實相反|If＋過去式，would＋原形|If I ==were== you…|{s21}
+與過去事實相反|If＋had p.p.，would have p.p.|would have ==passed==|{s21}
+wish、as if|現在相反用過去式；過去相反用 had p.p.|I wish I ==were== taller.|{s21}
+It's time＋主詞|過去式|It's time we ==left==.|{s21}
+Never、Little、Only 放句首|助動詞＋主詞＋原形|Little ==did he know==…|{s22}
+Not until…|後面的主要子句倒裝|… ==did he realize==|{s22}
+Hardly had…／No sooner had…|when／than|Hardly had I sat down ==when==…|{s22}
+as … as|原級|as ==tall== as|{s23}
+… than|比較級|much ==stronger== than|{s23}
+the＋比較級…，the＋比較級|比較級|The ==more==…, the ==better==…|{s23}
+one of the|最高級＋複數名詞|one of the ==best== players|{s23}
+although、because、while|子句|although ==it rained==|{s24}
+despite、because of、during|名詞或 V-ing|despite ==the rain==|{s24}
+and、or、but|和另一邊同詞性、同形|reading, swimming, and ==cooking==|{s24}
+A along with B、A as well as B|動詞看 A|The teacher, along with…, ==is==|{s25}
+either A or B、neither A nor B|動詞看 B|neither … nor the teacher ==knows==|{s25}
+the number of／a number of|單數／複數|The number of … ==is==|{s25}
+[/table]
+
+#S B|考前檢核表|附錄
+>每一項都確定會了，就打勾。沒把握的，點右邊回到那一節。
+[check 第一篇　看空格判斷詞性]
+拿到文意選填，先讀首尾句，再把十個選項依詞性分類|1
+看字尾分得出名詞、動詞、形容詞、副詞，也知道 -s、-ed、-ing 各有哪些身分|2
+看空格前後的字，判斷這一格要名詞、動詞、形容詞還是副詞|3
+填動詞時會對單複數、時態和主被動|4
+知道同一個字的名詞、動詞、形容詞、副詞怎麼寫|5
+[/check]
+[check 第二篇　受詞與補語那一格]
+make、have、let 接原形，get 接 to V，物接 p.p.|9
+感官動詞的原形、V-ing、p.p. 分得出來，也知道被動要補 to|10
+with＋受詞＋V-ing 或 p.p. 會用「受詞會不會自己做」判斷|11
+prevent A from V-ing、remind A of B、provide A with B 這些搭配記得住|12
+連綴動詞和受詞補語後面用形容詞，不用副詞|13
+[/check]
+[check 第二篇　動詞、形容詞後面那一格]
+只接 to V、只接 V-ing 的動詞各記得一組，remember、stop 的兩種意思分得清楚|14
+look forward to、be used to 的 to 是介系詞，後面接 V-ing|15
+助動詞和 had better、would rather 後面接原形；對過去的推測用 have p.p.|16
+for 和 of 分得出來；be worth 接 V-ing|17
+spend 接 V-ing，It takes 接 to V|18
+[/check]
+[check 第二篇　子句與特殊句型]
+分詞構句會用主要子句的主詞判斷主動或被動|19
+suggest、insist、It is important that 後面用原形|20
+假設語氣會往過去推一格|21
+否定字放句首時會倒裝，也會把動詞還原|22
+as…as、than、the more…the more 用對原級和比較級|23
+although 接子句、despite 接名詞|24
+找得到真正的主詞，動詞單複數不會被插入的片語騙|25
+[/check]
+
+#S D|資料來源|附錄
+>學測的題目與答案，以大學入學考試中心公布的為準。
+[list 題目]
+第 6 節的例句節錄自大學入學考試中心 113～115 學年度學科能力測驗英文考科，只節錄空格所在的句子，供非營利學習使用。
+第 7 節的文章和全站的練習題，都是這個網站自己編寫的，標示「新編」。
+[/list]
+[list 參考資料]
+[[徐風輕拂的沙龍〈113 年學測英文：三、文意選填解析（上）〉|https://vocus.cc/article/686e11f8fd897800013a4bed]]
+[[徐風輕拂的沙龍〈113 年學測英文：三、文意選填解析（下）〉|https://www.vocus.cc/article/687781c9fd89780001559461]]
+[[PTT SENIORHIGH〈Re: [請益] 英文文意選填如何選〉|https://www.ptt.cc/bbs/SENIORHIGH/M.1418448992.A.0FC.html]]
+[[111 學年度學測英文試卷|https://www.scribd.com/document/599110976/02-111學測英文試卷]]
+[[聯合新聞網〈115 學測英文篇章結構題型選項「4 選 4」改「5 選 4」〉|https://udn.com/news/story/6885/8125219]]
+[[方格子〈多益詞性變化文法〉|https://vocus.cc/article/68960b64fd8978000127c7f4]]
+[[PREP〈字尾英文 Suffix 完整教學〉|https://prepedu.com/zh-hant/blog/suffix-in-english]]
+[[PREP〈suggest 用法完整攻略〉|https://prepedu.com/zh-hant/blog/suggest-in-english]]
+[[英文庫〈present subjunctive mood〉|https://english.cool/present-subjunctive-mood/]]
+[[Building Vocabulary with Suffixes|https://pressbooks.pub/iagtm/chapter/building-vocabulary-with-suffixes/]]
+[[1111 人力銀行〈116 學年度考試簡章今公告〉（116 學測日期）|https://www.1111.com.tw/news/166989/amp/]]
+[/list]
+[list 字型]
+字型是 [[Inter|https://github.com/rsms/inter]]（英文與數字）和 [[Noto Sans TC|https://github.com/google/fonts/tree/main/ofl/notosanstc]]（中文標題），只收錄用到的字，都採用 SIL Open Font License。中文內文用裝置本身的字型。
+[/list]
+[licenses 字型的完整授權]
