@@ -1,0 +1,424 @@
+#S 31|固定搭配一：~動詞＋to、on、in|3b
+>介系詞換一個字，意思就錯了。整組一起背。
+這些 to 都是介系詞，後面接名詞；要接動詞時，動詞改成 V-ing（規則在 {s15}）。
+## 動詞＋to
+[deck]
+lead to|導致；通往|Too much stress can ==lead to== health problems.|壓力太大會導致健康問題。|後面接名詞或 V-ing|108,114
+refer to|指的是；提到；參考|The word "it" ==refers to== the red car.|it 這個字指的是那輛紅車。||107,113
+contribute to|有助於、促成；貢獻|Regular exercise ==contributes to== good health.|規律運動有助於健康。||115
+adapt to|適應|It takes time to ==adapt to== a new school.|適應新學校需要時間。|＝adjust to；adopt 是「採用、領養」|113
+attend to|照顧；處理|The nurse is ==attending to== another patient.|護理師正在照顧另一位病人。|attend 沒有 to 時是「出席」|113
+appeal to|吸引；向…呼籲|The game ==appeals to== both kids and adults.|這款遊戲大人小孩都喜歡。||100,114
+respond to|回應|She didn't ==respond to== my message.|她沒有回我訊息。|名詞 response|
+belong to|屬於|This umbrella ==belongs to== my teacher.|這把傘是我老師的。|不用進行式，也不用被動|
+object to|反對|Many parents ==object to== the new rule.|許多家長反對這條新規定。|後面的動詞用 V-ing|
+cling to|緊抓；堅持|The child ==clung to== her mother's hand.|那孩子緊抓著媽媽的手。|cling, clung, clung|113
+stick to|堅持；黏住|If you ==stick to== your plan, you will succeed.|如果你堅持照計畫做，就會成功。|stick, stuck, stuck|113
+resort to|訴諸（不好的手段）|We should never ==resort to== violence.|我們絕不該訴諸暴力。||115
+turn to|求助於；轉向|He always ==turns to== his sister for advice.|他總是找姊姊給建議。||
+cater to|迎合、滿足（需求）|The restaurant ==caters to== vegetarians.|那家餐廳主要服務素食者。||104z
+correspond to|對應、相當於|The numbers ==correspond to== the pictures below.|這些數字對應下面的圖片。||109z
+amount to|總計達；等於|The damage ==amounted to== two million dollars.|損失總計兩百萬元。||
+point to|指向、顯示|All the evidence ==points to== the same man.|所有證據都指向同一個人。||115
+date back to|追溯到|The temple ==dates back to== the 18th century.|那座廟可以追溯到十八世紀。|不用被動；＝date from|114
+give rise to|引起、導致|The new law ==gave rise to== heated debate.|新法律引起激烈的辯論。||114
+give way to|讓步；被…取代|Old houses have ==given way to== tall buildings.|老房子被高樓取代了。||112
+[/deck]
+## 動詞＋on
+[deck]
+depend on|取決於；依賴|Whether we go ==depends on== the weather.|我們去不去要看天氣。||104z,115
+rely on|依賴|Many old people ==rely on== their children.|許多老人依賴孩子。||113,115
+focus on|專注於|You should ==focus on== your studies now.|你現在應該專注在課業上。||113,114
+concentrate on|專心於|I can't ==concentrate on== my book with the TV on.|電視開著，我沒辦法專心看書。|＝focus on|
+insist on|堅持|He ==insisted on== paying the bill.|他堅持要付帳。|insist on V-ing；insist that＋原形|
+count on|指望、依靠|You can ==count on== me.|你可以相信我。|＝depend on、rely on|
+work on|致力於、處理|She is ==working on== a new novel.|她正在寫一本新小說。||
+live on|靠…過活|They ==live on== a small income.|他們靠微薄的收入過活。||
+feed on|以…為食|Pandas mainly ==feed on== bamboo.|貓熊主要吃竹子。|主詞是動物|
+build on|以…為基礎再發展|We should ==build on== our past success.|我們應該以過去的成功為基礎，繼續努力。||109
+settle on|選定|We finally ==settled on== a name for the baby.|我們終於選定寶寶的名字。||113
+[/deck]
+## 動詞＋in
+[deck]
+result in|導致、造成|The accident ==resulted in== three deaths.|那場車禍造成三人死亡。|後面是結果；result from 後面是原因|100,102,109
+engage in|從事、參與|We encourage students to ==engage in== outdoor activities.|我們鼓勵學生從事戶外活動。||106,113,115
+participate in|參加|Over 500 runners ==participated in== the race.|超過五百位跑者參加比賽。|＝take part in|113
+specialize in|專攻、專門從事|The shop ==specializes in== handmade shoes.|那家店專賣手工鞋。||114
+succeed in|成功做到|She ==succeeded in== getting a scholarship.|她成功拿到獎學金。|succeed in V-ing，不接 to V|
+believe in|相信…存在；信任|Do you ==believe in== ghosts?|你相信有鬼嗎？||
+persist in|執意、堅持|He ==persisted in== asking the same question.|他執意一直問同一個問題。|persist in V-ing|109z
+indulge in|沉溺於、盡情享受|She ==indulges in== online games on weekends.|她週末沉迷線上遊戲。||114
+major in|主修|My cousin is ==majoring in== history.|我表哥主修歷史。||
+[/deck]
+[box trap|原因和結果別放反]
+- 原因 ＋ *==result in==*、*==lead to==*、*==give rise to==*、*==contribute to==* ＋ 結果。
+- 結果 ＋ *==result from==*、*==stem from==*、*==arise from==* ＋ 原因。
+- 先問空格前面是原因還是結果，再選介系詞。
+[/box]
+#Q 新編|single|D|core
+Driving after drinking often {_} serious accidents.
+A. results from :: result from ＋原因，方向相反。
+B. persists in :: persist in 是人「執意做」某事。
+C. specializes in :: specialize in 是「專攻」某個領域。
+D. results in :: result in ＋結果。酒駕是原因，車禍是結果。
+#Q 新編|single|A|core
+The old school building {_} the 1920s.
+A. dates back to :: date back to：追溯到某個年代，用主動。
+B. gives way to :: give way to 是「讓步、被取代」。
+C. belongs to :: belong to 是「屬於」某人，年代不是主人。
+D. amounts to :: amount to 是「總計達」某個數量。
+#Q 新編|single|C|core
+When she moved to Canada, it took her a year to {_} the cold weather.
+A. attend to :: attend to 是「照顧、處理」。
+B. appeal to :: appeal to 是「吸引」，主詞是有吸引力的東西。
+C. adapt to :: adapt to：適應新環境、天氣。
+D. amount to :: amount to 是「總計達」。
+#Q 新編|single|B|core
+Dad {_} paying for dinner, so I finally let him.
+A. counted on :: count on 是「指望」別人。
+B. insisted on :: insist on V-ing：堅持做某事。後面說「最後就讓他付」。
+C. fed on :: feed on 是動物「以…為食」。
+D. settled on :: settle on 是「選定」一個選項。
+#Q 新編|single|D|core
+The museum offers special tours that {_} families with young children.
+A. object to :: object to 是「反對」。
+B. cling to :: cling to 是「緊抓」。
+C. resort to :: resort to 是「訴諸」不得已的手段。
+D. cater to :: cater to：滿足某一群人的需求。
+#Q 新編|single|C|core
+Musicians from more than thirty countries {_} the festival this year.
+A. believed in :: believe in 是「相信、信任」。
+B. indulged in :: indulge in 是「沉溺於」享樂。
+C. participated in :: participate in：參加活動。
+D. majored in :: major in 是「主修」科系。
+
+#S 32|固定搭配二：~動詞＋for、from、with、of|3b
+>for 是目標，from 是來源，with 是對象，of 是內容。
+## 動詞＋for
+[deck]
+apply for|申請|He ==applied for== a part-time job.|他應徵了一份打工。|apply to＋學校、公司|
+account for|佔（比例）；說明…的原因|Women ==account for== 60% of the staff.|員工有六成是女性。||108
+compete for|爭奪|Hundreds of students are ==competing for== the scholarship.|幾百名學生在爭取那筆獎學金。|compete with／against 和…競爭|112
+stand for|代表；支持|What does "AI" ==stand for==?|AI 代表什麼？||
+long for|渴望|The sailors ==longed for== home.|水手們渴望回家。||
+strive for|努力爭取|The team is always ==striving for== better results.|這支隊伍總是努力追求更好的成績。||113
+head for|前往|The ship is ==heading for== Penghu.|這艘船正開往澎湖。||101z
+reach for|伸手去拿|He ==reached for== the salt on the table.|他伸手去拿桌上的鹽。||112
+answer for|為…負責|You will have to ==answer for== your mistakes.|你必須為自己的錯誤負責。||107
+allow for|把…考慮進去；使…有可能|==Allow for== traffic when you plan your trip.|規劃行程時要把塞車算進去。||114
+cram for|臨時抱佛腳準備（考試）|He stayed up all night to ==cram for== the test.|他熬了一整夜，臨時抱佛腳準備考試。||115
+[/deck]
+## 動詞＋from
+[deck]
+result from|起因於|The accident ==resulted from== careless driving.|那場車禍起因於開車不小心。|後面是原因；result in 後面是結果|
+stem from|源自|Her fear of water ==stems from== a bad experience.|她怕水是因為一次不好的經驗。||108,115
+arise from|由…產生|Many problems ==arise from== a lack of communication.|許多問題來自缺乏溝通。|arise, arose, arisen|113
+suffer from|罹患；受…之苦|She often ==suffers from== headaches.|她常常頭痛。||
+recover from|從…恢復|He is ==recovering from== a knee operation.|他膝蓋開刀，正在復原。||
+benefit from|從…得到好處|Everyone can ==benefit from== clean air.|每個人都能從乾淨的空氣受益。||
+differ from|和…不同|His opinion ==differs from== mine.|他的意見和我不同。|＝be different from|
+emerge from|從…出現|The sun ==emerged from== behind the clouds.|太陽從雲後面露出來。||113
+refrain from|忍住不做|Please ==refrain from== eating in the library.|請不要在圖書館吃東西。|refrain from V-ing|
+vary from … to …|因…而異|Customs ==vary from== country ==to== country.|風俗因國家而異。||115
+range from … to …|範圍從…到…|The students ==range from== six ==to== twelve years old.|學生的年齡從六歲到十二歲。||115
+[/deck]
+## 動詞＋with
+[deck]
+cope with|應付、處理|Exercise helps me ==cope with== stress.|運動幫我應付壓力。|＝deal with|109,113,115
+deal with|處理、應付|How should we ==deal with== this problem?|我們該怎麼處理這個問題？|deal, dealt, dealt|113
+vary with|隨…而改變|Prices ==vary with== the season.|價格隨季節變動。||112
+interfere with|妨礙、干擾|Too much noise can ==interfere with== sleep.|太吵會影響睡眠。||
+identify with|認同、有同感|Many teenagers ==identify with== the main character.|許多青少年對主角很有同感。||104z
+go with|和…相配|That tie doesn't ==go with== your shirt.|那條領帶和你的襯衫不搭。||
+[/deck]
+## 動詞＋of、as、about 與其他
+[deck]
+consist of|由…組成|The team ==consists of== five members.|這個小組由五個人組成。|不用被動；＝be composed of|
+approve of|贊成|My parents don't ==approve of== my plan.|我父母不贊成我的計畫。||106
+dispose of|丟棄、處理掉|Please ==dispose of== the batteries properly.|請妥善處理電池。||
+get rid of|擺脫、丟掉|It's hard to ==get rid of== a bad habit.|壞習慣很難改掉。||105
+feel like V-ing|想要|I don't ==feel like== cooking tonight.|我今晚不想煮飯。||105
+serve as|當作、充當|The old church now ==serves as== a library.|那座老教堂現在當圖書館用。||108,109z
+pose as|假扮成|The thief ==posed as== a police officer.|那個小偷假扮成警察。||113
+complain about|抱怨|He is always ==complaining about== the food.|他老是抱怨食物。||
+care about|在乎|She really ==cares about== her students.|她真的很在乎學生。|care for 照顧、喜歡|
+fight against|對抗|Doctors are ==fighting against== a new disease.|醫生正在對抗一種新疾病。|fight for 為…而戰|102
+revolve around|以…為中心；繞著…轉|Her life ==revolves around== her children.|她的生活以孩子為中心。||114
+stare at|盯著看|It's rude to ==stare at== people.|盯著人看很沒禮貌。|glance at 瞥一眼|
+happen to V|碰巧|I ==happened to== see her on the train.|我碰巧在火車上看到她。||
+[/deck]
+[box key|由…組成，有兩種寫法]
+- 主動：*The team ==consists of== five members.*
+- 被動：*The team ==is composed of==／==is made up of== five members.*
+- 混在一起就錯：✗ *is consisted of*、✗ *composes of*。
+[/box]
+#Q 新編|single|A|core
+Night markets {_} a large part of the city's income from tourism.
+A. account for :: account for ＋比例：佔了多少。
+B. long for :: long for 是「渴望」。
+C. reach for :: reach for 是「伸手去拿」。
+D. apply for :: apply for 是「申請」。
+#Q 新編|single|B|core
+Her success {_} years of hard work, not from luck.
+A. refrains from :: refrain from 是「忍住不做」。
+B. stems from :: stem from：源自。後面的 not from luck 也在講來源。
+C. recovers from :: recover from 是「從疾病、傷痛恢復」。
+D. suffers from :: suffer from 是「受…之苦」。
+#Q 新編|single|D|core
+All passengers must {_} smoking on the plane.
+A. benefit from :: benefit from 是「從…受益」，和規定不合。
+B. result from :: result from 是「起因於」，主詞不是人。
+C. emerge from :: emerge from 是「從…出現」。
+D. refrain from :: refrain from V-ing：忍住、不要做。
+#Q 新編|single|B|core
+A basketball team {_} five players on the court.
+A. is consisted of :: consist of 沒有被動。
+B. consists of :: consist of：由…組成，用主動。
+C. composes of :: 要用被動 is composed of 才對。
+D. disposes of :: dispose of 是「處理掉、丟棄」。
+#Q 新編|single|A|core
+Loud music late at night may {_} your neighbors' sleep.
+A. interfere with :: interfere with：妨礙、干擾。
+B. identify with :: identify with 是「認同、有同感」。
+C. go with :: go with 是「搭配」衣服、食物。
+D. cope with :: cope with 是人「應付」問題。
+#Q 新編|single|C|core
+When the typhoon comes, the school gym will {_} a shelter for people in the village.
+A. stare at :: stare at 是「盯著看」。
+B. head for :: head for 是「前往」。
+C. serve as :: serve as：當作…使用。
+D. pose as :: pose as 是人「假扮成」別人，有騙人的意思。
+
+#S 33|固定搭配三：~take、make、keep＋名詞|3b
+>這一類考的是動詞：是 take、make、have，還是 pay？
+[table 先記動詞，再記後面的名詞]
+動詞|常考的名詞|例子
+take|參加、優勢、措施、責任|take part in、take advantage of、take measures
+make|進步、道理、差別、決心|make progress、make sense、make a difference
+have|影響、關係|have an effect on、have to do with
+keep|聯絡、紀錄、承諾|keep in touch with、keep track of
+pay|注意、拜訪|pay attention to、pay a visit to
+play|角色|play a role in
+do|傷害、最大努力|do harm to、do one's best
+[/table]
+## take
+[deck]
+take part in|參加|Everyone in class ==took part in== the contest.|全班都參加了比賽。|＝participate in|107
+take place|發生、舉行|The wedding will ==take place== next Saturday.|婚禮下星期六舉行。|沒有被動|
+take advantage of|利用；佔…便宜|==Take advantage of== the good weather and go outside.|趁天氣好，出去走走。||105
+take … into account|把…考慮進去|We must ==take== the cost ==into account==.|我們必須考慮費用。|＝take … into consideration|103
+take … for granted|把…視為理所當然|Don't ==take== your parents' love ==for granted==.|不要把父母的愛視為理所當然。||
+take turns|輪流|We ==took turns== driving.|我們輪流開車。|take turns V-ing|
+take measures|採取措施|The city ==took measures== to reduce air pollution.|市政府採取措施減少空氣汙染。|＝take steps、take action|114
+take effect|生效|The new law will ==take effect== in July.|新法七月生效。||
+take the place of|取代|Can robots ==take the place of== teachers?|機器人能取代老師嗎？|＝replace|
+take pride in|以…為榮|She ==takes pride in== her cooking.|她以自己的廚藝自豪。|＝be proud of|
+take credit for|把…的功勞攬在身上|He ==took credit for== my idea.|他把我的點子說成是他的功勞。||113
+take the initiative|採取主動|Someone has to ==take the initiative== and speak first.|總要有人主動先開口。||113
+take precedence over|比…優先|Safety should ==take precedence over== speed.|安全應該比速度優先。||115
+[/deck]
+## make
+[deck]
+make sense|有道理、說得通|His explanation doesn't ==make sense==.|他的解釋說不通。||113
+make use of|利用|We should ==make use of== our free time.|我們應該好好利用空閒時間。||
+make the most of|充分利用|==Make the most of== your high school years.|好好把握高中生活。||113
+make fun of|取笑|Don't ==make fun of== his accent.|不要取笑他的口音。||105
+make a living|謀生|He ==makes a living== by selling flowers.|他靠賣花謀生。||
+make believe|假裝|The children ==made believe== that they were pirates.|孩子們假裝自己是海盜。|＝pretend|105,106
+make do with|湊合著用|We had no butter, so we ==made do with== oil.|我們沒有奶油，只好用油湊合。||106
+make a difference|有影響、發揮作用|One small act can ==make a difference==.|一個小小的行動也能帶來改變。||
+make progress|進步|You have ==made== great ==progress== in English.|你的英文進步很多。|progress 不可數，不加 a|
+make up one's mind|下定決心|She couldn't ==make up her mind== which dress to buy.|她拿不定主意要買哪件洋裝。||
+make room for|騰出空間給|Please move over to ==make room for== the old lady.|請挪過去一點，讓個位子給那位老太太。||
+make headlines|登上頭條|The discovery ==made headlines== around the world.|這項發現登上世界各地的頭條。||115
+[/deck]
+## have、keep、pay、lose
+[deck]
+have an effect on|對…有影響|Sleep ==has a== great ==effect on== memory.|睡眠對記憶影響很大。|＝have an influence／impact on|114
+have to do with|和…有關|His illness may ==have to do with== stress.|他的病可能和壓力有關。|have nothing to do with 無關|
+have yet to V|尚未、還沒|The results ==have yet to== be announced.|結果還沒公布。|看起來肯定，意思是否定|115
+keep in touch with|和…保持聯絡|I still ==keep in touch with== my old classmates.|我還和老同學保持聯絡。|lose touch with 失去聯絡|
+keep an eye on|看著、留意|Could you ==keep an eye on== my bag?|可以幫我看一下包包嗎？||
+keep track of|記錄、掌握|This app helps you ==keep track of== your spending.|這個 App 幫你記錄花費。||114
+keep … in mind|記住|==Keep== this rule ==in mind== during the test.|考試時要記住這條規則。||
+keep one's word|守信用|He always ==keeps his word==.|他總是說到做到。|break one's word 食言|
+pay attention to|注意|==Pay attention to== the signs on the road.|注意路上的標誌。|後面接名詞或 V-ing|113
+pay a visit to|拜訪|We ==paid a visit to== our old teacher.|我們去拜訪以前的老師。||
+lose one's temper|發脾氣|She never ==loses her temper== with her kids.|她從不對孩子發脾氣。|keep one's temper 忍住脾氣|
+lose sight of|看不見；忽略|Don't ==lose sight of== your goal.|不要忘了你的目標。||
+catch sight of|看見、瞥見|I ==caught sight of== him in the crowd.|我在人群中看見他。|反義 lose sight of|
+[/deck]
+## play、put、come、go 與其他
+[deck]
+play a role in|在…扮演角色|Parents ==play an== important ==role in== children's education.|父母在孩子的教育中扮演重要角色。|＝play a part in|113,114,115
+put … into practice|把…付諸實行|It's time to ==put== your ideas ==into practice==.|該把你的想法付諸實行了。||103
+put emphasis on|強調、重視|The school ==puts emphasis on== creative thinking.|那所學校重視創意思考。|＝emphasize（後面不加 on）|114
+set the stage for|為…鋪路|The talks ==set the stage for== peace.|這些會談為和平鋪路。||113
+set an example|樹立榜樣|Parents should ==set an example== for their children.|父母應該為孩子樹立榜樣。||
+give birth to|生（小孩）；產生|The panda ==gave birth to== twins.|貓熊生了雙胞胎。||
+give sb a hand|幫…的忙|Could you ==give me a hand== with this box?|你可以幫我搬這個箱子嗎？||
+come true|實現|Her dream of becoming a singer ==came true==.|她當歌手的夢想實現了。|不用被動；realize a dream 實現夢想|
+come to an end|結束|The long war finally ==came to an end==.|漫長的戰爭終於結束。||108
+come into being|形成、產生|Nobody knows how the custom ==came into being==.|沒有人知道這個習俗怎麼來的。|＝come into existence|
+go to great lengths|竭盡全力、費盡心思|He ==went to great lengths== to hide the truth.|他費盡心思隱瞞真相。||108
+do harm to|對…有害|Smoking ==does harm to== your lungs.|抽菸對肺有害。|＝be harmful to|
+draw attention to|引起對…的注意|The film ==drew attention to== air pollution.|這部影片讓大家注意到空氣汙染。||
+run the risk of|冒…的風險|If you don't study, you ==run the risk of== failing.|如果不讀書，就有不及格的風險。|run the risk of V-ing|
+break the ice|打破僵局|He told a joke to ==break the ice==.|他講了個笑話打破僵局。||115
+hold true|成立、適用|The same rule ==holds true== for everyone.|同樣的規則適用於每個人。||115
+[/deck]
+[box trap|這幾個常寫錯]
+- 進步：*make progress*，不是 *make a progress*。
+- 強調：*put emphasis ==on==*，但是 *emphasize* 後面直接接受詞，不加 on。
+- 發生：*The accident ==took place==*，不是 *was taken place*。
+- 影響：名詞 *have an ==effect== on*；動詞 *==affect==*。
+[/box]
+#Q 新編|single|B|core
+The teacher {_} every student's opinion into account before making a decision.
+A. made :: make 不搭 into account。
+B. took :: take … into account：把…考慮進去，動詞固定用 take。
+C. paid :: pay 搭的是 attention、a visit。
+D. kept :: keep 搭的是 in mind、in touch。
+#Q 新編|single|D|core
+Social media {_} an important role in the election last year.
+A. did :: do 不搭 role。
+B. paid :: pay 搭的是 attention。
+C. gave :: give 不搭 role in 這個搭配。
+D. played :: play a role in：扮演角色，動詞固定用 play。
+#Q 新編|single|C|core
+I need to buy some coffee. Could you {_} my suitcase for a minute?
+A. catch sight of :: catch sight of 是「一眼看見」。
+B. keep in touch with :: keep in touch with 是和人「保持聯絡」。
+C. keep an eye on :: keep an eye on：幫忙看著。
+D. lose sight of :: lose sight of 是「看不見、忽略」，意思相反。
+#Q 新編|single|A|core
+The final match will {_} at the Taipei Dome tomorrow night.
+A. take place :: take place：舉行，用主動。
+B. be taken place :: take place 沒有被動。
+C. take effect :: take effect 是法律、藥「生效」。
+D. take turns :: take turns 是「輪流」。
+#Q 新編|single|B|core
+What he said didn't {_}, so I asked him to explain it again.
+A. make progress :: make progress 是「進步」。
+B. make sense :: make sense：說得通、有道理。
+C. make believe :: make believe 是「假裝」。
+D. make headlines :: make headlines 是「登上頭條」。
+#Q 新編|single|A|core
+The school {_} emphasis on teamwork, so students often work in groups.
+A. puts :: put emphasis on：重視、強調。
+B. pays :: pay 搭的是 attention。
+C. does :: do 搭的是 harm、one's best。
+D. makes :: make 不搭 emphasis on 這個固定搭配。
+
+#S 34|固定搭配四：~be＋形容詞＋介系詞|3b
+>形容詞後面的介系詞也是固定的。
+規則在 {s17}，這一節拿來背。分詞選項（equipped、noted、based）在文意選填常常靠後面的介系詞認出來。
+## 後面接 to V
+[deck]
+be about to V|正要、即將|The movie is ==about to== start.|電影就要開始了。||114
+be supposed to V|應該；本來要|You are ==supposed to== wear a uniform.|你應該要穿制服。||114
+be meant to V|本來就是要、用意是|This book is ==meant to== be read aloud.|這本書本來就是要唸出聲來讀的。|be meant for＋對象＝專為…設計|115
+be likely to V|很可能|It is ==likely to== rain this afternoon.|今天下午很可能下雨。||
+be apt to V|容易、往往會|People are ==apt to== forget things when they are tired.|人累的時候容易忘東忘西。|＝tend to V|
+be willing to V|願意|He is ==willing to== help others.|他願意幫助別人。|反義 be unwilling／reluctant to V|
+be bound to V|一定會|If you keep practicing, you are ==bound to== improve.|只要持續練習，你一定會進步。|be bound for＋地點＝開往|
+be eager to V|渴望、急著想|The children were ==eager to== open their gifts.|孩子們急著想拆禮物。||113
+be determined to V|決心要|She is ==determined to== win the race.|她決心要贏得比賽。||
+feel free to V|儘管、不用客氣|==Feel free to== ask questions.|有問題儘管問。||114
+[/deck]
+## 後面接 for、of
+[deck]
+be noted for|以…聞名|Tainan is ==noted for== its food.|台南以美食聞名。|＝be famous for、be known for|114
+be responsible for|對…負責；是…的原因|Who is ==responsible for== this mistake?|這個錯誤是誰造成的？||
+be bound for|開往|This train is ==bound for== Kaohsiung.|這班火車開往高雄。|be bound to V 一定會|
+be suitable for|適合|The film is not ==suitable for== children.|這部電影不適合兒童。||
+be aware of|知道、意識到|Are you ==aware of== the danger?|你知道有危險嗎？||
+be capable of|有能力|She is ==capable of== running a company.|她有能力經營公司。|be capable of V-ing＝be able to V|
+be composed of|由…組成|Water is ==composed of== hydrogen and oxygen.|水由氫和氧組成。|＝consist of、be made up of|102
+be fond of|喜歡|My grandmother is ==fond of== gardening.|我奶奶喜歡園藝。||
+be tired of|對…厭倦|I'm ==tired of== eating the same thing every day.|我受夠了每天吃一樣的東西。|be tired from 因…而累|
+be free of|沒有、免於|This drink is ==free of== sugar.|這種飲料不含糖。||112
+be short of|缺乏|We are ==short of== time.|我們時間不夠。||
+be guilty of|有…罪|He was found ==guilty of== stealing.|他被判犯了竊盜罪。|反義 be innocent of|
+[/deck]
+## 後面接 to＋名詞、V-ing
+[deck]
+be used to|習慣於|I'm ==used to== getting up early.|我習慣早起。|＝be accustomed to|106z
+be related to|和…有關|Many health problems are ==related to== stress.|許多健康問題和壓力有關。||107
+be similar to|和…相似|Your bag is ==similar to== mine.|你的包包和我的很像。||
+be opposed to|反對|Most residents are ==opposed to== the plan.|大多數居民反對這個計畫。|＝object to|101z
+be subject to|容易受…影響；須經|Flights are ==subject to== delay in bad weather.|天候不佳時，航班可能延誤。||106z
+be exposed to|接觸到、暴露於|Children are ==exposed to== too much advertising.|孩子接觸太多廣告。||
+be sensitive to|對…敏感|My skin is ==sensitive to== sunlight.|我的皮膚對陽光敏感。||114
+be prone to|容易有（壞事）|Tired drivers are ==prone to== accidents.|疲勞的駕駛容易出車禍。||114
+be limited to|僅限於|Seats are ==limited to== fifty people.|座位只限五十人。||113
+be addicted to|沉迷、上癮|He is ==addicted to== video games.|他沉迷電玩。||
+be devoted to|致力於；深愛|She is ==devoted to== helping the poor.|她致力於幫助窮人。||
+be equal to|等於；能勝任|One kilometer is ==equal to== 1,000 meters.|一公里等於一千公尺。||
+[/deck]
+## 後面接 with
+[deck]
+be familiar with|熟悉|Are you ==familiar with== this app?|你熟悉這個 App 嗎？|人 be familiar with 物；物 be familiar to 人|106z
+be equipped with|配備有|Every room is ==equipped with== a smoke detector.|每個房間都配有煙霧偵測器。||113,114
+be faced with|面臨|The company is ==faced with== a difficult choice.|這家公司面臨困難的抉擇。|＝face（主動，不加 with）|113
+be filled with|充滿|The room was ==filled with== laughter.|房間裡充滿笑聲。|＝be full of|114
+be satisfied with|對…滿意|The coach was ==satisfied with== our performance.|教練對我們的表現很滿意。|＝be pleased with|114
+be associated with|和…有關、讓人聯想到|Red is often ==associated with== good luck.|紅色常讓人聯想到好運。|＝be linked with|115
+be blessed with|有幸擁有|Taiwan is ==blessed with== beautiful mountains.|台灣有幸擁有美麗的高山。||106z
+be crowded with|擠滿|The night market was ==crowded with== tourists.|夜市擠滿了觀光客。||
+be fed up with|受夠了|I'm ==fed up with== his excuses.|我受夠了他的藉口。||
+[/deck]
+## 其他介系詞
+[deck]
+be based on|以…為根據|The movie is ==based on== a true story.|這部電影根據真實故事改編。||102,113,114
+be absorbed in|全神貫注於|He was ==absorbed in== his book.|他看書看得入迷。||
+be involved in|參與；牽涉|Three cars were ==involved in== the accident.|有三輛車捲入這場車禍。||
+be known as|被稱為|New York is ==known as== the Big Apple.|紐約被稱為大蘋果。|be known for 以…聞名|113,114
+be referred to as|被稱為|The boy is ==referred to as== a genius.|那個男孩被稱為天才。|to 和 as 都不能少|113
+be characterized by|以…為特色|The region is ==characterized by== hot, dry summers.|這個地區的特色是夏天又熱又乾。||115
+be accompanied by|由…陪同；伴隨著|Children must be ==accompanied by== an adult.|兒童必須由大人陪同。||112
+be concerned about|擔心、關心|Parents are ==concerned about== their children's safety.|父母擔心孩子的安全。||
+be absent from|缺席|She was ==absent from== school for a week.|她一整週沒來上學。||
+be due|預定到；到期|The next bus is ==due== at 7:30.|下一班公車預定七點半到。|due to 是「由於」|113
+[/deck]
+[box trap|介系詞換一個，意思就換]
+- *be known ==for==* 以…聞名（特色）；*be known ==as==* 被稱為（名稱、身分）；*be known ==to==* 為…所知（人）。
+- *be used ==to V-ing==* 習慣；*be used ==to V==* 被用來；*used ==to V==* 過去常常。
+- *be bound ==for==* 開往；*be bound ==to V==* 一定會。
+[/box]
+#Q 新編|single|D|core
+The documentary is {_} a true story that happened in Yilan.
+A. absorbed in :: be absorbed in 是人「全神貫注於」。
+B. due to :: be due to 是「由於」，後面接原因。
+C. involved in :: be involved in 是「牽涉、參與」。
+D. based on :: be based on：根據…改編。
+#Q 新編|single|C|core
+People who don't get enough sleep are more {_} making mistakes at work.
+A. opposed to :: be opposed to 是「反對」。
+B. devoted to :: be devoted to 是「致力於」，不會致力於犯錯。
+C. prone to :: be prone to：容易有（不好的事），to 是介系詞，後面 V-ing。
+D. equal to :: be equal to 是「等於」。
+#Q 新編|single|C|core
+The village is {_} its hot springs, and thousands of visitors come every winter.
+A. known as :: be known as ＋名稱：被稱為，溫泉不是村子的名字。
+B. composed of :: be composed of 是「由…組成」。
+C. noted for :: be noted for ＋特色：以…聞名。
+D. short of :: be short of 是「缺乏」，那就不會有遊客來泡湯。
+#Q 新編|single|A|core
+All the new buses are {_} GPS and security cameras.
+A. equipped with :: be equipped with：配備有。
+B. satisfied with :: be satisfied with 是人「感到滿意」。
+C. fed up with :: be fed up with 是人「受夠了」。
+D. faced with :: be faced with 是「面臨」困難、選擇。
+#Q 新編|single|B|core
+My grandfather is {_} living alone, so he doesn't want to move in with us.
+A. willing to :: be willing to 後面要接原形 live。
+B. used to :: be used to V-ing：習慣於。空格後面是 living，to 是介系詞。
+C. likely to :: be likely to 後面要接原形 live。
+D. bound to :: be bound to 當「一定會」時，後面接原形 live。
+#Q 新編|single|D|core
+You are not {_} use your phone during the exam. It's against the rules.
+A. used to :: be used to ＋原形是「被用來」，主詞是東西。
+B. eager to :: be eager to 是「渴望」，和規定無關。
+C. about to :: be about to 是「正要」，和規定無關。
+D. supposed to :: be not supposed to V：不應該、不可以。

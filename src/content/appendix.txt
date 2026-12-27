@@ -102,12 +102,34 @@ as…as、than、the more…the more 用對原級和比較級|23
 although 接子句、despite 接名詞|24
 找得到真正的主詞，動詞單複數不會被插入的片語騙|25
 [/check]
+[check 第三篇　片語]
+考過的片語都背過一輪，今天到期的複習完了|P
+帶 up、out、off、down 的動詞片語，看到就知道意思|26
+result in 和 result from、adapt 和 adopt 這種長得像的不會搞混|31
+account for、consist of、refrain from 這些動詞後面的介系詞填得出來|32
+take、make、keep、pay 各自搭哪些名詞|33
+be based on、be prone to、be equipped with 這些形容詞後面的介系詞填得出來|34
+in time 和 on time、in the end 和 at the end 分得出來|35
+by no means、on behalf of、at random 看得懂|36
+看到前後兩句，先說得出是因果、對比、讓步還是補充，再選轉折詞|38
+[/check]
 
 #S D|資料來源|附錄
 >學測的題目與答案，以大學入學考試中心公布的為準。
 [list 題目]
 第 6 節的例句節錄自大學入學考試中心 113～115 學年度學科能力測驗英文考科，只節錄空格所在的句子，供非營利學習使用。
-第 7 節的文章和全站的練習題，都是這個網站自己編寫的，標示「新編」。
+第 7 節的文章、第三篇的例句和全站的練習題，都是這個網站自己編寫的，標示「新編」。
+[/list]
+[list 片語的範圍]
+大考中心沒有公布片語表。[[《高中英文參考詞彙表》|https://nehs.ptc.edu.tw/uploads/1720493970347Ow0GEJpz.pdf]]（111 學年度起適用）只列單字，舊版有收的 according to 這類片語也拿掉了。所以第三篇的範圍是歷屆考卷出現過的，加上高中課本和一般英文裡常用的。
+標的年度，是那個片語在當年的考卷裡出現過，包括題目、選項和文章，不代表那一題考的就是它。沒有標的，也不代表沒考過。
+100～112 學測（缺 104）和 100～110 指考的年度，整理自 [[CP English〈歷屆學測、指考片語整理〉|https://hackmd.io/@CPEnglish/BkThjMZWu]]，只用來查年度；113～115 學測是對照考卷整理的。
+常用度另外對照 [[150 個最常用的動詞片語（PHaVE List）|https://ccaps.umn.edu/esl-resources/students/vocabulary/150-most-common-phrasal-verbs]]。
+[/list]
+[list 複習間隔的算法]
+[[Anki 說明〈What spaced repetition algorithm does Anki use?〉|https://docs.ankiweb.net/faqs/what-spaced-repetition-algorithm.md]]
+[[WebKit〈Full Third-Party Cookie Blocking and More〉|https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/]]（Safari 會清掉 7 天沒有互動的網站資料，主畫面的 App 另外計算）
+[[WebKit Bug 181849|https://bugs.webkit.org/show_bug.cgi?id=181849]]（主畫面的 App 和 Safari 的資料不相通）
 [/list]
 [list 參考資料]
 [[徐風輕拂的沙龍〈113 年學測英文：三、文意選填解析（上）〉|https://vocus.cc/article/686e11f8fd897800013a4bed]]

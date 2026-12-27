@@ -1,0 +1,467 @@
+#S 35|介系詞片語一：~in|3c
+>in 是「在…裡面、處於…狀態、用…方式」。
+## 狀態與處境
+[deck]
+in danger|有危險|The birds here are ==in danger== of dying out.|這裡的鳥有滅絕的危險。|in danger of＋名詞或 V-ing|
+in need|有困難、需要幫助|The group helps families ==in need==.|這個團體幫助有困難的家庭。|in need of＋名詞 需要…|
+in charge of|負責、主管|Who is ==in charge of== this project?|這個計畫由誰負責？|take charge of 接手負責|
+in order|依序；整齊|Please put the books back ==in order==.|請把書依序放回去。|out of order 故障|
+in shape|身材、體能好|She swims every day to stay ==in shape==.|她每天游泳維持體能。|反義 out of shape|
+in tears|流著淚|He left the room ==in tears==.|他流著淚離開房間。||100z
+in captivity|被圈養|The zoo takes good care of animals ==in captivity==.|動物園細心照顧被圈養的動物。||114
+in the dark|蒙在鼓裡|They kept me ==in the dark== about the plan.|他們把這個計畫瞞著我。||102z
+in store|即將發生、等著…|Nobody knows what the future has ==in store==.|沒有人知道未來會發生什麼事。||108
+in service|使用中、營運中|The old train is still ==in service==.|那輛老火車還在營運。|put … into service 開始使用|108,108z
+in common|共同的|We have a lot ==in common==.|我們有很多共同點。|have … in common|
+in the way|擋路、妨礙|Your bike is ==in the way==.|你的腳踏車擋到路了。|on the way 在路上|
+in favor of|贊成；偏愛|Most students are ==in favor of== the new schedule.|大部分學生贊成新的時間表。||
+[/deck]
+## 方式
+[deck]
+in advance|事先|Please book your tickets ==in advance==.|請事先訂票。|＝beforehand|
+in detail|詳細地|She explained the plan ==in detail==.|她詳細說明了計畫。||
+in person|親自、本人|You have to sign the paper ==in person==.|你必須親自簽這份文件。||
+in public|公開地、當眾|He is afraid of speaking ==in public==.|他害怕當眾說話。|反義 in private 私下|
+in vain|徒勞、白費|I tried ==in vain== to open the door.|我想把門打開，但沒有用。||
+in a row|連續|Our team won five games ==in a row==.|我們隊連贏五場。||
+in turn|接著、進而；輪流|Stress causes poor sleep, which ==in turn== causes more stress.|壓力讓人睡不好，睡不好又造成更多壓力。||114
+in particular|尤其、特別|I love fruit, mangoes ==in particular==.|我喜歡水果，尤其是芒果。|＝especially|115
+in general|大致上、一般來說|==In general==, prices are higher in big cities.|一般來說，大城市的物價比較高。|＝generally|
+[/deck]
+## 時間
+[deck]
+in time|及時|We arrived just ==in time== for the last train.|我們剛好趕上最後一班火車。|on time 準時|113
+in no time|立刻、很快|With your help, we'll finish ==in no time==.|有你幫忙，我們很快就會做完。||112
+in the end|最後|==In the end==, they decided to stay.|最後他們決定留下來。|at the end of＋名詞 在…的盡頭|
+in the long run|長遠來看|Good shoes save you money ==in the long run==.|長遠來看，好鞋子反而省錢。||
+in the meantime|在這期間|Dinner will be ready soon. ==In the meantime==, have some fruit.|晚餐快好了，這段時間先吃點水果。|＝meanwhile|
+[/deck]
+## in … of：後面接名詞
+[deck]
+in search of|尋找|They traveled west ==in search of== gold.|他們往西部去找黃金。||109
+in case of|萬一發生|==In case of== fire, use the stairs.|萬一失火，請走樓梯。|in case＋子句 以防|106,102z
+in honor of|向…致敬、紀念|They held a party ==in honor of== the new principal.|他們為新校長辦了一場派對。||
+in place of|代替|You can use honey ==in place of== sugar.|你可以用蜂蜜代替糖。|＝instead of|100z
+in response to|回應、因應|The store lowered its prices ==in response to== complaints.|那家店因應顧客抱怨而降價。||114
+in return for|作為…的回報|He asked for nothing ==in return for== his help.|他幫忙不求回報。||
+in terms of|就…方面來說|==In terms of== price, this phone is the best choice.|就價格來說，這支手機是最好的選擇。||
+in the presence of|在…面前|She felt nervous ==in the presence of== the judges.|她在評審面前很緊張。||100z
+[/deck]
+[box trap|差一個字，意思就差很多]
+- *==in== time* 及時（來得及）；*==on== time* 準時（照預定時間）。
+- *==in== the way* 擋路；*==on== the way* 在路上。
+- *in case ==of== fire* 後面接名詞；*in case it ==rains==* 後面接子句。
+- *in the end* 最後；*==at== the end of the month* 在月底。
+[/box]
+#Q 新編|single|C|core
+You'd better book a table {_} if you want to eat there on Saturday night.
+A. in vain :: in vain 是「白費力氣」。
+B. in turn :: in turn 是「接著、輪流」。
+C. in advance :: in advance：事先。週六晚上人多，要先訂。
+D. in tears :: in tears 是「流著淚」。
+#Q 新編|single|D|core
+The firefighters arrived just {_} to save the family.
+A. in order :: in order 是「依序、整齊」。
+B. in public :: in public 是「當眾」。
+C. in general :: in general 是「一般來說」。
+D. in time :: just in time：剛好來得及。
+#Q 新編|single|A|core
+{_} fire, do not use the elevator. Take the stairs instead.
+A. In case of :: in case of ＋名詞：萬一發生。
+B. In favor of :: in favor of 是「贊成」。
+C. In honor of :: in honor of 是「向…致敬」。
+D. In terms of :: in terms of 是「就…方面來說」。
+#Q 新編|single|B|core
+My best friend and I both love hiking and old movies. We have a lot {_}.
+A. in detail :: in detail 是「詳細地」。
+B. in common :: have a lot in common：有很多共同點。
+C. in charge :: in charge 是「負責」。
+D. in the dark :: in the dark 是「蒙在鼓裡」。
+#Q 新編|single|B|core
+The whole town searched for the missing boy, but {_}. No one could find him.
+A. in person :: in person 是「親自」。
+B. in vain :: in vain：徒勞無功。後面說沒有人找到。
+C. in shape :: in shape 是「體能好」。
+D. in a row :: in a row 是「連續」。
+#Q 新編|single|A|core
+If you run out of milk, you can use soy milk {_} it.
+A. in place of :: in place of：代替。
+B. in search of :: in search of 是「尋找」。
+C. in return for :: in return for 是「作為…的回報」。
+D. in charge of :: in charge of 是「負責」。
+
+#S 36|介系詞片語二：~on、at、by|3c
+>on 是正在進行，at 是某一點，by 是靠什麼。
+## on
+[deck]
+on average|平均|==On average==, he sleeps six hours a night.|他平均一晚睡六小時。||
+on behalf of|代表|I'd like to thank you ==on behalf of== our school.|我代表學校感謝您。||107,108,101z
+on business|出差|My father is in Tokyo ==on business==.|我爸爸在東京出差。||
+on call|待命、值班|The doctor is ==on call== tonight.|那位醫生今晚待命。||100z
+on display|展示中|Her paintings are ==on display== at the museum.|她的畫正在美術館展出。|＝on show|114
+on duty|值勤、上班中|Police officers can't drink ==on duty==.|警察值勤時不能喝酒。|反義 off duty|
+on fire|著火|The house was ==on fire==.|那棟房子著火了。||
+on purpose|故意|He broke the window ==on purpose==.|他故意打破窗戶。|反義 by accident|
+on sale|特價；出售中|These shoes are ==on sale== this week.|這雙鞋這週特價。|for sale 供出售|
+on schedule|按照進度|The work will be finished ==on schedule==.|工作會如期完成。|ahead of schedule 進度超前|
+on second thought|再想一想（改變主意）|==On second thought==, I'll have tea.|我再想了想，還是喝茶好了。||
+on the rise|上升中、增加中|The number of electric cars is ==on the rise==.|電動車的數量正在增加。|＝increasing|105,102z
+on the spot|當場|She was hired ==on the spot==.|她當場被錄取。||
+on the verge of|瀕臨、快要|The company is ==on the verge of== closing down.|這家公司快要倒閉了。||
+on time|準時|The train arrived ==on time==.|火車準時到了。|in time 及時|
+on top of|在…上面；除了…之外還|==On top of== homework, I have to take care of my brother.|除了功課，我還要照顧弟弟。||100z
+on one's own|獨自、靠自己|She has lived ==on her own== since college.|她從大學起就自己住。|＝alone、by oneself|101z
+[/deck]
+## at
+[deck]
+at all costs|不惜一切代價|We must avoid war ==at all costs==.|我們必須不惜一切代價避免戰爭。|＝at any cost|107
+at best|頂多、充其量|It was an average meal ==at best==.|那頓飯頂多只能算普通。|反義 at worst|108z
+at least|至少|It will take ==at least== an hour to get there.|到那裡至少要一小時。|at most 至多|114
+at ease|自在、放鬆|Her smile put me ==at ease==.|她的微笑讓我放鬆下來。||
+at fault|有錯、該負責|The other driver was ==at fault==.|錯在另一位駕駛。||100z
+at first sight|第一眼|They fell in love ==at first sight==.|他們一見鍾情。||
+at hand|在手邊；即將來臨|Keep a dictionary ==at hand==.|手邊放一本字典。||
+at large|整體的；逍遙法外|The public ==at large== supports the idea.|一般大眾支持這個想法。||108z
+at once|立刻；同時|Please come here ==at once==.|請立刻過來。|＝immediately|
+at random|隨機、任意地|The winners were chosen ==at random==.|得獎者是隨機選出來的。||
+at risk|有危險、有風險|Smoking puts your health ==at risk==.|抽菸讓你的健康有風險。||
+at the expense of|以…為代價|He finished the work ==at the expense of== his health.|他犧牲健康把工作完成。|＝at the cost of|
+at the mercy of|任由…擺布|The small boat was ==at the mercy of== the waves.|小船只能任由海浪擺布。||
+at the same time|同時|I can't cook and talk ==at the same time==.|我沒辦法一邊煮飯一邊聊天。||102
+at times|有時候|==At times==, I miss my old school.|有時候我會想念以前的學校。|＝sometimes|
+at a loss|不知所措|I was ==at a loss== for words.|我不知道該說什麼。||
+[/deck]
+## by
+[deck]
+by accident|意外地、不小心|I deleted the file ==by accident==.|我不小心把檔案刪了。|＝by chance；反義 on purpose|
+by all means|當然可以；務必|"May I sit here?" "==By all means==."|「我可以坐這裡嗎？」「當然可以。」||112,102z
+by no means|絕不、一點也不|The test was ==by no means== easy.|那場考試一點也不簡單。|放句首要倒裝|107,115
+by and large|大體上|==By and large==, the trip was a success.|大體上，這趟旅行很成功。|＝on the whole|100z,101z
+by far|遠遠地、顯然|This is ==by far== the best cake I've ever had.|這絕對是我吃過最棒的蛋糕。|用來加強最高級|114
+by heart|背下來|Learn these words ==by heart==.|把這些字背下來。|learn／know … by heart|
+by mistake|弄錯、誤|I took your umbrella ==by mistake==.|我拿錯了你的傘。||
+by nature|天生、本質上|Cats are curious ==by nature==.|貓天生好奇。||114
+by the way|順便一提|==By the way==, do you have Amy's number?|對了，你有 Amy 的電話嗎？||
+[/deck]
+[box trap|by all means 和 by no means]
+- *by all means* 是答應別人：「當然可以、儘管去做」，不是「用盡所有方法」。
+- *by no means* 是強烈的否定：「絕不」。放句首時要倒裝：*By no means ==is he== a fool.*（倒裝見第 22 節）
+[/box]
+#Q 新編|single|D|core
+I'm so sorry I stepped on your foot. I didn't do it {_}.
+A. on schedule :: on schedule 是「按照進度」。
+B. on average :: on average 是「平均」。
+C. on display :: on display 是「展示中」。
+D. on purpose :: on purpose：故意。道歉說不是故意的。
+#Q 新編|single|C|core
+{_} all the volunteers, I would like to thank you for your donation.
+A. On the verge of :: on the verge of 是「瀕臨」。
+B. At the mercy of :: at the mercy of 是「任由…擺布」。
+C. On behalf of :: on behalf of ＋人：代表。
+D. At the expense of :: at the expense of 是「以…為代價」。
+#Q 新編|single|B|core
+The math problem is {_} simple. Even the teacher needed ten minutes to solve it.
+A. by all means :: by all means 是「當然可以」，用來答應別人。
+B. by no means :: by no means：一點也不。老師都要想十分鐘。
+C. by the way :: by the way 是「順便一提」。
+D. by heart :: by heart 是「背下來」。
+#Q 新編|single|A|core
+The number of people living alone is {_}, so small apartments are becoming popular.
+A. on the rise :: on the rise：增加中。小公寓才會變受歡迎。
+B. on the spot :: on the spot 是「當場」。
+C. at a loss :: at a loss 是人「不知所措」。
+D. at ease :: at ease 是人「自在、放鬆」。
+#Q 新編|single|D|core
+The computer picked ten names {_}, so everyone had the same chance of winning.
+A. at fault :: at fault 是「有錯」。
+B. at hand :: at hand 是「在手邊」。
+C. at large :: at large 是「整體的、逍遙法外」。
+D. at random :: at random：隨機。
+#Q 新編|single|C|core
+She is {_} the fastest runner in our school. No one even comes close.
+A. at best :: at best 是「頂多」，和最快的意思相反。
+B. by mistake :: by mistake 是「弄錯」。
+C. by far :: by far 加強最高級：遠遠超過其他人。
+D. at times :: at times 是「有時候」。
+
+#S 37|介系詞片語三：~out of、under、for、to|3c
+>out of 是「離開那個狀態」，under 是「在…之下」。
+## out of、off、beyond
+[deck]
+out of order|故障|The elevator is ==out of order==.|電梯故障了。|in order 整齊、依序|
+out of date|過時的、過期的|This map is ==out of date==.|這張地圖過時了。|反義 up to date|
+out of control|失控|The fire was ==out of control==.|火勢失控了。|反義 under control|
+out of the question|不可能|A trip abroad is ==out of the question== this year.|今年不可能出國旅行。|＝impossible|
+out of reach|拿不到的地方|Keep medicine ==out of reach== of children.|藥要放在小孩拿不到的地方。|within reach 拿得到|
+out of sight|看不見|The ship was soon ==out of sight==.|船很快就看不見了。||
+out of breath|喘不過氣|I was ==out of breath== after climbing the stairs.|我爬完樓梯喘不過氣。||
+out of luck|不走運|You're ==out of luck==. The last ticket was just sold.|你運氣不好，最後一張票剛賣掉。||102z
+off guard|措手不及|His question caught me ==off guard==.|他的問題讓我措手不及。|catch sb off guard|100z
+off the hook|脫身、不必受罰|The teacher let him ==off the hook== this time.|老師這次放過他。||105
+off the record|私下說、不公開|He told the reporter ==off the record==.|他私下告訴記者。|反義 for the record|102z
+beyond description|難以形容|The view was beautiful ==beyond description==.|那風景美得難以形容。||
+[/deck]
+## under、up to
+[deck]
+under control|在控制之下|The situation is now ==under control==.|情況現在已經受到控制。||108z
+under construction|興建中|The new library is still ==under construction==.|新圖書館還在蓋。||
+under pressure|在壓力下|She works well ==under pressure==.|她在壓力下表現得很好。||
+under the guidance of|在…的指導下|I finished the painting ==under the guidance of== my teacher.|我在老師的指導下完成了這幅畫。||113
+under no circumstances|無論如何都不|==Under no circumstances== should you open the door.|無論如何你都不該開門。|放句首要倒裝|
+up to|由…決定；多達|It's ==up to== you to decide.|由你決定。||
+up to date|最新的|Keep your software ==up to date==.|讓軟體保持最新。||
+[/deck]
+## for
+[deck]
+for free|免費|Children under six can enter ==for free==.|六歲以下兒童免費入場。|＝for nothing、free of charge|
+for good|永遠|She left her hometown ==for good==.|她永遠離開了家鄉。|＝forever|
+for sure|確定|No one knows ==for sure== what happened.|沒有人確切知道發生了什麼事。||
+for the sake of|為了…（的好處）|They moved ==for the sake of== their children.|他們為了孩子搬家。||107z
+for the time being|暫時|You can stay here ==for the time being==.|你可以暫時住這裡。|＝temporarily|
+for the record|鄭重聲明、公開說明|==For the record==, I never agreed to this.|我要鄭重聲明，我從沒同意過這件事。|反義 off the record|105
+for instance|例如|Some animals, bats ==for instance==, sleep during the day.|有些動物白天睡覺，例如蝙蝠。|＝for example|101
+[/deck]
+## to、from、with、without
+[deck]
+to some extent|某種程度上|==To some extent==, the accident was my fault.|某種程度上，那場意外是我的錯。|to the extent of 達到…的程度|104z
+to the point|切題、扼要|Keep your answer short and ==to the point==.|回答要簡短扼要。|反義 beside the point|105
+to one's surprise|令…驚訝的是|==To my surprise==, he passed the test.|令我驚訝的是，他考過了。|to one's relief 令…鬆一口氣的是|
+to say the least|說得保守一點|The trip was tiring, ==to say the least==.|說得保守一點，那趟旅行很累。||114
+to be frank|老實說|==To be frank==, I don't like the color.|老實說，我不喜歡這個顏色。|＝frankly speaking|100z
+to the best of one's knowledge|就…所知|==To the best of my knowledge==, the shop closes on Mondays.|就我所知，那家店週一不開。||107z
+from scratch|從頭開始|She built the company ==from scratch==.|她白手起家建立這間公司。||
+from time to time|偶爾、不時|We still meet ==from time to time==.|我們還是偶爾見面。|＝occasionally|
+with the help of|在…的幫助下|He finished the race ==with the help of== his friends.|在朋友的幫助下，他跑完了比賽。||100z
+with a view to|為了、打算|He is saving money ==with a view to== studying abroad.|他在存錢，打算出國念書。|to 是介系詞，後面接 V-ing|109
+without a doubt|毫無疑問|She is ==without a doubt== the best singer here.|她無疑是這裡最好的歌手。|＝no doubt|
+around the clock|日以繼夜、全天候|Nurses work ==around the clock==.|護理師全天候工作。||
+[/deck]
+#Q 新編|single|C|core
+The vending machine is {_}, so you'll have to buy a drink at the store.
+A. out of breath :: out of breath 是人「喘不過氣」。
+B. out of sight :: out of sight 是「看不見」。
+C. out of order :: out of order：機器故障。
+D. out of luck :: out of luck 是人「不走運」。
+#Q 新編|single|B|core
+Don't worry. The police have the situation {_} now.
+A. under pressure :: under pressure 是「在壓力下」，不會叫人別擔心。
+B. under control :: under control：在控制之下。
+C. under construction :: under construction 是建築物「興建中」。
+D. up to date :: up to date 是「最新的」。
+#Q 新編|single|D|core
+He sold his house and moved to Canada {_}. He never came back.
+A. for free :: for free 是「免費」。
+B. for instance :: for instance 是「例如」。
+C. for the record :: for the record 是「鄭重聲明」。
+D. for good :: for good：永遠。後面說再也沒回來。
+#Q 新編|single|A|core
+The reporter's sudden question caught the mayor {_}, and he didn't know what to say.
+A. off guard :: catch sb off guard：讓人措手不及。
+B. off the hook :: off the hook 是「脫身」，和不知道說什麼相反。
+C. to the point :: to the point 是「切題」。
+D. off the record :: off the record 是「私下說、不公開」。
+#Q 新編|single|B|core
+My grandmother opened the restaurant {_}. She had no money and no experience.
+A. from time to time :: from time to time 是「偶爾」。
+B. from scratch :: from scratch：從零開始。沒錢也沒經驗。
+C. to some extent :: to some extent 是「某種程度上」。
+D. for the time being :: for the time being 是「暫時」。
+#Q 新編|single|D|core
+You may use my laptop {_} until yours is repaired.
+A. beyond description :: beyond description 是「難以形容」。
+B. out of the question :: out of the question 是「不可能」。
+C. without a doubt :: without a doubt 是「毫無疑問」，和借用的期間無關。
+D. for the time being :: for the time being：暫時。用到修好為止。
+
+#S 38|連接與轉折：~前後兩句是什麼關係|3c
+>空格前後的兩句話，是因果、相反，還是補充？
+先判斷關係，再看空格後面是句子還是名詞，兩步就能刪到剩一個。
+[table 先看關係，再看後面接什麼]
+關係|後面接句子|後面接名詞
+因果|as a result、so that、as such|as a result of、due to、owing to、thanks to
+讓步|even though、no matter what|in spite of、regardless of
+對比|in contrast、on the other hand、on the contrary|in contrast to、contrary to、instead of
+補充|what is more、in fact|in addition to、apart from
+總結|in short、all in all、in other words|—
+[/table]
+## 原因與結果
+[deck]
+as a result|因此、結果|He didn't sleep. ==As a result==, he failed the test.|他沒睡，結果考試不及格。|後面接句子|102z
+as a result of|因為、由於|Many flights were canceled ==as a result of== the storm.|由於暴風雨，許多航班取消。|後面接名詞|109,107z
+due to|由於|The game was canceled ==due to== heavy rain.|比賽因大雨取消。|＝because of；後面接名詞|106,108,114
+owing to|由於|==Owing to== the traffic, we were late.|因為塞車，我們遲到了。|＝because of|109
+thanks to|多虧、因為|==Thanks to== your help, we finished on time.|多虧你幫忙，我們準時完成。||
+on account of|因為|The school was closed ==on account of== the typhoon.|學校因為颱風停課。|＝because of|
+so that|以便、為了|Speak up ==so that== everyone can hear you.|說大聲一點，讓大家都聽得到。|後面接子句|102z
+as such|因此、正因如此|She is a doctor and, ==as such==, must keep patients' secrets.|她是醫生，因此必須替病人保密。|指前面說的身分、狀況|115
+in that|在於、因為|Humans differ from animals ==in that== they can use words.|人和動物不同，在於人會使用文字。|後面接子句|115
+[/deck]
+## 讓步與對比
+[deck]
+in spite of|儘管|They went out ==in spite of== the rain.|儘管下雨，他們還是出門了。|＝despite；後面接名詞|109,101z,107z
+regardless of|不管、不論|Everyone is welcome ==regardless of== age.|不論年齡，歡迎每個人參加。||107
+even though|雖然、即使|She kept running ==even though== she was tired.|雖然很累，她還是繼續跑。|＝although；後面接子句|
+no matter what|無論什麼|==No matter what== you do, do it well.|無論做什麼，都要做好。|＝whatever|
+on the other hand|另一方面|City life is exciting. ==On the other hand==, it is stressful.|都市生活很刺激，另一方面，壓力也很大。||102,102z
+on the contrary|正好相反|"You look tired." "==On the contrary==, I feel great."|「你看起來很累。」「正好相反，我精神很好。」|推翻前一句|107
+in contrast|對比之下|Cats are quiet. ==In contrast==, dogs make a lot of noise.|貓很安靜，相較之下，狗很吵。|＝by contrast；in contrast to＋名詞|106,108,108z
+contrary to|和…相反|==Contrary to== what people think, bats are not blind.|和大家想的相反，蝙蝠不是瞎子。||111
+instead of|而不是、代替|We took the train ==instead of== driving.|我們搭火車而不是開車。|後面接名詞或 V-ing|113,114
+rather than|而不是|I'd like to walk ==rather than== take a bus.|我想走路，而不是搭公車。|前後同形|114
+[/deck]
+## 補充
+[deck]
+in addition to|除了…之外還|==In addition to== English, she speaks French.|除了英文，她還會說法文。|＝besides；後面接名詞或 V-ing|105z
+as well as|以及、還有|He plays the piano ==as well as== the guitar.|他會彈吉他，也會彈鋼琴。|動詞看前面的主詞|106,101z,114
+what is more|此外、更重要的是|The hotel is cheap. ==What is more==, it is near the beach.|那家旅館便宜，而且離海灘很近。|＝furthermore、moreover|115
+not to mention|更別說、還有|He owns two houses, ==not to mention== a boat.|他有兩棟房子，更別說還有一艘船。||
+let alone|更別說（前面是否定）|He can't walk, ==let alone== run.|他連走路都不行，更別說跑步了。|前後同形|106
+above all|最重要的是|Be polite, be careful, and ==above all==, be honest.|要有禮貌、要小心，最重要的是要誠實。||104z,114
+such as|例如、像是|I like sports ==such as== tennis and swimming.|我喜歡網球、游泳之類的運動。|後面直接接名詞|107,114
+[/deck]
+## 除外與條件
+[deck]
+except for|除了…以外（都）|Everyone came ==except for== Tom.|除了 Tom，大家都來了。|把那一個扣掉|106,111,114
+apart from|除了…以外|==Apart from== a few mistakes, your essay is good.|除了幾個小錯，你的文章很不錯。|＝aside from|107,105z
+other than|除了|I have no choice ==other than== to wait.|我除了等，沒有別的選擇。|常用在否定句|111
+nothing but|只有、不過是|He eats ==nothing but== instant noodles.|他只吃泡麵。|＝only|107,108
+as long as|只要|You can borrow it ==as long as== you return it on Friday.|只要星期五還，你就可以借走。||114
+in case|以防、萬一|Take an umbrella ==in case== it rains.|帶把傘，以防下雨。|後面接子句；in case of＋名詞|
+[/deck]
+## 主題與總結
+[deck]
+as for|至於|==As for== dinner, we can order a pizza.|至於晚餐，我們可以叫披薩。||109
+with respect to|關於、就…而言|==With respect to== safety, this car is the best.|就安全來說，這輛車最好。|＝with regard to、regarding|107,109,105z
+in this regard|在這方面|Our school does very well ==in this regard==.|我們學校在這方面做得很好。||101z
+according to|根據|==According to== the news, it will rain tomorrow.|根據新聞，明天會下雨。||
+when it comes to|說到、談到|==When it comes to== cooking, my dad is the best.|說到煮飯，我爸最厲害。|to 是介系詞，後面接 V-ing|114
+in fact|事實上|The bag looks old. ==In fact==, it was made last year.|這個包看起來很舊，其實是去年做的。||101,102
+in other words|換句話說|He's busy all week. ==In other words==, he won't come.|他整週都很忙，換句話說，他不會來。|用另一種方式再說一次|107,115
+in short|簡單來說|==In short==, the plan failed.|簡單來說，計畫失敗了。|＝in brief、to sum up|103z,108z,110z
+all in all|總而言之|==All in all==, it was a great trip.|總而言之，這趟旅行很棒。|用在結尾|115
+after all|畢竟；終究|Don't be too hard on him. ==After all==, he is only six.|別對他太嚴格，他畢竟才六歲。||114
+[/deck]
+#Q 新編|single|C|core
+My brother never exercises and loves fast food. {_}, my sister runs every morning and eats a lot of vegetables.
+A. As a result :: as a result 是「因此」，妹妹運動不是哥哥造成的。
+B. In other words :: in other words 是把同一件事換句話說。
+C. In contrast :: 兩個人的習慣相反，用「對比之下」。
+D. In short :: in short 是總結前面的話。
+#Q 新編|single|A|core
+{_} the bad weather, thousands of people came to see the fireworks.
+A. In spite of :: 天氣差卻有很多人來，是「儘管」；後面接名詞。
+B. Due to :: due to 是「因為」，天氣差不會讓人來得更多。
+C. Even though :: even though 意思對，但後面要接子句，這裡只有名詞。
+D. As long as :: as long as 是「只要」，後面也要接子句。
+#Q 新編|single|C|core
+The baby can't even sit up by himself, {_} walk.
+A. such as :: such as 是舉例，後面接名詞。
+B. instead of :: instead of 後面要接名詞或 V-ing。
+C. let alone :: 前面是否定，後面更難的事：「更別說」。
+D. except for :: except for 是「除了…以外」，後面接名詞。
+#Q 新編|single|D|core
+The museum is free on Sundays. {_}, it offers guided tours for children.
+A. On the contrary :: on the contrary 是推翻前一句。
+B. As a result :: 免費不會「導致」有導覽。
+C. In other words :: 後面是新的資訊，不是換句話說。
+D. What is more :: 再補充一個優點，用「此外」。
+#Q 新編|single|B|core
+You may use my camera {_} you promise to be careful with it.
+A. so that :: so that 是「以便」，答應小心不是借相機的目的。
+B. as long as :: 條件：只要你答應小心。後面接子句。
+C. because of :: because of 後面接名詞，不接子句。
+D. regardless of :: regardless of 是「不管」，後面接名詞。
+#Q 新編|single|A|core
+Many people think tomatoes are vegetables. {_}, they are fruits.
+A. In fact :: 說出和一般想法不同的事實，用「事實上」。
+B. As a result :: 是水果不是「大家這樣想」造成的結果。
+C. For instance :: 後面不是在舉例。
+D. Above all :: above all 是「最重要的是」，用在一串事情的最後。
+
+#S 39|時間、數量~與慣用語|3c
+>慣用語看字面猜不到，記住畫面最快。
+## 時間與頻率
+[deck]
+once in a while|偶爾|We eat out ==once in a while==.|我們偶爾出去吃。|＝now and then|
+sooner or later|遲早|The truth will come out ==sooner or later==.|真相遲早會大白。||
+right away|立刻|I'll call you back ==right away==.|我馬上回電給你。|＝at once、immediately|
+all of a sudden|突然|==All of a sudden==, it began to rain.|突然下起雨來。|＝suddenly|
+from now on|從現在起|==From now on==, I'll get up at six.|從現在起，我要六點起床。||
+over and over|一再、反覆|He watched the video ==over and over== again.|他把那部影片看了一遍又一遍。|＝again and again|100z
+once and for all|徹底地、一勞永逸|Let's solve this problem ==once and for all==.|讓我們徹底解決這個問題。||
+at the last minute|在最後一刻|She changed her mind ==at the last minute==.|她在最後一刻改變心意。||
+before long|不久|==Before long==, everyone knew the news.|不久，大家都知道了這個消息。|＝soon|
+long before|早在…之前很久|People used fire ==long before== they could write.|人類早在會寫字之前就會用火。||112,105z
+so far|到目前為止|==So far==, everything has gone well.|到目前為止一切順利。|常配現在完成式|
+as usual|像往常一樣|He was late ==as usual==.|他又像往常一樣遲到。||101,100z
+the other day|前幾天|I saw your brother ==the other day==.|我前幾天看到你哥。|配過去式|
+by the time|到…的時候|==By the time== we arrived, the movie had started.|我們到的時候，電影已經開始了。|主要子句常用完成式|113
+ever since|從那時起一直|We met in 2020 and have been friends ==ever since==.|我們 2020 年認識，從那時起一直是朋友。||102z
+as soon as|一…就…|Call me ==as soon as== you get home.|一到家就打給我。|後面的動詞用現在式代替未來|102z
+over the course of|在…期間|The town changed a lot ==over the course of== ten years.|這座小鎮在十年間改變很多。||114
+[/deck]
+## 數量與程度
+[deck]
+a variety of|各式各樣的|The store sells ==a variety of== snacks.|那家店賣各式各樣的零食。|後面接複數名詞|113
+a series of|一連串的|The city held ==a series of== concerts.|這座城市辦了一系列音樂會。||
+a great deal of|大量的|It took ==a great deal of== time.|這花了很多時間。|後面接不可數名詞|
+a handful of|少數、一把|Only ==a handful of== people came.|只有少數人來。||
+a majority of|大多數的|==A majority of== students agreed with the plan.|大多數學生同意這個計畫。||
+a wide range of|各種、範圍廣泛的|The library has ==a wide range of== books.|圖書館有各種書籍。||
+more or less|差不多、大致上|The two answers are ==more or less== the same.|這兩個答案差不多。||
+one at a time|一次一個|Please speak ==one at a time==.|請一次一個人說。||115
+if any|就算有（也很少）|There are few mistakes, ==if any==, in your essay.|你的文章就算有錯也很少。||108z
+far from|一點也不、絕非|The work is ==far from== finished.|這工作離完成還早。|後面接形容詞、名詞或 V-ing|106
+[/deck]
+## 慣用語
+[deck]
+a piece of cake|很簡單的事|The test was ==a piece of cake==.|那場考試簡單得很。||
+cost an arm and a leg|非常昂貴|The repair ==cost an arm and a leg==.|那次維修貴得要命。||115
+a blessing in disguise|因禍得福|Losing that job was ==a blessing in disguise==.|丟了那份工作其實是因禍得福。||113
+one of a kind|獨一無二|Each of these cups is ==one of a kind==.|這些杯子每個都獨一無二。||115
+stand the test of time|經得起時間考驗|His songs have ==stood the test of time==.|他的歌經得起時間考驗。||113
+a rule of thumb|經驗法則|==A rule of thumb== is to save ten percent of your pay.|經驗法則是把薪水的一成存起來。||113
+miss the boat|錯失良機|Buy your ticket now, or you'll ==miss the boat==.|現在就買票，不然就錯失機會了。||115
+think twice|三思|==Think twice== before you post anything online.|在網路上發文前要三思。||114
+once in a blue moon|難得一次|He calls me ==once in a blue moon==.|他難得打給我一次。||
+under the weather|身體不舒服|I'm feeling a little ==under the weather== today.|我今天有點不舒服。||
+the tip of the iceberg|冰山一角|These cases are only ==the tip of the iceberg==.|這些案例只是冰山一角。||
+turn a blind eye to|對…視而不見|Don't ==turn a blind eye to== the problem.|不要對這個問題視而不見。||
+call it a day|今天到此為止|It's late. Let's ==call it a day==.|很晚了，今天到此為止吧。||
+get cold feet|臨陣退縮|She ==got cold feet== before the performance.|她在表演前退縮了。||
+burn the midnight oil|熬夜讀書、工作|He is ==burning the midnight oil== before the exam.|考前他都在熬夜讀書。||
+see eye to eye|意見一致|My sister and I don't always ==see eye to eye==.|我和姊姊的意見不一定一致。|＝agree|
+kill two birds with one stone|一舉兩得|Biking to work ==kills two birds with one stone==.|騎車上班一舉兩得。||
+think outside the box|跳脫框架思考|We need someone who can ==think outside the box==.|我們需要能跳脫框架思考的人。||
+keep one's fingers crossed|祈求好運|I'll ==keep my fingers crossed== for you.|我會為你祈求好運。||
+[/deck]
+#Q 新編|single|B|core
+I don't go to the movies often, only {_} when a friend invites me.
+A. right away :: right away 是「立刻」。
+B. once in a while :: once in a while：偶爾。前面說不常去。
+C. once and for all :: once and for all 是「徹底地」。
+D. all of a sudden :: all of a sudden 是「突然」。
+#Q 新編|single|D|core
+{_} the police arrived, the thief had already run away.
+A. Ever since :: ever since 是「從那時起一直」，配現在完成式。
+B. So far :: so far 是副詞片語，不能接子句。
+C. From now on :: from now on 是副詞片語，不能接子句。
+D. By the time :: by the time ＋過去式，主要子句 had p.p.：到…的時候已經。
+#Q 新編|single|C|core
+After practicing for ten hours, the band decided to {_} and go home.
+A. see eye to eye :: see eye to eye 是「意見一致」。
+B. miss the boat :: miss the boat 是「錯失良機」。
+C. call it a day :: call it a day：今天到此為止。後面說要回家。
+D. get cold feet :: get cold feet 是「臨陣退縮」。
+#Q 新編|single|A|core
+Failing that exam was {_}. It led her to the subject she really loves.
+A. a blessing in disguise :: 壞事帶來好結果：因禍得福。
+B. a rule of thumb :: a rule of thumb 是「經驗法則」。
+C. the tip of the iceberg :: the tip of the iceberg 是「冰山一角」。
+D. a piece of cake :: a piece of cake 是「很簡單的事」。
+#Q 新編|single|A|core
+Only {_} people came to the meeting, so most of the seats were empty.
+A. a handful of :: a handful of：少數幾個。座位大多是空的。
+B. a majority of :: a majority of 是「大多數」，和空座位矛盾。
+C. a great deal of :: a great deal of 是「大量」，後面接不可數名詞。
+D. a wide range of :: a wide range of 是「各種」，和 Only 不合。

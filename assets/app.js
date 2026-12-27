@@ -1,5 +1,5 @@
 /* 閱讀器：一次顯示一節、批改題目、錯題本、搜尋。紀錄存在這台裝置的 localStorage，關掉也能照常閱讀。
-   首頁的動畫與各節開頭的進度在 cloze.js（COVER），模擬器在 sims.js（mountSims）。 */
+   首頁的動畫與各節開頭的進度在 cloze.js（COVER），背片語也在 cloze.js（CARDS），模擬器在 sims.js（mountSims）。 */
 (() => {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement, KEY = root.dataset.key;      /* 紀錄存在這個名字底下，上線後不能改 */
@@ -37,7 +37,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') closeToc() });
 /* o：push 要不要多一筆瀏覽紀錄、back 回到上次捲到的地方、q 跳到哪一題、el 跳到哪個元素 */
 function show(id, o = {}) {
   if (!ids.includes(id)) id = '0';
-  if (cur) left[cur] = scrollY; cur = id; if (id === 'W') wrongBook();
+  if (cur) left[cur] = scrollY; cur = id; if (id === 'W') wrongBook(); CARDS.show(id);
   const S = $('#s' + id); secs.forEach(s => s.classList.toggle('on', s === S)); document.body.classList.toggle('at-home', id === '0');
   mountSims(S); if (id === '0') COVER.home(); else COVER.opener(id, count);      /* 會改變頁面高度的都先做完，後面捲到的位置才準 */
   $$('.toc a').forEach(a => a.dataset.go === id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
@@ -60,6 +60,7 @@ document.addEventListener('click', e => {
 const fromHash = () => { const m = location.hash.match(/^#([sq])(\w+)(-\d+)?$/); return m ? [m[2], { push: false, q: m[1] === 'q' && m[3] ? m[2] + m[3] : undefined }] : ['0', { push: false }] };
 addEventListener('popstate', e => {
   if (skip) { skip = false; return }
+  if (CARDS.popped()) return;      /* 正在背片語：按上一頁只結束，不換頁 */
   const [id, o] = e.state?.id ? [e.state.id, { push: false, back: true }] : fromHash();      /* 沒有 state 的是剛在網址列改的 # */
   if (!toc.hidden) { setToc(false); if (id === cur) return }      /* 抽屜開著時按上一頁：只關抽屜 */
   show(id, o);
@@ -160,9 +161,10 @@ const norm = s => s.normalize('NFKC').toLowerCase().replace(/\s+/g, ''), typed =
 function build() {
   index = [];
   secs.forEach(s => {
-    const n = s.id.slice(1); if (n === '0' || n === 'W') return; const add = (el, t, k) => { t = t.replace(/\s+/g, ' ').trim(); if (t) index.push({ n, el, t, k, z: norm(t) }) }; add($('h1', s), title[n], '標題');
+    const n = s.id.slice(1); if (n === '0' || n === 'W' || n === 'P') return; const add = (el, t, k) => { t = t.replace(/\s+/g, ' ').trim(); if (t) index.push({ n, el, t, k, z: norm(t) }) }; add($('h1', s), title[n], '標題');
     $$('.hook,h2,p:not(.run):not(.hook):not(.tcap):not(.exs):not(.score):not(.stem):not(.why):not(.gt),li,tbody tr,figcaption,.chain div,.box h3,.steps h3', s).forEach(el => {
-      if (el.closest('.ex,.readout,.ctl,.chk-list,.ti') || (el.matches('p') && el.closest('li,.chain'))) return;
+      if (el.closest('.ex,.readout,.ctl,.chk-list,.ti,.ph-bar') || (el.matches('p') && el.closest('li,.chain'))) return;
+      if (el.matches('.ph>li')) return add(el, ['.ph-w', '.ph-m', '.ph-e', '.ph-n'].map(k => $(k, el)?.textContent).filter(Boolean).join('　'), '片語');
       add(el, el.matches('tr') ? [...el.cells].map(c => c.textContent).join('｜') : el.matches('.chain div') ? $('dt', el).textContent + '：' + $('dd', el).textContent : el.matches('h2') ? $('span', el).textContent : el.textContent, el.matches('h2') ? '標題' : '');
     });
     $$('.q', s).forEach(q => add(q, $$('.stem .tx', q).map(x => x.textContent).join(' '), `練習第 ${q.id.split('-')[1]} 題`));

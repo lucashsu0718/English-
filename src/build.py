@@ -31,7 +31,7 @@ def fig(name):
     if name in VIEWBOX: svg = re.sub(r'viewBox="[^"]+"', f'viewBox="{VIEWBOX[name]}"', svg, count=1)
     return svg, cap
 
-def link(n, text=None): return f'<a href="#s{n}" data-go="{n}">{text or f"第 {n} 節"}</a>'
+def link(n, text=None): return f'<a href="#s{n}" data-go="{n}">{text or ("背片語" if n == "P" else f"第 {n} 節")}</a>'
 
 POS = 'n|v|adj|adv|p|ph'          # 詞性小標籤：{n:名詞}、{v:原形}、{adj:形容詞}、{adv:副詞}、{p:p.p.}、{ph:片語}
 def inl(s):
@@ -52,9 +52,31 @@ def examples(L):
         out += f'<li class="{k}">' + (f'<i class="mk" aria-label="{"正確" if k == "ok" else "錯誤"}">{x[0]}</i>' if k else '') + f'<span class="en">{inl(t)}</span>' + (f'<small>{inl(w)}</small>' if w else '') + '</li>'
     return f'<ul class="exs">{out}</ul>'
 
+YEAR = re.compile(r'1\d\dz?')
+def deck(rows, S):
+    """[deck] 一行一個片語：片語|中文|例句（==…== 標出片語）|例句翻譯|備註|考過的年度（逗號分開，z 結尾是指考）。
+    「背片語」的卡片也從這裡來：cloze.js 直接讀這份清單。代號是片語本身的雜湊值，改翻譯或例句不會弄丟進度，改片語才會"""
+    out = ''
+    for x in rows:
+        w, zh, ex, tr, note, yr = split(x); ys = [y for y in yr.split(',') if y]; u = hashlib.sha1(w.encode()).hexdigest()[:6]
+        assert w and zh and tr and ex.count('==') in (2, 4) and all(YEAR.fullmatch(y) for y in ys), ('片語的格式不對', S['id'], x)
+        chips = ''.join(f'<span class="ph-y">{k} {"、".join(v)}</span>' for k, v in (('學測', [y for y in ys if y[-1] != 'z']), ('指考', [y[:-1] for y in ys if y[-1] == 'z'])) if v)
+        S['ph'].append(dict(u=u, w=w, zh=zh, ex=inl(ex), tr=tr, note=note, years=re.sub(r'<[^>]+>', ' ', chips).strip()))
+        out += f'<li data-u="{u}"{" data-y" if ys else ""}><p class="ph-h"><b class="ph-w en">{inl(w)}</b>{chips}</p><p class="ph-m">{inl(zh)}</p><p class="ph-e en">{inl(ex)}</p><p class="ph-t">{inl(tr)}</p>' + (f'<p class="ph-n">{inl(note)}</p>' if note else '') + '</li>'
+    return f'<ul class="ph">{out}</ul>'
+
+def anki(secs):
+    """同一份片語的 Anki 匯入檔：正面英文，背面中文、例句、備註。牌組照節次分"""
+    out = ['#separator:tab', '#html:true', '#notetype:Basic', '#deck column:3', '#tags column:4']
+    for S in secs.values():
+        for c in S['ph']:
+            back = f'<div style="font-size:22px;font-weight:bold">{esc(c["zh"])}</div><div style="margin-top:10px;font-size:18px">{c["ex"]}</div><div style="color:#777">{esc(c["tr"])}</div>' + ''.join(f'<div style="margin-top:8px;color:#777">{esc(x)}</div>' for x in (c['note'], c['years'] and c['years'] + ' 考過') if x)
+            out.append('\t'.join((f'<div style="font-size:28px;font-weight:bold">{esc(c["w"])}</div>', back.replace('<mark>', '<b>').replace('</mark>', '</b>'), f'Cloze 片語::{int(S["id"])} {S["title"]}', '片語' + (' 考過' if c['years'] else ''))))
+    return '\n'.join(out) + '\n'
+
 def brk(s):
     """標題與篇首的一句話只在標點後面、「 前面和 ~ 的地方換行，不會把詞切開（樣式表另外設了 keep-all）"""
-    s = re.sub(r'(?<=[，：、；。])(?=[^<」）])|(?<=[^「（>，：、；。])(?=「)', '<wbr>', s); return s.replace('~', '<wbr>')
+    s = re.sub(r'(?<=[，：、；。])(?=[^<」）])|(?<=[^「（>，：、；。])(?=「)', '<wbr>', s); return re.sub(r'(?<=[^>~])＋', '\u2060＋', s).replace('~', '<wbr>')      # \u2060：不在＋的前面換行
 
 def table(rows, cap=None):
     head, body = rows[0], rows[1:]; nc = len(head)
@@ -113,6 +135,7 @@ def block(r, x, S):
         first = PRERENDERED.get(f'{n}:{o}', '')
         return f'<figure class="sim" data-sim="{n}" data-o=\'{o}\'>{first}<figcaption><b>圖 {S["id"]}-{S["f"]}（可操作）</b>{inl(cap)}</figcaption></figure>'
     if k == 'ex': return examples(r.until('ex'))
+    if k == 'deck': return deck(r.until('deck'), S)
     if k == 'wk':                                   # 逐格示範：題號|句子|位置與詞性|答案|為什麼
         out = ''
         for q in r.until('wk'):
@@ -236,7 +259,7 @@ def practice(S):
 # ---------------------------------------------------------------- 讀檔
 def parse_section(lines):
     # #S 節次|標題（~ 是可以換行的地方）|單元|近三年學測考過的年度
-    p = split(lines[0][3:]); S = dict(id=p[0], title=p[1].replace('~', ''), h1=brk(esc(p[1])), unit=p[2], year=p[3] if len(p) > 3 else '', h=0, t=0, f=0, ck=0, hook='', items=[], tb=[])
+    p = split(lines[0][3:]); S = dict(id=p[0], title=p[1].replace('~', ''), h1=brk(esc(p[1])), unit=p[2], year=p[3] if len(p) > 3 else '', h=0, t=0, f=0, ck=0, hook='', items=[], tb=[], ph=[])
     r = Lines([x.rstrip() for x in lines[1:]]); out = []
     isq = lambda x: x.startswith(('#Q ', '#G '))
     def take():
@@ -267,6 +290,7 @@ def load():
                 cur = [x]
             elif cur: cur.append(x)
     uids = [q['uid'] for S in secs.values() for i in S['items'] for q in i['qs']]; assert len(set(uids)) == len(uids), '有兩題內容完全相同'
+    ph = [c['w'] for S in secs.values() for c in S['ph']]; assert len({c['u'] for S in secs.values() for c in S['ph']}) == len(ph), ('片語重複', sorted({w for w in ph if ph.count(w) > 1}))
     return secs
 
 # ---------------------------------------------------------------- 頁面
@@ -276,13 +300,15 @@ def body(secs, groups, n, total):
     """首頁，加上每一節各一個 <section>。app.js 一次只顯示一個"""
     seq = list(secs); done = {i: practice(S) for i, S in secs.items()}; out = layout.home(n, total, secs, groups, label)
     name = lambda j: '回首頁' if j == '0' else '錯題本' if j == 'W' else secs[j]['h1']
+    first = next(i for i, S in secs.items() if S['ph'])      # 「背片語」放在第一節片語的前面
     for k, (i, S) in enumerate(secs.items()):
         pv = seq[k - 1] if k else '0'; nx = seq[k + 1] if k + 1 < len(seq) else 'W'
         nav = f'<nav class="pn" aria-label="前後節"><a href="#s{pv}" data-go="{pv}"><span>上一節</span>{name(pv)}</a><a class="nx" href="#s{nx}" data-go="{nx}"><span>下一節</span>{name(nx)}</a></nav>'
-        out += f'<section id="s{i}" data-t="{esc(S["title"])}">{layout.opener(i, label(S["unit"]) + "　" + config.UNITS[S["unit"]][0], S["h1"], S["hook"])}<div class="text">{S["body"]}{done[i]}{nav}</div></section>'
+        if i == first: out += '<section id="sP" data-t="背片語">' + layout.opener('P', '第三篇　片語', '背片語', brk('背過的，會在快忘記的時候再出現一次。')) + layout.cards([S for S in secs.values() if S['ph']]) + '</section>'
+        out += f'<section id="s{i}" data-t="{esc(S["title"])}">{layout.opener(i, label(S["unit"]) + "　" + config.UNITS[S["unit"]][0], S["h1"], S["hook"])}<div class="text">{layout.deck_bar(i) if S["ph"] else ""}{S["body"]}{done[i]}{nav}</div></section>'
     out += '<section id="sW" data-t="錯題本">' + layout.opener('W', '附錄　考前與查閱', '錯題本', brk('答錯的題目會自動收進來。重做答對之後，它就會離開這裡。')) + '<div class="text"><div id="wl"></div><div id="clr" class="clr"></div></div></section>'
     out = out.replace(TEACHER, teacher_index(secs))
-    known = set(secs) | {'0', 'W'}; dead = sorted({x for x in re.findall(r'data-go="(\w+)"', out) if x not in known}); assert not dead, ('連到不存在的節', dead)
+    known = set(secs) | {'0', 'W', 'P'}; dead = sorted({x for x in re.findall(r'data-go="(\w+)"', out) if x not in known}); assert not dead, ('連到不存在的節', dead)
     ids = re.findall(r'\sid="([^"]+)"', out); twice = sorted({x for x in ids if ids.count(x) > 1}); assert not twice, ('id 重複', twice)
     return out
 
@@ -296,11 +322,12 @@ def join(name, folder, ext):
 def main():
     join('sims.js', 'sims', 'js'); join('cloze.js', 'ui', 'js'); join('cloze.css', 'ui', 'css')
     secs = load(); groups = grouped(secs); qs = [q for S in secs.values() for i in S['items'] for q in i['qs']]
-    n = sum(1 for i in secs if i.isdigit()); content = body(secs, groups, n, len(qs)); toc = layout.toc(groups, label)
+    n = sum(1 for i in secs if i.isdigit()); ph = sum(len(S['ph']) for S in secs.values()); content = body(secs, groups, n, len(qs)); toc = layout.toc(groups, label)
+    (ASSETS / 'cloze-phrases.txt').write_text(anki(secs), 'utf8')
     count = '、'.join(f'{i}:{sum(len(x["qs"]) for x in S["items"])}' for i, S in secs.items() if S['items'])
-    print(f'{n} 節，{len(qs)} 題（{count}）')
+    print(f'{n} 節，{len(qs)} 題（{count}），{ph} 個片語，其中 {sum(1 for S in secs.values() for c in S["ph"] if c["years"])} 個標了年度')
     if '--no-font' not in sys.argv: layout.headline_font(content + toc)
-    page = layout.frame(content, toc, config.desc(n, len(qs)), url); (ROOT / 'index.html').write_text(page, 'utf8')
+    page = layout.frame(content, toc, config.desc(n, len(qs), ph), url); (ROOT / 'index.html').write_text(page, 'utf8')
     # 離線要用的檔案：樣式與程式的網址帶版本號，內容變了才會重新下載
     versioned = ('cloze.css', 'cloze-sans.woff2', 'cloze-sans-italic.woff2', 'cloze-tc.woff2', 'sims.js', 'cloze.js', 'app.js'); plain = ('icon.svg', 'licenses.txt')
     files = ['./', *map(url, versioned), *(f'assets/{x}' for x in plain), 'manifest.webmanifest']
