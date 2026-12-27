@@ -11,7 +11,7 @@
 """
 import hashlib, html, json, re, sys
 from pathlib import Path
-import config, figs, layout
+import config, figs, layout, say
 
 SRC = Path(__file__).resolve().parent
 ROOT = SRC.parent
@@ -61,8 +61,9 @@ def deck(rows, S):
         w, zh, ex, tr, note, yr = split(x); ys = [y for y in yr.split(',') if y]; u = hashlib.sha1(w.encode()).hexdigest()[:6]
         assert w and zh and tr and ex.count('==') in (2, 4) and all(YEAR.fullmatch(y) for y in ys), ('片語的格式不對', S['id'], x)
         chips = ''.join(f'<span class="ph-y">{k} {"、".join(v)}</span>' for k, v in (('學測', [y for y in ys if y[-1] != 'z']), ('指考', [y[:-1] for y in ys if y[-1] == 'z'])) if v)
-        S['ph'].append(dict(u=u, w=w, zh=zh, ex=inl(ex), tr=tr, note=note, years=re.sub(r'<[^>]+>', ' ', chips).strip()))
-        out += f'<li data-u="{u}"{" data-y" if ys else ""}><p class="ph-h"><b class="ph-w en">{inl(w)}</b>{chips}</p><p class="ph-m">{inl(zh)}</p><p class="ph-e en">{inl(ex)}</p><p class="ph-t">{inl(tr)}</p>' + (f'<p class="ph-n">{inl(note)}</p>' if note else '') + '</li>'
+        S['ph'].append(dict(u=u, w=w, zh=zh, src=ex, ex=inl(ex), tr=tr, note=note, years=re.sub(r'<[^>]+>', ' ', chips).strip()))
+        voice = ' '.join(say.pair(w, ex)); voice = f' data-s="{voice}"' if voice else ''
+        out += f'<li data-u="{u}"{" data-y" if ys else ""}{voice}><p class="ph-h"><b class="ph-w en">{inl(w)}</b>{chips}</p><p class="ph-m">{inl(zh)}</p><p class="ph-e en">{inl(ex)}</p><p class="ph-t">{inl(tr)}</p>' + (f'<p class="ph-n">{inl(note)}</p>' if note else '') + '</li>'
     return f'<ul class="ph">{out}</ul>'
 
 def anki(secs):

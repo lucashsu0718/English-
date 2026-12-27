@@ -33,4 +33,5 @@ Cloze.add(() => {
 
 - `05-srs.js` 只算「下次什麼時候」，不碰畫面。改了之後跑 `node tests/srs.mjs`。
 - `97-cards.js` 讀各節的片語清單（`.ph>li`），管每天的份量、`#sP` 那一頁和背的時候的全螢幕卡片。
+- 朗讀用一個 `<audio>` 播 `assets/say/` 的檔案，一定要在點擊的當下呼叫 `play()`。不要改回 `speechSynthesis`：iPhone 開著靜音時它不會出聲。`sw.js` 會把聽過的存起來，並回應 iPhone 要的 206 分段。
 - 紀錄在 `localStorage` 的 `cloze-p`。一張卡是 `[狀態, 到期, 間隔, 難易度, 步驟, 看過幾次, 忘過幾次]`。格式上線後不要改，改了舊的進度會讀不到。

@@ -1219,6 +1219,8 @@ i.en{font-style:italic;font-synthesis:none}
 .say-b{display:inline-grid;place-items:center;width:2.75rem;height:2.75rem;margin:-.4rem -.6rem -.4rem .1rem;padding:0;border:0;border-radius:50%;background:none;vertical-align:middle;-webkit-tap-highlight-color:transparent}
 .say-b::before{content:"";width:1.35rem;height:1.35rem;background:var(--fg2);-webkit-mask:var(--cd-say) center/contain no-repeat;mask:var(--cd-say) center/contain no-repeat}
 .say-b:active::before{background:var(--accent)}
+.say-b.on::before{background:var(--accent);animation:say-on .9s ease-in-out infinite}
+@keyframes say-on{50%{transform:scale(1.16);opacity:.6}}
 @media (hover:hover){.say-b:hover::before{background:var(--fg)}}
 .ses-act{display:grid;gap:.35rem;width:min(100%,44rem);margin:0 auto;padding:.5rem max(1rem,env(safe-area-inset-right)) calc(.9rem + env(safe-area-inset-bottom)) max(1rem,env(safe-area-inset-left))}
 .ses-act .btn{min-height:3.6rem;font-size:1.12rem;touch-action:manipulation}
@@ -1228,6 +1230,7 @@ i.en{font-style:italic;font-synthesis:none}
 .ses-g button:active{transform:scale(.96)}
 .ses-g small{font-size:.82rem;font-weight:500;line-height:1.2;color:color-mix(in srgb,currentColor 78%,var(--fg));font-variant-numeric:tabular-nums;white-space:nowrap}
 .ses-g b{font:600 1.08rem/1.2 var(--sans)}
+.ses-msg{position:absolute;left:50%;bottom:calc(7.2rem + env(safe-area-inset-bottom));translate:-50% 0;width:max-content;max-width:calc(100% - 2rem);margin:0;padding:.65rem 1.1rem;border-radius:99rem;background:var(--fg);color:var(--bg);font-size:.92rem;font-weight:600;line-height:1.4;pointer-events:none;animation:fc-in .25s ease-out}
 /* 背完了 */
 .ses-end{width:min(100%,34rem);margin:auto}
 .ses-end h2{font-size:clamp(2.6rem,12.5vw,4.4rem);line-height:1.12;letter-spacing:-.02em}
@@ -1239,7 +1242,7 @@ i.en{font-style:italic;font-synthesis:none}
 .ses-end li span{font-size:.94rem;line-height:1.5;color:var(--fg2)}
 @media (min-width:60rem) and (hover:hover){.ses-act::after{content:"空白鍵翻面，1 到 4 作答，U 回到上一張，R 唸出來";padding-top:.5rem;text-align:center;font-size:.82rem;color:var(--fg3)}}
 @media (max-height:34rem){.ses-card{padding-block:.8rem}.fc-a{margin-top:.8rem;padding-top:.8rem}.ses-g button{min-height:3.3rem}.ses-act .btn{min-height:3rem}}      /* 手機橫著拿 */
-@media (prefers-reduced-motion:reduce){.ses,.ses.out,.fc-a{animation:none}.cd-bar i,.ses-p{transition:none}}
+@media (prefers-reduced-motion:reduce){.ses,.ses.out,.fc-a,.say-b.on::before,.ses-msg{animation:none}.cd-bar i,.ses-p{transition:none}}
 @media (forced-colors:active){.ses-g button,.seg button,.step button,.cd-now,.ph-y{border:1px solid}.seg button[aria-pressed=true]{outline:2px solid Highlight}.cd-week i,.cd-bar i,.ph-k::before,.say-b::before,.ses-u::after,.ses-x::after{forced-color-adjust:none}}
 @media print{
  .ph-bar,.ph-k,.ses,.to-p{display:none!important}

@@ -1,4 +1,4 @@
-"""整站檢查：每一節都打開、每一題都作答一次、互動文意選填做一次、把片語背完一天，量四種螢幕寬度有沒有左右捲動，也看主控台有沒有錯誤。
+"""整站檢查：每一節都打開、每一題都作答一次、互動文意選填做一次、把片語背完一天、播一次朗讀，量四種螢幕寬度有沒有左右捲動，也看主控台有沒有錯誤。
 
 用法（在儲存庫根目錄）：python3 tests/check.py
 需要 Python 的 Playwright：pip install playwright && playwright install chromium
@@ -10,6 +10,14 @@ from playwright.async_api import async_playwright
 ROOT = Path(__file__).resolve().parent.parent
 CHROME = '/usr/bin/google-chrome' if Path('/usr/bin/google-chrome').exists() else None
 HOME = 'http://localhost:8765/'
+SPY = 'window._a = []; const _o = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { if (!_a.includes(this)) _a.push(this); return _o.call(this) }'      # 記下網頁播了哪個聲音
+
+def audio_files(bad):
+    """每個片語和例句都有語音檔，也沒有多出來的"""
+    page = (ROOT / 'index.html').read_text('utf8'); cards = re.findall(r'<li data-u="\w+"[^>]*>', page); ids = {i for c in cards for i in ''.join(re.findall(r'data-s="([^"]*)"', c)).split()}; have = {f.stem for f in (ROOT / 'assets' / 'say').glob('*.mp3')}
+    none = sum('data-s' not in c for c in cards)
+    if none: bad.append(f'{none} 個片語沒有語音檔，照 src/say.py 開頭的說明補')
+    if ids - have or have - ids: bad.append(f'語音檔對不上：少 {len(ids - have)} 個，多 {len(have - ids)} 個')
 
 async def sections(pg, w, bad):
     """每一節都打開；390px 時每一題都點正解"""
@@ -43,8 +51,10 @@ async def cards(pg, bad):
     await go('P'); await pg.wait_for_timeout(150); ok('第一次打開應該是 20、0、0', await nums('.cd-now dd') == [20, 0, 0])
     await pg.click('.cd-go'); await pg.wait_for_timeout(450); a = await front()
     ok('背的時候，後面的頁面要停用', await pg.evaluate("document.querySelector('main').inert"))
+    await pg.click('.ses .say-b'); await pg.wait_for_function('_a.at(-1)?.currentTime > .1', timeout=8000); ok('朗讀：片語', await pg.evaluate('!_a.at(-1).error') and await pg.locator('.ses .say-b.on').count() == 1)
     await pg.click('.ses-go'); ok('四個按鈕上的時間', await pg.locator('.ses [data-g] small').all_inner_texts() == ['1 分', '6 分', '10 分', '4 天'])
-    await pg.click('.ses .g3'); ok('按良好之後 19、1、0', await nums('.ses-n b') == [19, 1, 0]); ok('換下一張', await front() != a)
+    await pg.click('.ses [data-say=e]'); await pg.wait_for_function('_a.at(-1)?.currentTime > .1 && !_a.at(-1).paused', timeout=8000); ok('朗讀：例句', await pg.locator('.ses [data-say=e].on').count() == 1)
+    await pg.click('.ses .g3'); ok('換下一張，聲音要停', await pg.evaluate('_a.at(-1).paused')); ok('按良好之後 19、1、0', await nums('.ses-n b') == [19, 1, 0]); ok('換下一張', await front() != a)
     await pg.click('.ses-u'); ok('回到上一張', await front() == a and await nums('.ses-n b') == [20, 0, 0] and not (await mem())['c'])
     await pg.click('.ses-k'); ok('早就會了：收起來、不佔今天的份量', await front() != a and await nums('.ses-n b') == [20, 0, 0] and [r[0] for r in (await mem())['c'].values()] == [9])
     await pg.go_back(); await pg.wait_for_timeout(500); ok('按上一頁只結束，不換頁', await pg.locator('.ses').count() == 0 and await pg.evaluate("document.querySelector('#sP').classList.contains('on') && !document.querySelector('main').inert"))
@@ -78,12 +88,12 @@ async def cards(pg, bad):
 
 async def main():
     srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8765', '-d', str(ROOT)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
-    bad = []
+    bad = []; audio_files(bad)
     try:
         async with async_playwright() as p:
             b = await p.chromium.launch(executable_path=CHROME, args=['--no-sandbox'])
             for w, h in [(360, 740), (390, 844), (768, 1024), (1440, 900)]:
-                ctx = await b.new_context(viewport={'width': w, 'height': h}, service_workers='block', permissions=['clipboard-read', 'clipboard-write']); pg = await ctx.new_page(); errs = []
+                ctx = await b.new_context(viewport={'width': w, 'height': h}, service_workers='block', permissions=['clipboard-read', 'clipboard-write']); await ctx.add_init_script(SPY); pg = await ctx.new_page(); errs = []
                 pg.on('pageerror', lambda e: errs.append(str(e)))
                 pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
                 await pg.goto(HOME, wait_until='networkidle')

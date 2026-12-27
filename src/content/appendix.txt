@@ -126,6 +126,10 @@ by no means、on behalf of、at random 看得懂|36
 100～112 學測（缺 104）和 100～110 指考的年度，整理自 [[CP English〈歷屆學測、指考片語整理〉|https://hackmd.io/@CPEnglish/BkThjMZWu]]，只用來查年度；113～115 學測是對照考卷整理的。
 常用度另外對照 [[150 個最常用的動詞片語（PHaVE List）|https://ccaps.umn.edu/esl-resources/students/vocabulary/150-most-common-phrasal-verbs]]。
 [/list]
+[list 朗讀的聲音]
+片語和例句的聲音是電腦合成的美式發音，不是真人錄音，用的是開放授權（Apache 2.0）的 [[Kokoro|https://github.com/hexgrad/kokoro]]。每個字的唸法都對過 [[CMU 發音字典|https://github.com/cmusphinx/cmudict]]，做好之後再用語音辨識聽寫回來核對。
+不用手機內建的語音，是因為 iPhone 開著靜音時，Safari 的內建語音不會出聲。
+[/list]
 [list 複習間隔的算法]
 [[Anki 說明〈What spaced repetition algorithm does Anki use?〉|https://docs.ankiweb.net/faqs/what-spaced-repetition-algorithm.md]]
 [[WebKit〈Full Third-Party Cookie Blocking and More〉|https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/]]（Safari 會清掉 7 天沒有互動的網站資料，主畫面的 App 另外計算）

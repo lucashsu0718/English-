@@ -6,11 +6,11 @@ const CARDS = (() => {
   const KEY = document.documentElement.dataset.key, MINE = KEY + '-p';
   const AHEAD = 20;                     /* 沒有別的卡時，20 分鐘內要出現的學習卡先拿出來，和 Anki 一樣 */
   const SOLID = 7;                      /* 間隔幾天以上算「記牢了」 */
-  /* c 每張卡的紀錄、d 每天 [新的, 複習, 按重來]、x [哪一天, 多加幾個新的]、n 每天新的、s 先背哪些、f 卡片正面、a 自動唸 */
-  const mem = { c: {}, d: {}, x: [0, 0], n: 20, s: 'all', f: 'en', a: '0' };
+  /* c 每張卡的紀錄、d 每天 [新的, 複習, 按重來]、x [哪一天, 多加幾個新的]、n 每天新的、s 先背哪些、f 卡片正面、a 自動唸、h 用過朗讀 */
+  const mem = { c: {}, d: {}, x: [0, 0], n: 20, s: 'all', f: 'en', a: '0', h: 0 };
   const load = () => { try { Object.assign(mem, JSON.parse(localStorage.getItem(MINE))) } catch (e) { } }; load();
   const save = () => { try { localStorage.setItem(MINE, JSON.stringify(mem)) } catch (e) { } };
-  const all = $$('.ph>li').map(el => ({ el, u: el.dataset.u, n: el.closest('main>section').id.slice(1), past: 'y' in el.dataset, w: $('.ph-w', el).innerHTML, m: $('.ph-m', el).innerHTML, e: $('.ph-e', el).innerHTML, t: $('.ph-t', el).innerHTML, x: $('.ph-n', el)?.innerHTML || '', y: $$('.ph-y', el).map(y => y.outerHTML).join('') }));
+  const all = $$('.ph>li').map(el => ({ el, u: el.dataset.u, n: el.closest('main>section').id.slice(1), past: 'y' in el.dataset, w: $('.ph-w', el).innerHTML, m: $('.ph-m', el).innerHTML, e: $('.ph-e', el).innerHTML, t: $('.ph-t', el).innerHTML, x: $('.ph-n', el)?.innerHTML || '', y: $$('.ph-y', el).map(y => y.outerHTML).join(''), s: el.dataset.s?.split(' ') || [] }));
   /* 新卡的順序：考過的先。同一批裡打散，長得像的才不會連著出現、互相干擾 */
   const order = [...all].sort((a, b) => b.past - a.past || SRS.hash(a.u) - SRS.hash(b.u)), of = n => all.filter(c => c.n === n), decks = [...new Set(all.map(c => c.n))];
   const rec = c => mem.c[c.u], today = () => SRS.dayOf(Date.now());
@@ -30,19 +30,31 @@ const CARDS = (() => {
   }
   const due = (d, exact) => all.filter(c => { const r = rec(c); return r && r[0] === 2 && (exact ? r[1] === d : r[1] <= d) }).length;
 
-  /* ---------- 唸出來：用裝置內建的英文語音 ---------- */
-  const speech = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
-  function speak(h) {
+  /* ---------- 唸出來：播做好的語音檔（assets/say/，代號在 data-s，由 src/say.py 產生） ----------
+     不用裝置內建的語音，是因為 iPhone 開著靜音時 Safari 的內建語音不會出聲；語音檔算媒體聲音，不受影響。讀不到檔案時才退回內建語音 */
+  const player = new Audio(), speech = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window, file = (c, k) => c.s.length ? `assets/say/${c.s[k === 'w' ? 0 : 1]}.mp3` : ''; let on = '', utter;
+  const mark = k => { on = k; if (ses) $$('[data-say]', ses.box).forEach(b => b.classList.toggle('on', b.dataset.say === on)) };      /* 正在唸的那顆喇叭會動 */
+  const hush = () => { player.pause(); if (speech && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel(); mark('') };
+  function builtin(h) {
     if (!speech) return; const b = document.createElement('i'); b.innerHTML = h; const t = b.textContent.replace(/…/g, ' ').replace(/\s+V(-ing)?$/, '').replace(/\bsb\b/g, 'somebody').replace(/\s+/g, ' ').trim();
-    try { if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = .9; speechSynthesis.speak(u) } catch (e) { }
+    try { utter = new SpeechSynthesisUtterance(t); utter.lang = 'en-US'; utter.rate = .9; utter.onend = utter.onerror = () => mark(''); speechSynthesis.resume(); speechSynthesis.speak(utter) } catch (e) { }
   }
-  const sayBtn = (k, name) => speech ? `<button type="button" class="say-b" data-say="${k}" aria-label="${name}"></button>` : '';
+  function speak(c, k) {      /* 一定要在按下去的當下呼叫：手機瀏覽器只准手指碰出來的聲音 */
+    hush(); const url = file(c, k); if (!mem.h) { mem.h = 1; save(); warm(c) } mark(k); if (!url) return builtin(c[k]);
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback' } catch (e) { }      /* 告訴 iPhone 這是媒體聲音，不是提示音 */
+    if (player.src.endsWith(url) && !player.error) player.currentTime = 0; else player.src = url;
+    player.play()?.catch(e => { if (e.name === 'AbortError') return; mark(''); if (e.name === 'NotAllowedError') return; mark(k); builtin(c[k]); toast(navigator.onLine === false ? '現在沒有網路，這一個還沒存下來。' : '讀不到聲音檔，再按一次試試。') });
+  }
+  ['ended', 'pause', 'error'].forEach(t => player.addEventListener(t, () => { if ((player.paused || t === 'error') && !(speech && (speechSynthesis.speaking || speechSynthesis.pending))) mark('') }));      /* pause 會晚一點才到：那時已經在唸下一段的話，不要把它的動畫關掉 */
+  /* 用過朗讀之後，先把這一張和接下來幾張的聲音拿好，按下去才會馬上唸；sw.js 會把它們存起來，沒有網路也能播 */
+  const got = new Set(); function warm(...cs) { if (mem.h || mem.a === '1') cs.forEach(c => ['w', 'e'].forEach(k => { const u = file(c, k); if (u && !got.has(u)) { got.add(u); fetch(u).then(r => r.ok ? r.arrayBuffer() : got.delete(u)).catch(() => got.delete(u)) } })) }
+  const sayBtn = (c, k, name) => c.s.length || speech ? `<button type="button" class="say-b" data-say="${k}" aria-label="${name}"></button>` : '';
 
   /* ---------- 卡片的正面與背面 ---------- */
   const hint = w => w.replace(/[A-Za-z]+(?:'s)?(?:-ing)?/g, x => /^(V|V-ing|sb|one's)$/.test(x) ? x : `<span class="fc-l">${x[0]}${'<i></i>'.repeat(x.replace(/'s$/, '').length - 1)}</span>`);      /* 中文 → 英文：只給每個字的第一個字母 */
   const holes = e => e.replace(/<mark>(.*?)<\/mark>/g, (_, x) => `<span class="blank e" style="min-width:${Math.max(2.4, x.length * .52).toFixed(1)}em"></span>`);
   function face(c, f, open) {
-    const w = `<p class="fc-w en">${c.w}${sayBtn('w', '唸片語')}</p>`, y = c.y ? `<p class="fc-y">${c.y}</p>` : '', m = `<p class="fc-m">${c.m}</p>`, t = `<p class="fc-t">${c.t}</p>`, x = c.x ? `<p class="fc-x">${c.x}</p>` : '', e = `<p class="fc-e en">${c.e}${sayBtn('e', '唸例句')}</p>`;
+    const w = `<p class="fc-w en">${c.w}${sayBtn(c, 'w', '唸片語')}</p>`, y = c.y ? `<p class="fc-y">${c.y}</p>` : '', m = `<p class="fc-m">${c.m}</p>`, t = `<p class="fc-t">${c.t}</p>`, x = c.x ? `<p class="fc-x">${c.x}</p>` : '', e = `<p class="fc-e en">${c.e}${sayBtn(c, 'e', '唸例句')}</p>`;
     const [q, a] = f === 'zh' ? [m + (open ? '' : `<p class="fc-h en" aria-label="開頭的字母">${hint(c.w)}</p>`), w + y + e + t + x] : f === 'cz' ? [(open ? e : `<p class="fc-e en">${holes(c.e)}</p>`) + t, w + y + m + x] : [w, y + m + e + t + x];
     return `<div class="fc fc-${f}"><div class="fc-q">${q}</div>${open ? `<div class="fc-a">${a}<p class="fc-s">第 ${c.n} 節　${$('#s' + c.n).dataset.t}</p></div>` : ''}</div>`;
   }
@@ -57,11 +69,11 @@ const CARDS = (() => {
     document.body.append(box); behind().forEach(e => e.inert = true); document.body.style.overflow = 'hidden';
     try { history.pushState({ ...history.state, run: 1 }, '') } catch (e) { }
     $('.ses-x', box).addEventListener('click', close); $('.ses-u', box).addEventListener('click', undo);
-    box.addEventListener('click', e => { if (!ses) return; const b = e.target.closest('[data-say]'); if (b) { e.stopPropagation(); speak(ses.c[b.dataset.say]); return } if (ses.stage === 'front' && e.target.closest('.ses-card')) flip() });
+    box.addEventListener('click', e => { if (!ses) return; const b = e.target.closest('[data-say]'); if (b) { e.stopPropagation(); speak(ses.c, b.dataset.say); return } if (ses.stage === 'front' && e.target.closest('.ses-card')) flip() });
     ask();
   }
   function hide() {
-    const { box, from, y } = ses; if (speech) try { speechSynthesis.cancel() } catch (e) { } ses = null; box.classList.add('out'); setTimeout(() => box.remove(), Cloze.still.matches ? 0 : 260); behind().forEach(e => e.inert = false); document.body.style.overflow = '';
+    const { box, from, y } = ses; hush(); ses = null; box.classList.add('out'); setTimeout(() => box.remove(), Cloze.still.matches ? 0 : 260); behind().forEach(e => e.inert = false); document.body.style.overflow = '';
     refresh(); if (Math.abs(scrollY - y) > 1) scrollTo(0, y); if (from?.isConnected) from.focus({ preventScroll: true });
   }
   function close() { if (!ses) return; const back = history.state?.run; hide(); if (back) { leaving = true; history.back() } }
@@ -77,19 +89,20 @@ const CARDS = (() => {
   function draw(open) {
     const { box, c, count } = ses, on = !c ? -1 : !rec(c) ? 0 : rec(c)[0] === 2 ? 2 : 1, left = count[0] + count[1] + count[2];
     $('.ses-n', box).innerHTML = ['新的', '學習中', '複習'].map((t, i) => `<span class="${'nlr'[i]}${i === on ? ' on' : ''}"><b class="num">${count[i]}</b>${t}</span>`).join(''); $('.ses-p', box).style.setProperty('--f', (ses.n / Math.max(1, ses.n + left)).toFixed(3)); $('.ses-u', box).disabled = !ses.undo.length;
-    const card = $('.ses-card', box), was = open && $('.fc-q', card)?.getBoundingClientRect().top; card.innerHTML = face(c, mem.f, open); card.scrollTop = 0;
+    const card = $('.ses-card', box), was = open && $('.fc-q', card)?.getBoundingClientRect().top; card.innerHTML = face(c, mem.f, open); card.scrollTop = 0; mark(on);
     if (open && !Cloze.still.matches) { const q = $('.fc-q', card), dy = was - q.getBoundingClientRect().top; q.animate?.([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 340, easing: 'cubic-bezier(.22,.61,.21,1)' }) }      /* 翻面時，正面的字滑到上面，答案在下面出現 */
   }
   function ask(c = pick()) {
-    if (!c) return end(); ses.c = c; ses.stage = 'front'; draw(false); const act = $('.ses-act', ses.box);
+    hush(); if (!c) return end(); ses.c = c; ses.stage = 'front'; draw(false); { const p = piles(ses.s); warm(c, ...p.N.slice(0, 2), ...p.R.slice(0, 2)) } const act = $('.ses-act', ses.box);
     act.innerHTML = `${rec(c) ? '' : '<button type="button" class="ses-k">早就會了，不用背</button>'}<button type="button" class="btn ses-go">顯示答案</button>`;
     $('.ses-go', act).addEventListener('click', flip); $('.ses-k', act)?.addEventListener('click', known); $('.ses-go', act).focus({ preventScroll: true });
   }
   function flip() {
     if (ses.stage !== 'front') return; const { c, box } = ses, t = Date.now(), act = $('.ses-act', box); ses.stage = 'back'; draw(true);
     act.innerHTML = '<div class="ses-g">' + ['重來', '困難', '良好', '簡單'].map((n, i) => `<button type="button" class="g${i + 1}" data-g="${i + 1}"><small>${SRS.wait(SRS.answer(rec(c), i + 1, t, c.u), t)}</small><b>${n}</b></button>`).join('') + '</div>';
-    $$('[data-g]', act).forEach(b => b.addEventListener('click', () => press(+b.dataset.g))); $('.g3', act).focus({ preventScroll: true }); if (mem.a === '1') speak(c.w);
+    $$('[data-g]', act).forEach(b => b.addEventListener('click', () => press(+b.dataset.g))); $('.g3', act).focus({ preventScroll: true }); if (mem.a === '1') speak(c, 'w');
   }
+  function toast(t) { if (!ses) return; $('.ses-msg', ses.box)?.remove(); const m = document.createElement('p'); m.className = 'ses-msg'; m.setAttribute('role', 'status'); m.textContent = t; ses.box.append(m); setTimeout(() => m.remove(), 4000) }
   /* 按下之前先記住，才能回到上一張 */
   const note = d => ses.undo.push({ c: ses.c, r: rec(ses.c), d, day: mem.d[d] && [...mem.d[d]], left: ses.left, mix: ses.mix, n: ses.n, fresh: ses.fresh, seen: ses.seen, again: new Map(ses.again) });
   function press(g) {
@@ -116,7 +129,7 @@ const CARDS = (() => {
     if (!ses || e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.toLowerCase(), at = document.activeElement, go = k === ' ' || k === 'enter';
     if (k === 'escape') { e.stopImmediatePropagation(); close() }
     else if (k === 'u' || k === 'z') undo();
-    else if (k === 'r' && ses.c && (ses.stage === 'back' || mem.f === 'en')) speak(ses.c.w);
+    else if (k === 'r' && ses.c && (ses.stage === 'back' || mem.f === 'en')) speak(ses.c, 'w');
     else if (ses.stage === 'back' && /^[1-4]$/.test(k)) press(+k);
     else if (go && !at?.closest?.('.ses button')) { e.preventDefault(); if (ses.stage === 'front') flip(); else if (ses.stage === 'back') press(3) }      /* 焦點在按鈕上時，交給那顆按鈕 */
   }, true);
@@ -152,7 +165,7 @@ const CARDS = (() => {
     go.hidden = !sum && !p.N.length; go.classList.toggle('ghost', !sum); go.textContent = sum ? (log ? '繼續背' : '開始背') : '再背 10 個新的'; go.dataset.more = sum ? '' : 1;
     $('.cd-say', P).textContent = !begun ? '看到片語，先自己想意思，再翻面對答案。' : !sum ? `今天背完了。${tom ? `明天有 ${tom} 個要複習。` : ''}` : log ? `今天學了 ${log[0]} 個新的，複習了 ${log[1]} 個。` : '';
     $('.cd-home', P).hidden = !(/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) || navigator.standalone || matchMedia('(display-mode:standalone)').matches;
-    $('.step output', P).textContent = mem.n; $('[data-step="-5"]', P).disabled = mem.n <= 0; $('[data-step="5"]', P).disabled = mem.n >= 100; $$('.seg[data-set]', P).forEach(g => $$('button', g).forEach(b => b.setAttribute('aria-pressed', String(mem[g.dataset.set] === b.dataset.v)))); $('[data-set="a"]', P).parentNode.hidden = !speech; plan(p.d);
+    $('.step output', P).textContent = mem.n; $('[data-step="-5"]', P).disabled = mem.n <= 0; $('[data-step="5"]', P).disabled = mem.n >= 100; $$('.seg[data-set]', P).forEach(g => $$('button', g).forEach(b => b.setAttribute('aria-pressed', String(mem[g.dataset.set] === b.dataset.v)))); plan(p.d);
     const k = { k: 0, r: 0, l: 0, x: 0 }; all.forEach(c => k[kind(c)]++); const bar = $('.cd-bar', P); for (const i in k) { const b = $('i.' + i, bar); if (b) { b.style.flexGrow = k[i]; b.hidden = !k[i] } $(`.cd-key .${i} b`, P).textContent = k[i] } bar.style.setProperty('--x', k.x); bar.setAttribute('aria-label', `記牢了 ${k.k} 個，複習中 ${k.r} 個，學習中 ${k.l} 個，還沒背 ${k.x} 個`);
     const w = [...Array(7)].map((_, i) => i ? due(p.d + i, true) : p.L.length + p.R.length), top = Math.max(...w); $('.cd-week', P).hidden = !top;
     $('.cd-week ol', P).innerHTML = w.map((v, i) => `<li style="--h:${(v / (top || 1)).toFixed(3)}"><b class="num">${v}</b><i></i><span>${i === 0 ? '今天' : i === 1 ? '明天' : '週' + '日一二三四五六'[(p.d + i + 4) % 7]}</span></li>`).join('');

@@ -43,6 +43,8 @@ lead to|導致；通往|Too much stress can ==lead to== health problems.|壓力�
 
 依序是片語、中文、例句（`==…==` 標出片語）、例句翻譯、備註（可空白）、考過的年度（可空白，`108z` 是 108 指考）。改中文或例句不會影響已經背的進度；改片語本身，那一張會變成新的卡。
 
+朗讀播的是 `assets/say/` 裡做好的語音檔。新增或修改片語、例句之後，那一個會先改用裝置內建的語音（iPhone 要關掉靜音才聽得到）；要補語音檔，照 `src/say.py` 開頭的說明執行，再重新建置一次。
+
 題目的寫法：
 
 ```
@@ -80,6 +82,7 @@ D. rewritten :: 學生是自己重寫，不是被重寫
 | `src/config.py` | 網站名稱、網址、單元 |
 | `src/build.py`、`src/layout.py` | 組成 `index.html`，挑出標題字型要用的字 |
 | `assets/app.js` | 換節、作答、錯題本、搜尋 |
+| `src/say.py`、`assets/say/` | 做語音檔的程式，和做好的語音檔（檔名是內容的代號） |
 | `assets/cloze-phrases.txt` | 同一份片語的 Anki 匯入檔（產生出來的） |
 | `tests/check.py`、`tests/srs.mjs` | 整站檢查、複習間隔的檢查 |
 
