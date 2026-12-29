@@ -87,14 +87,16 @@ def cards(secs):
 <h2><span>牌組</span></h2>
 <div class="dk-top" aria-hidden="true"><span class="n">新的</span><span class="l">學習中</span><span class="r">複習</span></div>
 <ul class="dks"><li class="dk" data-k="ph"><button type="button" class="dk-h" aria-expanded="false"><span class="dk-t"><b>學測片語</b><small>{len(ph)} 個</small><span class="vh"></span></span><span class="dk-n num" aria-hidden="true"><i class="n"></i><i class="l"></i><i class="r"></i></span></button>
-<div class="dk-b" hidden><button type="button" class="btn dk-go" data-deck="ph">背這一組</button>
+<div class="dk-b" hidden><button type="button" class="btn dk-go" data-deck="ph">背這一組</button><div class="dk-act"></div>
 <div class="cd-set"><div class="cd-row"><span id="cd-n">每天新的</span><div class="step" role="group" aria-labelledby="cd-n"><button type="button" data-step="-5" aria-label="少 5 個"></button><output>20</output><button type="button" data-step="5" aria-label="多 5 個"></button></div></div>
 <p class="cd-plan"></p>
 {seg('s', '先背哪些', (('all', '全部，考過的先'), ('past', '只背考過的')))}</div>
 <p class="dk-p">想集中背同一類的，從下面選一節。背過的一樣會照時間回來複習。</p>
 <ol class="cd-decks">{rows}</ol></div></li></ul>
+<p class="dk-bin" role="status" hidden></p>
 <p class="dk-lost" hidden>讀不到匯入的單字。重新整理一次試試，資料還在這台裝置裡。</p>
 <div class="dk-add"><button type="button" class="btn" data-im="open">匯入單字</button><p>貼上自己的單字，或選 Quizlet、Excel、Word、Anki 的檔案，就會變成新的一組。</p></div>
+<button type="button" class="btn ghost dk-re" data-do="rejoin" hidden>把學測片語放回來</button>
 <h2><span>怎麼背</span></h2>
 <div class="cd-set">{seg('f', '卡片正面', (('en', '英文'), ('zh', '中文'), ('cz', '例句填空')))}
 {seg('a', '自動唸出來', (('0', '不要'), ('1', '翻面時唸')))}</div>

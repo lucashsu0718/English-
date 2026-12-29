@@ -1,4 +1,4 @@
-"""整站檢查：每一節都打開、每一題都作答一次、互動文意選填做一次、把片語背完一天、播一次朗讀、匯入各種檔案的單字，量四種螢幕寬度有沒有左右捲動，也看主控台有沒有錯誤。
+"""整站檢查：每一節都打開、每一題都作答一次、互動文意選填做一次、把片語背完一天、播一次朗讀、匯入各種檔案的單字、刪除牌組，量四種螢幕寬度有沒有左右捲動，也看主控台有沒有錯誤。
 
 用法（在儲存庫根目錄）：python3 tests/check.py
 需要 Python 的 Playwright：pip install playwright && playwright install chromium
@@ -166,6 +166,42 @@ async def imports(ctx, pg, bad):
         ok(f'{w}px 單字卡左右不會捲動', await pg.evaluate('document.documentElement.scrollWidth') <= w)
     print(f'匯入單字檢查了 {n_ok[0]} 項')
 
+async def removing(pg, bad):
+    """刪除牌組：匯入的（可以復原）、學測片語（進度留著，可以放回來）、全部刪光"""
+    n_ok = [0]
+    def ok(name, cond, more=''):
+        n_ok[0] += 1
+        if not cond: bad.append(f'刪除牌組：{name} {more}')
+    nums = lambda s: pg.evaluate(f"[...document.querySelectorAll('{s}')].map(x => +x.textContent)"); mem = lambda: pg.evaluate("JSON.parse(localStorage.getItem('cloze-p') || '{}')"); names = lambda: pg.evaluate("[...document.querySelectorAll('.dk')].filter(x => x.offsetParent).map(x => x.querySelector('b').textContent)")
+    async def drop(name): 
+        d = pg.locator('.dk', has=pg.locator(f'.dk-t b:text-is("{name}")'))
+        if await d.locator('.dk-h').get_attribute('aria-expanded') == 'false': await d.locator('.dk-h').click()
+        await d.locator('[data-do=drop]').click(); await d.locator('[data-do=dropped]').click(); await pg.wait_for_timeout(200)
+    async def study(k, n):
+        await pg.evaluate(f"CARDS.start('{k}')"); await pg.wait_for_timeout(150)
+        for _ in range(n): await pg.click('.ses-go'); await pg.click('.ses .g4')
+        await pg.click('.ses-x'); await pg.wait_for_timeout(420)
+    await pg.set_viewport_size(dict(width=390, height=844)); await pg.evaluate("localStorage.clear(); STORE.swap([])"); await pg.goto(HOME + '#sP'); await pg.reload(wait_until='networkidle'); await pg.wait_for_timeout(300)
+    for i, n in enumerate('甲乙丙'):
+        await pg.click('[data-im]'); await pg.fill('#im-t', '\n'.join(f'{w}{"abc"[i]} 意思{w}' for w in ('kite', 'zebra', 'apple'))); await pg.wait_for_timeout(420)
+        if i: await pg.select_option('.im-to select', '')
+        await pg.fill('.im-n input', n); await pg.click('.im-go'); await pg.wait_for_selector('.im-end'); await pg.click('.im-back'); await pg.wait_for_timeout(420)
+    ids = await pg.evaluate("CARDS.own.map(D => D.id)"); await study(ids[1], 2); await study('ph', 3); await pg.evaluate(f"CARDS.unfold('{ids[1]}')"); await pg.click(f'.dk[data-k="{ids[1]}"] [data-step="-5"]'); before, raw = await mem(), await pg.evaluate(f"JSON.stringify(CARDS.raw('{ids[1]}'))")
+    # 匯入的：刪掉、復原
+    await pg.click(f'.dk[data-k="{ids[1]}"] [data-do=drop]'); ok('先問一次', '3 個單字和它們的進度' in await pg.inner_text(f'.dk[data-k="{ids[1]}"] .dk-act')); await pg.click(f'.dk[data-k="{ids[1]}"] [data-do=keep]'); ok('先不要', await names() == ['學測片語', '甲', '乙', '丙'])
+    await drop('乙'); m = await mem(); ok('刪掉了', await names() == ['學測片語', '甲', '丙'] and not any(u.startswith(ids[1]) for u in m['c']) and ids[1] not in m['g'], await names()); ok('片語的進度不受影響', sum('.' not in u for u in m['c']) == 3); ok('復原的按鈕看得到', '刪掉了「乙」' in await pg.inner_text('.dk-bin') and await pg.evaluate("(() => { const r = document.querySelector('.dk-bin button').getBoundingClientRect(); return r.top > 50 && r.bottom < innerHeight })()"))
+    await pg.click('.dk-bin button'); await pg.wait_for_timeout(200); m = await mem(); ok('復原：順序、內容、進度、份量都一樣', await names() == ['學測片語', '甲', '乙', '丙'] and m['c'] == before['c'] and m['g'] == before['g'] and await pg.evaluate(f"JSON.stringify(CARDS.raw('{ids[1]}'))") == raw, m['g']); ok('復原之後不再問', not await pg.locator('.dk-bin').is_visible())
+    await drop('乙'); await pg.evaluate("location.hash = '#s1'"); await pg.wait_for_timeout(200); await pg.evaluate("location.hash = '#sP'"); await pg.wait_for_timeout(200); ok('換過頁就不能復原', not await pg.locator('.dk-bin').is_visible() and await names() == ['學測片語', '甲', '丙'])
+    # 學測片語：刪掉之後今天不再出現，進度留著
+    await drop('學測片語'); m = await mem(); ok('片語刪掉了', await names() == ['甲', '丙'] and await nums('.cd-now dd') == [6, 0, 0], str([await names(), await nums('.cd-now dd')])); ok('片語的進度留著', sum('.' not in u for u in m['c']) == 3 and await pg.locator('.dk-re').is_visible())
+    await pg.reload(wait_until='networkidle'); await pg.wait_for_timeout(300); ok('重新整理之後還是刪掉的', await names() == ['甲', '丙']); await pg.click('.cd-go'); await pg.wait_for_timeout(350); ok('只背得到自己的', await nums('.ses-n b') == [6, 0, 0]); await pg.click('.ses-x'); await pg.wait_for_timeout(420)
+    await pg.evaluate("location.hash = '#s0'"); await pg.wait_for_timeout(200); ok('首頁不再算片語的進度', '片語' not in await pg.inner_text('.until-plan')); await pg.evaluate("location.hash = '#s31'"); await pg.wait_for_timeout(200); ok('那一節的按鈕說清楚', await pg.inner_text('#s31 [data-deck]') == '放回單字卡，背這一節')
+    # 全部刪光
+    await pg.evaluate("location.hash = '#sP'"); await pg.wait_for_timeout(200); await drop('甲'); await drop('丙'); ok('全部刪光', await names() == [] and '還沒有牌組' in await pg.inner_text('.cd-say') and not await pg.locator('.cd-go').is_visible() and '還沒有卡片' in await pg.inner_text('#sP .art')); await pg.reload(wait_until='networkidle'); await pg.wait_for_timeout(300); ok('刪光之後打得開', await names() == [])
+    # 放回來：從按鈕，或從某一節直接背
+    await pg.click('.dk-re'); await pg.wait_for_timeout(150); m = await mem(); ok('放回來，進度還在', await names() == ['學測片語'] and await nums('.dk .dk-n i') == [17, 0, 0] and m['c'] == {u: r for u, r in before['c'].items() if '.' not in u}, await nums('.dk .dk-n i')); await drop('學測片語'); await pg.evaluate("location.hash = '#s31'"); await pg.wait_for_timeout(200); await pg.click('#s31 [data-deck]'); await pg.wait_for_timeout(350); ok('從那一節放回來直接背', await pg.locator('.ses').count() == 1 and await pg.inner_text('#s31 [data-deck]') == '背這一節'); await pg.click('.ses-x'); await pg.wait_for_timeout(420)
+    print(f'刪除牌組檢查了 {n_ok[0]} 項')
+
 async def main():
     srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8765', '-d', str(ROOT)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
     bad = []; audio_files(bad)
@@ -178,7 +214,7 @@ async def main():
                 pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
                 await pg.goto(HOME, wait_until='networkidle')
                 await sections(pg, w, bad)
-                if w == 390: await cloze(pg, bad); await cards(pg, bad); await imports(ctx, pg, bad)
+                if w == 390: await cloze(pg, bad); await cards(pg, bad); await imports(ctx, pg, bad); await removing(pg, bad)
                 bad += [f'{w}px 主控台：{e}' for e in errs]
                 await ctx.close()
             await b.close()
