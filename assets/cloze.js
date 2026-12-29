@@ -121,6 +121,327 @@ const SRS = (() => {
   const wait = (r, t) => r[0] === 2 ? (v => v < 60 ? v + ' 天' : Math.round(v / 30) + ' 個月')(r[1] - dayOf(t)) : Math.max(1, r[1] - minOf(t)) + ' 分';
   return { EXAM, WEEK, dayOf, minOf, hash, answer, wait };
 })();
+/* 讀單字：把貼上的文字、文字檔、CSV、Anki 的 .apkg 讀成一列一列，再猜每一欄是什麼。只有計算，不碰畫面；tests/read.mjs 會單獨測它。
+   讀出來的東西叫 sheet：{ name 牌組名, rows: [{ f: [每一欄的文字], g: 小組 }], cols: [欄位名稱], bad: [讀不懂的行], lost: { img, snd } }
+   一張卡是 { w 英文, p 音標／詞性, m 中文, e 例句（==片語== 標出位置）, t 例句翻譯, x 備註, g 小組 }，全部是純文字，換行用 \n。 */
+const READ = (() => {
+  const CJK = /[\u3400-\u9fff\uf900-\ufaff]/, LAT = /[A-Za-z\u00c0-\u024f]/, has = (r, s) => r.test(s || ''), pure = s => has(LAT, s) && !has(CJK, s), count = s => (s.match(/[A-Za-z\u00c0-\u024f][\w'’\-\u00c0-\u024f]*/g) || []).length;
+  const POS = '(?:n|v|vt|vi|adj|adv|a|ad|prep|conj|pron|int|interj|aux|art|num|det|phr|ph|abbr|pl|noun|verb|adjective|adverb)', POSCELL = new RegExp(`^[\\s(（\\[]*(?:${POS}\\.?|[名動形副介連代]詞?|片語)(?:\\s*[/&,;、；.．·\\s]\\s*(?:${POS}\\.?|[名動形副介連代]詞?|片語|\\[?[CU]\\]?))*[\\s)）\\].]*$`, 'i');
+  const IPA = /^\s*(?:\[[^\]\u3400-\u9fff]{2,}\]|\/[^/\u3400-\u9fff]{2,}\/)\s*/, ENDS = /[.?!…]["'”’)]*$/;
+  /* 標記：粗體、底線、螢光在例句裡是單字的位置，先留著（\1 \2）；Anki 的挖空是答案（\3 \4） */
+  const LONG = 400, posy = x => x.length <= 90 && POSCELL.test(x);      /* 比這長的一行不是單字，不拿去慢慢比對，免得卡住 */
+  const strip = s => s.replace(/[\u0001-\u0004]/g, ''), lines = s => s.split('\n').map(x => x.replace(/[ \t\u00a0\u3000]+/g, ' ').trim()).filter(x => strip(x)).join('\n');
+  const half = s => s.replace(/[Ａ-Ｚａ-ｚ０-９]/g, x => String.fromCharCode(x.charCodeAt() - 0xfee0));      /* 全形的英文、數字 → 半形 */
+  const NAMED = { nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", hellip: '…', mdash: '—', ndash: '–', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', bull: '•', middot: '·', rarr: '→', larr: '←', times: '×', deg: '°', eacute: 'é', egrave: 'è', ecirc: 'ê', agrave: 'à', acirc: 'â', ccedil: 'ç', ocirc: 'ô', uuml: 'ü', ouml: 'ö', auml: 'ä', iuml: 'ï', ntilde: 'ñ', aelig: 'æ', eth: 'ð', ensp: ' ', emsp: ' ', thinsp: ' ', zwnj: '', zwj: '' };
+  const entity = s => s.replace(/&(#x[\da-f]+|#\d+|[a-z]+);/gi, (all, k) => { if (k[0] !== '#') return NAMED[k] ?? NAMED[k.toLowerCase()] ?? all; const n = /^#x/i.test(k) ? parseInt(k.slice(2), 16) : +k.slice(1); return n > 0 && n < 0x110000 ? String.fromCodePoint(n) : '' });
+
+  /* HTML → 文字。換行的標籤變成換行，表格的格子用空白隔開，圖片和聲音拿掉（數一下有幾個） */
+  function flat(s, lost, html) {
+    s = String(s ?? '').replace(/[\u0001-\u0004]/g, '').replace(/\r\n?/g, '\n').replace(/\[sound:[^\]]*\]|\[anki:[^\]]*\]/g, () => { lost.snd++; return '' });
+    if (html || /<\/?[a-z][^<>]*>/i.test(s)) s = entity(s.replace(/<(script|style)\b[\s\S]*?<\/\1\s*>/gi, '').replace(/<!--[\s\S]*?-->/g, '').replace(/\n/g, html ? '\n' : ' ').replace(/<(?:img|audio|video|object|embed|svg)\b[^>]*>/gi, () => { lost.img++; return '' })
+      .replace(/<\/t[dh]\s*>\s*<t[dh]\b[^>]*>/gi, ' ').replace(/<br\b[^>]*>|<\/?(?:div|p|tr|li|h[1-6]|table|ul|ol|blockquote|dl|dt|dd|hr|section|article)\b[^>]*>/gi, '\n').replace(/<rt\b[^>]*>([\s\S]*?)<\/rt\s*>/gi, '($1)').replace(/<(\/?)(?:b|strong|u|mark)\b[^>]*>/gi, (_, c) => c ? '\u0002' : '\u0001').replace(/<\/?[a-z!][^<>]*>/gi, ''));
+    else s = entity(s);
+    return lines(s.replace(/\{\{c\d+::([\s\S]*?)(?:::[\s\S]*?)?\}\}/g, '\u0003$1\u0004'));
+  }
+  /* 「喜歡 He is fond of music. 他喜歡音樂。」→ 三行。前面的「例句：」拿掉；括號裡寫了別的東西（有冒號）就不動 */
+  const SENT = /(^|[\s:：。；;，,、)）」』\u3400-\u9fff])((?:["“'‘(]*[A-Z])[^\u3400-\u9fff]*?[A-Za-z][^\u3400-\u9fff]*?[.?!…]["”’')]*)(?=\s*[（(「『\u3400-\u9fff]|\s+(?:[a-z]{1,12}|[A-Z]{2,6}|\d+)\s?[\u3400-\u9fff]|\s*$)/, LABEL = /^\s*(?:例句?|例如|造句|[Ee]x(?:ample)?\b|[Ee]\.g\b)\s*[.:：]*\s*(?=["“'‘(]*[A-Z])/;
+  function apart(x) {
+    x = x.replace(LABEL, ''); if (x.length > LONG || !has(CJK, x)) return [x]; const m = strip(x) === x && x.match(SENT); if (!m || count(m[2]) < 3) return [x];
+    const at = m.index + m[1].length, a = x.slice(0, at).replace(/\s*(?:例句?|例如|造句)?\s*[:：]?\s*$/, '').trim(), z = x.slice(at + m[2].length).trim(); if (/^[（(].*[:：]/.test(z)) return [x];
+    return [a, m[2].trim(), z.replace(/^[（(]([^（()）]*)[)）]$/, '$1').trim()].filter(Boolean);
+  }
+  const isSent = x => pure(x) && count(x) >= 4 && ENDS.test(strip(x));
+  /* 檔案的編碼：Excel 在台灣存的 CSV 常常是 Big5，「Unicode 文字」是 UTF-16 */
+  function decode(b) {
+    if (b[0] === 0xff && b[1] === 0xfe) return new TextDecoder('utf-16le').decode(b); if (b[0] === 0xfe && b[1] === 0xff) return new TextDecoder('utf-16be').decode(b);
+    for (const k of ['utf-8', 'big5', 'gb18030']) try { return new TextDecoder(k, { fatal: true }).decode(b) } catch (e) { }
+    return new TextDecoder('utf-8').decode(b);
+  }
+
+  /* 照分隔符號切成表格。有引號的欄位裡面可以有分隔符號和換行（Excel、Anki 匯出的就是這樣）。
+     引號要成對，而且後面馬上是分隔符號或換行才算；不然是內容裡本來就有的引號 */
+  function table(t, d) {
+    const out = []; let row = [], c = '', i = 0; const cell = () => { row.push(c); c = '' }, end = () => { cell(); out.push(row); row = [] };
+    while (i < t.length) {
+      if (t[i] === '"' && !c.trim()) {
+        let j = i + 1; while (j < t.length && j - i < 2e4 && (t[j] !== '"' || t[j + 1] === '"')) j += t[j] === '"' ? 2 : 1;
+        let z = j + 1; if (d !== ' ') while (t[z] === ' ') z++; if (t[j] === '"' && (z >= t.length || t[z] === '\n' || t.startsWith(d, z))) { c = t.slice(i + 1, j).replace(/""/g, '"'); i = z; if (i >= t.length) break; if (t[i] === '\n') { end(); i++ } else { cell(); i += d.length } continue }
+      }
+      if (t.startsWith(d, i)) { cell(); i += d.length } else if (t[i] === '\n') { end(); i++ } else c += t[i++];
+    }
+    if (c || row.length) end(); return out.filter(r => r.some(x => x.trim()));
+  }
+  /* 沒有分隔符號的一行：在英文和中文的交界切開。「abandon [əˋbændən] v. 拋棄」→ abandon／[əˋbændən]／v. 拋棄 */
+  const TAIL = /[\s,，:：=＝|｜;；\-–—→]+$/, HEAD = /^[\s,，:：=＝|｜;；\-–—→]+/, SOUND = 'əɪʊɛæɑɔʌθðʃʒŋˈˌˋˊ', WORDEND = new RegExp(`\\s*(?=[\\[［【〔]|[(（]\\s*${POS}\\b[^)）]*[)）]\\s*(?:$|[\\[/(（,，:：=\\-–—]))|\\s*(?=/[^/\\s]*[${SOUND}][^/]*/)|\\s+(?=/[^/\\s][^/]*/)|(?:\\s+|[—–:：,，]\\s*)(?=${POS}\\.(?:\\s|$|[\\[/&,;、\\u3400-\\u9fff]))`, 'i');
+  const LAST = new RegExp(`^(.*[\\u3400-\\u9fff].*?)\\s*(\\[[^\\]\\u3400-\\u9fff]*[${SOUND}][^\\]\\u3400-\\u9fff]*\\]|/[^/\\u3400-\\u9fff]*[${SOUND}][^/\\u3400-\\u9fff]*/)$`);      /* 音標寫在中文後面的 */
+  const only = x => { if (x.length > 90) return false; const y = x.replace(/\[[^\]]*\]|\/[^/\s][^/]*\//g, ' ').trim(); return y !== x.trim() && !y || posy(y) };      /* 這一段只有音標和詞性 */
+  function cut(s) {
+    s = s.trim().replace(/\s{2,}/g, ' '); if (s.length > LONG) return null; const tag = s.match(/^[〔【［\[(（]\s*[\u3400-\u9fff]{1,3}\s*[〕】］\])）]\s*(?=[A-Za-z])/)?.[0]; if (tag) { const f = cut(s.slice(tag.length)); return f && [f[0], f[1], tag.trim() + f[2]] }      /* 〔片〕〔同〕這種標籤：留在中文前面 */
+    const l = s.search(LAT), c = s.search(CJK); if (l < 0 || c < 0) return null;
+    if (l < c) {
+      const head = s.slice(0, c).replace(/[(（「『【〔《〈［]\s*$/, ''), at = head.search(WORDEND), w = (at > 0 ? head.slice(0, at).replace(/\s+[1-6]$/, '') : head).replace(TAIL, ''); let rest = s.slice(at > 0 ? at : head.length).replace(HEAD, ''); const p = rest.match(IPA)?.[0] || '';
+      rest = rest.slice(p.length).replace(HEAD, '').trim(); const z = !p && rest.match(LAST);
+      return w && (z ? [w, z[2], z[1]] : [w, p.trim(), rest]);
+    }
+    const m = s.match(/^(.*?[\u3400-\u9fff）)」』】〕、；。…]+)[\s,，:：=＝\-–—→]*([A-Za-z][^\u3400-\u9fff]*)$/); return m && [m[2].replace(TAIL, ''), '', m[1].trim()];
+  }
+
+  /* 一段文字有好幾種讀法，每種都試，看哪一種切出來「一邊英文、一邊中文」的最多 */
+  const good = f => { const [a, ...b] = f.map(x => x.trim()).filter(x => x && !/^\(?\d+[.)]?$/.test(x)); if (!a || !b.length) return 0; if (pure(a) && count(a) <= 9) return b.some(x => has(CJK, x)) ? 1 : count(a) <= 5 ? .6 : .3; if (has(CJK, a) && !has(LAT, a)) return b.some(pure) ? .95 : .5; return .1 };
+  function text(t, name = '', one = false) {
+    t = half(t.replace(/[\u200b-\u200d\u2060\ufeff]/g, '')).replace(/\r\n?/g, '\n'); const S = { name, rows: [], cols: [], bad: [], lost: { img: 0, snd: 0 }, one }, opt = {};
+    /* Anki 匯出的文字檔，開頭有 #separator:tab 這種設定 */
+    let m; while ((m = t.match(/^#([a-z ]+):(.*)(?:\n|$)/i))) { opt[m[1].toLowerCase().trim()] = m[2].trim(); t = t.slice(m[0].length) }
+    if (opt.separator || Object.keys(opt).length) t = t.replace(/^#.*\n/gm, '');
+    if (!t.trim()) return S;
+    const html = opt.html === 'true', SEP = { tab: '\t', comma: ',', semicolon: ';', space: ' ', pipe: '|', colon: ':' }; let sep = opt.separator && (SEP[opt.separator.toLowerCase()] || opt.separator), F = null;
+    if (!sep) {
+      const raw = t.split('\n').map(x => x.replace(/[ \u00a0\u3000]{3,}/g, '  ')).filter(x => x.trim() && !(/--/.test(x) && /^[\s|:\-]+$/.test(x))), tabs = raw.filter(x => x.includes('\t')).length;
+      if (tabs >= raw.length * .5) sep = '\t';
+      else {
+        /* 編號、項目符號、Markdown 的粗體和標題符號都不是內容 */
+        const NUM = /^\s*(?:#{1,6}\s*|[-•*]\s*)?(?:\*\*)?(?:\(?\d{1,4}[.)、．]\s*|\d{1,4}\s+(?=[A-Za-z\u3400-\u9fff]))/, words = raw.filter(x => has(LAT, x)), num = words.filter(x => NUM.test(x)).length >= words.length * .6;
+        const plain = x => x.replace(/\*\*([^*]+)\*\*|__([^_]+)__|`([^`]+)`/g, '$1$2$3').replace(/^\s*\|\s*|\s*\|\s*$/g, '').replace(/^\s*(?:[①-⑳●•・▪■□☐☑✓✔]|[-–—*>](?=\s)|#{1,6}\s)\s*/, '').trim(), tidy = x => plain(num ? x.replace(NUM, m => m.includes('**') ? '**' : '') : x), ls = raw.map(tidy).filter(x => x && !/^[A-HJ-Z]$/.test(x)), n = ls.length,      /* 單獨一行的 A、B、C 是分段用的 */
+          tries = [];
+        const add = (k, rows, bad = [], fine = 0) => { const s = rows.slice(0, 400).reduce((a, f) => a + good(f), 0) / Math.max(1, Math.min(n, 400)); tries.push([s + fine, k, rows, bad]) }, one = (rows, of, fine, k, bad) => rows.length && tries.push([rows.reduce((a, f) => a + good(f), 0) / of + fine, k, rows, bad]);
+        for (const d of ['|', '｜', ';', ',', ' = ', ' - ', ' – ', ' — ', '：', ': ', '=']) if (ls.filter(x => x.includes(d)).length >= n * .6) add(d, table(ls.join('\n'), d));
+        { const bad = [], rows = []; ls.forEach(x => { const f = cut(x); f ? rows.push(f) : bad.push(x) }); add('cut', rows, bad, -.04) }
+        /* 一個單字占好幾行。第一行可能自己就有意思，也可能只有單字；後面的行交給 back() 去分 */
+        const card = b => { const f = cut(b[0]); if (f && !isSent(f[0])) return [f[0], f[1], [f[2], ...b.slice(1)].join('\n')]; const at = b[0].search(WORDEND), tail = at > 0 ? b[0].slice(at).trim() : '', in1 = tail && only(tail), p = b[1] && !has(CJK, b[1]) && only(b[1]) ? b[1] : ''; return [in1 ? b[0].slice(0, at).replace(TAIL, '') : b[0], [in1 ? tail : '', p].filter(Boolean).join(' '), b.slice(p ? 2 : 1).join('\n')] }, stack = (k, B, fine) => { const ok = B.filter(b => b.length > 1 || cut(b[0])); one(ok.map(card), B.length, fine, k, B.filter(b => !ok.includes(b)).map(b => b.join(' '))) };
+        /* 用空行隔開 */
+        const blocks = t.replace(/[ \u00a0\u3000]{3,}/g, '  ').split(/\n\s*\n/).map(b => b.split('\n').map(tidy).filter(Boolean)).filter(b => b.length); if (blocks.length > 1 && blocks.filter(b => b.length > 1 && !(cut(b[0]) && b.slice(1).every(x => { const f = cut(x); return f && !isSent(f[0]) }))).length >= blocks.length * .7) stack('block', blocks, .03);
+        /* 用編號隔開：1. 2. 3. 開頭的才是新的一個 */
+        { const at = raw.map((x, i) => NUM.test(x) ? i : -1).filter(i => i >= 0); if (at.length > 1 && at.length < raw.length * .95 && at.length >= raw.length * .15) stack('number', at.map((a, i) => raw.slice(a, at[i + 1] ?? raw.length).map((x, j) => plain(j ? x : x.replace(NUM, m => m.includes('**') ? '**' : ''))).filter(Boolean)), .04) }
+        /* 沒有空行也沒有編號：只有英文、不是句子的一行，是下一個單字的開頭 */
+        { const B = []; for (const x of ls) { const b = B[B.length - 1]; if (!b || (pure(x) && count(x) <= 6 && !isSent(x) && !IPA.test(x) && !posy(x) && b.some((y, i) => i && has(CJK, y)))) B.push([x]); else b.push(x) } if (B.filter(b => pure(b[0]) && b.slice(1).some(y => has(CJK, y))).length >= Math.max(1, B.length * .7)) stack('stack', B, B.some(b => b.length > 2) ? .02 : -.02) }
+        /* 全部擠在一兩行，用分號隔開（Quizlet 可以自己選分隔符號） */
+        if (raw.length <= 2) { const B = t.split(/[;\n]/).map(x => tidy(x)).filter(Boolean); if (B.length > 2) { const f = B.map(x => { const i = x.search(/[,，:：=]/), a = x.slice(0, i); return i > 0 && pure(a) && has(CJK, x.slice(i)) ? [a.trim(), '', x.slice(i + 1).trim()] : cut(x) }); if (f.filter(Boolean).length >= B.length * .8) one(f.filter(Boolean), B.length, .05, 'row', B.filter((_, i) => !f[i])) } }
+        const best = tries.sort((a, b) => b[0] - a[0])[0]; if (best && best[0] > .08) { F = best[2]; S.bad.push(...best[3]) } else F = ls.map(x => [x]);
+      }
+    }
+    if (!F) { F = table(t, sep); if (sep === '\t' && !html && F.every(r => r.length <= 2)) F = F.map(r => { const f = r.filter(x => x.trim()).length === 1 && cut(r.join('')); return f ? [f[0], [f[1], f[2]].filter(Boolean).join(' ')] : r }) }      /* 有幾行忘了用 Tab：照一般的方式切 */
+    const col = k => { const n = parseInt(opt[k + ' column'], 10); return n > 0 ? n - 1 : -1 }, skip = new Set(['tags', 'guid', 'notetype'].map(col)), dk = col('deck'), wide = F.reduce((a, r) => Math.max(a, r.length), 0), keep = [...Array(wide).keys()].filter(i => i !== dk && !skip.has(i));
+    if (opt.columns) S.cols = table(opt.columns, sep || '\t')[0] || []; if (opt.deck && dk < 0) S.name = opt.deck;
+    /* 一個檔案裡混了幾種卡片，每一種的欄位不一樣，要分開讀 */
+    const nk = col('notetype'), kinds = nk < 0 ? [] : [...new Set(F.map(r => r[nk] || ''))]; if (kinds.length < 2) return grid(F, S, { keep, dk, html });
+    const L = kinds.map(k => grid(F.filter(r => (r[nk] || '') === k), { ...S, kind: k, cols: [...S.cols], bad: [], lost: { img: 0, snd: 0 }, one: true }, { keep, dk, html, apart: true })).sort((a, b) => b.rows.length - a.rows.length), joint = group({ name: S.name, rows: L.flatMap(x => x.rows) }); L.forEach(x => { x.name = joint.name });
+    return { ...L[0], bad: S.bad, more: L.slice(1) };
+  }
+  /* 給外面用的：一段文字 → 幾張 sheet。單獨一行的「Unit 1」「第 3 課」是標題，底下的單字放進那個小組 */
+  const TITLE = /^\s*(?:#{1,6}\s*)?(?:\*\*)?((?:(?:unit|lesson|chapter|day|week|part|level|list|test)\s*\d{1,3}|第\s*[\d〇零一二三四五六七八九十百]{1,4}\s*[課單章回週天冊部篇])(?:\s*[:：\-–—]\s*\S.{0,24}|\s+[\u3400-\u9fff].{0,12})?)\s*(?:\*\*)?\s*$/i;
+  function texts(t, name) {
+    const L = t.replace(/\r\n?/g, '\n').split('\n'), at = /^\ufeff?#[a-z ]+:/i.test(t) ? [] : L.map((x, i) => !x.includes('\t') && TITLE.test(x) ? i : -1).filter(i => i >= 0), whole = (x, g) => { const { more = [], ...S } = text(x, name); if (g) S.rows.forEach(r => { r.g = r.g || g }); return [S, ...more] };
+    if (!at.length) return whole(t); return [[-1, at[0]], ...at.map((a, i) => [a, at[i + 1] ?? L.length])].flatMap(([a, z]) => { const x = L.slice(a + 1, z).join('\n'); return x.trim() ? whole(x, a < 0 ? '' : L[a].match(TITLE)[1].replace(/\*\*/g, '').trim()) : [] });
+  }
+  /* 切好的表格 → sheet：認出標題列，清掉 HTML */
+  function grid(F, S, { keep, dk = -1, html = false, apart = false } = {}) {
+    keep ??= [...Array(F.reduce((a, r) => Math.max(a, r.length), 0)).keys()]; S.cols = keep.map(i => S.cols[i] || '');
+    /* 第一列是「單字、中文」這種標題，不是單字 */
+    const head = F.length > 1 && F[0].length > 1 ? F[0].filter(x => x.trim()).map(role) : [];      /* 只有「answer 答案」這種兩欄同一類的，是單字不是標題 */
+    if (head.includes('w') && head.some(r => r && r !== 'w') && !head.includes(null)) { S.cols = keep.map(i => F[0][i]?.trim() || ''); F = F.slice(1) }
+    /* 全部只有一欄：每一格裡自己有英文和中文 */
+    if (keep.filter(i => F.some(r => r[i]?.trim())).length === 1 && dk < 0 && !html && !S.one) { const T = text(F.map(r => r.find(x => x?.trim())).join('\n'), S.name, true); return { ...S, rows: T.rows, cols: T.cols, bad: T.bad, lost: T.lost } }
+    S.rows = F.map(r => ({ f: keep.map(i => flat(r[i], S.lost, html)), g: dk < 0 ? '' : (r[dk] || '').trim() })); return apart ? S : group(S);
+  }
+  /* Anki 的牌組名稱用 :: 分層：第一層一樣的話就是牌組，下面的是小組 */
+  function group(S) {
+    const all = [...new Set(S.rows.map(r => r.g).filter(Boolean))]; if (!all.length) return S;
+    const paths = all.map(g => g.split('::').map(x => x.trim())); let k = 0; while (paths.every(p => p.length > k && p[k] === paths[0][k]) && (paths.length > 1 || k < paths[0].length)) k++;
+    if (k) S.name = paths[0].slice(0, k).join(' '); S.rows.forEach(r => { r.g = r.g ? r.g.split('::').map(x => x.trim()).slice(k).join('・') : '' }); return S;
+  }
+
+  /* ---------- 每一欄是什麼：先看欄位名稱，再看內容 ---------- */
+  function role(n) {
+    n = n.trim().toLowerCase().replace(/[\s_\-*:：]+/g, ''); if (!n) return ''; if (n.length > 24) return null;
+    if (/^(?:#|no|no\.|id|guid|index|sort|order|編號|序號|題號|\d+)$|audio|sound|image|picture|photo|^img|音檔|聲音|發音檔|圖片|自測|tags?$|標籤/.test(n)) return '';
+    if (/詞性.*(?:中文|意思|字義|解釋|翻譯)|(?:中文|意思|字義|解釋|翻譯).*詞性/.test(n)) return 'm';
+    if (/例句.*(?:翻|中|譯)|(?:翻譯|中譯).*例句|sentence.*(?:trans|mean|chinese)|exampletrans/.test(n)) return 't';
+    if (/例句|example|sentence|用法例/.test(n)) return 'e';
+    if (/音標|詞性|發音|phonetic|ipa|pronunciation|reading|partofspeech|^pos$|^kk$|wordclass/.test(n)) return 'p';
+    if (/備註|註|筆記|補充|同義|反義|衍生|字根|note|hint|extra|remark|synonym|antonym|memo|搭配/.test(n)) return 'x';
+    if (/^(?:中文.*|.*(?:字義|意思|解釋|中譯|翻譯|釋義|定義|背面|答案)|definition|meaning|translation|chinese|back|answer|def)$/.test(n)) return 'm';
+    if (/^(?:英文.*|單字.*|生字|字彙|詞彙|片語|正面|題目|front|word|words|term|vocab|vocabulary|english|expression|phrase|question|text)$/.test(n)) return 'w';
+    return null;
+  }
+  function guess(S) {
+    const R = S.rows.slice(0, 400), n = Math.max(0, ...R.map(r => r.f.length)), map = Array(n).fill('x'), stat = [...Array(n).keys()].map(i => {
+      const v = R.map(r => r.f[i] || '').filter(x => strip(x)), k = f => v.length ? v.filter(f).length / v.length : 0, one = x => strip(x).split('\n')[0];
+      return { n: v.length, cjk: k(x => has(CJK, x)), lat: k(x => pure(one(x))), words: v.reduce((a, x) => a + count(one(x)), 0) / Math.max(1, v.length), pos: k(x => only(strip(x)) || IPA.test(strip(x))), num: k(x => /^\d+[.)]?$/.test(x) || !/[\p{L}\p{N}]/u.test(strip(x))), sent: k(x => isSent(x) || apart(one(x)).slice(0, 2).some((y, i, a) => a.length > 1 && isSent(y))), stop: k(x => /[。！？]」?$/.test(strip(x))), uniq: new Set(v).size / Math.max(1, v.length), cloze: k(x => /\u0003/.test(x)) };
+    });
+    const free = new Set(map.keys()), take = (i, r) => { if (i === undefined || i < 0) return -1; map[i] = r; free.delete(i); return i }, find = f => [...free].find(i => stat[i].n && f(stat[i], i));
+    stat.forEach((s, i) => { if (!s.n || s.num > .9) take(i, '') });
+    const named = {}; (S.cols || []).forEach((c, i) => { const r = c ? role(c) : null; if (r === '' && free.has(i)) take(i, ''); else if (r && free.has(i)) (named[r] ??= []).push(i) });
+    for (const r of ['p', 'x']) (named[r] || []).forEach(i => take(i, r)); for (const r of ['w', 'm', 'e', 't']) if (named[r]) take(named[r].find(i => free.has(i)), r);
+    const got = r => map.some((x, i) => x === r && !free.has(i));
+    stat.forEach((s, i) => { if (free.has(i) && s.pos >= .6 && free.size > 1) take(i, 'p') });
+    if (!got('w')) take(find(s => s.cloze > .5) ?? find(s => s.lat >= .6 && s.words <= 6 && s.sent < .5 && s.uniq > .5) ?? find(s => s.lat >= .5) ?? find(() => true), 'w');
+    if (!got('m')) take(find(s => s.cjk >= .5 && s.stop < .6) ?? find(s => s.cjk >= .3) ?? find(s => s.sent < .6) ?? find(() => true), 'm');
+    if (!got('e')) take(find(s => s.sent >= .4), 'e');
+    if (got('e') && !got('t')) take(find((s, i) => s.cjk >= .6 && (s.stop >= .4 || i === map.indexOf('e') + 1)), 't');
+    return map;
+  }
+
+  /* ---------- 組成卡片 ---------- */
+  const LEAD = new RegExp(`^((?:${POS}\\.\\s*[/&,、]?\\s*)+)\\s([A-Za-z].*)$`, 'i'), norm = w => w.replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
+  /* 不規則變化：原形 其他形。withdraw、undergo 這種前面多了字首的，也從這裡查 */
+  const ODD = new Map('become became|begin began begun|bend bent|bite bit bitten|bind bound|blow blew blown|break broke broken|breed bred|bring brought|build built|burst burst|buy bought|catch caught|choose chose chosen|cling clung|come came|creep crept|deal dealt|dig dug|do did done does|draw drew drawn|drink drank drunk|drive drove driven|eat ate eaten|fall fell fallen|feed fed|feel felt|fight fought|find found|flee fled|fly flew flown flies|forbid forbade forbidden|forget forgot forgotten|freeze froze frozen|get got gotten|give gave given|go went gone goes|grind ground|grow grew grown|hang hung|have had has having|hear heard|hide hid hidden|hold held|keep kept|know knew known|lay laid|lead led|leap leapt|leave left|lend lent|lie lay lain lying|light lit|lose lost|make made|mean meant|meet met|pay paid|ride rode ridden|ring rang rung|rise rose risen|run ran|say said|see saw seen|seek sought|sell sold|send sent|shake shook shaken|shine shone|shoot shot|show shown|shrink shrank shrunk|sing sang sung|sink sank sunk|sit sat|sleep slept|slide slid|speak spoke spoken|spend spent|spin spun|spring sprang sprung|stand stood|steal stole stolen|stick stuck|sting stung|strike struck stricken|swear swore sworn|sweep swept|swim swam swum|swing swung|take took taken|teach taught|tear tore torn|tell told|think thought|throw threw thrown|wake woke woken|wear wore worn|weave wove woven|weep wept|win won|wind wound|wring wrung|write wrote written|child children|man men|foot feet|tooth teeth|goose geese|mouse mice|person people|life lives|knife knives|leaf leaves|half halves|wolf wolves|thief thieves|good better best|bad worse worst|far farther further'.split('|').map(x => { const [a, ...b] = x.split(' '); return [a, b] }));
+  const odd = x => { if (ODD.has(x)) return ODD.get(x); const m = x.match(/^(under|over|with|mis|fore|out|up|re|un|wo)(.{2,})$/); return m && ODD.has(m[2]) ? ODD.get(m[2]).map(y => m[1] + y) : null };
+  /* 在例句裡找出這個單字（包括字尾變化），標成 ==…==，例句填空才知道要挖哪裡 */
+  function light(w, e) {
+    if (!e || e.includes('==') || e.length > LONG || w.length > 90) return e; const FORM = { be: "(?:be|am|is|are|was|were|been|being)", "one's": "(?:my|your|his|her|its|our|their|\\w+'s)", oneself: '(?:my|your|him|her|it|our|them)sel(?:f|ves)', sb: '(?:\\w+ ){0,2}\\w+', sth: '(?:\\w+ ){0,3}\\w+', somebody: '(?:\\w+ ){0,2}\\w+', something: '(?:\\w+ ){0,3}\\w+', '…': '.{1,40}?', '...': '.{1,40}?', '~': '.{1,40}?' };
+    const k = norm(w).toLowerCase().replace(/\(.*?\)/g, ' ').replace(/\s+(?:v|v-ing|n|adj)\.?$/i, '').replace(/([…~]|\.\.\.)/g, ' $1 ').split(/[\s,;/]+/).filter(Boolean); if (!k.length || k.length > 8) return e;
+    const one = x => { if (FORM[x]) return FORM[x]; const r = x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), o = odd(x); if (x.length < 3 && !o) return r; const s = r.replace(/(?:e|y)$/, ''), a = x.length < 4 ? `${r}(?:[a-z]?(?:s|es|d|ed|ing|er|est))?` : `${s}(?:e|y|i)?[a-z]{0,4}`; return o ? `(?:${a}|${o.join('|')})` : a };
+    while (k.length > 1 && /^(?:…|\.\.\.|~|sb|sth|somebody|something)$/.test(k[k.length - 1])) k.pop();
+    const m = e.match(new RegExp(`(^|[^A-Za-z])(${k.map(one).join("[\\s,'’-]+")})(?![A-Za-z])`, 'i')); if (!m) return e; const i = m.index + m[1].length; return e.slice(0, i) + '==' + m[2] + '==' + e.slice(i + m[2].length);
+  }
+  /* 背面有好幾行（Anki 的牌組常常全部塞在一欄）：第一行中文是意思，英文句子是例句，接著的中文是翻譯，其他當備註 */
+  function back(s, w) {
+    const pos = [], L = s.split('\n').flatMap(x => { const l = x.match(/^\s*[【〔［\[]?\s*([\u3400-\u9fff／/、]{1,8}|[A-Za-z ]{2,14})\s*[】〕］\]]?\s*[:：]\s*(?=\S)/), r = l && role(l[1]); if (r === 'p') { pos.push(x.slice(l[0].length)); return [] } return apart(r === 'm' || r === 'e' || r === 't' ? x.slice(l[0].length) : x) });
+    if (L.length < 2) return { m: L[0] || '', p: pos.join(' ') }; const o = { m: '', e: '', t: '', x: [], p: pos.join(' ') }, any = L.some(x => has(CJK, x)), tag = x => /^[【〔\[（(][^】〕\]）)]{1,20}[】〕\]）)]$/.test(strip(x)), sent = x => pure(x) && ((count(x) >= 3 && ENDS.test(strip(x))) || (count(x) >= 4 && light(w, strip(x)).includes('==')));
+    L.forEach((x, i) => {
+      if (!o.m && !tag(x) && (any ? has(CJK, x) && !(o.e && /[。！？]$/.test(strip(x))) : !sent(x) || i === L.length - 1)) o.m = x;
+      else if (!o.e && sent(x)) o.e = x; else if (o.e && !o.t && L[i - 1] === o.e && has(CJK, x) && count(x.slice(0, x.search(CJK))) < 2) o.t = x; else o.x.push(x);
+    });
+    if (!o.m) { o.m = o.x.shift() || o.e; if (o.m === o.e) o.e = '' } return { ...o, x: o.x.join('\n') };
+  }
+  function build(S, map) {
+    const cards = [], bad = [];
+    for (const { f, g } of S.rows) {
+      const at = r => map.map((x, i) => x === r ? f[i] || '' : '').filter(x => strip(x)); let w0 = at('w')[0] || '', o = { w: '', p: '', m: '', e: '', t: '', x: '', g: g || '' };
+      if (/\u0003/.test(w0)) { o.e = w0.split('\n')[0].replace(/[\u0001\u0002]/g, '').replace(/\u0003/g, '==').replace(/\u0004/g, '=='); o.w = [...w0.matchAll(/\u0003([\s\S]*?)\u0004/g)].map(x => x[1]).join(' … ') }
+      else { const [a, ...b] = strip(w0).split('\n'); o.w = a; o.p = b.join(' ') }
+      o.w = norm(half(o.w)).replace(/^[\d]+[.)、]\s*/, ''); if (o.w.length > 1) o.w = o.w.replace(/\s*[(（]\s*(?:L|Level)\s*[1-6]\s*[)）]$/i, '').replace(/[,，;；:：]$/, '').trim(); o.p = [o.p, ...at('p').map(x => strip(x).replace(/\n/g, ' '))].filter(Boolean).join(' ');
+      { const v = o.w.length <= 90 && o.w.match(LEAD); if (v) { o.w = v[2]; o.p = [v[1], o.p].filter(Boolean).join(' ') } }      /* n. ability：詞性寫在前面 */
+      const B = back(at('m')[0] || '', o.w), mark = x => x.replace(/\u0001\s*/g, '==').replace(/\s*\u0002/g, '==').replace(/====/g, ''); o.m = strip(B.m || ''); if (B.p) o.p = [o.p, strip(B.p)].filter(Boolean).join(' ');
+      const e = at('e')[0] || B.e || ''; if (e) { let [a, ...b] = mark(e).split('\n'); { const p = apart(a), i = p.findIndex(isSent); if (p.length > 1 && i >= 0) { a = p[i]; b = [...p.slice(i + 1), ...b]; if (i) o.x = p[0] } } o.e = o.e || a; if (b.length && !at('t').length && !B.t) o.t = strip(b.join('\n')) }
+      o.t = strip(at('t')[0] || '') || strip(B.t || '') || o.t; o.x = strip([o.x, B.x, ...at('x')].filter(Boolean).join('\n')); if ((o.e.match(/==/g) || []).length % 2) o.e = o.e.replace(/==/g, ''); if (/^==.*==$/.test(o.e) && !o.e.slice(2, -2).includes('==')) o.e = o.e.slice(2, -2); o.e = light(o.w, o.e);
+      if (!o.m && o.x) { const L = o.x.split('\n'), i = Math.max(0, L.findIndex(x => has(CJK, x))); o.m = L[i]; L.splice(i, 1); o.x = L.join('\n') }      /* 沒有中文那一欄：拿備註的第一行中文 */
+      if (!o.w || !(o.m || o.e || o.x || o.t)) { const s = strip(f.filter(Boolean).join(' ')).trim(); if (s) bad.push(s); continue }
+      const q = cards[cards.length - 1]; if (q && isSent(o.w) && !isSent(q.w) && !o.e && light(q.w, o.w).includes('==')) { if (!q.e) { q.e = light(q.w, o.w); q.t = o.m } else q.x = [q.x, o.w + ' ' + o.m].filter(Boolean).join('\n'); continue }      /* 例句自己一行的：接回前面那個單字。第二句以後放進備註 */
+      cards.push(o);
+    }
+    return { cards, bad: [...S.bad, ...bad] };
+  }
+  /* 檔名當牌組名稱：去掉副檔名和「Quizlet匯入」這種字 */
+  const title = f => f.normalize('NFC').replace(/\.[a-z0-9]{1,6}$/i, '').replace(/^[0-9a-f]{8}-/, '').replace(/[_\s-]*(?:(?:quizlet|anki)?[\s_]*匯[入出].*|複習表|單字表)$/i, '').replace(/[_\s]+/g, ' ').replace(/^(unit|day|week|lesson|chapter|ch|level|book)(\d)/i, '$1 $2').trim();
+
+  return { text, texts, grid, decode, flat, group, guess, build, role, light, norm, title, strip, cjk: s => has(CJK, s), latin: pure };
+})();
+/* 讀檔案：文字檔、CSV、Excel（.xlsx）、Word 的表格（.docx）、Anki 的牌組（.apkg、.colpkg），都變成 06-read.js 的 sheet。看內容判斷是哪一種，不看副檔名。
+   .xlsx、.docx、.apkg 都是 zip。Anki 的裡面是 SQLite 資料庫：舊版匯出的是 collection.anki2 或 .anki21，新版是再用 zstd 壓過的 .anki21b；
+   拆這兩層要用 assets/vendor/ 的 sql.js 和 fzstd，選了 .apkg 才下載。只讀單字內容，不讀圖片、聲音和 Anki 裡的複習進度。 */
+const FILES = (() => {
+  const add = src => new Promise((ok, no) => { if (document.querySelector(`script[src="${src}"]`)) return ok(); const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); no(Error('讀 Anki 牌組的工具下載不下來，連上網路再試一次。')) }; document.head.append(s) });
+  let sql; const engine = () => sql ??= add('assets/vendor/sql-wasm-browser.js').then(() => initSqlJs({ locateFile: f => 'assets/vendor/' + f })).catch(e => { sql = null; throw e.message?.includes('下載') ? e : Error('讀 Anki 牌組的工具下載不下來，連上網路再試一次。') });
+  const blank = (name, more) => ({ name, rows: [], cols: [], bad: [], lost: { img: 0, snd: 0 }, ...more });
+
+  /* zip：從檔案最後面的目錄找每個檔案在哪裡。只讀要用的那幾段：有錄音的 Anki 牌組可能好幾百 MB，整個讀進來手機會當掉 */
+  async function unzip(blob) {
+    const part = async (a, z) => new DataView(await blob.slice(a, z).arrayBuffer()), HURT = '這個檔案不完整，重新下載或匯出一次試試。', v = await part(Math.max(0, blob.size - 66000), blob.size); let e = v.byteLength - 22; while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--;
+    if (e < 0) throw Error(HURT); const at = v.getUint32(e + 16, true), d = await part(at, at + v.getUint32(e + 12, true)), files = new Map();
+    for (let p = 0; p + 46 <= d.byteLength && d.getUint32(p, true) === 0x02014b50; p += 46 + d.getUint16(p + 28, true) + d.getUint16(p + 30, true) + d.getUint16(p + 32, true)) {
+      const way = d.getUint16(p + 10, true), size = d.getUint32(p + 20, true), from = d.getUint32(p + 42, true), name = new TextDecoder().decode(new Uint8Array(d.buffer, p + 46, d.getUint16(p + 28, true)));
+      files.set(name, async () => {
+        const h = await part(from, from + 30); if (h.byteLength < 30 || h.getUint32(0, true) !== 0x04034b50) throw Error(HURT); const a = from + 30 + h.getUint16(26, true) + h.getUint16(28, true), body = blob.slice(a, a + size); if (!way) return new Uint8Array(await body.arrayBuffer());
+        if (way !== 8 || !('DecompressionStream' in window)) throw Error('這支手機的系統太舊，打不開這種檔案。先另存成純文字（.txt 或 .csv）再匯入。');
+        return new Uint8Array(await new Response(body.stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+      });
+    }
+    if (!files.size) throw Error(HURT); return files;
+  }
+  const xml = async (files, name) => files.has(name) ? new DOMParser().parseFromString(new TextDecoder().decode(await files.get(name)()), 'application/xml') : null, tag = (n, t) => n ? [...n.getElementsByTagNameNS('*', t)] : [];
+
+  /* Excel：一張工作表一個小組 */
+  async function xlsx(files, name) {
+    const str = tag(await xml(files, 'xl/sharedStrings.xml'), 'si').map(si => tag(si, 't').filter(t => t.parentNode.localName !== 'rPh').map(t => t.textContent).join('')), where = Object.fromEntries(tag(await xml(files, 'xl/_rels/workbook.xml.rels'), 'Relationship').map(r => [r.getAttribute('Id'), r.getAttribute('Target').replace(/^\/?(?:xl\/)?/, 'xl/')])), out = [];
+    for (const s of tag(await xml(files, 'xl/workbook.xml'), 'sheet')) {
+      const doc = /hidden/i.test(s.getAttribute('state')) ? null : await xml(files, where[[...s.attributes].find(a => a.localName === 'id')?.value]);
+      const F = tag(doc, 'row').map(r => { const row = []; tag(r, 'c').forEach((c, j) => { const at = c.getAttribute('r')?.match(/[A-Z]+/)?.[0], i = at ? [...at].reduce((a, x) => a * 26 + x.charCodeAt(0) - 64, 0) - 1 : j, t = c.getAttribute('t'), x = tag(c, 'v')[0]?.textContent ?? ''; row[i] = t === 's' ? str[+x] ?? '' : t === 'inlineStr' ? tag(c, 't').map(y => y.textContent).join('') : t === 'e' ? '' : x }); return Array.from(row, x => x ?? '') }).filter(r => r.some(x => x.trim()));
+      if (F.length) out.push(READ.grid(F, blank(name, { tab: s.getAttribute('name') || '' })));
+    }
+    if (out.length > 1) out.forEach(S => S.rows.forEach(r => { r.g = S.tab })); return out;
+  }
+  /* Word：有表格就讀表格，沒有就一行一行讀 */
+  async function docx(files, name) {
+    const doc = await xml(files, 'word/document.xml'), up = n => { for (n = n.parentNode; n; n = n.parentNode) if (n.localName === 'tbl') return n }, line = p => [...p.getElementsByTagNameNS('*', '*')].map(n => n.localName === 't' ? n.textContent : /^(?:br|cr)$/.test(n.localName) ? '\n' : n.localName === 'tab' && n.parentNode.localName === 'r' ? '\t' : '').join('');
+    const out = tag(doc, 'tbl').filter(t => !up(t)).map(t => tag(t, 'tr').filter(r => up(r) === t).map(r => tag(r, 'tc').filter(c => up(c) === t).map(c => tag(c, 'p').map(line).join('\n')))).filter(F => F.some(r => r.filter(x => x.trim()).length > 1)).map(F => READ.grid(F, blank(name)));
+    return out.length ? out : READ.texts(tag(doc, 'p').filter(p => !/^(?:heading|title|subtitle|\d$)/i.test(tag(p, 'pStyle')[0]?.getAttributeNS(p.namespaceURI, 'val') || '')).map(line).join('\n'), name);
+  }
+
+  /* Anki：一種卡片（note type）一張表，因為每一種的欄位不一樣 */
+  async function apkg(files, name, at) {
+    let raw = await files.get(at)(); if (at.endsWith('b')) { await add('assets/vendor/fzstd.js'); raw = fzstd.decompress(raw) }
+    const db = new (await engine()).Database(raw), all = q => { const r = db.exec(q)[0]; return r ? r.values : [] };
+    try {
+      /* 新版的表格用了 Anki 自己的排序規則（unicase），別的程式查不了：這是記憶體裡的副本，把定義裡的那幾個字拿掉就好 */
+      db.run("pragma writable_schema=on; update sqlite_master set sql = replace(sql, 'COLLATE unicase', '') where sql like '%unicase%'; pragma writable_schema=reset");
+      const has = t => all(`select 1 from sqlite_master where type='table' and name='${t}'`).length > 0; let decks = {}, types = {};
+      if (has('notetypes')) { all('select id, name from decks').forEach(([i, n]) => { decks[i] = String(n).replace(/\x1f/g, '::') }); all('select id, name from notetypes').forEach(([i, n]) => { types[i] = { name: n, cols: [] } }); all('select ntid, ord, name from fields').forEach(([t, o, n]) => { if (types[t]) types[t].cols[o] = n }) }
+      else { const [d, m] = all('select decks, models from col')[0].map(x => JSON.parse(x)); for (const i in d) decks[i] = d[i].name; for (const i in m) types[i] = { name: m[i].name, cols: m[i].flds.sort((a, b) => a.ord - b.ord).map(f => f.name) } }
+      const home = new Map(all('select nid, min(did) from cards group by nid')), by = new Map();
+      for (const [id, mid, flds] of all('select id, mid, flds from notes order by id')) {
+        if (!by.has(mid)) by.set(mid, blank(name, { kind: types[mid]?.name || '', cols: types[mid]?.cols || [] }));
+        const S = by.get(mid); S.rows.push({ f: String(flds).split('\x1f').map(x => READ.flat(x, S.lost, true)), g: decks[home.get(id)] || '' });
+      }
+      const L = [...by.values()].sort((a, b) => b.rows.length - a.rows.length); if (!L.length) throw Error('這個牌組檔裡沒有卡片。');
+      /* 牌組名稱要全部一起看，才知道第一層是不是一樣 */
+      const joint = READ.group({ name, rows: L.flatMap(S => S.rows) }); L.forEach(S => { S.name = joint.name }); return L;
+    } finally { db.close() }
+  }
+
+  /* 一個檔案（File 或 Blob）→ 幾張 sheet */
+  async function read(blob, file) {
+    const a = new Uint8Array(await blob.slice(0, 4000).arrayBuffer()), name = READ.title(file), is = (...x) => x.every((v, i) => a[i] === v); if (!a.length) throw Error('這個檔案是空的。');
+    if (is(0x50, 0x4b)) {
+      const files = await unzip(blob), at = ['collection.anki21b', 'collection.anki21', 'collection.anki2'].find(f => files.has(f)); if (at) return apkg(files, name, at);
+      if (files.has('xl/workbook.xml')) return xlsx(files, name); if (files.has('word/document.xml')) return docx(files, name);
+      throw Error('讀不了這種檔案。可以用 .txt、.csv、.xlsx、.docx 或 Anki 的 .apkg。');
+    }
+    if (is(0xd0, 0xcf, 0x11, 0xe0)) throw Error('這是舊版的 .doc 或 .xls。另存成 .docx 或 .xlsx 再匯入。');
+    if (is(0x25, 0x50, 0x44, 0x46)) throw Error('讀不了 PDF。打開 PDF 把文字複製下來，貼到上面的框框。');
+    if (!is(0xff, 0xfe) && !is(0xfe, 0xff) && a.includes(0)) throw Error('讀不了這種檔案。可以用 .txt、.csv、.xlsx、.docx 或 Anki 的 .apkg。');
+    if (blob.size > 2e7) throw Error('這個檔案太大了，分成幾份再匯入。');
+    const t = READ.decode(new Uint8Array(await blob.arrayBuffer())); if (/^\s*C[01]\.[A-Za-z0-9+/=\s]{40,}$/.test(t)) throw Error('這是備份檔，不是單字。到「換手機、備份」那裡按「還原」。'); return READ.texts(t, name);
+  }
+  return { read };
+})();
+/* 匯入的單字存在這台裝置的 IndexedDB，一組一筆：{ id, name, at 建立的時間, up 最後修改, g: [小組名稱], c: [[代號, 第幾個小組, 英文, 音標／詞性, 中文, 例句, 例句翻譯, 備註], …] }。
+   全部是純文字，例句裡的 ==…== 是這個單字的位置。進度不在這裡，和片語的進度一起放在 localStorage（見 97-cards.js）。 */
+const STORE = (() => {
+  let db; const open = () => db ??= new Promise((ok, no) => {
+    const slow = setTimeout(() => no(Error('timeout')), 8000), r = indexedDB.open('cloze', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('decks', { keyPath: 'id' });
+    r.onsuccess = () => { clearTimeout(slow); const d = r.result; d.onversionchange = () => { d.close(); db = null }; d.onclose = () => { db = null }; ok(d) };
+    r.onerror = () => { clearTimeout(slow); no(r.error) };
+  }).catch(e => { db = null; throw e });
+  const once = async (mode, f) => { const d = await open(); return new Promise((ok, no) => { const t = d.transaction('decks', mode), q = f(t.objectStore('decks')); t.oncomplete = () => ok(q?.result); t.onerror = t.onabort = () => no(t.error || Error('abort')) }) };
+  /* 手機把網頁放到背景一陣子之後，Safari 有時會切斷連線：重新打開再試一次 */
+  const run = (mode, f) => once(mode, f).catch(e => { if (e?.name === 'QuotaExceededError') throw e; db = null; return once(mode, f) });
+  return { all: () => run('readonly', s => s.getAll()), put: d => run('readwrite', s => s.put(d)), del: id => run('readwrite', s => s.delete(id)), swap: list => run('readwrite', s => { s.clear(); list.forEach(d => s.put(d)) }) };
+})();
+/* 蓋住整個畫面的一層：背卡片、匯入單字、看全部的卡都用它，一次只有一層。
+   打開時在瀏覽紀錄裡多放一筆，手機按「返回」就是關掉這一層，不會離開這一頁。app.js 按上一頁時先問 LAYER.popped()。 */
+const LAYER = (() => {
+  const $ = s => document.querySelector(s), behind = () => [$('main'), $('.bar')], still = matchMedia('(prefers-reduced-motion:reduce)'), vv = window.visualViewport;
+  let now = null, leaving = false;
+  /* shut(swap)：關掉之前要做的事。swap 是換成另一層，不是真的關掉 */
+  function open(box, shut) {
+    if (now) { const was = now; was.shut?.(true); was.box.remove(); box.classList.add('cut'); now = { ...was, box, shut } }      /* 換成另一層：瀏覽紀錄那一筆留著用 */
+    else { now = { box, shut, from: document.activeElement, y: scrollY }; behind().forEach(e => e.inert = true); document.body.style.overflow = 'hidden'; try { history.pushState({ ...history.state, run: 1 }, '') } catch (e) { } }
+    document.body.append(box); fit();
+  }
+  function gone() {
+    const { box, shut, from, y } = now; now = null; box.classList.add('out'); setTimeout(() => box.remove(), still.matches ? 0 : 260); behind().forEach(e => e.inert = false); document.body.style.overflow = ''; const el = shut?.();
+    if (el) return; if (Math.abs(scrollY - y) > 1) scrollTo(0, y); (from?.isConnected && from !== document.body ? from : $('main>.on h1'))?.focus({ preventScroll: true });      /* shut 傳回 true：它自己決定了要捲到哪裡 */
+  }
+  function close() { if (!now) return; const back = history.state?.run; gone(); if (back) { leaving = true; history.back() } }
+  const popped = () => { if (now) { gone(); return true } if (leaving) { leaving = false; return true } return false };
+  /* 手機打字時鍵盤會蓋住下半部：把這一層縮到鍵盤上面，最下面的按鈕才按得到 */
+  function fit() { if (!now || !vv) return; const up = vv.scale < 1.02 && innerHeight - vv.height > 90, s = now.box.style; s.top = up ? vv.offsetTop + 'px' : ''; s.height = up ? vv.height + 'px' : ''; s.bottom = up ? 'auto' : '' }
+  vv?.addEventListener('resize', fit); vv?.addEventListener('scroll', fit);
+  addEventListener('keydown', e => { if (now && e.key === 'Escape' && !e.isComposing && e.keyCode !== 229) { e.stopImmediatePropagation(); close() } }, true);      /* 輸入法選字時的 Esc 不算 */
+  return { open, close, popped, get on() { return !!now } };
+})();
 /* 開場：113～115 學測文意選填的三十個選項，加上第二篇的句型字，像遠近不同的星星慢慢飄；往下捲時往上散開。
    字的顏色是它的詞性。只用 Canvas 2D，不需要 WebGL；減少動態時只畫一張不動的。 */
 Cloze.add(() => {
@@ -255,7 +576,7 @@ const COVER = (() => {
   function opener(id, n) {
     const art = $(`#s${id} .art`); if (!art) return; let f = 0, t = '';
     const ph = CARDS.part(id);
-    if (ph) { const [a, b] = ph; f = a / b; t = !a ? `<b>${b}</b> 個片語` : a < b ? `背過 <b>${a}</b> / ${b} 個` : `<b>${b}</b> 個全部背過` }
+    if (ph) { const [a, b] = ph, u = id === 'P' ? ' 張' : ' 個'; f = a / b; t = !a ? `<b>${b}</b>${id === 'P' ? ' 張卡' : ' 個片語'}` : a < b ? `背過 <b>${a}</b> / ${b}${u}` : `<b>${b}</b>${u}全部背過` }
     else if (id === 'W') { const w = n.wrong; f = w ? Math.max(.06, 1 - w / 12) : 1; t = w ? `還有 <b>${w}</b> 題要重做` : '目前沒有錯題' }
     else if (n[id]) { const [a, b] = n[id]; f = a / b; t = !a ? `<b>${b}</b> 題練習` : a < b ? `做了 <b>${a}</b> / ${b} 題` : `<b>${b}</b> 題全部做完` }
     else return;
@@ -266,102 +587,123 @@ const COVER = (() => {
   setInterval(() => { if (atHome()) count() }, 6e4); document.addEventListener('visibilitychange', () => { if (atHome()) count() });
   return { home, opener };
 })();
-/* 背片語：卡片、每天的份量、「背片語」那一頁（#sP），還有背的時候蓋住整個畫面的卡片。
-   卡片的內容直接讀各節的片語清單（.ph>li，由 build.py 產生）；下次什麼時候再出現，由 05-srs.js 算。
-   紀錄存在 localStorage 的 cloze-p，和作答紀錄分開。app.js 換頁時呼叫 CARDS.show()，按上一頁時先問 CARDS.popped()。 */
+/* 單字卡：每天的份量、背的時候蓋住整個畫面的卡片、「單字卡」那一頁（#sP）。
+   卡片分成一組一組：第一組是各節的片語（直接讀 .ph>li，由 build.py 產生），其他是匯入的（內容在 08-store.js，匯入的畫面在 98-import.js）。
+   下次什麼時候再出現由 05-srs.js 算。進度存在 localStorage 的 cloze-p，和作答紀錄分開。app.js 換頁時呼叫 CARDS.show()。
+   範圍寫成一個字串：'' 全部、'ph' 一組、'ph/31' 一組裡的一個小組（片語的小組就是節次）。 */
 const CARDS = (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const KEY = document.documentElement.dataset.key, MINE = KEY + '-p';
+  const KEY = document.documentElement.dataset.key, MINE = KEY + '-p', PH = 'ph';
   const AHEAD = 20;                     /* 沒有別的卡時，20 分鐘內要出現的學習卡先拿出來，和 Anki 一樣 */
   const SOLID = 7;                      /* 間隔幾天以上算「記牢了」 */
-  /* c 每張卡的紀錄、d 每天 [新的, 複習, 按重來]、x [哪一天, 多加幾個新的]、n 每天新的、s 先背哪些、f 卡片正面、a 自動唸、h 用過朗讀 */
-  const mem = { c: {}, d: {}, x: [0, 0], n: 20, s: 'all', f: 'en', a: '0', h: 0 };
-  const load = () => { try { Object.assign(mem, JSON.parse(localStorage.getItem(MINE))) } catch (e) { } }; load();
-  const save = () => { try { localStorage.setItem(MINE, JSON.stringify(mem)) } catch (e) { } };
-  const all = $$('.ph>li').map(el => ({ el, u: el.dataset.u, n: el.closest('main>section').id.slice(1), past: 'y' in el.dataset, w: $('.ph-w', el).innerHTML, m: $('.ph-m', el).innerHTML, e: $('.ph-e', el).innerHTML, t: $('.ph-t', el).innerHTML, x: $('.ph-n', el)?.innerHTML || '', y: $$('.ph-y', el).map(y => y.outerHTML).join(''), s: el.dataset.s?.split(' ') || [] }));
-  /* 新卡的順序：考過的先。同一批裡打散，長得像的才不會連著出現、互相干擾 */
-  const order = [...all].sort((a, b) => b.past - a.past || SRS.hash(a.u) - SRS.hash(b.u)), of = n => all.filter(c => c.n === n), decks = [...new Set(all.map(c => c.n))];
-  const rec = c => mem.c[c.u], today = () => SRS.dayOf(Date.now());
+  const today = () => SRS.dayOf(Date.now());
+  /* c 每張卡的紀錄、d 每天 [新的, 複習, 按重來]、s 先背哪些片語、f 卡片正面、a 自動唸、h 用過朗讀、v 匯入的單字改過幾次。
+     每一組各有 n 每天新的、x [哪一天, 多加幾個]、t [哪一天, 已經拿了幾個]：片語的放在最外層，匯入的放在 g[組的代號] */
+  const mem = { c: {}, d: {}, x: [0, 0], n: 20, g: {}, s: 'all', f: 'en', a: '0', h: 0, v: 0 }; let full = false;
+  const load = () => { try { Object.assign(mem, JSON.parse(localStorage.getItem(MINE))) } catch (e) { } mem.t ??= [today(), mem.d[today()]?.[0] || 0] }; load();
+  const save = () => { try { localStorage.setItem(MINE, JSON.stringify(mem)); full = false } catch (e) { full = true } };
+
+  /* ---------- 一組一組的卡片 ---------- */
+  const phrases = $$('.ph>li').map(el => ({ el, k: PH, u: el.dataset.u, n: el.closest('main>section').id.slice(1), past: 'y' in el.dataset, w: $('.ph-w', el).innerHTML, m: $('.ph-m', el).innerHTML, e: $('.ph-e', el).innerHTML, t: $('.ph-t', el).innerHTML, x: $('.ph-n', el)?.innerHTML || '', p: '', y: $$('.ph-y', el).map(y => y.outerHTML).join(''), s: el.dataset.s?.split(' ') || [] }));
+  const voice = new Map(phrases.map(c => [$('.ph-w', c.el).textContent, c.s[0]])), esc = s => s.replace(/[&<>"]/g, x => `&#${x.charCodeAt()};`);
+  /* 片語的新卡：考過的先。同一批裡打散，長得像的才不會連著出現、互相干擾 */
+  const BASE = { id: PH, name: '學測片語', cards: phrases, order: [...phrases].sort((a, b) => b.past - a.past || SRS.hash(a.u) - SRS.hash(b.u)), groups: [...new Set(phrases.map(c => c.n))].map(n => ({ n, name: $('#s' + n).dataset.t })) };
+  /* 匯入的：照檔案裡的順序。存的是純文字，要用的時候才變成 HTML */
+  function dress(D) {
+    const cards = D.c.map(([u, n, ...own]) => ({ u, k: D.id, n: String(n), own, y: '', s: voice.get(own[0]) ? [voice.get(own[0])] : [], get w() { return esc(own[0]) }, get p() { return esc(own[1]) }, get m() { return esc(own[2]) }, get e() { return esc(own[3]).replace(/==(.+?)==/g, '<mark>$1</mark>') }, get t() { return esc(own[4]) }, get x() { return esc(own[5]) } })), used = new Set(cards.map(c => c.n));
+    return { id: D.id, name: D.name, cards, order: cards, groups: D.g.map((name, n) => ({ n: String(n), name })).filter(g => used.has(g.n)) };
+  }
+  const own = new Map(); let decks = [BASE], all = phrases, seen = 0, lost = false;
+  const rebuild = () => { decks = [BASE, ...[...own.values()].sort((a, b) => a.at - b.at).map(dress)]; all = decks.flatMap(D => D.cards) };
+  const fetchOwn = () => STORE.all().then(l => { own.clear(); l.forEach(D => own.set(D.id, D)); lost = false; seen = mem.v; rebuild() }, () => { lost = true }).then(() => refresh());
+  const deckOf = k => decks.find(D => D.id === k), of = n => phrases.filter(c => c.n === n);
+
+  const rec = c => mem.c[c.u];
   const kind = c => { const r = rec(c); return !r ? 'x' : r[0] === 9 || (r[0] === 2 && r[2] >= SOLID) ? 'k' : r[0] === 2 ? 'r' : 'l' };      /* k 記牢了、r 複習中、l 學習中、x 還沒背 */
   const been = c => { const r = rec(c); return !!r && r[0] !== 1 };                                                                             /* 背過：學會過至少一次 */
-  const quota = d => Math.max(0, mem.n + (mem.x[0] === d ? mem.x[1] : 0) - (mem.d[d]?.[0] || 0));                                               /* 今天還能拿幾個新的 */
+  const isDue = (c, d) => { const r = rec(c); return !!r && (r[0] === 1 || r[0] === 3 || (r[0] === 2 && r[1] <= d)) };
+  const conf = k => k === PH ? mem : (mem.g[k] ??= { n: 20, x: [0, 0], t: [0, 0] }), took = (k, d) => conf(k).t[0] === d ? conf(k).t[1] : 0;
+  const quota = (k, d) => { const c = conf(k); return Math.max(0, c.n + (c.x[0] === d ? c.x[1] : 0) - took(k, d)) };                            /* 這一組今天還能拿幾個新的 */
   const date = d => { const x = new Date(d * 864e5); return `${x.getUTCMonth() + 1} 月 ${x.getUTCDate()} 日` };
 
-  /* 三疊：L 學習中、R 今天要複習、N 新的。s 是節次；空的是全部（「只背考過的」只管新卡，學過的到期一定要複習） */
-  function piles(s) {
-    const t = Date.now(), d = SRS.dayOf(t), m = SRS.minOf(t), L = [], R = [], N = [];
-    for (const c of order) {
-      if (s && c.n !== s) continue; const r = rec(c);
-      if (!r) { if (s || mem.s === 'all' || c.past) N.push(c) } else if (r[0] === 1 || r[0] === 3) L.push(c); else if (r[0] === 2 && r[1] <= d) R.push(c);
+  /* 三疊：L 學習中、R 今天要複習、N 新的（一組一疊）。「只背考過的」只管新的片語：學過的到期一定要複習，指定某一節時全部都給 */
+  function piles(s = '') {
+    const t = Date.now(), d = SRS.dayOf(t), m = SRS.minOf(t), L = [], R = [], N = new Map(), [k, g] = s.split('/');
+    for (const D of decks) {
+      if (k && D.id !== k) continue; const n = []; N.set(D.id, n);
+      for (const c of D.order) { if (g && c.n !== g) continue; const r = rec(c); if (!r) { if (g || D !== BASE || mem.s === 'all' || c.past) n.push(c) } else if (r[0] === 1 || r[0] === 3) L.push(c); else if (r[0] === 2 && r[1] <= d) R.push(c) }
     }
     L.sort((a, b) => rec(a)[1] - rec(b)[1]); R.sort((a, b) => rec(a)[1] - rec(b)[1] || SRS.hash(a.u, d) - SRS.hash(b.u, d)); return { d, m, L, R, N };
   }
-  const due = (d, exact) => all.filter(c => { const r = rec(c); return r && r[0] === 2 && (exact ? r[1] === d : r[1] <= d) }).length;
+  const fresh = (p, left = k => quota(k, p.d)) => { let a = 0; for (const [k, n] of p.N) a += Math.min(n.length, left(k)); return a }, unseen = p => [...p.N.values()].reduce((a, n) => a + n.length, 0);
+  const due = (d, exact, s = '') => { const [k, g] = s.split('/'); return all.filter(c => { const r = rec(c); return r && r[0] === 2 && (exact ? r[1] === d : r[1] <= d) && (!k || c.k === k) && (!g || c.n === g) }).length };
 
-  /* ---------- 唸出來：播做好的語音檔（assets/say/，代號在 data-s，由 src/say.py 產生） ----------
-     不用裝置內建的語音，是因為 iPhone 開著靜音時 Safari 的內建語音不會出聲；語音檔算媒體聲音，不受影響。讀不到檔案時才退回內建語音 */
-  const player = new Audio(), speech = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window, file = (c, k) => c.s.length ? `assets/say/${c.s[k === 'w' ? 0 : 1]}.mp3` : ''; let on = '', utter;
+  /* ---------- 唸出來 ----------
+     片語播做好的語音檔（assets/say/，代號在 data-s，由 src/say.py 產生）：iPhone 開著靜音時 Safari 的內建語音不會出聲，語音檔算媒體聲音，不受影響。
+     匯入的單字沒有語音檔，用裝置內建的語音；先用 <audio> 播一小段沒有聲音的檔案，iPhone 才會把內建語音也當成媒體聲音 */
+  const player = new Audio(), hold = new Audio(`data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACA${'gICA'.repeat(133)}`), speech = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window; let on = '', utter;
+  const file = (c, k) => { const id = c.s[k === 'w' ? 0 : 1]; return id ? `assets/say/${id}.mp3` : '' }, media = () => { try { if (navigator.audioSession) navigator.audioSession.type = 'playback' } catch (e) { } };      /* 告訴 iPhone 這是媒體聲音，不是提示音 */
+  const canSay = (c, k) => !!file(c, k) || (speech && (!c.own || READ.latin(c.own[k === 'w' ? 0 : 3])));
   const mark = k => { on = k; if (ses) $$('[data-say]', ses.box).forEach(b => b.classList.toggle('on', b.dataset.say === on)) };      /* 正在唸的那顆喇叭會動 */
   const hush = () => { player.pause(); if (speech && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel(); mark('') };
   function builtin(h) {
-    if (!speech) return; const b = document.createElement('i'); b.innerHTML = h; const t = b.textContent.replace(/…/g, ' ').replace(/\s+V(-ing)?$/, '').replace(/\bsb\b/g, 'somebody').replace(/\s+/g, ' ').trim();
+    if (!speech) return; const b = document.createElement('i'); b.innerHTML = h; const t = b.textContent.replace(/…|\.\.\.|~/g, ' ').replace(/\s+V(-ing)?$/, '').replace(/\bsb\b/g, 'somebody').replace(/\bsth\b/g, 'something').replace(/\s*\/\s*/g, ', ').replace(/\s+/g, ' ').trim();
+    try { media(); hold.currentTime = 0; hold.play()?.catch(() => { }) } catch (e) { }
     try { utter = new SpeechSynthesisUtterance(t); utter.lang = 'en-US'; utter.rate = .9; utter.onend = utter.onerror = () => mark(''); speechSynthesis.resume(); speechSynthesis.speak(utter) } catch (e) { }
   }
   function speak(c, k) {      /* 一定要在按下去的當下呼叫：手機瀏覽器只准手指碰出來的聲音 */
-    hush(); const url = file(c, k); if (!mem.h) { mem.h = 1; save(); warm(c) } mark(k); if (!url) return builtin(c[k]);
-    try { if (navigator.audioSession) navigator.audioSession.type = 'playback' } catch (e) { }      /* 告訴 iPhone 這是媒體聲音，不是提示音 */
-    if (player.src.endsWith(url) && !player.error) player.currentTime = 0; else player.src = url;
+    if (!canSay(c, k)) return; hush(); const url = file(c, k); if (!mem.h) { mem.h = 1; save(); warm(c) } mark(k); if (!url) return builtin(c[k]);
+    media(); if (player.src.endsWith(url) && !player.error) player.currentTime = 0; else player.src = url;
     player.play()?.catch(e => { if (e.name === 'AbortError') return; mark(''); if (e.name === 'NotAllowedError') return; mark(k); builtin(c[k]); toast(navigator.onLine === false ? '現在沒有網路，這一個還沒存下來。' : '讀不到聲音檔，再按一次試試。') });
   }
   ['ended', 'pause', 'error'].forEach(t => player.addEventListener(t, () => { if ((player.paused || t === 'error') && !(speech && (speechSynthesis.speaking || speechSynthesis.pending))) mark('') }));      /* pause 會晚一點才到：那時已經在唸下一段的話，不要把它的動畫關掉 */
   /* 用過朗讀之後，先把這一張和接下來幾張的聲音拿好，按下去才會馬上唸；sw.js 會把它們存起來，沒有網路也能播 */
   const got = new Set(); function warm(...cs) { if (mem.h || mem.a === '1') cs.forEach(c => ['w', 'e'].forEach(k => { const u = file(c, k); if (u && !got.has(u)) { got.add(u); fetch(u).then(r => r.ok ? r.arrayBuffer() : got.delete(u)).catch(() => got.delete(u)) } })) }
-  const sayBtn = (c, k, name) => c.s.length || speech ? `<button type="button" class="say-b" data-say="${k}" aria-label="${name}"></button>` : '';
+  const sayBtn = (c, k, name) => canSay(c, k) ? `<button type="button" class="say-b" data-say="${k}" aria-label="${name}"></button>` : '';
 
   /* ---------- 卡片的正面與背面 ---------- */
-  const hint = w => w.replace(/[A-Za-z]+(?:'s)?(?:-ing)?/g, x => /^(V|V-ing|sb|one's)$/.test(x) ? x : `<span class="fc-l">${x[0]}${'<i></i>'.repeat(x.replace(/'s$/, '').length - 1)}</span>`);      /* 中文 → 英文：只給每個字的第一個字母 */
+  const hint = w => w.replace(/[A-Za-z]+(?:'s)?(?:-ing)?|[&<>]/g, x => /^[&<>]$/.test(x) ? esc(x) : /^(V|V-ing|sb|sth|one's)$/.test(x) ? x : `<span class="fc-l">${x[0]}${'<i></i>'.repeat(x.replace(/'s$/, '').length - 1)}</span>`);      /* 中文 → 英文：只給每個字的第一個字母 */
   const holes = e => e.replace(/<mark>(.*?)<\/mark>/g, (_, x) => `<span class="blank e" style="min-width:${Math.max(2.4, x.length * .52).toFixed(1)}em"></span>`);
+  const place = c => { const D = deckOf(c.k), g = D.groups.find(g => g.n === c.n); return c.own ? esc(D.name) + (D.groups.length > 1 && g ? '　' + esc(g.name) : '') : `第 ${c.n} 節　${g.name}` };
   function face(c, f, open) {
-    const w = `<p class="fc-w en">${c.w}${sayBtn(c, 'w', '唸片語')}</p>`, y = c.y ? `<p class="fc-y">${c.y}</p>` : '', m = `<p class="fc-m">${c.m}</p>`, t = `<p class="fc-t">${c.t}</p>`, x = c.x ? `<p class="fc-x">${c.x}</p>` : '', e = `<p class="fc-e en">${c.e}${sayBtn(c, 'e', '唸例句')}</p>`;
-    const [q, a] = f === 'zh' ? [m + (open ? '' : `<p class="fc-h en" aria-label="開頭的字母">${hint(c.w)}</p>`), w + y + e + t + x] : f === 'cz' ? [(open ? e : `<p class="fc-e en">${holes(c.e)}</p>`) + t, w + y + m + x] : [w, y + m + e + t + x];
-    return `<div class="fc fc-${f}"><div class="fc-q">${q}</div>${open ? `<div class="fc-a">${a}<p class="fc-s">第 ${c.n} 節　${$('#s' + c.n).dataset.t}</p></div>` : ''}</div>`;
+    if (f === 'cz' && !c.e.includes('<mark>')) f = 'zh'; if (f === 'zh' && !c.m) f = 'en';      /* 匯入的不一定有例句：例句填空改成看中文想英文 */
+    const [W, , M, , , X] = c.own || [], big = !c.own ? '' : W.length > 60 ? ' l2' : W.length > 24 ? ' l1' : '', many = (s, n) => s && (s.includes('\n') || s.length > n) ? ' lg' : '', P = (k, h, c = '') => h ? `<p class="${k}${c}">${h}</p>` : '';      /* 匯入的可能很長：字縮小、靠左 */
+    const w = P('fc-w en', c.w + sayBtn(c, 'w', c.own ? '唸單字' : '唸片語'), big), p = P('fc-p', c.p), y = P('fc-y', c.y), m = P('fc-m', c.m, many(M, 40)), t = P('fc-t', c.t), x = P('fc-x', c.x, many(X, 56)), e = c.e ? P('fc-e en', c.e + sayBtn(c, 'e', '唸例句')) : '';
+    const clue = !open && (!W || READ.latin(W)) ? `<p class="fc-h en" aria-label="開頭的字母">${hint(W ?? c.w)}</p>` : '';
+    const [q, a] = f === 'zh' ? [m + clue, w + p + y + e + t + x] : f === 'cz' ? [(open ? e : P('fc-e en', holes(c.e))) + t, w + p + y + m + x] : [w + p, y + m + e + t + x];
+    return `<div class="fc fc-${f}"><div class="fc-q">${q}</div>${open ? `<div class="fc-a">${a}<p class="fc-s">${place(c)}</p></div>` : ''}</div>`;
   }
 
-  /* ---------- 背的時候：蓋住整個畫面 ----------
-     打開時在瀏覽紀錄裡多放一筆，手機按「返回」就是結束，不會離開這一頁 */
-  let ses = null, leaving = false; const behind = () => [$('main'), $('.bar')];
+  /* ---------- 背的時候：蓋住整個畫面 ---------- */
+  let ses = null;
   function start(s = '') {
-    if (ses) return; load(); const d = today(), box = document.createElement('div'); box.className = 'ses'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', '背片語');
+    if (ses) return; load(); const d = today(), [k, g] = s.split('/'), box = document.createElement('div'); if (k && !deckOf(k)) return;
+    box.className = 'ses'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', '背單字卡');
     box.innerHTML = '<header class="ses-top"><button type="button" class="ses-x" aria-label="結束"></button><p class="ses-n"></p><button type="button" class="ses-u" aria-label="回到上一張" disabled></button><i class="ses-p"></i></header><div class="ses-card" aria-live="polite"></div><footer class="ses-act"></footer>';
-    ses = { box, s, left: s ? Math.max(quota(d), 10) : quota(d), mix: 0, n: 0, fresh: 0, seen: 0, again: new Map(), undo: [], from: document.activeElement, y: scrollY };
-    document.body.append(box); behind().forEach(e => e.inert = true); document.body.style.overflow = 'hidden';
-    try { history.pushState({ ...history.state, run: 1 }, '') } catch (e) { }
-    $('.ses-x', box).addEventListener('click', close); $('.ses-u', box).addEventListener('click', undo);
+    const left = new Map(decks.filter(D => !k || D.id === k).map(D => [D.id, g ? Math.max(quota(D.id, d), 10) : quota(D.id, d)]));      /* left：每一組這次還要拿幾個新的 */
+    ses = { box, s, left, mix: 0, n: 0, fresh: 0, seen: 0, again: new Map(), undo: [] }; LAYER.open(box, () => { hush(); ses = null; refresh() });
+    $('.ses-x', box).addEventListener('click', LAYER.close); $('.ses-u', box).addEventListener('click', undo);
     box.addEventListener('click', e => { if (!ses) return; const b = e.target.closest('[data-say]'); if (b) { e.stopPropagation(); speak(ses.c, b.dataset.say); return } if (ses.stage === 'front' && e.target.closest('.ses-card')) flip() });
     ask();
   }
-  function hide() {
-    const { box, from, y } = ses; hush(); ses = null; box.classList.add('out'); setTimeout(() => box.remove(), Cloze.still.matches ? 0 : 260); behind().forEach(e => e.inert = false); document.body.style.overflow = '';
-    refresh(); if (Math.abs(scrollY - y) > 1) scrollTo(0, y); if (from?.isConnected) from.focus({ preventScroll: true });
-  }
-  function close() { if (!ses) return; const back = history.state?.run; hide(); if (back) { leaving = true; history.back() } }
-  const popped = () => { if (ses) { hide(); return true } if (leaving) { leaving = false; return true } return false };
-
+  const left = k => ses.left.get(k) || 0;
+  /* 新的從哪一組拿：還沒拿的份量最多的那一組，所以幾組會輪流出現 */
+  const next = p => { let a, b = 0; for (const [k, n] of p.N) { const v = Math.min(n.length, left(k)); if (v > b) { b = v; a = n } } return a[0] };
   /* 下一張：到時間的學習卡 → 新的和複習照比例穿插 → 快到時間的學習卡 */
   function pick() {
-    const p = piles(ses.s), nl = Math.min(p.N.length, ses.left), l = p.L[0]; ses.count = [nl, p.L.length, p.R.length];
+    const p = piles(ses.s), nl = fresh(p, left), l = p.L[0]; ses.count = [nl, p.L.length, p.R.length];
     if (l && rec(l)[1] <= p.m) return l;
-    if (nl || p.R.length) { if (!p.R.length) return p.N[0]; ses.mix += nl / (nl + p.R.length); if (ses.mix >= 1) { ses.mix--; return p.N[0] } return p.R[0] }
+    if (nl || p.R.length) { if (!p.R.length) return next(p); ses.mix += nl / (nl + p.R.length); if (ses.mix >= 1) { ses.mix--; return next(p) } return p.R[0] }
     return l && rec(l)[1] <= p.m + AHEAD ? l : null;
   }
   function draw(open) {
-    const { box, c, count } = ses, on = !c ? -1 : !rec(c) ? 0 : rec(c)[0] === 2 ? 2 : 1, left = count[0] + count[1] + count[2];
-    $('.ses-n', box).innerHTML = ['新的', '學習中', '複習'].map((t, i) => `<span class="${'nlr'[i]}${i === on ? ' on' : ''}"><b class="num">${count[i]}</b>${t}</span>`).join(''); $('.ses-p', box).style.setProperty('--f', (ses.n / Math.max(1, ses.n + left)).toFixed(3)); $('.ses-u', box).disabled = !ses.undo.length;
+    const { box, c, count } = ses, at = !c ? -1 : !rec(c) ? 0 : rec(c)[0] === 2 ? 2 : 1, rest = count[0] + count[1] + count[2];
+    $('.ses-n', box).innerHTML = ['新的', '學習中', '複習'].map((t, i) => `<span class="${'nlr'[i]}${i === at ? ' on' : ''}"><b class="num">${count[i]}</b>${t}</span>`).join(''); $('.ses-p', box).style.setProperty('--f', (ses.n / Math.max(1, ses.n + rest)).toFixed(3)); $('.ses-u', box).disabled = !ses.undo.length;
     const card = $('.ses-card', box), was = open && $('.fc-q', card)?.getBoundingClientRect().top; card.innerHTML = face(c, mem.f, open); card.scrollTop = 0; mark(on);
     if (open && !Cloze.still.matches) { const q = $('.fc-q', card), dy = was - q.getBoundingClientRect().top; q.animate?.([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 340, easing: 'cubic-bezier(.22,.61,.21,1)' }) }      /* 翻面時，正面的字滑到上面，答案在下面出現 */
   }
   function ask(c = pick()) {
-    hush(); if (!c) return end(); ses.c = c; ses.stage = 'front'; draw(false); { const p = piles(ses.s); warm(c, ...p.N.slice(0, 2), ...p.R.slice(0, 2)) } const act = $('.ses-act', ses.box);
+    hush(); if (!c) return end(); ses.c = c; ses.stage = 'front'; draw(false); { const p = piles(ses.s); warm(c, ...[...p.N.values()].flatMap(n => n.slice(0, 2)), ...p.R.slice(0, 2)) } const act = $('.ses-act', ses.box);
     act.innerHTML = `${rec(c) ? '' : '<button type="button" class="ses-k">早就會了，不用背</button>'}<button type="button" class="btn ses-go">顯示答案</button>`;
     $('.ses-go', act).addEventListener('click', flip); $('.ses-k', act)?.addEventListener('click', known); $('.ses-go', act).focus({ preventScroll: true });
   }
@@ -372,31 +714,35 @@ const CARDS = (() => {
   }
   function toast(t) { if (!ses) return; $('.ses-msg', ses.box)?.remove(); const m = document.createElement('p'); m.className = 'ses-msg'; m.setAttribute('role', 'status'); m.textContent = t; ses.box.append(m); setTimeout(() => m.remove(), 4000) }
   /* 按下之前先記住，才能回到上一張 */
-  const note = d => ses.undo.push({ c: ses.c, r: rec(ses.c), d, day: mem.d[d] && [...mem.d[d]], left: ses.left, mix: ses.mix, n: ses.n, fresh: ses.fresh, seen: ses.seen, again: new Map(ses.again) });
+  const note = d => ses.undo.push({ c: ses.c, r: rec(ses.c), d, day: mem.d[d] && [...mem.d[d]], t: conf(ses.c.k).t, left: new Map(ses.left), mix: ses.mix, n: ses.n, fresh: ses.fresh, seen: ses.seen, again: new Map(ses.again) });
   function press(g) {
     if (ses.stage !== 'back') return; const c = ses.c, t = Date.now(), d = SRS.dayOf(t), r = rec(c); note(d);
     if (!Object.keys(mem.c).length) navigator.storage?.persist?.().catch(() => { });      /* 第一張：請瀏覽器把紀錄留久一點 */
     const day = mem.d[d] ??= [0, 0, 0]; mem.c[c.u] = SRS.answer(r, g, t, c.u);
-    if (!r) { day[0]++; ses.left--; ses.fresh++ } else if (r[0] === 2) { day[1]++; ses.seen++ } if (g === 1) { day[2]++; ses.again.set(c.u, (ses.again.get(c.u) || 0) + 1) }
-    ses.n++; for (const k in mem.d) if (k < d - 60) delete mem.d[k]; save(); ask();
+    if (!r) { day[0]++; conf(c.k).t = [d, took(c.k, d) + 1]; ses.left.set(c.k, left(c.k) - 1); ses.fresh++ } else if (r[0] === 2) { day[1]++; ses.seen++ } if (g === 1) { day[2]++; ses.again.set(c.u, (ses.again.get(c.u) || 0) + 1) }
+    ses.n++; for (const k in mem.d) if (k < d - 60) delete mem.d[k]; save(); ask(); if (full) toast('進度存不下來：這台裝置給網站的空間滿了。');
   }
   function known() { note(today()); mem.c[ses.c.u] = [9, 0, 0, 250, 0, 0, 0]; save(); ask() }
   function undo() {
-    const u = ses.undo.pop(); if (!u) return; if (u.r) mem.c[u.c.u] = u.r; else delete mem.c[u.c.u]; if (u.day) mem.d[u.d] = u.day; else delete mem.d[u.d];
-    for (const k of ['left', 'mix', 'n', 'fresh', 'seen', 'again']) ses[k] = u[k]; save(); const p = piles(ses.s); ses.count = [Math.min(p.N.length, ses.left), p.L.length, p.R.length]; ask(u.c);
+    const u = ses.undo.pop(); if (!u) return; if (u.r) mem.c[u.c.u] = u.r; else delete mem.c[u.c.u]; if (u.day) mem.d[u.d] = u.day; else delete mem.d[u.d]; conf(u.c.k).t = u.t;
+    for (const k of ['left', 'mix', 'n', 'fresh', 'seen', 'again']) ses[k] = u[k]; save(); const p = piles(ses.s); ses.count = [fresh(p, left), p.L.length, p.R.length]; ask(u.c);
   }
   function end() {
-    const { box, s, n, fresh, seen, again } = ses, p = piles(s), more = p.N.length, d = p.d, tom = due(d + 1), hard = [...again].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([u]) => all.find(c => c.u === u)); ses.stage = 'end'; ses.c = null; ses.count = [0, 0, 0];
+    const { box, s, n, fresh, seen, again } = ses, p = piles(s), more = unseen(p), tom = due(p.d + 1, false, s), hard = [...again].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([u]) => all.find(c => c.u === u)); ses.stage = 'end'; ses.c = null; ses.count = [0, 0, 0];
     $('.ses-n', box).innerHTML = ''; $('.ses-p', box).style.setProperty('--f', 1); $('.ses-u', box).disabled = !ses.undo.length;
-    $('.ses-card', box).innerHTML = `<div class="ses-end"><h2>${!s ? '今天背完了。' : more ? '這一輪背完了。' : '這一節背完了。'}</h2><p>${n ? [fresh && `新的 ${fresh} 個`, seen && `複習 ${seen} 個`].filter(Boolean).join('、') + (fresh || seen ? '，' : '') + `一共翻了 ${n} 次卡片。` : '現在沒有要背的。'}${tom ? `明天有 ${tom} 個要複習。` : ''}</p>${hard.length ? `<h3>剛才按過重來的</h3><ul>${hard.map(c => `<li><b class="en">${c.w}</b><span>${c.m}</span></li>`).join('')}</ul>` : ''}</div>`; $('.ses-card', box).scrollTop = 0;
+    $('.ses-card', box).innerHTML = `<div class="ses-end"><h2>${!s ? '今天背完了。' : more ? '這一輪背完了。' : s.startsWith(PH + '/') ? '這一節背完了。' : '這一組背完了。'}</h2><p>${n ? [fresh && `新的 ${fresh} 個`, seen && `複習 ${seen} 個`].filter(Boolean).join('、') + (fresh || seen ? '，' : '') + `一共翻了 ${n} 次卡片。` : '現在沒有要背的。'}${tom ? `明天有 ${tom} 個要複習。` : ''}</p>${hard.length ? `<h3>剛才按過重來的</h3><ul>${hard.map(c => `<li><b class="en">${c.w}</b><span>${c.m}</span></li>`).join('')}</ul>` : ''}</div>`; $('.ses-card', box).scrollTop = 0;
     const act = $('.ses-act', box); act.innerHTML = `${more ? '<button type="button" class="btn ghost ses-more">再背 10 個新的</button>' : ''}<button type="button" class="btn ses-ok">先到這裡</button>`;
-    $('.ses-ok', act).addEventListener('click', close); $('.ses-more', act)?.addEventListener('click', () => { extra(10); ses.left = 10; ask() }); $('.ses-ok', act).focus({ preventScroll: true });
+    $('.ses-ok', act).addEventListener('click', LAYER.close); $('.ses-more', act)?.addEventListener('click', () => { ses.left = extra(10, s); ask() }); $('.ses-ok', act).focus({ preventScroll: true });
   }
-  function extra(k) { const d = today(), used = mem.d[d]?.[0] || 0; mem.x = [d, Math.max(used - mem.n, mem.x[0] === d ? mem.x[1] : 0) + k]; save() }
+  /* 今天再多拿 k 個新的。範圍是全部時，由還有新卡的幾組平分（每天新的設成 0 的那幾組先不拿） */
+  function extra(k, s = '') {
+    const p = piles(s), d = p.d, give = new Map(); let on = [...p.N].filter(([, n]) => n.length); if (!s) { const x = on.filter(([id]) => conf(id).n > 0); if (x.length) on = x }
+    for (; k > 0; k--) { const best = on.filter(([id, n]) => n.length > (give.get(id) || 0)).sort((a, b) => (give.get(a[0]) || 0) - (give.get(b[0]) || 0))[0]; if (!best) break; give.set(best[0], (give.get(best[0]) || 0) + 1) }
+    for (const [id, v] of give) { const c = conf(id); c.x = [d, Math.max(took(id, d) - c.n, c.x[0] === d ? c.x[1] : 0) + v] } save(); return give;
+  }
   addEventListener('keydown', e => {
     if (!ses || e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.toLowerCase(), at = document.activeElement, go = k === ' ' || k === 'enter';
-    if (k === 'escape') { e.stopImmediatePropagation(); close() }
-    else if (k === 'u' || k === 'z') undo();
+    if (k === 'u' || k === 'z') undo();
     else if (k === 'r' && ses.c && (ses.stage === 'back' || mem.f === 'en')) speak(ses.c, 'w');
     else if (ses.stage === 'back' && /^[1-4]$/.test(k)) press(+k);
     else if (go && !at?.closest?.('.ses button')) { e.preventDefault(); if (ses.stage === 'front') flip(); else if (ses.stage === 'back') press(3) }      /* 焦點在按鈕上時，交給那顆按鈕 */
@@ -404,8 +750,8 @@ const CARDS = (() => {
 
   /* ---------- 各節的進度、導覽列上的數字 ---------- */
   function tally() {
-    for (const n of decks) { const a = of(n), k = a.filter(been).length; $$(`.pg[data-p="${n}"]`).forEach(x => { if (x.classList.contains('lv')) x.style.setProperty('--f', (k / a.length).toFixed(3)); else x.textContent = `${k}/${a.length}`; x.setAttribute('aria-label', `背過 ${k} 個，共 ${a.length} 個`) }) }
-    const p = piles(''), begun = Object.keys(mem.c).length > 0, sum = Math.min(p.N.length, quota(p.d)) + p.L.length + p.R.length;
+    for (const { n } of BASE.groups) { const a = of(n), k = a.filter(been).length; $$(`.pg[data-p="${n}"]`).forEach(x => { if (x.classList.contains('lv')) x.style.setProperty('--f', (k / a.length).toFixed(3)); else x.textContent = `${k}/${a.length}`; x.setAttribute('aria-label', `背過 ${k} 個，共 ${a.length} 個`) }) }
+    const p = piles(), begun = Object.keys(mem.c).length > 0 || own.size > 0, sum = fresh(p) + p.L.length + p.R.length;
     $$('.pg[data-p="now"]').forEach(x => x.textContent = begun && sum ? `今天 ${sum} 個` : ''); $$('.pg[data-p="bar"]').forEach(x => { x.textContent = begun && sum ? sum : ''; x.setAttribute('aria-label', begun && sum ? `今天還有 ${sum} 個` : '') });
   }
   /* 各節開頭用的：背過幾個、一共幾個。P 是全部 */
@@ -413,88 +759,314 @@ const CARDS = (() => {
   const when = c => { const r = rec(c); if (!r) return ''; if (r[0] === 9) return '早就會了'; if (r[0] !== 2) return '學習中'; const k = r[1] - today(); return k <= 0 ? '今天複習' : k === 1 ? '明天複習' : k + ' 天後複習' };
   function list(id) { of(id).forEach(c => { const t = when(c); let p = $('.ph-k', c.el); if (!t) return p?.remove(); if (!p) { p = document.createElement('p'); p.className = 'ph-k'; c.el.append(p) } p.textContent = t; p.dataset.k = kind(c) }) }
 
-  /* ---------- 「背片語」那一頁 ---------- */
-  function plan(d) {
-    const q = mem.n, first = quota(d), left = all.filter(c => !rec(c)), a = left.filter(c => c.past).length, b = left.length, el = $('.cd-plan'), last = SRS.EXAM - SRS.WEEK - 1;      /* last：考前一週的前一天 */
-    const fin = k => k <= first ? d : d + Math.ceil((k - first) / q); el.innerHTML = '';
-    if (!b) { el.textContent = `${all.length} 個都背過了，接下來只要複習。`; return } if (!q) { el.textContent = '不學新的，每天只複習到期的。'; return }
-    const goal = mem.s === 'past' ? a : b; el.textContent = (a ? `考過的還有 ${a} 個，${fin(a) === d ? '今天就能背完' : date(fin(a)) + '背完'}` : '考過的都背過了') + (mem.s === 'all' && b > a ? `；全部還有 ${b} 個，${date(fin(b))}背完。` : '。');
-    const tip = (t, k, set) => { const x = document.createElement('button'); x.type = 'button'; x.textContent = k; x.addEventListener('click', () => { Object.assign(mem, set); save(); page(); tally() }); el.append(' ' + t, x) };
-    if (d > last && d < SRS.EXAM) return tip('考前最後一週，時間留給複習比較划算。', '新的先停', { n: 0 });
+  /* ---------- 「單字卡」那一頁：一組一列，打開來是這一組的份量和小組 ---------- */
+  let unfolded = '';
+  function row(D) {
+    const li = document.createElement('li'); li.className = 'dk'; li.dataset.k = D.id;
+    li.innerHTML = `<button type="button" class="dk-h" aria-expanded="false"><span class="dk-t"><b>${esc(D.name)}</b><small></small><span class="vh"></span></span><span class="dk-n num" aria-hidden="true"><i class="n"></i><i class="l"></i><i class="r"></i></span></button>
+<div class="dk-b" hidden><button type="button" class="btn dk-go" data-deck="${D.id}"></button><div class="cd-set"><div class="cd-row"><span id="n-${D.id}">每天新的</span><div class="step" role="group" aria-labelledby="n-${D.id}"><button type="button" data-step="-5" aria-label="少 5 個"></button><output></output><button type="button" data-step="5" aria-label="多 5 個"></button></div></div><p class="cd-plan"></p></div>
+${D.groups.length > 1 ? `<ol class="cd-decks">${D.groups.map(g => `<li data-n="${g.n}"><button type="button" data-deck="${D.id}/${g.n}"><span class="t">${esc(g.name) || '沒有名稱'}</span><span class="c"></span></button></li>`).join('')}</ol>` : ''}<div class="dk-act"></div></div>`;
+    act(li); return li;
+  }
+  /* 匯入的那幾組最下面的按鈕；改名和刪除就在原地問 */
+  function act(li, mode = '') {
+    const box = $('.dk-act', li), D = own.get(li.dataset.k), n = D.c.length;
+    box.innerHTML = mode === 'name' ? `<label for="dk-name">這一組的名稱</label><input id="dk-name" type="text" maxlength="60" autocomplete="off" enterkeyhint="done"><button type="button" class="on" data-do="named">儲存</button><button type="button" data-do="keep">取消</button>`
+      : mode === 'drop' ? `<p>刪除之後，這 ${n} 個單字和它們的進度都會不見。</p><button type="button" class="bad" data-do="dropped">確定刪除</button><button type="button" data-do="keep">先不要</button>`
+      : '<button type="button" data-do="browse">看全部的卡</button><button type="button" data-do="name">改名</button><button type="button" data-do="drop">刪除</button>';
+    if (mode === 'name') { const i = $('input', box); i.value = D.name; i.focus(); i.select(); i.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); $('[data-do=named]', box).click() } }) } else if (mode) $('button', box).focus();
+  }
+  /* 今天到哪一天背得完，趕不上考試就建議怎麼調 */
+  function plan(D, el, d) {
+    const C = conf(D.id), q = C.n, first = quota(D.id, d), rest = D.cards.filter(c => !rec(c)), a = rest.filter(c => c.past).length, b = rest.length, last = SRS.EXAM - SRS.WEEK - 1, ph = D === BASE;      /* last：考前一週的前一天 */
+    const more = decks.filter(X => X !== D && X.cards.some(c => !rec(c))).reduce((s, X) => s + conf(X.id).n, 0);      /* 其他組每天新的，加起來才是一天的份量 */
+    const fin = k => k <= first ? d : d + Math.ceil((k - first) / q), by = k => fin(k) === d ? '今天就能背完' : date(fin(k)) + '背完'; el.innerHTML = '';
+    if (!b) { el.textContent = `${D.cards.length} 個都背過了，接下來只要複習。`; return } if (!q) { el.textContent = '不學新的，每天只複習到期的。'; return }
+    const goal = ph && mem.s === 'past' ? a : b; el.textContent = !ph ? `還有 ${b} 個，${by(b)}。` : (a ? `考過的還有 ${a} 個，${by(a)}` : '考過的都背過了') + (mem.s === 'all' && b > a ? `；全部還有 ${b} 個，${date(fin(b))}背完。` : '。'); if (more) el.append(`加上其他組，每天一共 ${q + more} 個新的。`);
+    const tip = (t, k, set) => { const x = document.createElement('button'); x.type = 'button'; x.textContent = k; x.addEventListener('click', () => { set(); save(); page(); tally() }); el.append(t, x) };
+    if (d > last && d < SRS.EXAM) return tip('考前最後一週，時間留給複習比較划算。', '新的先停', () => { C.n = 0 });
     if (d <= last && fin(goal) > last) {
       const need = Math.ceil((goal - first) / Math.max(1, last - d) / 5) * 5;
-      if (need <= 60) tip(`想在 ${date(last + 1)}（考前一週）以前背完，每天要 ${need} 個。`, `改成每天 ${need} 個`, { n: need });
-      else if (mem.s === 'all') tip('考前背不完全部，先把考過的背熟。', '只背考過的', { s: 'past' });
+      if (need + more <= 60) tip(`想在 ${date(last + 1)}（考前一週）以前背完，每天要 ${need} 個。`, `改成每天 ${need} 個`, () => { C.n = need });
+      else if (!ph) el.append('照這個速度，考前背不完全部，會照順序先背前面的。'); else if (mem.s === 'all') tip('考前背不完全部，先把考過的背熟。', '只背考過的', () => { mem.s = 'past' });
+    }
+  }
+  /* 每一組的數字。匯入完成的畫面上也有一塊 data-k，一起更新 */
+  function panels() {
+    const ul = $('.dks'), d = today();
+    for (const D of decks) if (D !== BASE) { const sig = JSON.stringify([D.name, D.groups, own.get(D.id).up]), li = $(`.dk[data-k="${D.id}"]`, ul); if (li?.dataset.sig !== sig) { const x = row(D); x.dataset.sig = sig; if (li) li.replaceWith(x); else ul.append(x) } }
+    $$('.dk', ul).forEach(li => { if (!deckOf(li.dataset.k)) li.remove() });
+    for (const D of decks) {
+      const p = piles(D.id), v = [fresh(p), p.L.length, p.R.length], sum = v[0] + v[1] + v[2], C = conf(D.id);
+      $$(`[data-k="${D.id}"]`).forEach(el => {
+        const h = $('.dk-h', el), go = $('.dk-go', el);
+        if (h) { $('small', h).textContent = `${D.cards.length} 個，每天新的 ${C.n} 個`; $$('.dk-n i', h).forEach((x, i) => { x.textContent = v[i]; x.classList.toggle('z', !v[i]) }); h.setAttribute('aria-expanded', String(unfolded === D.id)); $('.vh', h).textContent = `。今天新的 ${v[0]} 個，學習中 ${v[1]} 個，複習 ${v[2]} 個`; $('.dk-b', el).hidden = unfolded !== D.id }
+        if (go) { go.hidden = !sum && !unseen(p); go.classList.toggle('ghost', !sum); go.textContent = sum ? '背這一組' : '再背 10 個新的'; go.dataset.more = sum ? '' : 1 }
+        $('.step output', el).textContent = C.n; $('[data-step="-5"]', el).disabled = C.n <= 0; $('[data-step="5"]', el).disabled = C.n >= 100; plan(D, $('.cd-plan', el), d);
+        $$('.cd-decks>li', el).forEach(li => { const a = D.cards.filter(c => c.n === li.dataset.n), b = a.filter(been).length, r = a.filter(c => isDue(c, d)).length; $('.c', li).innerHTML = `${r ? `<em>${r} 個到期</em>` : ''}<span class="num">${b}/${a.length}</span>`; li.style.setProperty('--f', (b / Math.max(1, a.length)).toFixed(3)) });
+      });
     }
   }
   function page() {
-    const P = $('#sP'), p = piles(''), n = Math.min(p.N.length, quota(p.d)), sum = n + p.L.length + p.R.length, log = mem.d[p.d], begun = Object.keys(mem.c).length > 0, go = $('.cd-go', P), tom = due(p.d + 1);
+    const P = $('#sP'), p = piles(), n = fresh(p), sum = n + p.L.length + p.R.length, log = mem.d[p.d], begun = Object.keys(mem.c).length > 0, go = $('.cd-go', P), tom = due(p.d + 1);
     $$('.cd-now dd', P).forEach((x, i) => x.textContent = [n, p.L.length, p.R.length][i]);
-    go.hidden = !sum && !p.N.length; go.classList.toggle('ghost', !sum); go.textContent = sum ? (log ? '繼續背' : '開始背') : '再背 10 個新的'; go.dataset.more = sum ? '' : 1;
-    $('.cd-say', P).textContent = !begun ? '看到片語，先自己想意思，再翻面對答案。' : !sum ? `今天背完了。${tom ? `明天有 ${tom} 個要複習。` : ''}` : log ? `今天學了 ${log[0]} 個新的，複習了 ${log[1]} 個。` : '';
+    go.hidden = !sum && !unseen(p); go.classList.toggle('ghost', !sum); go.textContent = sum ? (log ? '繼續背' : '開始背') : '再背 10 個新的'; go.dataset.more = sum ? '' : 1;
+    $('.cd-say', P).textContent = full ? '進度存不下來：這台裝置給網站的空間滿了。先到下面存一份備份。' : !begun ? '看到正面，先自己想答案，再翻面對。' : !sum ? `今天背完了。${tom ? `明天有 ${tom} 個要複習。` : ''}` : log ? `今天學了 ${log[0]} 個新的，複習了 ${log[1]} 個。` : '';
     $('.cd-home', P).hidden = !(/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) || navigator.standalone || matchMedia('(display-mode:standalone)').matches;
-    $('.step output', P).textContent = mem.n; $('[data-step="-5"]', P).disabled = mem.n <= 0; $('[data-step="5"]', P).disabled = mem.n >= 100; $$('.seg[data-set]', P).forEach(g => $$('button', g).forEach(b => b.setAttribute('aria-pressed', String(mem[g.dataset.set] === b.dataset.v)))); plan(p.d);
+    $('.dk-lost', P).hidden = !lost; panels(); $$('.seg[data-set]', P).forEach(g => $$('button', g).forEach(b => b.setAttribute('aria-pressed', String(mem[g.dataset.set] === b.dataset.v))));
     const k = { k: 0, r: 0, l: 0, x: 0 }; all.forEach(c => k[kind(c)]++); const bar = $('.cd-bar', P); for (const i in k) { const b = $('i.' + i, bar); if (b) { b.style.flexGrow = k[i]; b.hidden = !k[i] } $(`.cd-key .${i} b`, P).textContent = k[i] } bar.style.setProperty('--x', k.x); bar.setAttribute('aria-label', `記牢了 ${k.k} 個，複習中 ${k.r} 個，學習中 ${k.l} 個，還沒背 ${k.x} 個`);
     const w = [...Array(7)].map((_, i) => i ? due(p.d + i, true) : p.L.length + p.R.length), top = Math.max(...w); $('.cd-week', P).hidden = !top;
     $('.cd-week ol', P).innerHTML = w.map((v, i) => `<li style="--h:${(v / (top || 1)).toFixed(3)}"><b class="num">${v}</b><i></i><span>${i === 0 ? '今天' : i === 1 ? '明天' : '週' + '日一二三四五六'[(p.d + i + 4) % 7]}</span></li>`).join('');
     const hard = all.filter(c => rec(c)?.[6] >= 2 && rec(c)[0] !== 9).sort((a, b) => rec(b)[6] - rec(a)[6]).slice(0, 8); $('.cd-hard', P).hidden = !hard.length;
-    $('.cd-hard ul', P).innerHTML = hard.map(c => `<li><a href="#s${c.n}" data-go="${c.n}"><b class="en">${c.w}</b><span>${c.m}</span><small>忘了 ${rec(c)[6]} 次</small></a></li>`).join('');
-    $$('.cd-decks>li', P).forEach(li => { const a = of(li.dataset.n), b = a.filter(been).length, r = a.filter(c => { const x = rec(c); return x && (x[0] === 1 || x[0] === 3 || (x[0] === 2 && x[1] <= p.d)) }).length; $('.c', li).innerHTML = `${r ? `<em>${r} 個到期</em>` : ''}<span class="num">${b}/${a.length}</span>`; li.style.setProperty('--f', (b / a.length).toFixed(3)) });
+    $('.cd-hard ul', P).innerHTML = hard.map(c => { const h = `<b class="en">${c.w}</b><span>${c.m}</span><small>忘了 ${rec(c)[6]} 次</small>`; return `<li>${c.own ? `<button type="button" data-look="${c.u}">${h}</button>` : `<a href="#s${c.n}" data-go="${c.n}">${h}</a>`}</li>` }).join('');
     const off = all.filter(c => rec(c)?.[0] === 9); $('.cd-off', P).hidden = !off.length; $('.cd-off ul', P).innerHTML = off.map(c => `<li><b class="en">${c.w}</b><button type="button" data-back="${c.u}">放回去背</button></li>`).join('');
     clear(begun);
   }
   function clear(begun) {
     const c = $('.cd-clr'); c.innerHTML = ''; if (!begun) return; const btn = (t, f, k = '') => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.className = k; b.addEventListener('click', f); c.append(b) };
-    btn('清除背片語的紀錄', () => { c.innerHTML = '<span>清除後，每一個都會變回還沒背。</span>'; btn('確定清除', () => { mem.c = {}; mem.d = {}; mem.x = [0, 0]; save(); refresh() }, 'bad'); btn('先不要', page) });
-  }
-
-  /* ---------- 備份碼：背片語的進度加上練習的作答紀錄。能壓縮就壓縮（C1.），不能就原樣（C0.） ---------- */
-  const b64 = { to: a => { let s = ''; for (let i = 0; i < a.length; i += 8192) s += String.fromCharCode(...a.subarray(i, i + 8192)); return btoa(s) }, from: s => Uint8Array.from(atob(s), c => c.charCodeAt(0)) };
-  const pipe = async (a, s) => new Uint8Array(await new Response(new Blob([a]).stream().pipeThrough(s)).arrayBuffer());
-  async function pack() {
-    const a = new TextEncoder().encode(JSON.stringify({ q: JSON.parse(localStorage.getItem(KEY)) || {}, p: mem }));
-    try { return 'C1.' + b64.to(await pipe(a, new CompressionStream('deflate-raw'))) } catch (e) { return 'C0.' + b64.to(a) }
-  }
-  async function unpack(s) {
-    s = s.replace(/\s+/g, ''); const m = s.match(/^(C[01])\.([A-Za-z0-9+/=]+)$/); if (!m) throw Error('這不是備份碼。要整串貼上，開頭是 C1. 或 C0.。'); let a, o;
-    try { a = b64.from(m[2]) } catch (e) { throw Error('備份碼不完整，重新複製一次試試。') }
-    if (m[1] === 'C1') { if (!('DecompressionStream' in window)) throw Error('這個瀏覽器太舊，打不開這串備份碼。更新系統之後再試。'); try { a = await pipe(a, new DecompressionStream('deflate-raw')) } catch (e) { throw Error('備份碼不完整，重新複製一次試試。') } }
-    try { o = JSON.parse(new TextDecoder().decode(a)) } catch (e) { throw Error('備份碼不完整，重新複製一次試試。') }
-    const c = o?.p?.c; if (!c || typeof c !== 'object' || !Object.values(c).every(r => Array.isArray(r) && r.length === 7 && r.every(Number.isFinite))) throw Error('備份碼的內容不對，讀不出進度。'); return o;
-  }
-  async function copy() {
-    const out = $('.cd-out'), s = await pack(); try { await navigator.clipboard.writeText(s); out.innerHTML = '<p>複製好了。貼到備忘錄存起來，或直接到新的地方貼上。</p>' }
-    catch (e) { out.innerHTML = '<p>這個瀏覽器不能自動複製。長按下面的文字，全選之後複製。</p><textarea readonly rows="4" aria-label="備份碼"></textarea>'; const t = $('textarea', out); t.value = s; t.focus(); t.select() }
-  }
-  function paste() {
-    const out = $('.cd-out'); out.innerHTML = '<textarea rows="4" aria-label="貼上備份碼" placeholder="把整串備份碼貼在這裡" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><p class="cd-msg"></p><p class="cd-do"><button type="button" class="btn">讀取</button><button type="button" class="btn ghost">取消</button></p>';
-    const t = $('textarea', out), msg = $('.cd-msg', out), [ok, no] = $$('.cd-do button', out); let data; t.focus(); no.addEventListener('click', () => { out.innerHTML = '' }); t.addEventListener('input', () => { data = null; ok.textContent = '讀取' });
-    ok.addEventListener('click', async () => {
-      if (data) { try { localStorage.setItem(KEY, JSON.stringify(data.q || {})); localStorage.setItem(MINE, JSON.stringify(data.p)); location.reload() } catch (e) { msg.textContent = '這個瀏覽器不讓網站存資料，沒有還原。' } return }
-      try { data = await unpack(t.value); msg.textContent = `這串裡面有 ${Object.keys(data.p.c).length} 個背過的片語、${Object.keys(data.q?.q || {}).length} 題作答紀錄。還原之後，這台裝置現在的紀錄會換成這些。`; ok.textContent = '確定還原' } catch (e) { msg.textContent = e.message }
-    });
+    btn('清除單字卡的進度', () => { c.innerHTML = '<span>清除後，每一張都會變回還沒背。匯入的單字會留著。</span>'; btn('確定清除', () => { mem.c = {}; mem.d = {}; mem.x = mem.t = [0, 0]; for (const k in mem.g) mem.g[k].x = mem.g[k].t = [0, 0]; save(); refresh() }, 'bad'); btn('先不要', page) });
   }
 
   /* ---------- 按鈕 ---------- */
   document.addEventListener('click', e => {
     const b = e.target.closest('button'); if (b && !ses) {
-      const d = b.dataset;
+      const d = b.dataset, li = b.closest('.dk'), k = b.closest('[data-k]')?.dataset.k;
       if (b.matches('.cd-go')) { if (d.more) extra(10); start() }
-      else if (d.deck) start(d.deck);
-      else if (d.step) { mem.n = Math.min(100, Math.max(0, mem.n + +d.step)); save(); page(); tally() }
+      else if (b.matches('.dk-h')) { unfolded = unfolded === k ? '' : k; if (own.has(k)) act(li); panels() }
+      else if (d.deck) { if (d.more) extra(10, d.deck); start(d.deck) }
+      else if (d.step) { const C = conf(k); C.n = Math.min(100, Math.max(0, C.n + +d.step)); save(); if (cur === 'P') page(); tally() }
       else if (d.v && b.closest('[data-set]')) { mem[b.closest('[data-set]').dataset.set] = d.v; save(); page(); tally() }
-      else if (d.do === 'copy') copy(); else if (d.do === 'paste') paste();
       else if (d.back) { delete mem.c[d.back]; save(); refresh() }
+      else if (d.look) IMPORT.browse(d.look.split('.')[0], all.find(c => c.u === d.look)?.own[0]);
+      else if (li && d.do === 'browse') IMPORT.browse(k);
+      else if (li && /^(name|drop|keep)$/.test(d.do)) { act(li, d.do === 'keep' ? '' : d.do); if (d.do === 'keep') $('.dk-act button', li).focus() }
+      else if (li && d.do === 'named') { const D = own.get(k), v = $('input', li).value.trim(); if (v && v !== D.name) put({ ...D, name: v }).catch(() => { $('label', li).textContent = '存不下來，再試一次。' }); else act(li) }
+      else if (li && d.do === 'dropped') drop(k).catch(() => { $('.dk-act p', li).textContent = '刪不掉，重新整理之後再試一次。' });
       else if ('see' in d) { const s = b.closest('section'); s.dataset.see = d.see; $$('[data-see]', b.parentNode).forEach(x => x.setAttribute('aria-pressed', String(x === b))); $$('.ph>.peek', s).forEach(x => x.classList.remove('peek')); const t = $('.ph-tip span', s); if (t) t.hidden = !d.see }
     }
-    const li = e.target.closest('.ph>li'); if (li && li.closest('section').dataset.see) li.classList.toggle('peek');      /* 遮住的時候，按一下那一條就露出來 */
+    const it = e.target.closest('.ph>li'); if (it && it.closest('section').dataset.see) it.classList.toggle('peek');      /* 遮住的時候，按一下那一條就露出來 */
   });
+
+  /* ---------- 匯入的單字：存起來、刪掉、打開那一組（給 98-import.js、99-backup.js 用） ---------- */
+  async function put(D) { D = { ...D, up: Date.now() }; await STORE.put(D); own.set(D.id, D); conf(D.id); seen = ++mem.v; save(); rebuild(); refresh() }
+  async function drop(k) { await STORE.del(k); own.delete(k); for (const u in mem.c) if (u.startsWith(k + '.')) delete mem.c[u]; delete mem.g[k]; seen = ++mem.v; if (unfolded === k) unfolded = ''; save(); rebuild(); refresh() }
+  /* 改了單字的拼法：代號會變，進度跟著搬過去。to 是空的就是刪掉這張卡 */
+  function move(from, to) { if (to && mem.c[from]) mem.c[to] = mem.c[from]; delete mem.c[from]; save() }
+  function unfold(k, jump = true) { unfolded = k; page(); const li = $(`.dk[data-k="${k}"]`); if (!li || !jump) return; scrollTo(0, scrollY + li.getBoundingClientRect().top - 90); $('.dk-h', li).focus({ preventScroll: true }) }
 
   /* ---------- 給 app.js 用的 ---------- */
   let cur = ''; const show = id => { cur = id; if (id === 'P') page(); else list(id) };
   const refresh = () => { tally(); if (!cur) return; show(cur); if (part(cur)) COVER.opener(cur) };
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && !ses) { load(); refresh() } });      /* 可能在另一個分頁背過了，先讀最新的 */
-  addEventListener('storage', e => { if (e.key === MINE && !ses) { load(); refresh() } });
-  tally();
-  return { show, part, popped, start, total: all.length, past: all.filter(c => c.past).length, get daily() { return mem.n } };
+  const again = () => { if (ses) return; load(); if (mem.v !== seen) fetchOwn(); else refresh() };      /* 可能在另一個分頁背過、匯入過，先讀最新的 */
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) again() }); addEventListener('storage', e => { if (e.key === MINE) again() });
+  tally(); fetchOwn();
+  return { show, part, start, put, drop, move, unfold, when, kind, rec, mem, total: phrases.length, past: phrases.filter(c => c.past).length, get daily() { return mem.n }, get own() { return [...own.values()].sort((a, b) => a.at - b.at) }, raw: k => own.get(k), card: u => all.find(c => c.u === u) };
+})();
+/* 匯入單字的畫面，和「看全部的卡」（查、改、加、刪）。
+   讀檔在 06-read.js、07-files.js，存檔在 08-store.js，進度在 97-cards.js，蓋住整個畫面的那一層在 09-layer.js。 */
+const IMPORT = (() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = s => String(s).replace(/[&<>"]/g, x => `&#${x.charCodeAt()};`), lit = s => esc(s).replace(/==(.+?)==/g, '<mark>$1</mark>'), bare = s => s.replace(/==/g, '');
+  const ROLES = [['w', '英文'], ['p', '音標、詞性'], ['m', '中文'], ['e', '例句'], ['t', '例句翻譯'], ['x', '備註'], ['', '不要']];
+  const day = () => { const d = new Date(); return `${d.getMonth() + 1} 月 ${d.getDate()} 日` };
+
+  /* ---------- 計算：不碰畫面 ---------- */
+  /* 卡片的代號：同一組裡同一個字永遠是同一個代號，重新匯入才接得上原來的進度。大小寫不同算兩個字（polish、Polish） */
+  const code = (k, w) => k + '.' + (SRS.hash(w) * 1048576 + (SRS.hash(w, 7) >>> 12)).toString(36);
+  /* 同一次匯入裡重複的字合成一張：意思不一樣就接在後面 */
+  function unique(cards) {
+    const by = new Map(), han = s => s.match(/[\u3400-\u9fff]{2,}/g) || [s], within = (a, b) => b.includes(a) || han(a).every(x => b.includes(x));
+    for (const c of cards) {
+      const o = by.get(c.w); if (!o) { by.set(c.w, { ...c }); continue }
+      if (c.m && !within(c.m, o.m)) o.m = !o.m || within(o.m, c.m) ? c.m : o.m + '；' + c.m; if (c.p && !o.p) o.p = c.p; if (c.e && !o.e) { o.e = c.e; o.t = c.t } if (c.x && !o.x.includes(c.x)) o.x = [o.x, c.x].filter(Boolean).join('\n');
+    }
+    return [...by.values()];
+  }
+  /* 放進一組：已經有的字換成新的內容，進度和小組都不動 */
+  function merge(D, cards) {
+    D = { ...D, g: [...D.g], c: D.c.map(c => [...c]) }; const at = new Map(D.c.map((c, i) => [c[0], i])); let add = 0, old = 0;
+    for (const c of cards) {
+      const u = code(D.id, c.w), i = at.get(u); if (i !== undefined) { const o = D.c[i]; D.c[i] = [u, o[1], c.w, c.p || o[3], c.m || o[4], c.e || o[5], c.e ? c.t : c.t || o[6], c.x || o[7]]; old++; continue }
+      let n = D.g.indexOf(c.g); if (n < 0) n = D.g.push(c.g) - 1; at.set(u, D.c.length); D.c.push([u, n, c.w, c.p, c.m, c.e, c.t, c.x]); add++;
+    }
+    return { D, add, old };
+  }
+
+  /* ---------- 匯入：貼上或選檔案 → 看讀到什麼 → 選放進哪一組 ---------- */
+  const blank = () => ({ text: '', files: [], maps: new Map(), to: null, name: null }); let st = blank(), box, got, timer;      /* st 是草稿：不小心關掉，再打開還在 */
+  const sheets = () => [...(st.text.trim() ? READ.texts(st.text).map(S => ({ ...S, from: '' })) : []), ...st.files.flatMap(f => (f.sheets || []).map(S => ({ ...S, from: f.title })))];
+  const sig = S => [S.kind || '', S.cols.join('|'), S.rows[0]?.f.length || 0].join('¦');      /* 欄位一樣的檔案，改一次就一起改 */
+  function gather() {
+    const L = sheets(), cards = [], bad = []; let img = 0, snd = 0;
+    for (const S of L) { const r = READ.build(S, st.maps.get(sig(S)) || READ.guess(S)); r.cards.forEach(c => { c.g = c.g || S.from || day(); cards.push(c) }); bad.push(...r.bad); img += S.lost.img; snd += S.lost.snd }
+    const one = unique(cards), first = L[0], name = !L.length ? '' : L.every(S => S.name === first.name) && first.name ? first.name : '我的單字';
+    return { L, cards: one, twice: cards.length - one.length, bad, img, snd, name: name.slice(0, 60) };
+  }
+  function shell(name, label) {
+    const b = document.createElement('div'); b.className = 'ses sheet'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-modal', 'true'); b.setAttribute('aria-label', label || name);
+    b.innerHTML = `<header class="ses-top"><button type="button" class="ses-x" aria-label="關閉"></button><p class="sh-t">${esc(name)}</p></header><div class="sh-main"><div class="sh-in"></div></div><footer class="ses-act"></footer>`; $('.ses-x', b).addEventListener('click', LAYER.close); return b;
+  }
+  function open() {
+    box = shell('匯入單字');
+    $('.sh-in', box).innerHTML = `<label class="im-l" for="im-t">貼上單字，一行一個</label>
+<textarea id="im-t" rows="6" placeholder="abandon 拋棄&#10;get rid of 擺脫&#10;ability n. 能力" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></textarea>
+<p class="im-p">英文和中文中間空一格就好。從 Quizlet、Excel、Google 試算表複製過來的也可以直接貼。</p>
+<label class="btn ghost im-f"><input type="file" multiple>選檔案</label>
+<p class="im-p">可以一次選很多個：文字檔、CSV、Excel、Word 的表格、Anki 的 .apkg。</p>
+<ul class="im-files"></ul><div class="im-see" role="status"></div><div class="im-map"></div><div class="im-to" hidden><h3></h3><select aria-label="放進哪一組"></select><label class="im-r im-n"><span>名稱</span><input type="text" aria-label="這一組的名稱" maxlength="60" autocomplete="off" enterkeyhint="done"></label><p class="im-p im-sum"></p></div>`;
+    $('.ses-act', box).innerHTML = '<p class="im-err" role="alert"></p><button type="button" class="btn im-go" disabled>匯入</button>';
+    const t = $('textarea', box), f = $('.im-f input', box), to = $('.im-to select', box), name = $('.im-n input', box); t.value = st.text;
+    t.addEventListener('input', () => { st.text = t.value; clearTimeout(timer); timer = setTimeout(see, 260) });
+    f.addEventListener('change', () => { take([...f.files]); f.value = '' });
+    to.addEventListener('change', () => { st.to = to.value; sum() }); name.addEventListener('input', () => { st.name = name.value; sum() });
+    /* 電腦上可以把檔案拖進來 */
+    box.addEventListener('dragover', e => { if ([...e.dataTransfer.types].includes('Files')) { e.preventDefault(); box.classList.add('drop') } }); box.addEventListener('dragleave', e => { if (!box.contains(e.relatedTarget)) box.classList.remove('drop') });
+    box.addEventListener('drop', e => { if (!e.dataTransfer.files.length) return; e.preventDefault(); box.classList.remove('drop'); take([...e.dataTransfer.files]) });
+    box.addEventListener('click', e => { const x = e.target.closest('[data-off]'); if (x) { st.files.splice(+x.dataset.off, 1); names(); see(); $('.im-f input', box).focus() } });
+    $('.im-go', box).addEventListener('click', commit); LAYER.open(box, () => { clearTimeout(timer); box = null }); names(); see(); if (matchMedia('(hover:hover)').matches) t.focus(); else $('.ses-x', box).focus();
+  }
+  /* 讀選的檔案。照檔名排：Unit 2 排在 Unit 10 前面 */
+  async function take(fs) {
+    fs.sort((a, b) => a.name.localeCompare(b.name, 'zh-Hant-TW', { numeric: true })); const add = fs.map(f => ({ f, name: f.name.normalize('NFC'), title: READ.title(f.name), wait: true })); st.files.push(...add); names();
+    for (const x of add) { try { x.sheets = await FILES.read(x.f, x.name); x.n = x.sheets.reduce((a, S) => a + READ.build(S, READ.guess(S)).cards.length, 0); if (!x.n) x.err = '裡面讀不出單字。' } catch (e) { x.err = READ.cjk(e.message) ? e.message : '讀不了這個檔案。' } x.wait = false; delete x.f; names() }
+    see();
+  }
+  function names() { if (box) $('.im-files', box).innerHTML = st.files.map((x, i) => `<li${x.err ? ' class="no"' : ''}><span><b>${esc(x.name)}</b><small>${x.wait ? '讀取中…' : x.err ? esc(x.err) : `${x.n} 個`}</small></span><button type="button" class="im-x" data-off="${i}" aria-label="拿掉 ${esc(x.name)}"></button></li>`).join('') }
+  /* 讀到什麼：幾個、前面幾張長什麼樣子、哪幾行沒讀到 */
+  function see(keep) {
+    if (!box) return; got = gather(); const { L, cards, bad, twice, img, snd } = got, some = L.length > 0, el = $('.im-see', box), ex = cards.slice(0, 5);
+    el.innerHTML = !some ? '' : !cards.length ? '<h3>讀不出單字</h3><p class="im-p">一行放一個，英文和中文中間空一格。整份都是英文、沒有中文的話，先補上意思再貼。</p>'
+      : `<h3>讀到 ${cards.length} 個</h3><p class="im-p">${[twice && `重複的 ${twice} 個已經合在一起。`, (img || snd) && `只匯入文字，${[img && '圖片', snd && '聲音'].filter(Boolean).join('和')}沒有放進來。`].filter(Boolean).join('')}</p><ul class="im-ex">${ex.map(c => `<li><p><b class="en">${esc(c.w)}</b>${c.p ? `<small>${esc(c.p)}</small>` : ''}</p><p>${esc(c.m).replace(/\n/g, '<br>')}</p>${c.e ? `<p class="en ex">${lit(c.e)}</p>` : ''}${c.t ? `<p class="tr">${esc(c.t)}</p>` : ''}${c.x ? `<p class="nt">${esc(c.x)}</p>` : ''}</li>`).join('')}</ul>${cards.length > 5 ? `<p class="im-p">先列前 5 個，匯入之後可以看全部。</p>` : ''}`
+      + (bad.length ? `<details class="im-bad"><summary>有 ${bad.length} 行沒有讀進來</summary><ul>${bad.slice(0, 60).map(x => `<li>${esc(x.length > 80 ? x.slice(0, 80) + '…' : x)}</li>`).join('')}</ul>${bad.length > 60 ? '<p class="im-p">先列 60 行。</p>' : ''}</details>` : '');
+    if (!keep) maps(); dest();
+  }
+  /* 欄位對錯了的話，自己選每一欄是什麼 */
+  function maps() {
+    const by = new Map(); got.L.forEach(S => { if (S.rows[0]?.f.length > 1 && !by.has(sig(S))) by.set(sig(S), S) }); const el = $('.im-map', box), open = $('details', el)?.open;
+    el.innerHTML = by.size ? `<details${open ? ' open' : ''}><summary>欄位對錯了嗎？</summary>${[...by].map(([k, S], j) => {
+      const map = st.maps.get(k) || READ.guess(S); return `<fieldset data-j="${j}">${by.size > 1 ? `<legend>${esc(S.kind || S.from || '貼上的')}</legend>` : ''}${map.map((r, i) => { const v = S.rows.map(x => READ.strip(x.f[i] || '').replace(/\n/g, ' ')).filter(Boolean).slice(0, 3).join('　'); return !v ? '' : `<label class="im-r"><span><b>${esc(S.cols[i] || `第 ${i + 1} 欄`)}</b><small>${esc(v.length > 46 ? v.slice(0, 46) + '…' : v)}</small></span><select data-i="${i}">${ROLES.map(([x, t]) => `<option value="${x}"${x === r ? ' selected' : ''}>${t}</option>`).join('')}</select></label>` }).join('')}</fieldset>`;
+    }).join('')}</details>` : '';
+    $$('fieldset', el).forEach(f => { const [k, S] = [...by][+f.dataset.j]; $$('select', f).forEach(s => s.addEventListener('change', () => {
+      const map = [...(st.maps.get(k) || READ.guess(S))], i = +s.dataset.i, r = s.value, was = map[i]; map[i] = r;
+      if (r === 'w' || r === 'm') map.forEach((x, j) => { if (j !== i && x === r) { map[j] = was === 'w' || was === 'm' ? was : 'x'; $(`select[data-i="${j}"]`, f).value = map[j] } });      /* 英文、中文各只有一欄：選了新的，原來那一欄跟它對調 */
+      st.maps.set(k, map); see(true);
+    })) });
+  }
+  /* 放進哪一組：名字一樣的就預先選好，再匯入一次就是更新 */
+  function dest() {
+    const el = $('.im-to', box), own = CARDS.own; el.hidden = !got.cards.length; if (el.hidden) return sum();
+    const pre = st.to ?? (own.find(D => D.name === got.name)?.id || ''), s = $('select', el); s.innerHTML = `<option value="">新的一組</option>${own.map(D => `<option value="${D.id}">${esc(D.name)}（${D.c.length} 個）</option>`).join('')}`; s.value = own.some(D => D.id === pre) ? pre : ''; s.hidden = !own.length; $('h3', el).textContent = own.length ? '放進哪一組' : '這一組叫什麼'; $('.im-n span', el).hidden = !own.length;
+    const n = $('.im-n input', el); if (st.name === null) n.value = got.name; else n.value = st.name; sum();
+  }
+  function sum() {
+    const go = $('.im-go', box), n = got.cards.length, k = $('.im-to select', box).value, D = CARDS.raw(k), line = $('.im-sum', box); $('.im-n', box).hidden = !!k; $('.im-err', box).textContent = ''; go.disabled = !n || st.files.some(f => f.wait); go.textContent = n ? `匯入 ${n} 個` : '匯入'; if (!n) return;
+    if (D) { const r = merge(D, got.cards); line.textContent = r.old ? `其中 ${r.old} 個這一組已經有了，內容會換成新的，進度不變。` : '' } else { const g = new Set(got.cards.map(c => c.g)).size; line.textContent = g > 1 ? `會分成 ${g} 個小組，可以一組一組背。` : '' }
+  }
+  async function commit() {
+    const go = $('.im-go', box), k = $('.im-to select', box).value, name = $('.im-n input', box).value.trim() || got.name || '我的單字'; if (go.disabled) return; go.disabled = true;
+    const r = merge(CARDS.raw(k) || { id: Date.now().toString(36), name, at: Date.now(), g: [], c: [] }, got.cards);
+    try { await CARDS.put(r.D) } catch (e) { go.disabled = false; $('.im-err', box).textContent = '存不下來。可能是無痕模式，或手機空間滿了。'; return }
+    navigator.storage?.persist?.().catch(() => { }); st = blank(); if (box) done(r);
+  }
+  function done({ D, add, old }) {
+    $('.sh-main', box).innerHTML = `<div class="ses-end im-end" tabindex="-1"><h2>匯入好了。</h2><p>${[add && `新增 ${add} 個`, old && `更新 ${old} 個`].filter(Boolean).join('、')}，放在「${esc(D.name)}」。每天會和片語一起出現。</p>${$('.cd-home')?.hidden === false ? '<p>這些單字只存在這台裝置。iPhone 的 Safari 會把一陣子沒開的網站資料清掉，先把這一頁加到主畫面再匯入，或到「換手機、備份」存一份檔案。</p>' : ''}<div class="cd-set" data-k="${D.id}"><div class="cd-row"><span id="im-n">這一組每天新的</span><div class="step" role="group" aria-labelledby="im-n"><button type="button" data-step="-5" aria-label="少 5 個"></button><output></output><button type="button" data-step="5" aria-label="多 5 個"></button></div></div><p class="cd-plan"></p></div></div>`; $('.sh-main', box).scrollTop = 0;
+    const act = $('.ses-act', box); act.innerHTML = '<button type="button" class="btn ghost im-back">回到單字卡</button><button type="button" class="btn im-study">開始背這一組</button>'; CARDS.unfold(D.id, false);
+    $('.im-study', act).addEventListener('click', () => CARDS.start(D.id)); $('.im-back', act).addEventListener('click', () => { LAYER.close(); CARDS.unfold(D.id) }); $('.im-end', box).focus({ preventScroll: true });
+  }
+
+  /* ---------- 看全部的卡：查、改、加、刪 ---------- */
+  const FIELDS = [['w', '英文', 2], ['p', '音標、詞性', 3], ['m', '中文', 4], ['e', '例句', 5], ['t', '例句翻譯', 6], ['x', '備註', 7]];
+  function browse(k, q = '') {
+    if (!CARDS.raw(k)) return; const b = shell(CARDS.raw(k).name, '看全部的卡'), main = $('.sh-in', b); let room = 100, edit = null;
+    main.innerHTML = '<div class="br-top"><input type="search" aria-label="在這一組裡找" placeholder="找英文或中文" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="search"><button type="button" class="btn ghost br-add">加一個</button><select aria-label="只看一個小組"></select></div><p class="im-p br-n" role="status"></p><div class="br-new"></div><ul class="br-l"></ul><button type="button" class="btn ghost br-more">再看 100 個</button>'; $('.ses-act', b).remove();
+    const find = $('input', main), pick = $('select', main), ul = $('.br-l', main), slot = $('.br-new', main), info = $('.br-n', main); find.value = q;
+    const low = s => s.toLowerCase(), hits = () => { const v = low(find.value.trim()), g = pick.value; return CARDS.raw(k).c.filter(x => (g === '' || x[1] === +g) && (!v || low(bare(x.slice(2).join('\n'))).includes(v))) };
+    function groups() { const D = CARDS.raw(k), n = D.g.map((_, i) => D.c.filter(c => c[1] === i).length), was = pick.value; pick.innerHTML = '<option value="">全部小組</option>' + D.g.map((g, i) => n[i] ? `<option value="${i}">${esc(g || '沒有名稱')}（${n[i]} 個）</option>` : '').join(''); pick.value = n[+was] && was !== '' ? was : ''; pick.hidden = n.filter(Boolean).length < 2 }
+    const line = c => { const card = CARDS.card(c[0]), t = card && CARDS.when(card); return `<li data-u="${c[0]}"><button type="button" class="br-r"><b class="en">${esc(c[2])}</b><span>${esc(c[4].split('\n')[0] || bare(c[5]))}</span>${t ? `<small class="ph-k" data-k="${CARDS.kind(card)}">${t}</small>` : ''}</button></li>` };
+    function draw() { const h = hits(), all = CARDS.raw(k).c.length; edit = null; slot.innerHTML = ''; ul.innerHTML = h.slice(0, room).map(line).join(''); info.textContent = find.value.trim() ? `找到 ${h.length} 個` : `一共 ${pick.value ? h.length : all} 個。按一下就能改。`; if (pick.value && !find.value.trim()) info.insertAdjacentHTML('beforeend', '<button type="button">刪除這個小組</button>'); $('.br-more', main).hidden = h.length <= room }
+    /* c 是空的就是加一個新的。一次只改一張 */
+    function form(at, c) {
+      edit?.(); const v = c || ['', 0, '', '', '', '', '', ''], f = document.createElement('form'); f.className = 'br-f'; f.noValidate = true;
+      f.innerHTML = (c ? '' : '<p class="im-p">只有英文和中文一定要填。</p>') + FIELDS.map(([n, t, i]) => `<label><span>${t}</span>${i > 3 ? `<textarea name="${n}" rows="${i === 7 ? 3 : 1}"></textarea>` : `<input name="${n}" type="text" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false">`}</label>`).join('') + `<p class="im-err" role="alert"></p><div class="br-do"><button type="submit" class="btn">${c ? '儲存' : '加進去'}</button><button type="button" class="btn ghost" data-x="no">取消</button>${c ? '<button type="button" class="br-del" data-x="del">刪除這一張</button>' : ''}</div>`;
+      FIELDS.forEach(([n, , i]) => { f[n].value = bare(v[i]) }); const grow = t => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px' }, err = t => { $('.im-err', f).textContent = t };
+      if (c) { at.innerHTML = ''; at.append(f); edit = () => { edit = null; const n = document.createElement('ul'); n.innerHTML = line(CARDS.raw(k).c.find(x => x[0] === c[0]) || c); at.replaceWith(n.firstChild) } } else { slot.append(f); edit = () => { edit = null; slot.innerHTML = '' } }
+      $$('textarea', f).forEach(t => { grow(t); t.addEventListener('input', () => grow(t)) }); f.w.focus();
+      f.addEventListener('submit', async e => {
+        e.preventDefault(); const n = {}; FIELDS.forEach(([x]) => { n[x] = f[x].value.trim() }); n.w = READ.norm(n.w); if (!n.w) return err('英文是空的。'), f.w.focus(); if (!(n.m || n.e || n.x)) return err('中文是空的。'), f.m.focus();
+        const D = CARDS.raw(k), u = code(k, n.w), same = D.c.some(x => x[0] === u && x[0] !== c?.[0]); if (same) return err(`這一組已經有 ${n.w} 了。`); let g = [...D.g], gi = c?.[1]; if (!c) { gi = g.indexOf('自己加的'); if (gi < 0) gi = g.push('自己加的') - 1 }
+        const keep = c && n.w === c[2] && n.e === bare(c[5]) ? c[5] : READ.light(n.w, n.e), rowNew = [u, gi, n.w, n.p, n.m, keep, n.t, n.x], cs = c ? D.c.map(x => x[0] === c[0] ? rowNew : x) : [rowNew, ...D.c];
+        try { if (c && u !== c[0]) CARDS.move(c[0], u); await CARDS.put({ ...D, g, c: cs }) } catch (x) { if (c && u !== c[0]) CARDS.move(u, c[0]); return err('存不下來，再試一次。') }
+        if (c) { edit = null; const li = document.createElement('ul'); li.innerHTML = line(rowNew); const nw = li.firstChild; at.replaceWith(nw); $('button', nw).focus({ preventScroll: true }) } else { groups(); draw(); info.textContent = `加了 ${n.w}。一共 ${cs.length} 個。`; form(null, null) }
+      });
+      f.addEventListener('click', async e => {
+        const x = e.target.closest('[data-x]')?.dataset.x; if (!x) return; if (x === 'no') return edit?.(); const b = e.target.closest('button'); if (x === 'del' && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = '再按一次就刪除'; return }
+        const D = CARDS.raw(k); try { await CARDS.put({ ...D, c: D.c.filter(y => y[0] !== c[0]) }); CARDS.move(c[0]) } catch (y) { return err('刪不掉，再試一次。') } edit = null; at.remove(); groups(); info.textContent = `刪掉了 ${c[2]}。剩 ${CARDS.raw(k).c.length} 個。`;
+      });
+    }
+    find.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => { room = 100; draw() }, 160) }); $('.br-more', main).addEventListener('click', () => { const n = room; room += 100; draw(); $$('.br-r', ul)[n]?.focus({ preventScroll: true }) }); $('.br-add', main).addEventListener('click', () => form(null, null));
+    ul.addEventListener('click', e => { const r = e.target.closest('.br-r'); if (r) { const li = r.parentNode; form(li, CARDS.raw(k).c.find(x => x[0] === li.dataset.u)) } });
+    pick.addEventListener('change', () => { room = 100; draw() });
+    /* 匯錯檔案的時候：整個小組一起刪 */
+    info.addEventListener('click', async e => {
+      const x = e.target.closest('button'), g = +pick.value; if (!x) return; const D = CARDS.raw(k), gone = D.c.filter(c => c[1] === g), n = gone.length; if (!x.dataset.sure) { x.dataset.sure = 1; x.textContent = `再按一次，刪除這 ${n} 個`; return }
+      try { await CARDS.put({ ...D, c: D.c.filter(c => c[1] !== g) }); gone.forEach(c => CARDS.move(c[0])) } catch (y) { x.textContent = '刪不掉，再試一次'; return } groups(); draw(); info.textContent = `刪掉了 ${n} 個。`; $('.ses-x', b).focus();
+    });
+    LAYER.open(b, () => { clearTimeout(timer) }); groups(); draw(); $('.ses-x', b).focus();
+  }
+  document.addEventListener('click', e => { if (e.target.closest('[data-im]')) open() });
+  return { open, browse, code, merge, unique };
+})();
+/* 換手機、備份：每張卡的進度、匯入的單字、練習題的作答紀錄，合成一串文字。能壓縮就壓縮（開頭是 C1.），不能就原樣（C0.）。
+   存成檔案和複製出來的是同一串。還原時，裡面有的換成裡面的；這台裝置上另外匯入的單字和它們的進度會留著。 */
+const BACKUP = (() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], KEY = document.documentElement.dataset.key, MINE = KEY + '-p';
+  const b64 = { to: a => { let s = ''; for (let i = 0; i < a.length; i += 8192) s += String.fromCharCode(...a.subarray(i, i + 8192)); return btoa(s) }, from: s => Uint8Array.from(atob(s), c => c.charCodeAt(0)) };
+  const pipe = async (a, s) => new Uint8Array(await new Response(new Blob([a]).stream().pipeThrough(s)).arrayBuffer());
+  async function pack() {
+    const a = new TextEncoder().encode(JSON.stringify({ q: JSON.parse(localStorage.getItem(KEY)) || {}, p: CARDS.mem, k: CARDS.own }));
+    try { return 'C1.' + b64.to(await pipe(a, new CompressionStream('deflate-raw'))) } catch (e) { return 'C0.' + b64.to(a) }
+  }
+  const HURT = '備份碼不完整，重新複製一次試試。', all = (o, f) => o && typeof o === 'object' && Object.entries(o).every(f), nums = (r, n) => Array.isArray(r) && r.length === n && r.every(Number.isFinite);
+  /* 內容是從外面來的，每個欄位都要對才收 */
+  const isDeck = D => /^[a-z0-9]{1,16}$/.test(D?.id) && typeof D.name === 'string' && Number.isFinite(D.at) && Array.isArray(D.g) && D.g.every(x => typeof x === 'string') && Array.isArray(D.c) && D.c.every(c => Array.isArray(c) && c.length === 8 && /^[a-z0-9]+\.[a-z0-9]+$/.test(c[0]) && Number.isInteger(c[1]) && c.every((x, i) => i === 1 || typeof x === 'string'));
+  async function unpack(s) {
+    s = s.replace(/\s+/g, ''); const m = s.match(/^(C[01])\.([A-Za-z0-9+/=]+)$/); if (!m) throw Error('這不是備份碼。要整串貼上，開頭是 C1. 或 C0.。'); let a, o;
+    try { a = b64.from(m[2]) } catch (e) { throw Error(HURT) }
+    if (m[1] === 'C1') { if (!('DecompressionStream' in window)) throw Error('這個瀏覽器太舊，打不開這份備份。更新系統之後再試。'); try { a = await pipe(a, new DecompressionStream('deflate-raw')) } catch (e) { throw Error(HURT) } }
+    try { o = JSON.parse(new TextDecoder().decode(a)) } catch (e) { throw Error(HURT) }
+    if (!all(o?.p?.c, ([, r]) => nums(r, 7)) || !(o.k === undefined || (Array.isArray(o.k) && o.k.every(isDeck)))) throw Error('備份的內容不對，讀不出來。');
+    if (!all(o.p.g ?? {}, ([, g]) => Number.isFinite(g?.n) && nums(g.x, 2) && nums(g.t, 2))) o.p.g = {}; o.k ??= []; return o;
+  }
+  async function restore({ q, p, k }) {
+    const now = CARDS.mem, mine = CARDS.own.filter(D => !k.some(x => x.id === D.id)); p.g ??= {};
+    for (const D of mine) { for (const c of D.c) if (now.c[c[0]]) p.c[c[0]] = now.c[c[0]]; if (now.g[D.id]) p.g[D.id] = now.g[D.id] } p.v = now.v + 1;
+    if (k.length) await STORE.swap([...mine, ...k]); localStorage.setItem(KEY, JSON.stringify(q || {})); localStorage.setItem(MINE, JSON.stringify(p)); location.reload();
+  }
+
+  const say = t => { $('.cd-out').innerHTML = `<p>${t}</p>` }, apple = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  async function toFile() {
+    const d = new Date(), two = n => String(n).padStart(2, '0'), name = `Cloze 備份 ${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}.txt`, f = new File([await pack()], name, { type: 'text/plain' });
+    if (apple && navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); say('選「儲存到檔案」的話，之後按「還原」就選得到它。') } catch (e) { if (e.name !== 'AbortError') copy() } return }      /* iPhone：主畫面的 App 不能直接下載，用分享選單存到「檔案」 */
+    const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); say(`存成「${name}」了，在下載的資料夾裡。`);
+  }
+  async function copy() {
+    let s; const made = pack().then(x => s = x);
+    try { if (window.ClipboardItem && navigator.clipboard?.write) await navigator.clipboard.write([new ClipboardItem({ 'text/plain': made.then(x => new Blob([x], { type: 'text/plain' })) })]); else await navigator.clipboard.writeText(await made); return say('複製好了。貼到備忘錄存起來，或直接到新的地方貼上。') } catch (e) { }      /* 先交出一個還沒做好的內容：Safari 只准在按下去的當下複製 */
+    try { await navigator.clipboard.writeText(await made); say('複製好了。貼到備忘錄存起來，或直接到新的地方貼上。') }
+    catch (e) { say('這個瀏覽器不能自動複製。長按下面的文字，全選之後複製。'); const t = document.createElement('textarea'); t.readOnly = true; t.rows = 4; t.setAttribute('aria-label', '備份碼'); t.value = await made; $('.cd-out').append(t); t.focus(); t.select() }
+  }
+  function ask() {
+    const out = $('.cd-out'); out.innerHTML = '<textarea rows="3" aria-label="貼上備份碼" placeholder="把整串備份碼貼在這裡，或選備份檔" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><p class="cd-msg" role="status"></p><p class="cd-do"><button type="button" class="btn">讀取</button><label class="btn ghost im-f"><input type="file">選備份檔</label><button type="button" class="btn ghost">取消</button></p>';
+    const t = $('textarea', out), msg = $('.cd-msg', out), [ok, no] = $$('.cd-do button', out), f = $('input', out); let data; t.focus({ preventScroll: true });
+    const tell = async s => {
+      try {
+        data = await unpack(s); const cards = Object.keys(data.p.c).length, n = data.k.length, w = data.k.reduce((a, D) => a + D.c.length, 0), more = CARDS.own.filter(D => !data.k.some(x => x.id === D.id)).length;
+        msg.textContent = `這份備份裡有 ${cards} 張背過的卡${n ? `、匯入的單字 ${n} 組共 ${w} 個` : ''}、${Object.keys(data.q?.q || {}).length} 題作答紀錄。還原之後，這台裝置現在的進度會換成這些${more ? `；這台裝置上另外匯入的 ${more} 組會留著` : ''}。`; ok.textContent = '確定還原';
+      } catch (e) { data = null; ok.textContent = '讀取'; msg.textContent = READ.cjk(e.message) ? e.message : HURT }
+    };
+    no.addEventListener('click', () => { out.innerHTML = '' }); t.addEventListener('input', () => { data = null; ok.textContent = '讀取' });
+    f.addEventListener('change', async () => { if (f.files[0]) await tell(await f.files[0].text()); f.value = '' });
+    ok.addEventListener('click', async () => { if (!data) return tell(t.value); try { await restore(data) } catch (e) { msg.textContent = '存不下來，沒有還原。可能是無痕模式，或手機空間滿了。' } });
+  }
+  document.addEventListener('click', e => { const d = e.target.closest('.cd-keep [data-do]')?.dataset.do; if (d === 'file') toFile(); else if (d === 'copy') copy(); else if (d === 'back') ask() });
+  return { pack, unpack };
 })();

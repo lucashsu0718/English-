@@ -1,7 +1,7 @@
 {
  "name": "Cloze 學測英文：空格會說話",
  "short_name": "Cloze",
- "description": "學測英文：看空格判斷詞性、句型後面接什麼，加上每天複習的片語卡",
+ "description": "學測英文：看空格判斷詞性、句型後面接什麼，加上每天複習的片語與單字卡",
  "lang": "zh-Hant-TW",
  "start_url": "./",
  "scope": "./",
@@ -28,7 +28,7 @@
  ],
  "shortcuts": [
   {
-   "name": "背片語",
+   "name": "單字卡",
    "url": "./#sP",
    "icons": [
     {

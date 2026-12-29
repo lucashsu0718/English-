@@ -20,7 +20,7 @@ const COVER = (() => {
   function opener(id, n) {
     const art = $(`#s${id} .art`); if (!art) return; let f = 0, t = '';
     const ph = CARDS.part(id);
-    if (ph) { const [a, b] = ph; f = a / b; t = !a ? `<b>${b}</b> 個片語` : a < b ? `背過 <b>${a}</b> / ${b} 個` : `<b>${b}</b> 個全部背過` }
+    if (ph) { const [a, b] = ph, u = id === 'P' ? ' 張' : ' 個'; f = a / b; t = !a ? `<b>${b}</b>${id === 'P' ? ' 張卡' : ' 個片語'}` : a < b ? `背過 <b>${a}</b> / ${b}${u}` : `<b>${b}</b>${u}全部背過` }
     else if (id === 'W') { const w = n.wrong; f = w ? Math.max(.06, 1 - w / 12) : 1; t = w ? `還有 <b>${w}</b> 題要重做` : '目前沒有錯題' }
     else if (n[id]) { const [a, b] = n[id]; f = a / b; t = !a ? `<b>${b}</b> 題練習` : a < b ? `做了 <b>${a}</b> / ${b} 題` : `<b>${b}</b> 題全部做完` }
     else return;

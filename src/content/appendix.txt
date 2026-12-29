@@ -128,7 +128,7 @@ by no means、on behalf of、at random 看得懂|36
 [/list]
 [list 朗讀的聲音]
 片語和例句的聲音是電腦合成的美式發音，不是真人錄音，用的是開放授權（Apache 2.0）的 [[Kokoro|https://github.com/hexgrad/kokoro]]。每個字的唸法都對過 [[CMU 發音字典|https://github.com/cmusphinx/cmudict]]，做好之後再用語音辨識聽寫回來核對。
-不用手機內建的語音，是因為 iPhone 開著靜音時，Safari 的內建語音不會出聲。
+不用手機內建的語音，是因為 iPhone 開著靜音時，Safari 的內建語音不會出聲。自己匯入的單字沒有做好的聲音，用的是手機內建的語音。
 [/list]
 [list 複習間隔的算法]
 [[Anki 說明〈What spaced repetition algorithm does Anki use?〉|https://docs.ankiweb.net/faqs/what-spaced-repetition-algorithm.md]]
@@ -151,4 +151,7 @@ by no means、on behalf of、at random 看得懂|36
 [list 字型]
 字型是 [[Inter|https://github.com/rsms/inter]]（英文與數字）和 [[Noto Sans TC|https://github.com/google/fonts/tree/main/ofl/notosanstc]]（中文標題），只收錄用到的字，都採用 SIL Open Font License。中文內文用裝置本身的字型。
 [/list]
-[licenses 字型的完整授權]
+[list 匯入單字]
+讀 Anki 的 .apkg 用了兩個開放原始碼的程式：[[sql.js|https://github.com/sql-js/sql.js]] 和 [[fzstd|https://github.com/101arrowz/fzstd]]，都採用 MIT 授權。檔案在手機或電腦裡直接讀，不會上傳。
+[/list]
+[licenses 字型與程式的完整授權]

@@ -1,5 +1,5 @@
 /* 閱讀器：一次顯示一節、批改題目、錯題本、搜尋。紀錄存在這台裝置的 localStorage，關掉也能照常閱讀。
-   首頁的動畫與各節開頭的進度在 cloze.js（COVER），背片語也在 cloze.js（CARDS），模擬器在 sims.js（mountSims）。 */
+   首頁的動畫與各節開頭的進度在 cloze.js（COVER），單字卡也在 cloze.js（CARDS、IMPORT），模擬器在 sims.js（mountSims）。 */
 (() => {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement, KEY = root.dataset.key;      /* 紀錄存在這個名字底下，上線後不能改 */
@@ -41,7 +41,8 @@ function show(id, o = {}) {
   const S = $('#s' + id); secs.forEach(s => s.classList.toggle('on', s === S)); document.body.classList.toggle('at-home', id === '0');
   mountSims(S); if (id === '0') COVER.home(); else COVER.opener(id, count);      /* 會改變頁面高度的都先做完，後面捲到的位置才準 */
   $$('.toc a').forEach(a => a.dataset.go === id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  $('.bar .now-at').textContent = id === '0' ? '' : (isNo(id) ? id + '　' : '') + title[id]; document.title = id === '0' ? site : title[id] + '｜Cloze'; tint();
+  $('.bar .now-at').textContent = id === '0' || id === 'P' ? '' : (isNo(id) ? id + '　' : '') + title[id];      /* 單字卡在導覽列上本來就有 */
+  document.title = id === '0' ? site : title[id] + '｜Cloze'; tint();
   try { if (o.push === false) history.replaceState({ id }, ''); else history[history.state?.toc ? 'replaceState' : 'pushState']({ id }, '', id === '0' ? location.pathname + location.search : '#s' + id) } catch (e) { }      /* 從抽屜選的：蓋掉抽屜那一筆，按上一頁才會回到原來那一節 */
   if (isNo(id)) { mem.last = id; save() }
   setToc(false, false); resume();
@@ -60,7 +61,7 @@ document.addEventListener('click', e => {
 const fromHash = () => { const m = location.hash.match(/^#([sq])(\w+)(-\d+)?$/); return m ? [m[2], { push: false, q: m[1] === 'q' && m[3] ? m[2] + m[3] : undefined }] : ['0', { push: false }] };
 addEventListener('popstate', e => {
   if (skip) { skip = false; return }
-  if (CARDS.popped()) return;      /* 正在背片語：按上一頁只結束，不換頁 */
+  if (LAYER.popped()) return;      /* 正在背卡片或匯入：按上一頁只關掉那一層，不換頁 */
   const [id, o] = e.state?.id ? [e.state.id, { push: false, back: true }] : fromHash();      /* 沒有 state 的是剛在網址列改的 # */
   if (!toc.hidden) { setToc(false); if (id === cur) return }      /* 抽屜開著時按上一頁：只關抽屜 */
   show(id, o);

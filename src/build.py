@@ -31,7 +31,7 @@ def fig(name):
     if name in VIEWBOX: svg = re.sub(r'viewBox="[^"]+"', f'viewBox="{VIEWBOX[name]}"', svg, count=1)
     return svg, cap
 
-def link(n, text=None): return f'<a href="#s{n}" data-go="{n}">{text or ("背片語" if n == "P" else f"第 {n} 節")}</a>'
+def link(n, text=None): return f'<a href="#s{n}" data-go="{n}">{text or ("單字卡" if n == "P" else f"第 {n} 節")}</a>'
 
 POS = 'n|v|adj|adv|p|ph'          # 詞性小標籤：{n:名詞}、{v:原形}、{adj:形容詞}、{adv:副詞}、{p:p.p.}、{ph:片語}
 def inl(s):
@@ -55,7 +55,7 @@ def examples(L):
 YEAR = re.compile(r'1\d\dz?')
 def deck(rows, S):
     """[deck] 一行一個片語：片語|中文|例句（==…== 標出片語）|例句翻譯|備註|考過的年度（逗號分開，z 結尾是指考）。
-    「背片語」的卡片也從這裡來：cloze.js 直接讀這份清單。代號是片語本身的雜湊值，改翻譯或例句不會弄丟進度，改片語才會"""
+    「單字卡」的學測片語也從這裡來：cloze.js 直接讀這份清單。代號是片語本身的雜湊值，改翻譯或例句不會弄丟進度，改片語才會"""
     out = ''
     for x in rows:
         w, zh, ex, tr, note, yr = split(x); ys = [y for y in yr.split(',') if y]; u = hashlib.sha1(w.encode()).hexdigest()[:6]
@@ -301,11 +301,11 @@ def body(secs, groups, n, total):
     """首頁，加上每一節各一個 <section>。app.js 一次只顯示一個"""
     seq = list(secs); done = {i: practice(S) for i, S in secs.items()}; out = layout.home(n, total, secs, groups, label)
     name = lambda j: '回首頁' if j == '0' else '錯題本' if j == 'W' else secs[j]['h1']
-    first = next(i for i, S in secs.items() if S['ph'])      # 「背片語」放在第一節片語的前面
+    first = next(i for i, S in secs.items() if S['ph'])      # 「單字卡」放在第一節片語的前面
     for k, (i, S) in enumerate(secs.items()):
         pv = seq[k - 1] if k else '0'; nx = seq[k + 1] if k + 1 < len(seq) else 'W'
         nav = f'<nav class="pn" aria-label="前後節"><a href="#s{pv}" data-go="{pv}"><span>上一節</span>{name(pv)}</a><a class="nx" href="#s{nx}" data-go="{nx}"><span>下一節</span>{name(nx)}</a></nav>'
-        if i == first: out += '<section id="sP" data-t="背片語">' + layout.opener('P', '第三篇　片語', '背片語', brk('背過的，會在快忘記的時候再出現一次。')) + layout.cards([S for S in secs.values() if S['ph']]) + '</section>'
+        if i == first: out += '<section id="sP" data-t="單字卡">' + layout.opener('P', '第三篇　片語與單字', '單字卡', brk('背過的，會在快忘記的時候再出現一次。')) + layout.cards([S for S in secs.values() if S['ph']]) + '</section>'
         out += f'<section id="s{i}" data-t="{esc(S["title"])}">{layout.opener(i, label(S["unit"]) + "　" + config.UNITS[S["unit"]][0], S["h1"], S["hook"])}<div class="text">{layout.deck_bar(i) if S["ph"] else ""}{S["body"]}{done[i]}{nav}</div></section>'
     out += '<section id="sW" data-t="錯題本">' + layout.opener('W', '附錄　考前與查閱', '錯題本', brk('答錯的題目會自動收進來。重做答對之後，它就會離開這裡。')) + '<div class="text"><div id="wl"></div><div id="clr" class="clr"></div></div></section>'
     out = out.replace(TEACHER, teacher_index(secs))

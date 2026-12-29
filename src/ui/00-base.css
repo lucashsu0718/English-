@@ -83,6 +83,10 @@ a.more:hover{text-decoration:none}a.more:hover::after{translate:.2em 0}
 :root[data-theme=dark] #btnTheme::before{box-shadow:none;background:currentColor;width:.62rem;height:.62rem;outline:2px dotted currentColor;outline-offset:3px;transform:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) #btnTheme::before{box-shadow:none;background:currentColor;width:.62rem;height:.62rem;outline:2px dotted currentColor;outline-offset:3px;transform:none}}
 .bar .pill{font-size:.78rem;padding:.5em 1em;margin-left:.25rem}
+/* 窄螢幕：只有現在讀到哪一節可以縮，其他的都不折行。放不下的時候先縮間距，最窄的手機收掉「開始讀」（首頁第一個畫面就有） */
+.bar-in>*{flex:none;white-space:nowrap}.bar-in>.now-at{flex:1 1 0;min-width:0}
+@media (max-width:23.9rem){.bar-in{gap:.1rem}}
+@media (max-width:21rem){.bar #barGo{display:none}}
 body:not(.at-home) #barGo{display:none}
 .read{position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none}
 .read i{display:block;height:100%;background:var(--accent);transform:scaleX(var(--p,0));transform-origin:0 50%}

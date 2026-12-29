@@ -4,9 +4,11 @@
 
 第一篇教你看空格判斷詞性：選項分類、看空格位置、對單複數和時態，還有 113～115 學測文意選填的逐格示範和一篇互動文意選填。第二篇整理句型後面接什麼：使役動詞、感官動詞、with 的句型、to V 還是 V-ing、to 是介系詞、助動詞、形容詞句型、分詞構句、that 子句用原形、假設語氣、倒裝、比較和主詞動詞一致。附錄有速查總表和考前檢核表。
 
-第三篇是 14 節片語，其中 272 個標了在哪一年的學測或指考出現過。每一節可以遮住中文或英文自己考自己；「背片語」把全部片語做成卡片，用和 Anki 一樣的間隔複習（SM-2）每天背，背過的在考前最後一週都會再出現一次。
+第三篇是 14 節片語，其中 272 個標了在哪一年的學測或指考出現過。每一節可以遮住中文或英文自己考自己；「單字卡」把全部片語做成卡片，用和 Anki 一樣的間隔複習（SM-2）每天背，背過的在考前最後一週都會再出現一次。
 
-外觀和 [solunar](https://github.com/lucashsu0718/solunar.github.io)、[Tides](https://github.com/lucashsu0718/tides) 同一套：首頁往下滑是介紹，各節一次顯示一節，作答紀錄、錯題本、搜尋和夜間配色都一樣。片語的進度也存在裝置裡，換手機時用「背片語」那一頁的備份碼搬。全站沒有外部服務，開過一次之後，離線也能用。
+自己的單字也能匯入，和片語一起背，不用登入：在「單字卡」按「匯入單字」，貼上「英文 中文」一行一個的文字，或選檔案（文字檔、CSV、Excel、Word 的表格、Anki 的 `.apkg`，可以一次選很多個）。程式會自己認分隔符號、編碼和每一欄是什麼，認錯了可以改。匯入的單字分成一組一組，各自有每天的份量，可以改、加、刪；同樣的字再匯入一次是更新內容，進度不變。
+
+外觀和 [solunar](https://github.com/lucashsu0718/solunar.github.io)、[Tides](https://github.com/lucashsu0718/tides) 同一套：首頁往下滑是介紹，各節一次顯示一節，作答紀錄、錯題本、搜尋和夜間配色都一樣。單字卡的進度和匯入的單字也存在裝置裡，換手機時用「單字卡」那一頁的備份搬。全站沒有外部服務，開過一次之後，離線也能用。
 
 ## 打開網站
 
@@ -35,7 +37,7 @@ python3 src/build.py
 
 依序是節次、標題（`~` 是可以換行的地方）、單元（`1`、`2a`～`2c`、`3a`～`3c`、`附錄`）、近三年學測考過的年度（可省略）。
 
-片語寫在 `[deck]` 和 `[/deck]` 中間，一行一個，會同時變成那一節的清單和「背片語」的卡片：
+片語寫在 `[deck]` 和 `[/deck]` 中間，一行一個，會同時變成那一節的清單和「單字卡」裡的學測片語：
 
 ```
 lead to|導致；通往|Too much stress can ==lead to== health problems.|壓力太大會導致健康問題。|後面接名詞或 V-ing|108,114
@@ -43,7 +45,7 @@ lead to|導致；通往|Too much stress can ==lead to== health problems.|壓力�
 
 依序是片語、中文、例句（`==…==` 標出片語）、例句翻譯、備註（可空白）、考過的年度（可空白，`108z` 是 108 指考）。改中文或例句不會影響已經背的進度；改片語本身，那一張會變成新的卡。
 
-朗讀播的是 `assets/say/` 裡做好的語音檔。新增或修改片語、例句之後，那一個會先改用裝置內建的語音（iPhone 要關掉靜音才聽得到）；要補語音檔，照 `src/say.py` 開頭的說明執行，再重新建置一次。
+片語的朗讀播的是 `assets/say/` 裡做好的語音檔（匯入的單字用裝置內建的語音）。新增或修改片語、例句之後，那一個會先改用裝置內建的語音（iPhone 要關掉靜音才聽得到）；要補語音檔，照 `src/say.py` 開頭的說明執行，再重新建置一次。
 
 題目的寫法：
 
@@ -78,13 +80,14 @@ D. rewritten :: 學生是自己重寫，不是被重寫
 | `src/content/` | 各節觀念、題目、附錄 |
 | `src/figs/` | 圖：都是排好的字和格子，不畫插畫 |
 | `src/sims/` | 第 7 節的互動文意選填 |
-| `src/ui/` | 首頁的每一段、內頁樣式；`96-cloze.css` 是詞性標籤、空格、例句這些英文專用的元件；`05-srs.js` 是複習間隔的計算，`97-cards.js`、`97-cards.css` 是背片語的畫面 |
+| `src/ui/` | 首頁的每一段、內頁樣式；`96-cloze.css` 是詞性標籤、空格、例句這些英文專用的元件；`05-srs.js` 是複習間隔的計算，`06-read.js`、`07-files.js` 讀匯入的文字和檔案，`08-store.js` 存匯入的單字，`97-cards.js` 是單字卡，`98-import.js` 是匯入的畫面，`99-backup.js` 是備份 |
 | `src/config.py` | 網站名稱、網址、單元 |
 | `src/build.py`、`src/layout.py` | 組成 `index.html`，挑出標題字型要用的字 |
 | `assets/app.js` | 換節、作答、錯題本、搜尋 |
 | `src/say.py`、`assets/say/` | 做語音檔的程式，和做好的語音檔（檔名是內容的代號） |
+| `assets/vendor/` | 讀 Anki 的 `.apkg` 用的 [sql.js](https://github.com/sql-js/sql.js) 和 [fzstd](https://github.com/101arrowz/fzstd)（MIT 授權），選了 `.apkg` 才會下載 |
 | `assets/cloze-phrases.txt` | 同一份片語的 Anki 匯入檔（產生出來的） |
-| `tests/check.py`、`tests/srs.mjs` | 整站檢查、複習間隔的檢查 |
+| `tests/check.py`、`tests/srs.mjs`、`tests/read.mjs` | 整站檢查、複習間隔的檢查、讀單字的檢查（`tests/files/` 是匯入用的範例檔） |
 
 ## 檢查
 
@@ -92,14 +95,15 @@ D. rewritten :: 學生是自己重寫，不是被重寫
 python3 tests/check.py
 ```
 
-會真的打開瀏覽器：每一節都打開、每一題都作答一次、互動文意選填做一次，把背片語從頭背完一天，也檢查四種螢幕寬度和主控台錯誤。需要 `pip install playwright && playwright install chromium`。
+會真的打開瀏覽器：每一節都打開、每一題都作答一次、互動文意選填做一次，把片語從頭背完一天、匯入各種檔案的單字，也檢查四種螢幕寬度和主控台錯誤。需要 `pip install playwright && playwright install chromium`。
 
-只檢查複習間隔算得對不對（需要 Node）：
+只檢查複習間隔算得對不對、各種貼法和檔案讀得對不對（需要 Node）：
 
 ```
 node tests/srs.mjs
+node tests/read.mjs
 ```
 
 ## 來源
 
-第 6 節的例句節錄自大學入學考試中心 113～115 學年度學科能力測驗英文考科，只節錄空格所在的句子，供非營利學習使用。其他文章、例句和練習題都是這個網站自己編寫的。片語的年度標記，100～112 整理自 [CP English〈歷屆學測、指考片語整理〉](https://hackmd.io/@CPEnglish/BkThjMZWu)，113～115 對照考卷。字型是 Inter 和 Noto Sans TC（SIL Open Font License），授權全文在 `assets/licenses.txt`。
+第 6 節的例句節錄自大學入學考試中心 113～115 學年度學科能力測驗英文考科，只節錄空格所在的句子，供非營利學習使用。其他文章、例句和練習題都是這個網站自己編寫的。片語的年度標記，100～112 整理自 [CP English〈歷屆學測、指考片語整理〉](https://hackmd.io/@CPEnglish/BkThjMZWu)，113～115 對照考卷。字型是 Inter 和 Noto Sans TC（SIL Open Font License），讀 Anki 牌組的程式是 sql.js 和 fzstd（MIT），授權全文在 `assets/licenses.txt`。
