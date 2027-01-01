@@ -87,6 +87,72 @@ vec3 film(vec3 c,vec2 px){c=1.-exp(-c);return pow(c,vec3(.4545))+(hash(px)-.5)/1
   const starts = []; let begun = false;
   return { clamp, mix, ramp, css, still, bar, scene, captions, gl, stage, wake, reveal, asset, add: f => starts.push(f), begin() { if (begun) return; begun = true; starts.forEach(f => { try { f() } catch (e) { console.error(e) } }); reveal(); barTone() } };
 })();
+/* 把一段文字壓成可以搬來搬去的一串，備份和同步共用。能壓縮就壓縮（開頭是 C1.），瀏覽器太舊就原樣（C0.）。 */
+const ZIP = (() => {
+  const b64 = { to: a => { let s = ''; for (let i = 0; i < a.length; i += 8192) s += String.fromCharCode(...a.subarray(i, i + 8192)); return btoa(s) }, from: s => Uint8Array.from(atob(s), c => c.charCodeAt(0)) };
+  const pipe = async (a, s) => new Uint8Array(await new Response(new Blob([a]).stream().pipeThrough(s)).arrayBuffer());
+  async function pack(text) { const a = new TextEncoder().encode(text); try { return 'C1.' + b64.to(await pipe(a, new CompressionStream('deflate-raw'))) } catch (e) { return 'C0.' + b64.to(a) } }
+  /* 打不開就丟出錯誤，訊息是代號：what 不是這種格式、old 瀏覽器太舊、hurt 不完整 */
+  async function open(s) {
+    const m = s.replace(/\s+/g, '').match(/^(C[01])\.([A-Za-z0-9+/=]+)$/); if (!m) throw Error('what'); let a; try { a = b64.from(m[2]) } catch (e) { throw Error('hurt') }
+    if (m[1] === 'C1') { if (!('DecompressionStream' in globalThis)) throw Error('old'); try { a = await pipe(a, new DecompressionStream('deflate-raw')) } catch (e) { throw Error('hurt') } } return new TextDecoder().decode(a);
+  }
+  return { pack, open };
+})();
+/* 兩台裝置的紀錄合成一份（只有計算，不碰畫面；tests/merge.mjs 會單獨測它）。
+   b 是上次同步完的樣子，m 是這台裝置現在的，t 是雲端現在的。只有一邊改過，就用改過的那一邊；兩邊都改過，留背得比較多的那一邊。
+   沒有 b：這台裝置第一次接上這個帳號，兩邊有的全部留下來，不會有東西被當成「刪掉了」。 */
+const MERGE = (() => {
+  /* 寫成文字來比。欄位照固定的順序寫：{s,r} 和 {r,s} 是一樣的 */
+  const sort = v => Array.isArray(v) || !v || typeof v !== 'object' ? v : Object.fromEntries(Object.keys(v).sort().map(k => [k, sort(v[k])])), text = v => JSON.stringify(sort(v)), same = (a, b) => a === b || text(a) === text(b);
+  /* 一格：undefined 是沒有這一格 */
+  const one = (B, M, T, pick) => same(M, T) || same(T, B) ? M : same(M, B) || M === undefined ? T : T === undefined ? M : pick(M, T, B);
+  const map = (b, m, t, pick) => { const o = {}; for (const k of new Set([...Object.keys(m), ...Object.keys(t)])) { const v = one(b?.[k], m[k], t[k], pick); if (v !== undefined) o[k] = v } return o };
+
+  /* ---------- 單字卡的進度（格式見 97-cards.js 的 mem） ---------- */
+  /* 同一張卡兩邊都背過：按過「早就會了」就算會了；不然留背過比較多次的，一樣多就留比較快要複習的，寧可多看一次 */
+  const card = (x, y) => { const v = r => [r[0] === 9 ? 1 : 0, r[5], r[6], r[0] === 2 ? 0 : 1, -r[1]], a = v(x), b = v(y), i = a.findIndex((n, i) => n !== b[i]); return i < 0 || a[i] > b[i] ? x : y };
+  function cards(b, m, t) {
+    const sum = (M, T, B = 0) => b ? Math.max(0, M + T - B) : Math.max(M, T);      /* 次數：兩台各自多出來的加在一起 */
+    const day = (M, T, B) => M.map((n, i) => sum(n, T[i], B?.[i])), pair = (M, T, B) => M[0] === T[0] ? [M[0], sum(M[1], T[1], B?.[0] === M[0] ? B[1] : 0)] : M[0] > T[0] ? M : T, set = (M, T) => b ? M : T;      /* 設定：兩邊都改過，用手上這台的；第一次接上，用帳號裡的 */
+    const conf = (M, T, B) => ({ n: one(B?.n, M.n, T.n, set), x: one(B?.x, M.x, T.x, pair), t: one(B?.t, M.t, T.t, pair) });
+    const o = { ...conf(m, t, b), c: map(b?.c, m.c, t.c, card), d: map(b?.d, m.d, t.d, day), g: map(b?.g, m.g, t.g, conf) }; for (const k of ['s', 'f', 'a', 'o', 'gone']) o[k] = one(b?.[k], m[k], t[k], set); return o;
+  }
+
+  /* ---------- 練習題的作答：{ q 每一題, c 檢核表, last 上次讀到哪一節 } ---------- */
+  const quiz = (b, m, t) => ({ q: map(b?.q, m.q, t.q, (M, T) => b || M.r === 0 ? M : T), c: map(b?.c, m.c, t.c, () => 1), last: one(b?.last, m.last, t.last, (M, T) => b ? M : T || M) });      /* 第一次接上：有一邊答錯，就留在錯題本 */
+
+  /* ---------- 匯入的單字 ---------- */
+  const like = (a, b) => !!a && !!b && a.up === b.up && a.name === b.name && a.c.length === b.c.length;      /* 每次改都會換 up */
+  /* 同一組兩邊都改過：一張一張比。小組在兩邊的順序可能不一樣，所以用名稱比 */
+  function deck(B, M, T) {
+    const N = (M.up || 0) >= (T.up || 0) ? M : T, O = N === M ? T : M, flat = D => Object.fromEntries(D.c.map(c => [c[0], [D.g[c[1]] ?? '', ...c.slice(2)]])), c = map(B && flat(B), flat(M), flat(T), (x, y) => N === M ? x : y), g = [...N.g];
+    const at = name => { const i = g.indexOf(name); return i < 0 ? g.push(name) - 1 : i }; return { id: M.id, name: one(B?.name, M.name, T.name, () => N.name), at: Math.min(M.at, T.at), up: Math.max(M.up || 0, T.up || 0) + 1, g, c: [...new Set([...N.c, ...O.c].map(x => x[0]))].filter(u => c[u]).map(u => [u, at(c[u][0]), ...c[u].slice(1)]) };
+  }
+  /* 第一次接上時，兩台各自匯入過同一份單字：名稱一樣、八成以上的字一樣，就算同一組，不要變成兩組。卡片代號後半段只看單字，所以進度對得起來 */
+  function align(m, t) {
+    const to = {}, words = D => new Set(D.c.map(c => c[2])), mine = Object.values(m.decks), theirs = Object.values(t.decks);
+    for (const M of mine) { if (t.decks[M.id]) continue; const w = words(M), T = theirs.find(T => { if (m.decks[T.id] || Object.values(to).includes(T.id) || T.name.trim() !== M.name.trim()) return false; const v = words(T); return [...w].filter(x => v.has(x)).length >= .8 * Math.min(v.size, w.size) }); if (T) to[M.id] = T.id }
+    if (!Object.keys(to).length) return m; const id = u => { const [k, ...x] = u.split('.'); return [to[k] || k, ...x].join('.') }, keys = (o, f) => Object.fromEntries(Object.entries(o).map(([k, v]) => [f(k), v]));
+    return { ...m, decks: keys(Object.fromEntries(mine.map(D => [D.id, to[D.id] ? { ...D, id: to[D.id], c: D.c.map(c => [id(c[0]), ...c.slice(1)]) } : D])), id), cards: { ...m.cards, c: keys(m.cards.c, id), g: keys(m.cards.g, id) }, run: m.run && { ...m.run, s: m.run.s.split('/').map((x, i) => i ? x : id(x)).join('/'), q: m.run.q.map(id), bad: m.run.bad.map(id) } };
+  }
+
+  /* 全部：{ quiz, cards, run 還沒背完的, decks: { 代號: 牌組 } }。gone 是這台裝置自己刪掉的牌組 { 代號: 1 }。
+     一組不見了，要看是刪掉的還是弄丟的：手上沒有、也沒有刪過它，就從雲端拿回來。一邊刪掉、另一邊後來又改過的，留著 */
+  function all(b, m, t, gone = {}) {
+    if (!b) m = align(m, t); const decks = {}, back = [];
+    for (const k of new Set([...Object.keys(m.decks), ...Object.keys(t.decks)])) {
+      const B = b?.decks[k], M = m.decks[k], T = t.decks[k];
+      if (M && T) decks[k] = like(M, T) || like(T, B) ? M : like(M, B) ? T : deck(B, M, T);
+      else if (M ? !like(M, B) : !gone[k] || !like(T, B)) { decks[k] = M || T; if (B) back.push([k, M ? m : t]) }
+    }
+    const C = cards(b?.cards, m.cards, t.cards), run = x => x?.run || undefined, of = u => u.split('.')[0];
+    for (const [k, s] of back) { for (const u in s.cards.c) if (u.startsWith(k + '.')) C.c[u] ??= s.cards.c[u]; if (s.cards.g[k]) C.g[k] ??= s.cards.g[k] }      /* 留著的那一組，進度也要留著 */
+    for (const u in C.c) if (u.includes('.') && !decks[of(u)]) delete C.c[u]; for (const k in C.g) if (!decks[k]) delete C.g[k];
+    return { quiz: quiz(b?.quiz, m.quiz, t.quiz), cards: C, run: one(run(b), run(m), run(t), M => M) || null, decks };
+  }
+  return { same, text, cards, quiz, deck, all };
+})();
 /* 間隔複習的排程（只有計算，不碰畫面；tests/srs.mjs 會單獨測它）。
    規則和 Anki 的 SM-2 一樣，數字用 Anki 的預設值。多了一條：下次會排到學測之後的卡，改排在考前一週，背過的考前都會再看一次。
    一張卡的紀錄是一個陣列，存起來比較小：[狀態, 到期, 間隔, 難易度, 步驟, 看過幾次, 忘過幾次]
@@ -414,19 +480,40 @@ const FILES = (() => {
   }
   return { read };
 })();
-/* 匯入的單字存在這台裝置的 IndexedDB，一組一筆：{ id, name, at 建立的時間, up 最後修改, g: [小組名稱], c: [[代號, 第幾個小組, 英文, 音標／詞性, 中文, 例句, 例句翻譯, 備註], …] }。
-   全部是純文字，例句裡的 ==…== 是這個單字的位置。進度不在這裡，和片語的進度一起放在 localStorage（見 97-cards.js）。 */
-const STORE = (() => {
+/* 存在這台裝置上的東西。三種：
+   NOTE  localStorage 的一筆紀錄（作答、單字卡的進度）
+   STORE 匯入的單字，在 IndexedDB，一組一筆：{ id, name, at 建立的時間, up 最後修改, g: [小組名稱], c: [[代號, 第幾個小組, 英文, 音標／詞性, 中文, 例句, 例句翻譯, 備註], …] }。全部是純文字，例句裡的 ==…== 是這個單字的位置
+   FIT   從備份檔或雲端拿回來的東西，格式對不對 */
+const IDB = (name, table, how) => {
   let db; const open = () => db ??= new Promise((ok, no) => {
-    const slow = setTimeout(() => no(Error('timeout')), 8000), r = indexedDB.open('cloze', 1);
-    r.onupgradeneeded = () => r.result.createObjectStore('decks', { keyPath: 'id' });
+    const slow = setTimeout(() => no(Error('timeout')), 8000), r = indexedDB.open(name, 1);
+    r.onupgradeneeded = () => r.result.createObjectStore(table, how);
     r.onsuccess = () => { clearTimeout(slow); const d = r.result; d.onversionchange = () => { d.close(); db = null }; d.onclose = () => { db = null }; ok(d) };
     r.onerror = () => { clearTimeout(slow); no(r.error) };
   }).catch(e => { db = null; throw e });
-  const once = async (mode, f) => { const d = await open(); return new Promise((ok, no) => { const t = d.transaction('decks', mode), q = f(t.objectStore('decks')); t.oncomplete = () => ok(q?.result); t.onerror = t.onabort = () => no(t.error || Error('abort')) }) };
+  const once = async (mode, f) => { const d = await open(); return new Promise((ok, no) => { const t = d.transaction(table, mode), q = f(t.objectStore(table)); t.oncomplete = () => ok(q?.result); t.onerror = t.onabort = () => no(t.error || Error('abort')) }) };
   /* 手機把網頁放到背景一陣子之後，Safari 有時會切斷連線：重新打開再試一次 */
-  const run = (mode, f) => once(mode, f).catch(e => { if (e?.name === 'QuotaExceededError') throw e; db = null; return once(mode, f) });
-  return { all: () => run('readonly', s => s.getAll()), put: d => run('readwrite', s => s.put(d)), del: id => run('readwrite', s => s.delete(id)), swap: list => run('readwrite', s => { s.clear(); list.forEach(d => s.put(d)) }) };
+  return (mode, f) => once(mode, f).catch(e => { if (e?.name === 'QuotaExceededError') throw e; db = null; return once(mode, f) });
+};
+const STORE = (() => { const run = IDB('cloze', 'decks', { keyPath: 'id' }); return { all: () => run('readonly', s => s.getAll()), put: d => run('readwrite', s => s.put(d)), del: id => run('readwrite', s => s.delete(id)), swap: list => run('readwrite', s => { s.clear(); list.forEach(d => s.put(d)) }) } })();
+
+/* mem 是手上的紀錄，改完呼叫 write()。同一台裝置開了兩個分頁時，別的分頁寫過的先合進來再存，才不會蓋掉它：mix(這個分頁上次看到的, 手上的, 別的分頁寫的) 傳回合好的 */
+const NOTE = (key, mem, mix) => {
+  let was = null; const get = () => { try { return localStorage.getItem(key) } catch (e) { return null } };
+  return {
+    read() { const s = get(); if (!s || s === was) return false; try { Object.assign(mem, JSON.parse(s)) } catch (e) { return false } was = s; return true },
+    write() { let s = get(); if (s && s !== was) try { Object.assign(mem, mix(JSON.parse(was), mem, JSON.parse(s))) } catch (e) { } localStorage.setItem(key, s = JSON.stringify(mem)); was = s }      /* 空間滿了會丟出錯誤 */
+  };
+};
+
+const FIT = (() => {
+  const each = (o, f) => !!o && typeof o === 'object' && !Array.isArray(o) && Object.values(o).every(f), nums = (r, n) => Array.isArray(r) && r.length === n && r.every(Number.isFinite), conf = g => Number.isFinite(g?.n) && nums(g.x, 2) && nums(g.t, 2), words = a => Array.isArray(a) && a.every(x => typeof x === 'string');
+  return {
+    quiz: o => each(o?.q, r => r && typeof r.s === 'string' && [0, 1, 2].includes(r.r)) && each(o.c, x => x === 1) && typeof o.last === 'string',
+    cards: o => each(o?.c, r => nums(r, 7)) && each(o.d, r => nums(r, 3)) && each(o.g, conf) && conf(o), conf, each, nums,
+    run: o => typeof o?.s === 'string' && typeof o.t === 'string' && Number.isFinite(o.n) && words(o.q) && words(o.bad),
+    deck: D => /^[a-z0-9]{1,16}$/.test(D?.id) && typeof D.name === 'string' && Number.isFinite(D.at) && words(D.g) && Array.isArray(D.c) && D.c.every(c => Array.isArray(c) && c.length === 8 && /^[a-z0-9]+\.[a-z0-9]+$/.test(c[0]) && Number.isInteger(c[1]) && c.every((x, i) => i === 1 || typeof x === 'string'))
+  };
 })();
 /* 蓋住整個畫面的一層：背卡片、匯入單字、看全部的卡都用它，一次只有一層。
    打開時在瀏覽紀錄裡多放一筆，手機按「返回」就是關掉這一層，不會離開這一頁。app.js 按上一頁時先問 LAYER.popped()。 */
@@ -611,11 +698,12 @@ const CARDS = (() => {
   const AHEAD = 20;                     /* 沒有別的卡時，20 分鐘內要出現的學習卡先拿出來，和 Anki 一樣 */
   const SOLID = 7;                      /* 間隔幾天以上算「記牢了」 */
   const today = () => SRS.dayOf(Date.now());
-  /* c 每張卡的紀錄、d 每天 [新的, 複習, 按重來]、s 先背哪些片語、f 卡片正面、a 自動唸、h 用過朗讀、v 牌組改過幾次、gone 學測片語刪掉了（內容在各節裡，進度留著，隨時放得回來）、o 一次背全部的順序（r 打散、o 照順序）。
+  /* c 每張卡的紀錄、d 每天 [新的, 複習, 按重來]、s 先背哪些片語、f 卡片正面、a 自動唸、h 用過朗讀、v 牌組改過幾次、gone 學測片語刪掉了（內容在各節裡，進度留著，隨時放得回來）、o 一次背全部的順序（r 打散、o 照順序）、z 刪掉了、還沒告訴雲端的牌組、u 同步用的記號（見 99-cloud.js）。
      每一組各有 n 每天新的、x [哪一天, 多加幾個]、t [哪一天, 已經拿了幾個]：片語的放在最外層，匯入的放在 g[組的代號] */
-  const mem = { c: {}, d: {}, x: [0, 0], n: 20, g: {}, s: 'all', f: 'en', a: '0', h: 0, v: 0, gone: 0, o: 'r' }; let full = false;
-  const load = () => { try { Object.assign(mem, JSON.parse(localStorage.getItem(MINE))) } catch (e) { } mem.t ??= [today(), mem.d[today()]?.[0] || 0] }; load();
-  const save = () => { try { localStorage.setItem(MINE, JSON.stringify(mem)); full = false } catch (e) { full = true } };
+  const blank = () => ({ c: {}, d: {}, x: [0, 0], t: [0, 0], n: 20, g: {}, s: 'all', f: 'en', a: '0', gone: 0, o: 'r' }), mem = { ...blank(), t: undefined, h: 0, v: 0 }; let full = false;
+  const book = NOTE(MINE, mem, (b, m, t) => ({ ...MERGE.cards(b && { ...blank(), ...b }, m, { ...blank(), ...t }), h: m.h || t.h, v: Math.max(m.v, t.v || 0), z: { ...t.z, ...m.z }, u: t.u }));
+  const load = () => { book.read(); mem.t ??= [today(), mem.d[today()]?.[0] || 0] }; load();
+  const save = () => { try { book.write(); full = false } catch (e) { full = true } CLOUD.touch() };
 
   /* ---------- 一組一組的卡片 ---------- */
   const phrases = $$('.ph>li').map(el => ({ el, k: PH, u: el.dataset.u, n: el.closest('main>section').id.slice(1), past: 'y' in el.dataset, w: $('.ph-w', el).innerHTML, m: $('.ph-m', el).innerHTML, e: $('.ph-e', el).innerHTML, t: $('.ph-t', el).innerHTML, x: $('.ph-n', el)?.innerHTML || '', p: '', y: $$('.ph-y', el).map(y => y.outerHTML).join(''), s: el.dataset.s?.split(' ') || [] }));
@@ -629,7 +717,7 @@ const CARDS = (() => {
   }
   const own = new Map(); let decks = [BASE], all = phrases, seen = 0, lost = false;
   const rebuild = () => { decks = [...(mem.gone ? [] : [BASE]), ...[...own.values()].sort((a, b) => a.at - b.at).map(dress)]; all = decks.flatMap(D => D.cards) };
-  const fetchOwn = () => STORE.all().then(l => { own.clear(); l.forEach(D => own.set(D.id, D)); lost = false; seen = mem.v; rebuild() }, () => { lost = true }).then(() => refresh());
+  const fetchOwn = () => STORE.all().then(l => { own.clear(); l.forEach(D => own.set(D.id, D)); lost = false; seen = mem.v; rebuild() }, () => { lost = true }).then(() => refresh()); let loaded;
   const deckOf = k => decks.find(D => D.id === k), of = n => phrases.filter(c => c.n === n);
 
   const rec = c => mem.c[c.u];
@@ -694,7 +782,7 @@ const CARDS = (() => {
   function frame(name, x) {
     const box = document.createElement('div'); box.className = 'ses' + (x.run ? ' all' : ''); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', name);
     box.innerHTML = '<header class="ses-top"><button type="button" class="ses-x" aria-label="結束"></button><p class="ses-n"></p><button type="button" class="ses-u" aria-label="回到上一張" disabled></button><i class="ses-p"></i></header><div class="ses-card" aria-live="polite"></div><footer class="ses-act"></footer>';
-    LAYER.open(box, () => { hush(); ses = null; refresh() }); ses = { box, undo: [], ...x };
+    LAYER.open(box, () => { hush(); ses = null; refresh(); CLOUD.soon() }); ses = { box, undo: [], ...x };
     $('.ses-x', box).addEventListener('click', LAYER.close); $('.ses-u', box).addEventListener('click', undo);
     box.addEventListener('click', e => { if (!ses) return; const b = e.target.closest('[data-say]'); if (b) { e.stopPropagation(); speak(ses.c, b.dataset.say); return } if (ses.stage === 'front' && e.target.closest('.ses-card')) flip() });
     ask();
@@ -884,8 +972,8 @@ ${D.groups.length > 1 ? `<ol class="cd-decks">${D.groups.map(g => `<li data-n="$
     $$('.cd-now dd', P).forEach((x, i) => x.textContent = [n, p.L.length, p.R.length][i]);
     go.hidden = !sum && !unseen(p); go.classList.toggle('ghost', !sum); go.textContent = sum ? (log ? '繼續背' : '開始背') : '再背 10 個新的'; go.dataset.more = sum ? '' : 1;
     const R = rest(); $('.cd-all', P).hidden = !decks.length; $('.cd-all', P).textContent = '一次背全部' + (R ? `，還有 ${R.q.length} 張` : '');
-    $('.cd-say', P).textContent = full ? '進度存不下來：這台裝置給網站的空間滿了。先到下面存一份備份。' : !decks.length ? '還沒有牌組。匯入自己的單字，或把學測片語放回來。' : !begun ? '看到正面，先自己想答案，再翻面對。' : !sum ? `今天背完了。${tom ? `明天有 ${tom} 個要複習。` : ''}` : log ? `今天學了 ${log[0]} 個新的，複習了 ${log[1]} 個。` : '';
-    $('.cd-home', P).hidden = !(/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) || navigator.standalone || matchMedia('(display-mode:standalone)').matches;
+    $('.cd-say', P).textContent = full ? '進度存不下來：這台裝置給網站的空間滿了。先到下面存一份備份檔。' : !decks.length ? '還沒有牌組。匯入自己的單字，或把學測片語放回來。' : !begun ? '看到正面，先自己想答案，再翻面對。' : !sum ? `今天背完了。${tom ? `明天有 ${tom} 個要複習。` : ''}` : log ? `今天學了 ${log[0]} 個新的，複習了 ${log[1]} 個。` : '';
+    $('.cd-ios', P).hidden = !(/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) || navigator.standalone || matchMedia('(display-mode:standalone)').matches;
     $('.dk-lost', P).hidden = !lost; $('.dk-re', P).hidden = !mem.gone; const z = $('.dk-bin', P); z.hidden = !bin; z.innerHTML = bin ? `<span>刪掉了「${esc(bin.D.name)}」。</span><button type="button" data-do="undrop">復原</button>` : ''; panels(); $$('.seg[data-set]', P).forEach(g => $$('button', g).forEach(b => b.setAttribute('aria-pressed', String(mem[g.dataset.set] === b.dataset.v))));
     const k = { k: 0, r: 0, l: 0, x: 0 }; all.forEach(c => k[kind(c)]++); const bar = $('.cd-bar', P); for (const i in k) { const b = $('i.' + i, bar); if (b) { b.style.flexGrow = k[i]; b.hidden = !k[i] } $(`.cd-key .${i} b`, P).textContent = k[i] } bar.style.setProperty('--x', k.x); bar.setAttribute('aria-label', `記牢了 ${k.k} 個，複習中 ${k.r} 個，學習中 ${k.l} 個，還沒背 ${k.x} 個`);
     const w = [...Array(7)].map((_, i) => i ? due(p.d + i, true) : p.L.length + p.R.length), top = Math.max(...w); $('.cd-week', P).hidden = !top;
@@ -903,7 +991,8 @@ ${D.groups.length > 1 ? `<ol class="cd-decks">${D.groups.map(g => `<li data-n="$
   /* ---------- 按鈕 ---------- */
   document.addEventListener('click', e => {
     const b = e.target.closest('button'); if (b && !ses) {
-      const d = b.dataset, li = b.closest('.dk'), k = b.closest('[data-k]')?.dataset.k;
+      const d = b.dataset, li = b.closest('.dk'), k = b.closest('[data-k]')?.dataset.k, late = (b.matches('.cd-go') || d.deck || 'all' in d) && CLOUD.ready();
+      if (late) { if (b.ariaBusy !== 'true') { b.ariaBusy = 'true'; late.then(() => { b.ariaBusy = null; if (b.isConnected && b.offsetParent && !LAYER.on) b.click() }) } return }      /* 剛打開，別台裝置的進度還沒拿到：等一下再開始 */
       if (b.matches('.cd-go')) { if (d.more) extra(10); start() }
       else if (d.do === 'undrop') undrop(); else if (d.do === 'rejoin') rejoin(); else if ('all' in d) choose(d.all);
       else if (b.matches('.dk-h')) { unfolded = unfolded === k ? '' : k; act(li); panels() }
@@ -927,22 +1016,34 @@ ${D.groups.length > 1 ? `<ol class="cd-decks">${D.groups.map(g => `<li data-n="$
   let bin = null; const changed = () => { seen = ++mem.v; save(); rebuild(); refresh() };
   async function drop(k) {
     if (k === PH) { mem.gone = 1; bin = null }
-    else { const c = Object.fromEntries(Object.entries(mem.c).filter(([u]) => u.startsWith(k + '.'))); await STORE.del(k); bin = { D: own.get(k), c, g: mem.g[k] }; own.delete(k); for (const u in c) delete mem.c[u]; delete mem.g[k] }
+    else { const c = Object.fromEntries(Object.entries(mem.c).filter(([u]) => u.startsWith(k + '.'))); await STORE.del(k); bin = { D: own.get(k), c, g: mem.g[k] }; own.delete(k); for (const u in c) delete mem.c[u]; delete mem.g[k]; mem.z = { ...mem.z, [k]: 1 } }
     if (unfolded === k) unfolded = ''; changed(); const b = $(k === PH ? '.dk-re' : '.dk-bin button'), r = b.getBoundingClientRect(); b.focus({ preventScroll: true }); if (r.top < 90 || r.bottom > innerHeight - 20) scrollTo(0, scrollY + r.top - innerHeight / 2);      /* 復原的按鈕要看得到 */
   }
-  async function undrop() { const { D, c, g } = bin; try { await STORE.put(D) } catch (e) { $('.dk-bin span').textContent = '沒有復原，再按一次試試。'; return } bin = null; own.set(D.id, D); Object.assign(mem.c, c); if (g) mem.g[D.id] = g; unfolded = D.id; changed(); $(`.dk[data-k="${D.id}"] .dk-h`).focus({ preventScroll: true }) }
+  async function undrop() { const { D, c, g } = bin; try { await STORE.put(D) } catch (e) { $('.dk-bin span').textContent = '沒有復原，再按一次試試。'; return } bin = null; own.set(D.id, D); Object.assign(mem.c, c); if (g) mem.g[D.id] = g; if (mem.z) delete mem.z[D.id]; unfolded = D.id; changed(); $(`.dk[data-k="${D.id}"] .dk-h`).focus({ preventScroll: true }) }
   function rejoin() { mem.gone = 0; changed(); if (cur === 'P') $('.dk[data-k=ph] .dk-h').focus({ preventScroll: true }) }
   /* 改了單字的拼法：代號會變，進度跟著搬過去。to 是空的就是刪掉這張卡 */
   function move(from, to) { if (to && mem.c[from]) mem.c[to] = mem.c[from]; delete mem.c[from]; save() }
   function unfold(k, jump = true) { unfolded = k; page(); const li = $(`.dk[data-k="${k}"]`); if (!li || !jump) return; scrollTo(0, scrollY + li.getBoundingClientRect().top - 90); $('.dk-h', li).focus({ preventScroll: true }) }
+
+  /* ---------- 同步用的（99-cloud.js） ---------- */
+  const give = () => { const o = {}; for (const k in blank()) o[k] = mem[k]; return o };
+  /* 換成合好的：C 進度、R 還沒背完的、L 全部的牌組。正在背的時候也會來：手上這張沒有變就不動它 */
+  async function take(C, R, L) {
+    const old = new Map(own), c = ses?.c, r = c && JSON.stringify(rec(c)), { gone } = mem; Object.assign(mem, C); own.clear(); L.forEach(D => own.set(D.id, D)); const put = L.filter(D => old.get(D.id) !== D), del = [...old.keys()].filter(k => !own.has(k));
+    if (put.length || del.length || mem.gone !== gone) { seen = ++mem.v; rebuild() } if (mem.z) for (const k in mem.z) if (own.has(k)) delete mem.z[k]; if (!ses?.run) keep(R); save();
+    if (!ses) refresh(); else if (ses.stage !== 'end') { const q = ses.run; if (q) { const n = q.q.length; q.q = q.q.filter(card); q.n -= n - q.q.length } const now = card(c.u); if (!now || JSON.stringify(rec(now)) !== r) ask(); else { ses.c = now; if (!q) { const p = piles(ses.s); ses.count = [fresh(p, left), p.L.length, p.R.length] } top() } }
+    if (!lost) { for (const D of put) await STORE.put(D); for (const k of del) await STORE.del(k) }      /* 讀不到 IndexedDB 的時候只放在記憶體裡，不去動它 */
+  }
+  /* 先讀最新的：可能在另一個分頁背過、匯入過 */
+  const latest = async () => { load(); await loaded; if (lost || mem.v !== seen) await (loaded = fetchOwn()) };
 
   /* ---------- 給 app.js 用的 ---------- */
   let cur = ''; const show = id => { if (id !== 'P') bin = null; cur = id; if (id === 'P') page(); else list(id) };
   const refresh = () => { tally(); if (!cur) return; show(cur); if (part(cur)) COVER.opener(cur) };
   const again = () => { if (ses) return; load(); if (mem.v !== seen) fetchOwn(); else refresh() };      /* 可能在另一個分頁背過、匯入過，先讀最新的 */
   document.addEventListener('visibilitychange', () => { if (!document.hidden) again() }); addEventListener('storage', e => { if (e.key === MINE) again() });
-  rebuild(); tally(); fetchOwn();
-  return { show, part, start, put, drop, move, unfold, when, kind, rec, mem, total: phrases.length, past: phrases.filter(c => c.past).length, get daily() { return mem.gone ? 0 : mem.n }, get phrases() { return !mem.gone }, get own() { return [...own.values()].sort((a, b) => a.at - b.at) }, raw: k => own.get(k), card: u => all.find(c => c.u === u) };
+  rebuild(); tally(); loaded = fetchOwn();
+  return { show, part, start, put, drop, move, unfold, when, kind, rec, mem, blank, save, give, take, latest, get run() { try { return ses?.run || JSON.parse(localStorage.getItem(RUN)) } catch (e) { return null } }, get studying() { return !!ses }, get been() { return all.filter(been).length }, total: phrases.length, past: phrases.filter(c => c.past).length, get daily() { return mem.gone ? 0 : mem.n }, get phrases() { return !mem.gone }, get own() { return [...own.values()].sort((a, b) => a.at - b.at) }, raw: k => own.get(k), card: u => all.find(c => c.u === u) };
 })();
 /* 匯入單字的畫面，和「看全部的卡」（查、改、加、刪）。
    讀檔在 06-read.js、07-files.js，存檔在 08-store.js，進度在 97-cards.js，蓋住整個畫面的那一層在 09-layer.js。 */
@@ -1046,7 +1147,7 @@ const IMPORT = (() => {
     navigator.storage?.persist?.().catch(() => { }); st = blank(); if (box) done(r);
   }
   function done({ D, add, old }) {
-    $('.sh-main', box).innerHTML = `<div class="ses-end im-end" tabindex="-1"><h2>匯入好了。</h2><p>${[add && `新增 ${add} 個`, old && `更新 ${old} 個`].filter(Boolean).join('、')}，放在「${esc(D.name)}」。每天會和片語一起出現。</p>${$('.cd-home')?.hidden === false ? '<p>這些單字只存在這台裝置。iPhone 的 Safari 會把一陣子沒開的網站資料清掉，先把這一頁加到主畫面再匯入，或到「換手機、備份」存一份檔案。</p>' : ''}<div class="cd-set" data-k="${D.id}"><div class="cd-row"><span id="im-n">這一組每天新的</span><div class="step" role="group" aria-labelledby="im-n"><button type="button" data-step="-5" aria-label="少 5 個"></button><output></output><button type="button" data-step="5" aria-label="多 5 個"></button></div></div><p class="cd-plan"></p></div></div>`; $('.sh-main', box).scrollTop = 0;
+    $('.sh-main', box).innerHTML = `<div class="ses-end im-end" tabindex="-1"><h2>匯入好了。</h2><p>${[add && `新增 ${add} 個`, old && `更新 ${old} 個`].filter(Boolean).join('、')}，放在「${esc(D.name)}」。每天會和片語一起出現。</p>${CLOUD.on ? '' : `<p>這些單字只存在這台裝置。${CLOUD.has ? '登入之後會存到雲端，換手機也在。' : ''}${$('.cd-ios')?.hidden === false ? 'iPhone 的 Safari 會把一陣子沒開的網站資料清掉，' + (CLOUD.has ? '不登入的話，' : '') + '先把這一頁加到主畫面。' : ''}</p>`}<div class="cd-set" data-k="${D.id}"><div class="cd-row"><span id="im-n">這一組每天新的</span><div class="step" role="group" aria-labelledby="im-n"><button type="button" data-step="-5" aria-label="少 5 個"></button><output></output><button type="button" data-step="5" aria-label="多 5 個"></button></div></div><p class="cd-plan"></p></div></div>`; $('.sh-main', box).scrollTop = 0;
     const act = $('.ses-act', box); act.innerHTML = '<button type="button" class="btn ghost im-back">回到單字卡</button><button type="button" class="btn im-study">開始背這一組</button>'; CARDS.unfold(D.id, false);
     $('.im-study', act).addEventListener('click', () => CARDS.start(D.id)); $('.im-back', act).addEventListener('click', () => { LAYER.close(); CARDS.unfold(D.id) }); $('.im-end', box).focus({ preventScroll: true });
   }
@@ -1097,22 +1198,13 @@ const IMPORT = (() => {
    存成檔案和複製出來的是同一串。還原時，裡面有的換成裡面的；這台裝置上另外匯入的單字和它們的進度會留著。 */
 const BACKUP = (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], KEY = document.documentElement.dataset.key, MINE = KEY + '-p';
-  const b64 = { to: a => { let s = ''; for (let i = 0; i < a.length; i += 8192) s += String.fromCharCode(...a.subarray(i, i + 8192)); return btoa(s) }, from: s => Uint8Array.from(atob(s), c => c.charCodeAt(0)) };
-  const pipe = async (a, s) => new Uint8Array(await new Response(new Blob([a]).stream().pipeThrough(s)).arrayBuffer());
-  async function pack() {
-    const a = new TextEncoder().encode(JSON.stringify({ q: JSON.parse(localStorage.getItem(KEY)) || {}, p: CARDS.mem, k: CARDS.own }));
-    try { return 'C1.' + b64.to(await pipe(a, new CompressionStream('deflate-raw'))) } catch (e) { return 'C0.' + b64.to(a) }
-  }
-  const HURT = '備份碼不完整，重新複製一次試試。', all = (o, f) => o && typeof o === 'object' && Object.entries(o).every(f), nums = (r, n) => Array.isArray(r) && r.length === n && r.every(Number.isFinite);
+  const pack = () => { const { u, z, ...p } = CARDS.mem, { u: _, ...q } = JSON.parse(localStorage.getItem(KEY)) || {}; return ZIP.pack(JSON.stringify({ q, p, k: CARDS.own })) };      /* u、z 是這台裝置和雲端之間的記號，不跟著搬 */
+  const HURT = '備份碼不完整，重新複製一次試試。', WHY = { what: '這不是備份碼。要整串貼上，開頭是 C1. 或 C0.。', old: '這個瀏覽器太舊，打不開這份備份。更新系統之後再試。' };
   /* 內容是從外面來的，每個欄位都要對才收 */
-  const isDeck = D => /^[a-z0-9]{1,16}$/.test(D?.id) && typeof D.name === 'string' && Number.isFinite(D.at) && Array.isArray(D.g) && D.g.every(x => typeof x === 'string') && Array.isArray(D.c) && D.c.every(c => Array.isArray(c) && c.length === 8 && /^[a-z0-9]+\.[a-z0-9]+$/.test(c[0]) && Number.isInteger(c[1]) && c.every((x, i) => i === 1 || typeof x === 'string'));
   async function unpack(s) {
-    s = s.replace(/\s+/g, ''); const m = s.match(/^(C[01])\.([A-Za-z0-9+/=]+)$/); if (!m) throw Error('這不是備份碼。要整串貼上，開頭是 C1. 或 C0.。'); let a, o;
-    try { a = b64.from(m[2]) } catch (e) { throw Error(HURT) }
-    if (m[1] === 'C1') { if (!('DecompressionStream' in window)) throw Error('這個瀏覽器太舊，打不開這份備份。更新系統之後再試。'); try { a = await pipe(a, new DecompressionStream('deflate-raw')) } catch (e) { throw Error(HURT) } }
-    try { o = JSON.parse(new TextDecoder().decode(a)) } catch (e) { throw Error(HURT) }
-    if (!all(o?.p?.c, ([, r]) => nums(r, 7)) || !(o.k === undefined || (Array.isArray(o.k) && o.k.every(isDeck)))) throw Error('備份的內容不對，讀不出來。');
-    if (!all(o.p.g ?? {}, ([, g]) => Number.isFinite(g?.n) && nums(g.x, 2) && nums(g.t, 2))) o.p.g = {}; o.k ??= []; return o;
+    let o; try { s = await ZIP.open(s) } catch (e) { throw Error(WHY[e.message] || HURT) } try { o = JSON.parse(s) } catch (e) { throw Error(HURT) }
+    if (!FIT.each(o?.p?.c, r => FIT.nums(r, 7)) || !(o.k === undefined || (Array.isArray(o.k) && o.k.every(FIT.deck)))) throw Error('備份的內容不對，讀不出來。');
+    if (!FIT.each(o.p.g ?? {}, FIT.conf)) o.p.g = {}; delete o.p.u; delete o.p.z; o.k ??= []; return o;
   }
   async function restore({ q, p, k }) {
     const now = CARDS.mem, mine = CARDS.own.filter(D => !k.some(x => x.id === D.id)); p.g ??= {};
@@ -1147,4 +1239,189 @@ const BACKUP = (() => {
   }
   document.addEventListener('click', e => { const d = e.target.closest('.cd-keep [data-do]')?.dataset.do; if (d === 'file') toFile(); else if (d === 'copy') copy(); else if (d === 'back') ask() });
   return { pack, unpack };
+})();
+/* 登入和同步。帳號和資料放在 Supabase，網址和公開金鑰寫在 src/config.py（沒寫的話，登入整個收起來，網站照常用）。資料表和安全規則在 supabase/migrations/。
+   每次只送有變的那幾份；雲端有這台沒看過的，先合在一起（05-merge.js）再送，所以哪一台先同步都一樣，誰都不會蓋掉誰。
+   什麼時候同步：打開網頁、切回這一頁、背完一輪、離開這一頁，背的時候大約一分鐘一次。沒有網路就先留在這台，連上再補。
+   畫面在 99-me.js。狀態有變時發出 cloud 事件，CLOUD.state 是 '' 同步好了、busy 正在同步、off 連不上，其他見 99-me.js 的 STATE。 */
+const CLOUD = (() => {
+  const root = document.documentElement, KEY = root.dataset.key, MINE = KEY + '-u', HOST = root.dataset.cloud || '', PUB = root.dataset.pub || '';
+  class Oops extends Error { constructor(code, status = 0) { super(code); this.code = code; this.status = status } }
+  let state = ''; const say = s => { state = s; dispatchEvent(new Event('cloud')) };
+
+  /* ---------- 帳號，存在 localStorage 的 cloze-u ----------
+     { id, mail, a 通行證, x 通行證什麼時候過期, r 換新通行證用的, at 上次同步完的時間, out 沒有登入：1 自己登出、2 過期或改過密碼、3 帳號刪掉了 }。登出之後還留著 id，才知道這台的進度是誰的 */
+  let me = null, deaf = false;      /* deaf：localStorage 存不了東西，只記在記憶體裡 */
+  const peek = () => { if (!deaf) try { me = JSON.parse(localStorage.getItem(MINE)) } catch (e) { } return me }; peek();
+  const keep = x => { me = x; try { if (x) localStorage.setItem(MINE, JSON.stringify(x)); else localStorage.removeItem(MINE); deaf = false } catch (e) { deaf = true } };
+  const on = () => !!HOST && !!me && !me.out, out = why => keep({ id: me.id, mail: me.mail, at: me.at, out: why });
+  const enter = s => keep({ id: s.user.id, mail: s.user.email, a: s.access_token, x: Date.now() + s.expires_in * 1e3, r: s.refresh_token, at: me?.id === s.user.id ? me.at : 0 });
+
+  async function call(path, body, { token, method = 'POST', wait = 15e3 } = {}) {
+    const stop = new AbortController(), t = setTimeout(() => stop.abort(), wait), send = body ? JSON.stringify(body) : undefined; let r, j = null;
+    try { r = await fetch(HOST + path, { method, body: send, signal: stop.signal, keepalive: document.hidden && (!send || send.length < 6e4), headers: { apikey: PUB, 'Content-Type': 'application/json', ...(token && { Authorization: 'Bearer ' + token }) } }); const s = await r.text(); try { j = JSON.parse(s) } catch (e) { } }
+    catch (e) { throw new Oops('off') } finally { clearTimeout(t) }      /* keepalive：離開這一頁之後也會送完，瀏覽器只准 64 KB 以內 */
+    if (r.ok) return j; const code = j?.error_code || (j?.code === 'P0001' ? j.message : typeof j?.code === 'string' && j.code); throw new Oops(r.status >= 500 && !path.startsWith('/functions') ? 'off' : code || 'http', r.status);      /* 專案暫停、資料庫忙不過來，都當作連不上 */
+  }
+  const queue = (name, f) => navigator.locks?.request ? navigator.locks.request(KEY + name, f) : f();
+  /* 通行證一小時過期一次。兩個分頁同時換的話，有一張會失效，所以要排隊。stale 是剛才被退回來的那一張 */
+  const pass = stale => queue('-pass', async () => {
+    peek(); if (!on()) throw new Oops('out'); if (me.a !== stale && me.x > Date.now() + 6e4) return me.a;
+    try { enter(await call('/auth/v1/token?grant_type=refresh_token', { refresh_token: me.r })) } catch (e) { if (e.status >= 400 && e.status < 500 && e.status !== 429 && e.code !== 'http') { out(2); throw new Oops('out') } throw e }
+    return me.a;
+  });
+
+  /* ---------- 上次同步完的樣子 ----------
+     { id 誰的, mark 記號, rev: { 哪一份: 版本 }, text: { 哪一份: 內容 } }，存在 IndexedDB 的 cloze-sync。有了它才分得出「這台刪掉了」和「這台還沒拿到」。
+     記號在作答紀錄和單字卡的進度裡也各有一份，三個要一樣才算數：瀏覽器清掉了其中一份、或還原過備份，就當作第一次接上，兩邊有的全部留下來 */
+  const disk = IDB(KEY + '-sync', 'kv'); let base = null, quiz = null, calm = false;
+  const store = () => disk('readwrite', s => base ? s.put(base, 'base') : s.delete('base')).catch(() => { });
+  async function recall() { if (!base) try { base = await disk('readonly', s => s.get('base')) || null } catch (e) { } return base && base.id === me.id && base.mark && base.mark === quiz.mem.u && base.mark === CARDS.mem.u ? base : null }
+  const quiet = f => { calm = true; try { return f() } finally { calm = false } };      /* 同步自己寫進去的，不算使用者改過 */
+  const mark = () => { const u = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); quiet(() => { quiz.mem.u = CARDS.mem.u = u; quiz.save(); CARDS.save() }); return u };
+
+  /* ---------- 分成一份一份：quiz、cards、run、d.牌組代號 ---------- */
+  const { text } = MERGE, made = new WeakMap();
+  const mine = () => ({ quiz: quiz.give(), cards: CARDS.give(), run: CARDS.run, decks: Object.fromEntries(CARDS.own.map(D => [D.id, D])) });
+  const split = s => { const o = { quiz: text(s.quiz), cards: text(s.cards) }; if (s.run) o.run = text(s.run); for (const k in s.decks) { const D = s.decks[k]; if (!made.has(D)) made.set(D, text(D)); o['d.' + k] = made.get(D) } return o };
+  const whole = t => { const s = { quiz: { q: {}, c: {}, last: '' }, cards: CARDS.blank(), run: null, decks: {} }; for (const p in t) { const v = JSON.parse(t[p]); if (p.startsWith('d.')) s.decks[p.slice(2)] = v; else s[p] = p === 'cards' ? { ...s.cards, ...v } : v } return s };
+  const put = o => quiet(() => { quiz.take(o.quiz); return CARDS.take(o.cards, o.run, Object.values(o.decks)) }).catch(() => { throw new Oops('room') });
+
+  const rpc = async (body, stale) => { const a = await pass(stale); try { return await call('/rest/v1/rpc/sync', body, { token: a, wait: 45e3 }) } catch (e) { if (e.status === 401 && !stale) return rpc(body, a); throw e } };
+  /* 一輪：送有變的，或把雲端新的合進來。傳回 true 就是兩邊一樣了。look：沒有東西要送，也去看看雲端有沒有新的 */
+  async function round(look) {
+    await CARDS.latest(); quiz.latest(); let B = await recall(), m = mine(), now = split(m);
+    /* 少了一組、又沒有刪過它：這台的資料被瀏覽器清掉了，用上次同步的補回來 */
+    if (B && Object.keys(B.text).some(p => p.startsWith('d.') && !now[p] && !CARDS.mem.z?.[p.slice(2)])) { const b = whole(B.text); await put(MERGE.all(b, m, b, CARDS.mem.z)); m = mine(); now = split(m) }
+    const send = B ? [...new Set([...Object.keys(B.text), ...Object.keys(now)])].filter(p => now[p] !== B.text[p]) : []; if (B && !send.length && !look) return true;
+    const r = await rpc({ have: B ? B.rev : {}, send: await Promise.all(send.map(async p => ({ p, b: p in now ? await ZIP.pack(now[p]) : null }))) });
+    if (r.ok) {
+      if (!B) { base = { id: me.id, mark: mark(), rev: {}, text: {} }; await store(); return false }      /* 帳號是空的：下一輪把這台的全部存上去 */
+      for (const p of send) if (p in now) { B.text[p] = now[p]; B.rev[p] = r.rev } else { delete B.text[p]; delete B.rev[p] }
+      const z = CARDS.mem.z || {}, told = Object.keys(z).filter(k => !B.text['d.' + k]); if (told.length) quiet(() => { told.forEach(k => delete z[k]); CARDS.save() }); await store(); return true;
+    }
+    const T = { ...B?.text }, rev = { ...B?.rev };
+    for (const p in r.newer) {
+      const x = r.newer[p]; if (!x) { delete T[p]; delete rev[p]; continue } let v; try { v = JSON.parse(await ZIP.open(x[1])) } catch (e) { throw new Oops(e.message === 'old' ? 'old' : 'bad') }
+      if (!(p.startsWith('d.') ? FIT.deck(v) : p === 'cards' ? FIT.cards({ ...CARDS.blank(), ...v }) : FIT[p]?.(v))) throw new Oops('bad'); T[p] = text(v); rev[p] = x[0];
+    }
+    if (LAYER.on && !CARDS.studying) throw new Oops('wait');      /* 正在匯入、改單字：等那一層關掉再合 */
+    if (!T.quiz || !T.cards) B = null;      /* 雲端被清空了，不是每一張都刪掉了 */
+    await put(MERGE.all(B && whole(B.text), mine(), whole(T), CARDS.mem.z)); base = { id: me.id, mark: mark(), rev, text: T }; await store(); return false;
+  }
+
+  /* ---------- 排時間 ---------- */
+  let busy = null, next = null, look = false, dirty = 0, timer = 0, fresh = true, left = 0, held = 0;      /* dirty：最早一筆還沒送的是什麼時候改的。fresh：還沒拿到別台裝置的進度。held：上次為了開始背而等它，是什麼時候 */
+  const later = ms => { clearTimeout(timer); timer = setTimeout(sync, ms) };
+  async function go() {
+    const had = dirty, l = look; dirty = 0; look = false; say('busy');
+    try {
+      if (navigator.onLine === false) throw new Oops('off');
+      await queue('-sync', async () => { for (let i = 0; i < 9; i++) if (await round(l && !i)) return; throw new Oops('off') }); peek(); if (on()) keep({ ...me, at: Date.now() }); fresh = false; say('');
+    } catch (e) {
+      dirty ||= had; look ||= l; if (!(e instanceof Oops)) console.error(e); const c = e.code === '23503' ? 'gone' : e instanceof Oops && /^(off|out|wait|room|old|account_full|service_full)$/.test(e.code) ? e.code : 'bad';
+      if (c === 'gone') { out(3); base = null; store() } say(c);
+      if (c === 'wait') later(4e3); else if (c === 'off' || c === 'bad') later(c === 'off' ? 6e4 : 3e5);      /* 空間滿了之類的，再試也一樣：等使用者改了東西再說 */
+    }
+  }
+  /* 正在同步的時候又要同步：等這次完了再來一次，才不會漏掉中間改的 */
+  function sync(l) { clearTimeout(timer); look ||= l === true; if (!quiz || !on()) return Promise.resolve(); if (busy) return next ??= busy.then(() => { next = null; return sync() }); return busy = go().finally(() => { busy = null }) }
+  const touch = () => { if (calm || !on()) return; dirty ||= Date.now(); later(Math.max(0, Math.min(1e4, dirty + 6e4 - Date.now()))) }, soon = () => { if (dirty) sync() };
+  /* 開始背之前：別台裝置的進度還沒拿到，就先等它，最多三秒；等過一次，五分鐘內不再等。不用等的時候傳回 null */
+  const ready = () => { const t = Date.now(); if (!quiz || !on() || navigator.onLine === false || t - held < 3e5 || (!fresh && t - me.at < 3e5)) return null; return Promise.race([sync(true), new Promise(ok => setTimeout(ok, 3e3))]).then(() => { held = Date.now() }) };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { left = Date.now(); return soon() } peek(); if (on() && (dirty || Date.now() - left > 1e4)) { if (Date.now() - left > 3e5) fresh = true; sync(true) } });
+  addEventListener('pagehide', soon); addEventListener('online', () => sync(true)); addEventListener('storage', e => { if (e.key === MINE) { peek(); base = null; if (!busy) say(on() ? state : '') } });      /* 另一個分頁登入、登出或同步過 */
+
+  /* ---------- 給 99-me.js 的：不成功就丟出 Oops，code 是原因 ---------- */
+  const some = () => !!(Object.keys(CARDS.mem.c).length || CARDS.own.length || Object.keys(quiz.mem.q).length);
+  async function wipe() { base = null; await store(); await quiet(() => { CARDS.mem.z = {}; quiz.take({ q: {}, c: {}, last: '' }); return CARDS.take(CARDS.blank(), null, []) }) }
+  async function start(s, swap) { if (swap) await wipe(); enter(s); dirty = 0; fresh = true; await sync(true) }
+  /* 登入。這台裝置上是另一個帳號的進度時，先不動，傳回 { was: 那個帳號, loose: 有沒有還沒存到它雲端的, go(要不要換掉) }。同一個 email 刪掉帳號再註冊的，還是同一個人 */
+  async function login(mail, pw) {
+    const s = await call('/auth/v1/token?grant_type=password', { email: mail, password: pw }); if (!me?.id || me.id === s.user.id || me.mail === s.user.email || me.out === 3 || !some()) return start(s);
+    await CARDS.latest(); const B = await recall(), now = split(mine()); return { was: me.mail, loose: !B || [...new Set([...Object.keys(B.text), ...Object.keys(now)])].some(p => now[p] !== B.text[p]), go: swap => start(s, swap) };
+  }
+  const join = (mail, pw) => call('/functions/v1/account', { do: 'join', email: mail, password: pw }, { wait: 3e4 });
+  async function logout(clear) { if (dirty) await sync(); const a = me.a; if (clear) { await wipe(); keep(null) } else out(1); dirty = 0; say(''); call('/auth/v1/logout?scope=local', null, { token: a }).catch(() => { }) }
+  /* 打開登入頁的時候先叫醒它：註冊的函式一陣子沒人用，第一次要等好幾秒。傳回連不連得上 */
+  const wake = () => call('/functions/v1/account', { do: 'check' }, { wait: 2e4 }).then(() => true, e => e.code !== 'off');
+  const repass = async pw => call('/auth/v1/user', { password: pw }, { token: await pass(), method: 'PUT' });
+  async function leave() { await call('/functions/v1/account', { do: 'leave' }, { token: await pass(), wait: 3e4 }); base = null; await store(); keep(null); dirty = 0; say('') }
+
+  return { has: !!HOST, begin(q) { quiz = q; if (on()) sync(true); else say('') }, touch, soon, sync, ready, login, join, wake, logout, repass, leave, get on() { return on() }, get state() { return state }, get mail() { return me?.mail || '' }, get at() { return me?.at || 0 }, get out() { return me?.out || 0 }, get dirty() { return !!dirty } };
+})();
+/* 「帳號」那一頁（#sU）：登入、註冊；登入之後是同步的狀態、改密碼、登出、刪除帳號。外框在 layout.py 的 account()，連線的部分在 99-cloud.js。
+   導覽列、目錄、單字卡那一頁跟著變的地方也在這裡：[data-login="1"] 登入後才出現，[data-login="0"] 沒登入才出現。 */
+const ME = (() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], P = $('#sU'); if (!P) return {};
+  const esc = s => s.replace(/[&<>"]/g, x => `&#${x.charCodeAt()};`), two = n => String(n).padStart(2, '0');
+  const F = $('.me-f', P), err = $('.me-f .im-err', P), mail = F.email, pw = F.password, act = $('.me-act', P); let fresh = false, news = '', working = false, awake;      /* fresh：正在看「註冊」那一邊。awake：false 是連不上雲端 */
+  /* 同步的狀態，寫給人看的 */
+  const STATE = { busy: '同步中…', off: '現在連不上雲端。進度先存在這台裝置，連上之後會自動補。', wait: '等一下就會同步。', account_full: '這個帳號的空間滿了。刪掉不用的牌組，就會接著同步。', service_full: '雲端的空間滿了，暫時存不進去。進度都還在這台裝置裡。', room: '這台裝置的空間滿了，雲端的單字放不下來。', old: '這個瀏覽器太舊，讀不了雲端的資料。更新系統之後再試。', bad: '這次沒有同步成功，等一下會再試。進度都還在這台裝置裡。' };
+  const ago = t => { const s = (Date.now() - t) / 1e3, d = new Date(t); return s < 60 ? '剛剛' : s < 3600 ? `${Math.floor(s / 60)} 分鐘前` : d.toDateString() === new Date().toDateString() ? `今天 ${two(d.getHours())}:${two(d.getMinutes())}` : `${d.getMonth() + 1} 月 ${d.getDate()} 日 ${two(d.getHours())}:${two(d.getMinutes())}` };
+  const line = () => CLOUD.state ? STATE[CLOUD.state] || STATE.bad : CLOUD.at > 1 ? `已同步，${ago(CLOUD.at)}。` : '';
+  const WHY = { invalid_credentials: 'email 或密碼不對。還沒有帳號的話，按上面的「註冊」。', off: '連不上，檢查一下網路再試一次。', over_request_rate_limit: '試太多次了，等幾分鐘再試。', mail: '這個 email 的格式不對。', validation_failed: '這個 email 的格式不對。', taken: '這個 email 註冊過了，直接登入就好。', short: '密碼至少要 8 個字。', long: '密碼太長了，最多 72 個英文字。', weak: '這個密碼太常見了，換一個。', weak_password: '這個密碼太常見了，換一個。', same_password: '和現在的密碼一樣，換一個。', slow: '現在註冊的人太多，晚一點再試。', full: '帳號滿了，暫時不能註冊。', out: '登入過期了，重新登入一次。' }, why = e => WHY[e.code] || '沒有成功，等一下再試一次。';
+  const OUT = { 2: '登入過期了，或是在別的裝置改過密碼。重新登入就會接著同步，這台裝置上的進度都還在。', 3: '這個帳號已經刪掉了。這台裝置上的進度還在，想再同步就重新註冊。' };
+
+  /* ---------- 畫面 ---------- */
+  function draw() {
+    const on = CLOUD.on, s = line(), sick = on && CLOUD.state && !/^(busy|wait)$/.test(CLOUD.state); $$('[data-login]').forEach(e => { e.hidden = (e.dataset.login === '1') !== on });
+    $('h1', P).textContent = on ? '帳號' : fresh ? '註冊' : '登入'; $('.hook', P).hidden = on;
+    $$('.to-u').forEach(a => { a.classList.toggle('in', on); a.classList.toggle('sick', !!sick); a.classList.toggle('bad', !!sick && CLOUD.state !== 'off'); a.setAttribute('aria-label', on ? '帳號，' + (s || '已登入') : '登入') }); $$('.me-t').forEach(e => { e.textContent = on ? '帳號' : '登入' }); $$('.me-pg').forEach(e => { e.textContent = on ? (sick ? '沒有同步' : '已登入') : '' });
+    $$('.me-mail').forEach(e => { e.textContent = CLOUD.mail }); $$('.me-say').forEach(e => { e.textContent = s; e.classList.toggle('bad', !!sick && CLOUD.state !== 'off') });
+    const w = $('.me-why', P); w.textContent = on ? '' : OUT[CLOUD.out] || (awake === false ? '現在連不上雲端，登入和註冊等一下再試。不登入也可以照常背，進度會留在這台裝置。' : ''); if (!on && CLOUD.out > 1 && !mail.value) mail.value = CLOUD.mail;
+    if (on) { const n = [CARDS.been, CARDS.own.reduce((a, D) => a + D.c.length, 0), Object.keys(quizzed()).length]; $$('.me-n dd', P).forEach((e, i) => { e.textContent = n[i].toLocaleString() }); $('.me-news', P).textContent = news; $('[data-me=sync]', P).disabled = CLOUD.state === 'busy'; if (!act.childElementCount) menu() }
+    $$('.me-f [data-me=in],.me-f [data-me=new]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.me === 'new') === fresh))); $('.me-go', F).textContent = working ? (fresh ? '註冊中…' : '登入中…') : fresh ? '註冊' : '登入'; $('.me-go', F).disabled = working; pw.autocomplete = fresh ? 'new-password' : 'current-password'; $('.me-tip', F).hidden = !fresh; $('[data-me=forgot]', F).hidden = fresh;
+  }
+  const quizzed = () => { try { return JSON.parse(localStorage.getItem(document.documentElement.dataset.key)).q || {} } catch (e) { return {} } };
+  const show = (input, b) => { const v = input.type === 'password'; input.type = v ? 'text' : 'password'; b.textContent = v ? '隱藏' : '顯示'; b.setAttribute('aria-label', v ? '隱藏密碼' : '顯示密碼'); input.focus() };
+  const oops = t => { err.textContent = t }, lost = shut => { $('.me-lost', P).hidden = shut; $('[data-me=forgot]', P).setAttribute('aria-expanded', String(!shut)) };
+
+  /* 沒有確認信，email 打錯的話，別台裝置就登不進來：常見的網域打錯先問一聲 */
+  const NEAR = ['gmail.com', 'yahoo.com.tw', 'yahoo.com', 'hotmail.com', 'outlook.com', 'icloud.com'], far = (a, b) => { const d = [...Array(a.length + 1)].map((_, i) => [i]); for (let j = 1; j <= b.length; j++) { d[0][j] = j; for (let i = 1; i <= a.length; i++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] !== b[j - 1])), i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1] && (d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1)) } return d[a.length][b.length] };
+  const near = m => { const [who, at] = m.split('@'); if (!at || NEAR.includes(at)) return ''; const x = NEAR.find(d => far(at, d) <= 1); return x ? `${who}@${x}` : '' }, clean = s => s.normalize('NFKC').replace(/\s+/g, '').toLowerCase();
+  function hint() { const b = $('.me-near', F), x = fresh ? near(clean(mail.value)) : ''; if (b.dataset.x === x) return; b.dataset.x = x; b.hidden = !x; b.textContent = x ? `是不是 ${x}？` : '' }      /* 沒變就不要動它：正要按下去的時候換掉裡面的字，Safari 會以為沒按到 */
+  mail.addEventListener('change', () => { mail.value = clean(mail.value); hint() }); F.addEventListener('input', () => oops(''));
+
+  F.addEventListener('submit', async e => {
+    e.preventDefault(); if (working) return; const m = mail.value = clean(mail.value), p = pw.value, join = fresh; oops('');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)) { oops(m ? WHY.mail : '先填 email。'); return mail.focus() } if (!p || (join && [...p].length < 8)) { oops(p ? WHY.short : '先填密碼。'); return pw.focus() }
+    working = true; draw(); let x;
+    try { if (join) await CLOUD.join(m, p); x = await CLOUD.login(m, p) } catch (e) { working = false; if (e.code === 'taken') fresh = false; draw(); oops(why(e)); return (e.code === 'mail' ? mail : pw).focus() }
+    working = false; if (x) return whose(x, join); done(join);
+  });
+  /* 這台裝置上是另一個帳號的進度 */
+  function whose(x, join) {
+    const b = $('.me-ask', P), mix = `<button type="button" class="btn${join ? '' : ' ghost'}" data-w="">${join ? '帶過來' : '兩邊合在一起'}</button>`, swap = `<button type="button" class="btn${join ? ' ghost' : ''}" data-w="1">${join ? '不要，從頭開始' : '換成這個帳號的'}</button>`;
+    b.innerHTML = `<h3>這台裝置上是另一個帳號的進度</h3><p>是 ${esc(x.was)} 的。${join ? '要帶到新的帳號嗎？' : ''}${x.loose ? `最近背的還沒存到它的雲端，選「${join ? '不要，從頭開始' : '換成這個帳號的'}」就找不回來了。` : join ? '選「不要」的話，只會從這台清掉，它的雲端還在。' : '都已經存在它的雲端，換掉也不會不見。'}</p>${join ? mix + swap : swap + mix}`; b.hidden = false; F.hidden = true; draw();
+    $$('button', b).forEach(k => k.addEventListener('click', async () => { $$('button', b).forEach(y => { y.disabled = true }); k.textContent = '請等一下…'; await x.go(!!k.dataset.w); b.hidden = true; b.innerHTML = ''; F.hidden = false; done(join) })); $('.btn', b).focus();
+  }
+  function done(join) { pw.value = ''; if (pw.type === 'text') show(pw, $('[data-me=see]', F)); oops(''); news = CLOUD.state ? '' : join ? '註冊好了。這台裝置上的進度和單字都存到雲端了。' : '登入好了。這台裝置和雲端的進度已經合在一起。'; fresh = false; draw(); scrollTo(0, 0); const h = $('h1', P); h.tabIndex = -1; h.focus({ preventScroll: true }) }
+
+  /* ---------- 登入之後：改密碼、登出、刪除帳號，就在原地問 ---------- */
+  function menu(mode = '') {
+    act.innerHTML = mode === 'pass' ? `<form class="me-p2"><input type="email" name="email" autocomplete="username" value="${esc(CLOUD.mail)}" hidden><label for="me-new">新密碼，至少 8 個字</label><span class="me-pw"><input id="me-new" name="password" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false"><button type="button" data-me="see2" aria-label="顯示密碼">顯示</button></span><p class="im-err" role="alert"></p><div><button type="submit" class="btn">儲存</button><button type="button" class="btn ghost" data-me="keep">取消</button></div></form>`
+      : mode === 'out' ? '<p>自己的手機和電腦，選第一個就好。借用的電腦才需要清掉，雲端的不會不見。</p><button type="button" class="on" data-me="bye">登出，進度留在這台</button><button type="button" data-me="bye-clear">登出，並且清掉這台的</button><button type="button" data-me="keep">先不要</button>'
+      : mode === 'del' ? '<p>帳號和雲端的資料會全部刪掉，不能復原。這台裝置上的進度和單字會留著。</p><button type="button" class="bad" data-me="gone">確定刪除帳號</button><button type="button" data-me="keep">先不要</button>'
+      : '<button type="button" data-me="pass">改密碼</button><button type="button" data-me="out">登出</button><button type="button" class="del" data-me="del">刪除帳號</button>';
+    if (mode) $('input:not([hidden]),button', act).focus(); const f = $('form', act); if (!f) return;
+    f.addEventListener('submit', async e => {
+      e.preventDefault(); const v = f.password.value, no = $('.im-err', f), b = $('.btn', f); if ([...v].length < 8) { no.textContent = WHY.short; return f.password.focus() } b.disabled = true;
+      try { await CLOUD.repass(v); news = '密碼改好了。其他裝置要用新的密碼重新登入。'; menu(); draw(); $('[data-me=pass]', act)?.focus() } catch (x) { b.disabled = false; no.textContent = why(x); if (!CLOUD.on) draw() }
+    });
+  }
+  P.addEventListener('click', async e => {
+    const b = e.target.closest('[data-me]'), k = b?.dataset.me; if (!k || b.disabled) return;
+    if (k === 'in' || k === 'new') { fresh = k === 'new'; oops(''); hint(); lost(true); draw() } else if (k === 'see') show(pw, b); else if (k === 'see2') show($('#me-new', act), b);
+    else if (k === 'near') { mail.value = b.dataset.x; hint(); pw.focus() } else if (k === 'forgot') lost(!$('.me-lost', P).hidden);
+    else if (k === 'sync') { news = ''; CLOUD.sync(true) } else if (/^(pass|out|del)$/.test(k)) { news = ''; menu(k); draw() } else if (k === 'keep') { menu(); $('button', act).focus() }
+    else if (k === 'bye' || k === 'bye-clear') {
+      const clear = k === 'bye-clear'; if (clear && !b.dataset.sure) { b.disabled = true; await CLOUD.sync(true); b.disabled = false; if (CLOUD.state) { b.dataset.sure = 1; $('p', act).textContent = '現在連不上雲端，這台可能還有沒存上去的進度。清掉就找不回來了。'; b.textContent = '還是要清掉'; return } }
+      b.disabled = true; await CLOUD.logout(clear); news = ''; act.innerHTML = ''; draw(); $('h1', P).tabIndex = -1; $('h1', P).focus({ preventScroll: true }); scrollTo(0, 0);
+    } else if (k === 'gone') { b.disabled = true; b.textContent = '刪除中…'; try { await CLOUD.leave(); news = ''; act.innerHTML = ''; draw(); $('.me-why', P).textContent = '帳號刪掉了，雲端的資料也一起刪掉了。'; scrollTo(0, 0) } catch (x) { $('p', act).textContent = why(x); b.disabled = false; b.textContent = '再試一次' } }
+  });
+  /* app.js 換到這一頁時呼叫 */
+  async function open() { draw(); if (CLOUD.on || awake) return; awake = true; awake = await CLOUD.wake(); draw() }
+  addEventListener('cloud', draw); setInterval(() => { if (!document.hidden && CLOUD.on && !CLOUD.state) $$('.me-say').forEach(e => { e.textContent = line() }) }, 3e4); draw();
+  return { open };
 })();

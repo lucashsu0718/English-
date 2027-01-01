@@ -83,10 +83,9 @@ a.more:hover{text-decoration:none}a.more:hover::after{translate:.2em 0}
 :root[data-theme=dark] #btnTheme::before{box-shadow:none;background:currentColor;width:.62rem;height:.62rem;outline:2px dotted currentColor;outline-offset:3px;transform:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) #btnTheme::before{box-shadow:none;background:currentColor;width:.62rem;height:.62rem;outline:2px dotted currentColor;outline-offset:3px;transform:none}}
 .bar .pill{font-size:.78rem;padding:.5em 1em;margin-left:.25rem}
-/* 窄螢幕：只有現在讀到哪一節可以縮，其他的都不折行。放不下的時候先縮間距，最窄的手機收掉「開始讀」（首頁第一個畫面就有） */
+/* 窄螢幕：只有現在讀到哪一節可以縮，其他的都不折行。放不下的時候縮間距；「開始讀」在手機上收掉，見 99-me.css */
 .bar-in>*{flex:none;white-space:nowrap}.bar-in>.now-at{flex:1 1 0;min-width:0}
 @media (max-width:23.9rem){.bar-in{gap:.1rem}}
-@media (max-width:21rem){.bar #barGo{display:none}}
 body:not(.at-home) #barGo{display:none}
 .read{position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none}
 .read i{display:block;height:100%;background:var(--accent);transform:scaleX(var(--p,0));transform-origin:0 50%}
@@ -1114,7 +1113,7 @@ i.en{font-style:italic;font-synthesis:none}
 .cd-all[hidden]{display:none}
 .cd-say{min-height:1.5em;margin:.9rem 0 0;font-size:.95rem;line-height:1.55;color:var(--fg2);text-wrap:balance}
 .cd-home{margin:1rem calc(var(--read-out)*-1) 0;padding:1.25rem 1.25rem 1.35rem;border-radius:1.5rem;box-shadow:inset 0 0 0 1px var(--line)}
-.cd-home h3{font-size:1.1rem;line-height:1.4}
+.cd-home h2{font-size:1.1rem;line-height:1.4}
 .cd-home p{margin:.35rem 0 0;font-size:.95rem;line-height:1.65;color:var(--fg2)}
 .cd-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.55rem 1rem;padding:.95rem 0;border-top:1px solid var(--hair)}
 .cd-row>span{font-weight:600;color:var(--fg)}
@@ -1410,3 +1409,75 @@ i.en{font-style:italic;font-synthesis:none}
  .im-end~*{display:none}
 }
 @media (forced-colors:active){:is(.sheet,.dk-act) :is(textarea,select,input){border:1px solid}.im-x::after,.sheet summary::after,.dk-h::after{forced-color-adjust:none}}
+/* 帳號那一頁（me- 開頭），和導覽列上的入口。表單的框和匯入單字的一樣 */
+.bar .to-u{display:flex;align-items:center;justify-content:center;min-height:2.75rem;padding:0 .6rem;border-radius:.6rem;font-size:.82rem;color:var(--fg);opacity:.86}
+.bar .to-u:hover{opacity:1;text-decoration:none}
+.bar .to-u.in{position:relative;width:2.75rem;padding:0}
+.bar .to-u.in span{font-size:0}
+.bar .to-u.in::before{content:"";width:1.3rem;height:1.3rem;background:currentColor;-webkit-mask:var(--me-i) center/contain no-repeat;mask:var(--me-i) center/contain no-repeat;--me-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4.4 20.4c.9-4 4-6.1 7.6-6.1s6.7 2.1 7.6 6.1'/%3E%3C/svg%3E")}
+.bar .to-u.sick::after{content:"";position:absolute;top:.55rem;right:.5rem;width:.55rem;height:.55rem;border-radius:50%;background:var(--fg3);box-shadow:0 0 0 2px var(--bg)}      /* 連不上是灰的，要處理的才是紅的 */
+.bar .to-u.bad::after{background:var(--bad)}
+@media (max-width:29.9rem){.bar #barGo{display:none}}      /* 手機上放不下「開始讀」，首頁第一個畫面就有 */
+@media (max-width:22rem){.bar :is(.to-u:not(.in),.to-p){padding-inline:.35rem}}
+
+.me.text{padding-top:clamp(2rem,6vw,3.4rem)}
+.me>h2{margin:clamp(3.2rem,10vw,4.8rem) 0 1rem}
+:is(.me,.cards) [hidden]{display:none!important}
+.me-why:empty,.me-news:empty,.me-say:empty{display:none}
+.me-why,.me-news{margin:0 0 1.6rem;padding:1rem 1.2rem;border-radius:1.1rem;background:var(--accent-s);color:var(--fg);line-height:1.65}
+.me-f{width:min(100%,26rem)}
+.me-f .seg{display:flex;margin-bottom:1.7rem}
+.me-f label,.me-p2 label{display:block;margin:1.15rem 0 .5rem;font-weight:600;font-size:1rem;line-height:1.4;color:var(--fg)}
+.me input{display:block;width:100%;min-height:3.25rem;padding:.72rem 1rem;border:0;border-radius:1rem;box-shadow:inset 0 0 0 1px var(--line);background:var(--bg2);color:var(--fg);font:400 1.0625rem/1.5 var(--sans);-webkit-appearance:none;appearance:none}      /* 字至少 16px，iPhone 才不會自動放大整個畫面 */
+.me input:focus-visible{outline:2px solid var(--accent);outline-offset:0;box-shadow:none}
+.me input:-webkit-autofill{-webkit-text-fill-color:var(--fg);box-shadow:inset 0 0 0 1px var(--line),inset 0 0 0 4rem var(--bg2)}
+.me-pw{position:relative;display:block}
+.me-pw input{padding-right:4.6rem}
+.me-pw button{position:absolute;inset:0 0 0 auto;min-width:4rem;padding:0 1rem;border:0;border-radius:1rem;background:none;font:600 .92rem/1.2 var(--sans);color:var(--fg2)}
+.me-near{display:flex;align-items:center;min-height:2.75rem;max-width:100%;margin-top:.6rem;padding:.4rem 1.1rem;border:0;border-radius:1.4rem;background:var(--accent-s);color:var(--accent);font:600 .95rem/1.4 var(--sans);text-align:start;overflow-wrap:anywhere}
+.me-tip{margin:.7rem 0 0;font-size:.95rem;line-height:1.65;color:var(--fg2)}
+.me .im-err{margin-top:1rem;text-align:start}
+.me-go{width:100%;min-height:3.6rem;margin-top:1.5rem;font-size:1.15rem}
+.me-go:disabled,.me-box .btn:disabled{opacity:.5;cursor:default}
+.me-x{display:flex;align-items:center;justify-content:center;width:100%;min-height:2.75rem;margin-top:.5rem;padding:0;border:0;background:none;font:600 .95rem/1.3 var(--sans);color:var(--fg2)}
+.me-lost{margin-top:.6rem;padding:1.1rem 1.2rem 1.2rem;border-radius:1.25rem;background:var(--bg2);font-size:.98rem;line-height:1.7}
+.me-lost p{margin:0;font-size:inherit;line-height:inherit}
+.me-lost ul{margin:.5rem 0 0;font-size:inherit;line-height:inherit}
+.me-ask{display:grid;gap:.7rem;width:min(100%,26rem);padding:1.4rem 1.3rem;border-radius:1.5rem;background:var(--bg2)}
+.me-ask h3{font-size:1.35rem;line-height:1.4}
+.me-ask p{margin:0 0 .5rem;line-height:1.65;color:var(--fg2);overflow-wrap:anywhere}
+.me-ask .btn{min-height:3.3rem}
+/* 登入之後：一個框，和單字卡那一頁最上面的一樣 */
+.me-box{padding:1.7rem 1.25rem 1.5rem;margin-inline:calc(var(--read-out)*-1);border-radius:1.75rem;background:var(--bg2);text-align:center}
+.me-box p{margin:0;line-height:1.5}
+.me-box .me-mail{font-weight:700;font-size:1.2rem;color:var(--fg);overflow-wrap:anywhere}
+.me-box .me-say{min-height:1.5em;margin-top:.25rem;font-size:.95rem;color:var(--fg2)}
+.me-box .me-say.bad{color:var(--bad)}
+.me-n{display:grid;grid-template-columns:repeat(3,1fr);margin:1.3rem 0 1.5rem}
+.me-n div{display:flex;flex-direction:column-reverse}
+.me-n dt{font-size:.88rem;font-weight:600;line-height:1.4;color:var(--fg2)}
+.me-n dd{margin:0;font-weight:700;font-size:clamp(1.8rem,8.4vw,2.7rem);line-height:1.15;letter-spacing:-.04em}
+.me-box .btn{width:100%;max-width:26rem;min-height:3.4rem;margin-top:.7rem}
+.me-p2{flex:1 1 100%;width:min(100%,26rem);max-width:26rem}
+.me-p2 label{margin-top:0}
+.me-p2 div{display:flex;gap:.6rem;margin-top:1rem}
+.me-p2 .btn{min-height:3rem;box-shadow:none;background:var(--fg);color:var(--bg);font-size:1rem}
+.me-p2 .btn.ghost{background:none;color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--line)}
+.me-p2 .me-pw button{min-height:0;box-shadow:none}
+/* 單字卡那一頁的入口 */
+.cd-home .btn{min-height:3rem;margin-top:1rem;font-size:1rem}
+.cd-keep{margin-top:1.8rem;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.cd-keep summary{display:flex;align-items:center;justify-content:space-between;min-height:3.4rem;font-weight:600;cursor:pointer;list-style:none}
+.cd-keep summary::-webkit-details-marker{display:none}
+.cd-keep summary::after{content:"";flex:none;width:.5rem;height:.5rem;margin:-.3rem .4rem 0 1rem;border:solid var(--fg3);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .25s var(--ease)}
+.cd-keep[open] summary::after{margin-top:.2rem;transform:rotate(-135deg)}
+.cd-keep[open]{padding-bottom:1.1rem}
+.cards>.cd-keep+p{margin-top:1.6rem}
+.cards b.me-mail{overflow-wrap:anywhere}
+/* 剛打開，正在拿別台裝置的進度 */
+[aria-busy=true]:not(.btn){opacity:.5}
+.btn[aria-busy=true]{font-size:0;opacity:.6}
+.btn[aria-busy=true]::after{content:"同步中…";font-size:1.0625rem}
+.nojs :is(.to-u,#sU){display:none}
+@media (min-width:40rem){.me-box .btn{width:auto;min-width:13rem;margin:0 .3rem}}
+@media print{#sU{display:none}}

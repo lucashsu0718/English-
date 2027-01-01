@@ -308,8 +308,9 @@ def body(secs, groups, n, total):
         if i == first: out += '<section id="sP" data-t="單字卡">' + layout.opener('P', '第三篇　片語與單字', '單字卡', brk('背過的，會在快忘記的時候再出現一次。')) + layout.cards([S for S in secs.values() if S['ph']]) + '</section>'
         out += f'<section id="s{i}" data-t="{esc(S["title"])}">{layout.opener(i, label(S["unit"]) + "　" + config.UNITS[S["unit"]][0], S["h1"], S["hook"])}<div class="text">{layout.deck_bar(i) if S["ph"] else ""}{S["body"]}{done[i]}{nav}</div></section>'
     out += '<section id="sW" data-t="錯題本">' + layout.opener('W', '附錄　考前與查閱', '錯題本', brk('答錯的題目會自動收進來。重做答對之後，它就會離開這裡。')) + '<div class="text"><div id="wl"></div><div id="clr" class="clr"></div></div></section>'
+    if config.CLOUD: out += layout.account()
     out = out.replace(TEACHER, teacher_index(secs))
-    known = set(secs) | {'0', 'W', 'P'}; dead = sorted({x for x in re.findall(r'data-go="(\w+)"', out) if x not in known}); assert not dead, ('連到不存在的節', dead)
+    known = set(secs) | {'0', 'W', 'P'} | ({'U'} if config.CLOUD else set()); dead = sorted({x for x in re.findall(r'data-go="(\w+)"', out) if x not in known}); assert not dead, ('連到不存在的節', dead)
     ids = re.findall(r'\sid="([^"]+)"', out); twice = sorted({x for x in ids if ids.count(x) > 1}); assert not twice, ('id 重複', twice)
     return out
 

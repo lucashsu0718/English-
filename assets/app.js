@@ -1,11 +1,11 @@
-/* 閱讀器：一次顯示一節、批改題目、錯題本、搜尋。紀錄存在這台裝置的 localStorage，關掉也能照常閱讀。
-   首頁的動畫與各節開頭的進度在 cloze.js（COVER），單字卡也在 cloze.js（CARDS、IMPORT），模擬器在 sims.js（mountSims）。 */
+/* 閱讀器：一次顯示一節、批改題目、錯題本、搜尋。紀錄存在這台裝置的 localStorage，關掉也能照常閱讀；登入之後由 CLOUD 存到雲端。
+   首頁的動畫與各節開頭的進度在 cloze.js（COVER），單字卡、登入和同步也在 cloze.js（CARDS、IMPORT、CLOUD），模擬器在 sims.js（mountSims）。 */
 (() => {
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement, KEY = root.dataset.key;      /* 紀錄存在這個名字底下，上線後不能改 */
-const mem = { q: {}, c: {}, last: '', theme: '' };
-try { Object.assign(mem, JSON.parse(localStorage.getItem(KEY))) } catch (e) { }
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(mem)) } catch (e) { } };
+/* q 每一題的作答、c 檢核表、last 上次讀到哪一節、theme 配色（只管這台裝置）、u 同步用的記號 */
+const mem = { q: {}, c: {}, last: '', theme: '' }, book = NOTE(KEY, mem, (b, m, t) => ({ ...MERGE.quiz(b, m, { q: {}, c: {}, last: '', ...t }), theme: m.theme, u: t.u })); book.read();
+const save = () => { try { book.write() } catch (e) { } CLOUD.touch() };
 const secs = $$('main>section'), ids = secs.map(s => s.id.slice(1)), title = Object.fromEntries(secs.map(s => [s.id.slice(1), s.dataset.t])), site = document.title;
 const key = q => q.dataset.u;                                        /* 題目的固定代號，增刪題目也不會對錯題 */
 const isNo = id => /^\d+$/.test(id) && id !== '0';
@@ -37,11 +37,11 @@ addEventListener('keydown', e => { if (e.key === 'Escape') closeToc() });
 /* o：push 要不要多一筆瀏覽紀錄、back 回到上次捲到的地方、q 跳到哪一題、el 跳到哪個元素 */
 function show(id, o = {}) {
   if (!ids.includes(id)) id = '0';
-  if (cur) left[cur] = scrollY; cur = id; if (id === 'W') wrongBook(); CARDS.show(id);
+  if (cur) left[cur] = scrollY; cur = id; if (id === 'W') wrongBook(); CARDS.show(id); if (id === 'U') ME.open();
   const S = $('#s' + id); secs.forEach(s => s.classList.toggle('on', s === S)); document.body.classList.toggle('at-home', id === '0');
   mountSims(S); if (id === '0') COVER.home(); else COVER.opener(id, count);      /* 會改變頁面高度的都先做完，後面捲到的位置才準 */
   $$('.toc a').forEach(a => a.dataset.go === id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  $('.bar .now-at').textContent = id === '0' || id === 'P' ? '' : (isNo(id) ? id + '　' : '') + title[id];      /* 單字卡在導覽列上本來就有 */
+  $('.bar .now-at').textContent = /^[0PU]$/.test(id) ? '' : (isNo(id) ? id + '　' : '') + title[id];      /* 單字卡和帳號在導覽列上本來就有 */
   document.title = id === '0' ? site : title[id] + '｜Cloze'; tint();
   try { if (o.push === false) history.replaceState({ id }, ''); else history[history.state?.toc ? 'replaceState' : 'pushState']({ id }, '', id === '0' ? location.pathname + location.search : '#s' + id) } catch (e) { }      /* 從抽屜選的：蓋掉抽屜那一筆，按上一頁才會回到原來那一節 */
   if (isNo(id)) { mem.last = id; save() }
@@ -68,9 +68,9 @@ addEventListener('popstate', e => {
 });
 
 /* ---------- 導覽列下緣的線：這一節讀到哪裡 ---------- */
-const strip = $('.read'); let tick = 0;
-function line() { const h = root.scrollHeight - innerHeight; strip.style.setProperty('--p', (h > 0 ? Math.min(1, Math.max(0, scrollY / h)) : 0).toFixed(4)); tick = 0 }
-addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(line) }, { passive: true }); addEventListener('resize', line);
+const strip = $('.read'); let soon = 0;
+function line() { const h = root.scrollHeight - innerHeight; strip.style.setProperty('--p', (h > 0 ? Math.min(1, Math.max(0, scrollY / h)) : 0).toFixed(4)); soon = 0 }
+addEventListener('scroll', () => { if (!soon) soon = requestAnimationFrame(line) }, { passive: true }); addEventListener('resize', line);
 
 /* ---------- 日間與夜間 ---------- */
 const bt = $('#btnTheme'), night = matchMedia('(prefers-color-scheme:dark)'), dark = () => mem.theme ? mem.theme === 'dark' : night.matches;
@@ -135,8 +135,8 @@ function tally() {
 }
 /* 讀過之後，首頁的按鈕改成接著上次那一節 */
 function resume() {
-  if (!mem.last || !title[mem.last]) return; const to = b => { b.dataset.go = mem.last; b.href = '#s' + mem.last };
-  const b = $('#resume'), g = $('#barGo'); if (b) { b.hidden = false; to(b); b.textContent = `回到第 ${mem.last} 節` } if (g) { to(g); g.textContent = '繼續讀' }
+  const n = title[mem.last] && mem.last, to = b => { b.dataset.go = n || '1'; b.href = '#s' + (n || '1') }, b = $('#resume'), g = $('#barGo');
+  if (b) { b.hidden = !n; to(b); b.textContent = n ? `回到第 ${n} 節` : '' } if (g) { to(g); g.textContent = n ? '繼續讀' : '開始讀' }
 }
 
 /* ---------- 錯題本 ---------- */
@@ -162,7 +162,7 @@ const norm = s => s.normalize('NFKC').toLowerCase().replace(/\s+/g, ''), typed =
 function build() {
   index = [];
   secs.forEach(s => {
-    const n = s.id.slice(1); if (n === '0' || n === 'W' || n === 'P') return; const add = (el, t, k) => { t = t.replace(/\s+/g, ' ').trim(); if (t) index.push({ n, el, t, k, z: norm(t) }) }; add($('h1', s), title[n], '標題');
+    const n = s.id.slice(1); if (/^[0WPU]$/.test(n)) return; const add = (el, t, k) => { t = t.replace(/\s+/g, ' ').trim(); if (t) index.push({ n, el, t, k, z: norm(t) }) }; add($('h1', s), title[n], '標題');
     $$('.hook,h2,p:not(.run):not(.hook):not(.tcap):not(.exs):not(.score):not(.stem):not(.why):not(.gt),li,tbody tr,figcaption,.chain div,.box h3,.steps h3', s).forEach(el => {
       if (el.closest('.ex,.readout,.ctl,.chk-list,.ti,.ph-bar') || (el.matches('p') && el.closest('li,.chain'))) return;
       if (el.matches('.ph>li')) return add(el, ['.ph-w', '.ph-m', '.ph-e', '.ph-n'].map(k => $(k, el)?.textContent).filter(Boolean).join('　'), '片語');
@@ -189,7 +189,12 @@ find.addEventListener('keydown', e => {
 });
 
 /* ---------- 檢核表 ---------- */
-$$('.chk-list input').forEach(i => { i.checked = !!mem.c[i.id]; i.addEventListener('change', () => { if (i.checked) mem.c[i.id] = 1; else delete mem.c[i.id]; save() }) });
+const ticks = $$('.chk-list input'), tick = () => ticks.forEach(i => { i.checked = !!mem.c[i.id] }); tick(); ticks.forEach(i => i.addEventListener('change', () => { if (i.checked) mem.c[i.id] = 1; else delete mem.c[i.id]; save() }));
+
+/* ---------- 別的地方改過作答紀錄：同步回來的、另一個分頁寫的。只重畫有變的題目 ---------- */
+function redraw(old) { $$('.q').forEach(q => { const k = key(q); if (!MERGE.same(old[k], mem.q[k])) paint(q) }); tally(); tick(); resume(); if (cur === 'W') wrongBook() }
+const QUIZ = { mem, save, give: () => ({ q: mem.q, c: mem.c, last: mem.last }), latest() { const old = mem.q; if (book.read()) redraw(old) }, take(m) { const old = mem.q; Object.assign(mem, m); save(); redraw(old) } };
+addEventListener('storage', e => { if (e.key === KEY) QUIZ.latest() });
 
 /* 授權全文放在另一個檔案，點開才讀 */
 $('.lic')?.addEventListener('toggle', e => { const p = $('pre', e.target); if (e.target.open && !p.textContent) fetch('assets/licenses.txt').then(r => r.ok ? r.text() : Promise.reject()).then(t => { p.textContent = t }).catch(() => { p.textContent = '讀不到授權檔，請重新整理再試一次。' }) });
@@ -197,6 +202,6 @@ $('.lic')?.addEventListener('toggle', e => { const p = $('pre', e.target); if (e
 addEventListener('beforeprint', () => $$('.on details:not(.lic)').forEach(d => d.open = true));
 /* 重新整理、或從別的網站按上一頁回來：回到剛才捲到的地方。其他情形照網址 */
 const [id0, o0] = fromHash(), again = /reload|back/.test(performance.getEntriesByType('navigation')[0]?.type) && id0 in left;
-tally(); show(id0, again ? { push: false, back: true } : o0);
+tally(); show(id0, again ? { push: false, back: true } : o0); CLOUD.begin(QUIZ);
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) addEventListener('load', () => { try { navigator.serviceWorker.register('sw.js').catch(() => { }) } catch (e) { } });
 })();

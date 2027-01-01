@@ -1,4 +1,4 @@
-"""整站檢查：每一節都打開、每一題都作答一次、互動文意選填做一次、把片語背完一天、播一次朗讀、匯入各種檔案的單字、刪除牌組、一次背全部，量四種螢幕寬度有沒有左右捲動，也看主控台有沒有錯誤。
+"""整站檢查：每一節都打開、每一題都作答一次、互動文意選填做一次、把片語背完一天、播一次朗讀、匯入各種檔案的單字、刪除牌組、一次背全部、登入和同步（tests/login.py），量四種螢幕寬度有沒有左右捲動，也看主控台有沒有錯誤。
 
 用法（在儲存庫根目錄）：python3 tests/check.py
 需要 Python 的 Playwright：pip install playwright && playwright install chromium
@@ -6,6 +6,7 @@
 import asyncio, json, re, subprocess, sys, time
 from pathlib import Path
 from playwright.async_api import async_playwright
+import login
 
 ROOT = Path(__file__).resolve().parent.parent
 CHROME = '/usr/bin/google-chrome' if Path('/usr/bin/google-chrome').exists() else None
@@ -18,6 +19,10 @@ def audio_files(bad):
     none = sum('data-s' not in c for c in cards)
     if none: bad.append(f'{none} 個片語沒有語音檔，照 src/say.py 開頭的說明補')
     if ids - have or have - ids: bad.append(f'語音檔對不上：少 {len(ids - have)} 個，多 {len(have - ids)} 個')
+
+async def keep(pg, k):
+    """備份的按鈕收在一個可以打開的框裡"""
+    await pg.evaluate("document.querySelector('.cd-keep').open = true"); await pg.click(f'.cd-keep [data-do={k}]')
 
 async def sections(pg, w, bad):
     """每一節都打開；390px 時每一題都點正解"""
@@ -79,9 +84,9 @@ async def cards(pg, bad):
     for f in ('zh', 'cz', 'en'):
         await go('P'); await pg.click(f'[data-set=f] [data-v={f}]'); await pg.click('.cd-go'); await pg.wait_for_timeout(400); ok('正面 ' + f, await pg.locator('.ses .fc-' + f).count() == 1); await pg.click('.ses-go'); ok('背面 ' + f, await pg.locator('.ses .fc-a').count() == 1); await pg.click('.ses-x'); await pg.wait_for_timeout(500)
     # 備份碼：複製、清掉、貼回來
-    m = await mem(); await pg.click('.cd-keep [data-do=copy]'); await pg.wait_for_timeout(300); code = await pg.evaluate('navigator.clipboard.readText()'); ok('備份碼', bool(re.match(r'^C1\.[A-Za-z0-9+/=]{200,}$', code)))
+    m = await mem(); await keep(pg, 'copy'); await pg.wait_for_timeout(300); code = await pg.evaluate('navigator.clipboard.readText()'); ok('備份碼', bool(re.match(r'^C1\.[A-Za-z0-9+/=]{200,}$', code)))
     await pg.click('.cd-clr button'); await pg.click('.cd-clr .bad'); ok('清除', not (await mem())['c'])
-    await pg.click('.cd-keep [data-do=back]'); await pg.fill('.cd-out textarea', code[:-9]); await pg.click('.cd-out .btn >> nth=0'); await pg.wait_for_timeout(300); ok('不完整的備份碼要擋下來', '備份碼' in await pg.locator('.cd-msg').inner_text() and '還原之後' not in await pg.locator('.cd-msg').inner_text())
+    await keep(pg, 'back'); await pg.fill('.cd-out textarea', code[:-9]); await pg.click('.cd-out .btn >> nth=0'); await pg.wait_for_timeout(300); ok('不完整的備份碼要擋下來', '備份碼' in await pg.locator('.cd-msg').inner_text() and '還原之後' not in await pg.locator('.cd-msg').inner_text())
     await pg.fill('.cd-out textarea', code); await pg.click('.cd-out .btn >> nth=0'); await pg.wait_for_timeout(300); ok('讀得到張數', f'{len(m["c"])} 張背過的卡' in await pg.locator('.cd-msg').inner_text())
     await pg.click('.cd-out .btn >> nth=0'); await pg.wait_for_load_state('networkidle'); await pg.wait_for_timeout(400); ok('還原', (await mem())['c'] == m['c'])
     print(f'單字卡檢查了 {n_ok[0]} 項')
@@ -148,13 +153,13 @@ async def imports(ctx, pg, bad):
 
     # 重新整理之後還在；備份、刪掉、還原
     await pg.reload(wait_until='networkidle'); await pg.wait_for_timeout(300); ok('重新整理之後還在', len((await own())[0]['w']) == 130 and await nums('.dk:last-child .dk-n i') == [19, 0, 0], await nums('.dk .dk-n i')); m = await mem()
-    async with pg.expect_download() as dl: await pg.click('.cd-keep [data-do=file]')
+    async with pg.expect_download() as dl: await keep(pg, 'file')
     f = await (await dl.value).path(); ok('備份檔的名字', re.match(r'Cloze 備份 \d{4}-\d\d-\d\d\.txt$', (await dl.value).suggested_filename)); code = Path(f).read_text('utf8'); ok('備份檔', code.startswith('C1.'))
     await pg.click('.dk:last-child .dk-h'); await pg.click('.dk:last-child [data-do=name]'); await pg.fill('#dk-name', '改過的名字'); await pg.keyboard.press('Enter'); await pg.wait_for_timeout(200); ok('改名', (await own())[0]['name'] == '改過的名字')
     await pg.click('.dk:last-child [data-do=drop]'); await pg.click('.dk:last-child [data-do=dropped]'); await pg.wait_for_timeout(250); ok('刪掉這一組，進度也清掉', await own() == [] and not (await mem())['c'] and await pg.locator('.dk').count() == 1)
-    await pg.click('.cd-keep [data-do=back]'); await pg.set_input_files('.cd-out input[type=file]', dict(name='b.txt', mimeType='text/plain', buffer=code.encode())); await pg.wait_for_timeout(300); ok('備份裡有什麼', '匯入的單字 1 組共 130 個' in await pg.inner_text('.cd-msg'), await pg.inner_text('.cd-msg')); await pg.click('.cd-out .btn >> nth=0'); await pg.wait_for_load_state('networkidle'); await pg.wait_for_timeout(500); ok('還原單字和進度', len((await own())[0]['w']) == 130 and (await mem())['c'] == m['c'])
+    await keep(pg, 'back'); await pg.set_input_files('.cd-out input[type=file]', dict(name='b.txt', mimeType='text/plain', buffer=code.encode())); await pg.wait_for_timeout(300); ok('備份裡有什麼', '匯入的單字 1 組共 130 個' in await pg.inner_text('.cd-msg'), await pg.inner_text('.cd-msg')); await pg.click('.cd-out .btn >> nth=0'); await pg.wait_for_load_state('networkidle'); await pg.wait_for_timeout(500); ok('還原單字和進度', len((await own())[0]['w']) == 130 and (await mem())['c'] == m['c'])
     # 舊的備份碼（沒有匯入的單字）：這台裝置上匯入的和它的進度要留著
-    old = 'C0.' + __import__('base64').b64encode(json.dumps(dict(q={}, p=dict(c={'aaaaaa': [2, 30000, 9, 250, 0, 3, 0]}, d={}, x=[0, 0], n=35, s='all', f='en', a='0', h=0))).encode()).decode(); await pg.click('.cd-keep [data-do=back]'); await pg.fill('.cd-out textarea', old); await pg.click('.cd-out .btn >> nth=0'); await pg.wait_for_timeout(200); ok('說清楚會留著', '另外匯入的 1 組會留著' in await pg.inner_text('.cd-msg')); await pg.click('.cd-out .btn >> nth=0'); await pg.wait_for_load_state('networkidle'); await pg.wait_for_timeout(500); x = await mem(); ok('舊的備份碼', x['n'] == 35 and 'aaaaaa' in x['c'] and set(m['c']) <= set(x['c']) and len((await own())[0]['w']) == 130)
+    old = 'C0.' + __import__('base64').b64encode(json.dumps(dict(q={}, p=dict(c={'aaaaaa': [2, 30000, 9, 250, 0, 3, 0]}, d={}, x=[0, 0], n=35, s='all', f='en', a='0', h=0))).encode()).decode(); await keep(pg, 'back'); await pg.fill('.cd-out textarea', old); await pg.click('.cd-out .btn >> nth=0'); await pg.wait_for_timeout(200); ok('說清楚會留著', '另外匯入的 1 組會留著' in await pg.inner_text('.cd-msg')); await pg.click('.cd-out .btn >> nth=0'); await pg.wait_for_load_state('networkidle'); await pg.wait_for_timeout(500); x = await mem(); ok('舊的備份碼', x['n'] == 35 and 'aaaaaa' in x['c'] and set(m['c']) <= set(x['c']) and len((await own())[0]['w']) == 130)
 
     # 更新前就在背的人：進度、每天幾個、今天背了幾個都要接得上
     day = await pg.evaluate('SRS.dayOf(Date.now())'); u = await pg.evaluate("document.querySelector('.ph>li').dataset.u"); await pg.evaluate(f"STORE.swap([]).then(() => localStorage.setItem('cloze-p', JSON.stringify({{ c: {{ '{u}': [2, {day}, 3, 250, 0, 4, 0] }}, d: {{ {day}: [5, 3, 1] }}, x: [{day}, 10], n: 30, s: 'past', f: 'zh', a: '1', h: 1 }})))"); await pg.reload(wait_until='networkidle'); await pg.wait_for_timeout(300)
@@ -244,7 +249,7 @@ async def main():
         async with async_playwright() as p:
             b = await p.chromium.launch(executable_path=CHROME, args=['--no-sandbox'])
             for w, h in [(360, 740), (390, 844), (768, 1024), (1440, 900)]:
-                ctx = await b.new_context(viewport={'width': w, 'height': h}, service_workers='block', permissions=['clipboard-read', 'clipboard-write']); await ctx.add_init_script(SPY); pg = await ctx.new_page(); errs = []
+                ctx = await b.new_context(viewport={'width': w, 'height': h}, service_workers='block', permissions=['clipboard-read', 'clipboard-write']); await ctx.add_init_script(SPY); await ctx.route('**/*.supabase.co/**', lambda r: r.fulfill(status=200, body='{"code":"ok"}', content_type='application/json', headers={'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*'})); pg = await ctx.new_page(); errs = []      # 不要連到真的雲端
                 pg.on('pageerror', lambda e: errs.append(str(e)))
                 pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
                 await pg.goto(HOME, wait_until='networkidle')
@@ -252,7 +257,7 @@ async def main():
                 if w == 390: await cloze(pg, bad); await cards(pg, bad); await imports(ctx, pg, bad); await removing(pg, bad); await sweeping(pg, bad)
                 bad += [f'{w}px 主控台：{e}' for e in errs]
                 await ctx.close()
-            await b.close()
+            bad += await login.run(browser=b); await b.close()
     finally: srv.kill()
     print('\n'.join(bad) or '全部通過')
     return 1 if bad else 0

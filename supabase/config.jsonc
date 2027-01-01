@@ -1,0 +1,25 @@
+// 本機測試用的設定（supabase start）。正式環境的設定在 Supabase 的控制台，這裡寫的是要和它一樣的那幾項。
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "cloze",
+  "api": { "enabled": true, "port": 54321, "schemas": ["public"], "extra_search_path": ["public"], "max_rows": 1000 },
+  "db": { "port": 54322, "shadow_port": 54320, "major_version": 17, "seed": { "enabled": false } },
+  "auth": {
+    "enabled": true,
+    "site_url": "https://lucashsu0718.github.io/English-/",
+    "jwt_expiry": 3600,
+    "enable_refresh_token_rotation": true,
+    "refresh_token_reuse_interval": 10,
+    "minimum_password_length": 6,
+    // 正式環境預設要點確認信，但內建的寄信服務只寄給專案成員，所以註冊改由 functions/account 處理，不寄信
+    "email": { "enabled": true, "enable_confirmations": true }
+  },
+  // 這個函式自己檢查來的人是誰：註冊的人還沒有帳號，所以不能先要求登入
+  "functions": { "account": { "verify_jwt": false } },
+  "edge_runtime": { "enabled": true, "deno_version": 2 },
+  "studio": { "enabled": false },
+  "realtime": { "enabled": false },
+  "storage": { "enabled": false },
+  "analytics": { "enabled": false },
+  "local_smtp": { "enabled": false }
+}

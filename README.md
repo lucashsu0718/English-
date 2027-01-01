@@ -8,9 +8,11 @@
 
 想一次複習全部，按「一次背全部」：選全部牌組、某一組或某個小組（也可以只選還沒背的、背過的、不熟的），每一張都會背到，不受每天幾個的限制。不熟的隔幾張再出現，到記得為止；背到一半離開，下次可以接著背。結果算進進度，而且會把之後的複習分散到不同天。
 
-自己的單字也能匯入，和片語一起背，不用登入：在「單字卡」按「匯入單字」，貼上「英文 中文」一行一個的文字，或選檔案（文字檔、CSV、Excel、Word 的表格、Anki 的 `.apkg`，可以一次選很多個）。程式會自己認分隔符號、編碼和每一欄是什麼，認錯了可以改。匯入的單字分成一組一組，各自有每天的份量，可以改、加、刪；同樣的字再匯入一次是更新內容，進度不變。每一組都能刪掉，學測片語也可以（進度會留著，之後放得回來）。
+自己的單字也能匯入，和片語一起背：在「單字卡」按「匯入單字」，貼上「英文 中文」一行一個的文字，或選檔案（文字檔、CSV、Excel、Word 的表格、Anki 的 `.apkg`，可以一次選很多個）。程式會自己認分隔符號、編碼和每一欄是什麼，認錯了可以改。匯入的單字分成一組一組，各自有每天的份量，可以改、加、刪；同樣的字再匯入一次是更新內容，進度不變。每一組都能刪掉，學測片語也可以（進度會留著，之後放得回來）。
 
-外觀和 [solunar](https://github.com/lucashsu0718/solunar.github.io)、[Tides](https://github.com/lucashsu0718/tides) 同一套：首頁往下滑是介紹，各節一次顯示一節，作答紀錄、錯題本、搜尋和夜間配色都一樣。單字卡的進度和匯入的單字也存在裝置裡，換手機時用「單字卡」那一頁的備份搬。全站沒有外部服務，開過一次之後，離線也能用。
+外觀和 [solunar](https://github.com/lucashsu0718/solunar.github.io)、[Tides](https://github.com/lucashsu0718/tides) 同一套：首頁往下滑是介紹，各節一次顯示一節，作答紀錄、錯題本、搜尋和夜間配色都一樣。開過一次之後，離線也能用。
+
+不登入也能用全部的功能，進度存在裝置裡。用 email 和密碼登入之後，單字卡的進度、匯入的單字和作答紀錄會自動存到雲端，每台裝置都一樣：兩台都背過就合在一起，沒有網路的時候先留在裝置裡，連上再補。不想登入，也可以在「單字卡」那一頁存一份備份檔自己搬。
 
 ## 打開網站
 
@@ -75,6 +77,17 @@ D. rewritten :: 學生是自己重寫，不是被重寫
 
 換年度時，改 `src/ui/05-srs.js` 開頭的 `EXAM`（學測第一天），首頁的倒數和片語的考前複習就會跟著換。
 
+## 登入和同步
+
+帳號和資料放在 [Supabase](https://supabase.com) 的免費專案。網址和公開金鑰寫在 `src/config.py` 的 `CLOUD`（公開金鑰本來就是給網頁用的，誰看得到什麼由資料庫的規則管）；改成 `None` 再建置一次，登入就整個收起來，其他功能照常。
+
+- 資料表、安全規則和次數上限在 `supabase/migrations/`；註冊和刪除帳號的函式在 `supabase/functions/account/`。
+- 註冊不寄確認信，所以也不能用信箱重設密碼。忘記密碼的話，到還登入著的裝置改，或換一個 email 註冊，裝置上的進度會帶過去。
+- 免費專案大約一個禮拜沒有人用會暫停，這時網站照常能用，只是不會同步。一年內到 Supabase 的控制台按 **Resume project** 就會恢復，資料不會不見。
+- 免費方案的資料庫上限是 500 MB，所以限制每個帳號 12 MB、全部 3,000 個帳號。
+
+在自己的電腦上測：裝好 [Supabase CLI](https://supabase.com/docs/guides/local-development) 和 Docker，執行 `supabase start`，再用下面「檢查」裡的方法接過去。
+
 ## 檔案
 
 | 位置 | 內容 |
@@ -82,14 +95,16 @@ D. rewritten :: 學生是自己重寫，不是被重寫
 | `src/content/` | 各節觀念、題目、附錄 |
 | `src/figs/` | 圖：都是排好的字和格子，不畫插畫 |
 | `src/sims/` | 第 7 節的互動文意選填 |
-| `src/ui/` | 首頁的每一段、內頁樣式；`96-cloze.css` 是詞性標籤、空格、例句這些英文專用的元件；`05-srs.js` 是複習間隔的計算，`06-read.js`、`07-files.js` 讀匯入的文字和檔案，`08-store.js` 存匯入的單字，`97-cards.js` 是單字卡，`98-import.js` 是匯入的畫面，`99-backup.js` 是備份 |
-| `src/config.py` | 網站名稱、網址、單元 |
+| `src/ui/` | 首頁的每一段、內頁樣式；`96-cloze.css` 是詞性標籤、空格、例句這些英文專用的元件；`05-srs.js` 是複習間隔的計算，`06-read.js`、`07-files.js` 讀匯入的文字和檔案，`08-store.js` 存匯入的單字，`97-cards.js` 是單字卡，`98-import.js` 是匯入的畫面，`99-backup.js` 是備份，`05-merge.js` 把兩台裝置的紀錄合在一起，`99-cloud.js` 登入和同步，`99-me.js` 是帳號那一頁 |
+| `supabase/` | 雲端的資料表、安全規則和函式 |
+| `src/config.py` | 網站名稱、網址、單元、雲端的網址和公開金鑰 |
 | `src/build.py`、`src/layout.py` | 組成 `index.html`，挑出標題字型要用的字 |
 | `assets/app.js` | 換節、作答、錯題本、搜尋 |
 | `src/say.py`、`assets/say/` | 做語音檔的程式，和做好的語音檔（檔名是內容的代號） |
 | `assets/vendor/` | 讀 Anki 的 `.apkg` 用的 [sql.js](https://github.com/sql-js/sql.js) 和 [fzstd](https://github.com/101arrowz/fzstd)（MIT 授權），選了 `.apkg` 才會下載 |
 | `assets/cloze-phrases.txt` | 同一份片語的 Anki 匯入檔（產生出來的） |
-| `tests/check.py`、`tests/srs.mjs`、`tests/read.mjs` | 整站檢查、複習間隔的檢查、讀單字的檢查（`tests/files/` 是匯入用的範例檔） |
+| `tests/check.py`、`tests/login.py` | 整站檢查、登入和同步的檢查（`tests/files/` 是匯入用的範例檔） |
+| `tests/srs.mjs`、`tests/read.mjs`、`tests/merge.mjs` | 複習間隔、讀單字、合併紀錄的檢查 |
 
 ## 檢查
 
@@ -97,13 +112,20 @@ D. rewritten :: 學生是自己重寫，不是被重寫
 python3 tests/check.py
 ```
 
-會真的打開瀏覽器：每一節都打開、每一題都作答一次、互動文意選填做一次，把片語從頭背完一天、匯入各種檔案的單字、刪除牌組、一次背全部，也檢查四種螢幕寬度和主控台錯誤。需要 `pip install playwright && playwright install chromium`。
+會真的打開瀏覽器：每一節都打開、每一題都作答一次、互動文意選填做一次，把片語從頭背完一天、匯入各種檔案的單字、刪除牌組、一次背全部，再用幾個分開的瀏覽器當作手機和電腦，註冊、登入、各自背、各自匯入，看最後是不是一樣。也檢查四種螢幕寬度和主控台錯誤。需要 `pip install playwright && playwright install chromium`。
 
-只檢查複習間隔算得對不對、各種貼法和檔案讀得對不對（需要 Node）：
+登入的部分用的是測試裡的假雲端，不會碰到真的資料。要接到本機真正的 Supabase，先 `supabase start`，再把網址和公開金鑰給它：
+
+```
+python3 tests/login.py http://127.0.0.1:54321 sb_publishable_…
+```
+
+只檢查複習間隔算得對不對、各種貼法和檔案讀得對不對、兩台裝置合得對不對（需要 Node）：
 
 ```
 node tests/srs.mjs
 node tests/read.mjs
+node tests/merge.mjs
 ```
 
 ## 來源

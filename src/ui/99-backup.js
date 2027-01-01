@@ -2,22 +2,13 @@
    存成檔案和複製出來的是同一串。還原時，裡面有的換成裡面的；這台裝置上另外匯入的單字和它們的進度會留著。 */
 const BACKUP = (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], KEY = document.documentElement.dataset.key, MINE = KEY + '-p';
-  const b64 = { to: a => { let s = ''; for (let i = 0; i < a.length; i += 8192) s += String.fromCharCode(...a.subarray(i, i + 8192)); return btoa(s) }, from: s => Uint8Array.from(atob(s), c => c.charCodeAt(0)) };
-  const pipe = async (a, s) => new Uint8Array(await new Response(new Blob([a]).stream().pipeThrough(s)).arrayBuffer());
-  async function pack() {
-    const a = new TextEncoder().encode(JSON.stringify({ q: JSON.parse(localStorage.getItem(KEY)) || {}, p: CARDS.mem, k: CARDS.own }));
-    try { return 'C1.' + b64.to(await pipe(a, new CompressionStream('deflate-raw'))) } catch (e) { return 'C0.' + b64.to(a) }
-  }
-  const HURT = '備份碼不完整，重新複製一次試試。', all = (o, f) => o && typeof o === 'object' && Object.entries(o).every(f), nums = (r, n) => Array.isArray(r) && r.length === n && r.every(Number.isFinite);
+  const pack = () => { const { u, z, ...p } = CARDS.mem, { u: _, ...q } = JSON.parse(localStorage.getItem(KEY)) || {}; return ZIP.pack(JSON.stringify({ q, p, k: CARDS.own })) };      /* u、z 是這台裝置和雲端之間的記號，不跟著搬 */
+  const HURT = '備份碼不完整，重新複製一次試試。', WHY = { what: '這不是備份碼。要整串貼上，開頭是 C1. 或 C0.。', old: '這個瀏覽器太舊，打不開這份備份。更新系統之後再試。' };
   /* 內容是從外面來的，每個欄位都要對才收 */
-  const isDeck = D => /^[a-z0-9]{1,16}$/.test(D?.id) && typeof D.name === 'string' && Number.isFinite(D.at) && Array.isArray(D.g) && D.g.every(x => typeof x === 'string') && Array.isArray(D.c) && D.c.every(c => Array.isArray(c) && c.length === 8 && /^[a-z0-9]+\.[a-z0-9]+$/.test(c[0]) && Number.isInteger(c[1]) && c.every((x, i) => i === 1 || typeof x === 'string'));
   async function unpack(s) {
-    s = s.replace(/\s+/g, ''); const m = s.match(/^(C[01])\.([A-Za-z0-9+/=]+)$/); if (!m) throw Error('這不是備份碼。要整串貼上，開頭是 C1. 或 C0.。'); let a, o;
-    try { a = b64.from(m[2]) } catch (e) { throw Error(HURT) }
-    if (m[1] === 'C1') { if (!('DecompressionStream' in window)) throw Error('這個瀏覽器太舊，打不開這份備份。更新系統之後再試。'); try { a = await pipe(a, new DecompressionStream('deflate-raw')) } catch (e) { throw Error(HURT) } }
-    try { o = JSON.parse(new TextDecoder().decode(a)) } catch (e) { throw Error(HURT) }
-    if (!all(o?.p?.c, ([, r]) => nums(r, 7)) || !(o.k === undefined || (Array.isArray(o.k) && o.k.every(isDeck)))) throw Error('備份的內容不對，讀不出來。');
-    if (!all(o.p.g ?? {}, ([, g]) => Number.isFinite(g?.n) && nums(g.x, 2) && nums(g.t, 2))) o.p.g = {}; o.k ??= []; return o;
+    let o; try { s = await ZIP.open(s) } catch (e) { throw Error(WHY[e.message] || HURT) } try { o = JSON.parse(s) } catch (e) { throw Error(HURT) }
+    if (!FIT.each(o?.p?.c, r => FIT.nums(r, 7)) || !(o.k === undefined || (Array.isArray(o.k) && o.k.every(FIT.deck)))) throw Error('備份的內容不對，讀不出來。');
+    if (!FIT.each(o.p.g ?? {}, FIT.conf)) o.p.g = {}; delete o.p.u; delete o.p.z; o.k ??= []; return o;
   }
   async function restore({ q, p, k }) {
     const now = CARDS.mem, mine = CARDS.own.filter(D => !k.some(x => x.id === D.id)); p.g ??= {};

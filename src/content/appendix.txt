@@ -152,6 +152,6 @@ by no means、on behalf of、at random 看得懂|36
 字型是 [[Inter|https://github.com/rsms/inter]]（英文與數字）和 [[Noto Sans TC|https://github.com/google/fonts/tree/main/ofl/notosanstc]]（中文標題），只收錄用到的字，都採用 SIL Open Font License。中文內文用裝置本身的字型。
 [/list]
 [list 匯入單字]
-讀 Anki 的 .apkg 用了兩個開放原始碼的程式：[[sql.js|https://github.com/sql-js/sql.js]] 和 [[fzstd|https://github.com/101arrowz/fzstd]]，都採用 MIT 授權。檔案在手機或電腦裡直接讀，不會上傳。
+讀 Anki 的 .apkg 用了兩個開放原始碼的程式：[[sql.js|https://github.com/sql-js/sql.js]] 和 [[fzstd|https://github.com/101arrowz/fzstd]]，都採用 MIT 授權。檔案在手機或電腦裡直接讀，不會上傳；登入之後，讀出來的單字會和進度一起存到雲端。
 [/list]
 [licenses 字型與程式的完整授權]

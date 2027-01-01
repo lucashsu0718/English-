@@ -8,11 +8,12 @@ const CARDS = (() => {
   const AHEAD = 20;                     /* 沒有別的卡時，20 分鐘內要出現的學習卡先拿出來，和 Anki 一樣 */
   const SOLID = 7;                      /* 間隔幾天以上算「記牢了」 */
   const today = () => SRS.dayOf(Date.now());
-  /* c 每張卡的紀錄、d 每天 [新的, 複習, 按重來]、s 先背哪些片語、f 卡片正面、a 自動唸、h 用過朗讀、v 牌組改過幾次、gone 學測片語刪掉了（內容在各節裡，進度留著，隨時放得回來）、o 一次背全部的順序（r 打散、o 照順序）。
+  /* c 每張卡的紀錄、d 每天 [新的, 複習, 按重來]、s 先背哪些片語、f 卡片正面、a 自動唸、h 用過朗讀、v 牌組改過幾次、gone 學測片語刪掉了（內容在各節裡，進度留著，隨時放得回來）、o 一次背全部的順序（r 打散、o 照順序）、z 刪掉了、還沒告訴雲端的牌組、u 同步用的記號（見 99-cloud.js）。
      每一組各有 n 每天新的、x [哪一天, 多加幾個]、t [哪一天, 已經拿了幾個]：片語的放在最外層，匯入的放在 g[組的代號] */
-  const mem = { c: {}, d: {}, x: [0, 0], n: 20, g: {}, s: 'all', f: 'en', a: '0', h: 0, v: 0, gone: 0, o: 'r' }; let full = false;
-  const load = () => { try { Object.assign(mem, JSON.parse(localStorage.getItem(MINE))) } catch (e) { } mem.t ??= [today(), mem.d[today()]?.[0] || 0] }; load();
-  const save = () => { try { localStorage.setItem(MINE, JSON.stringify(mem)); full = false } catch (e) { full = true } };
+  const blank = () => ({ c: {}, d: {}, x: [0, 0], t: [0, 0], n: 20, g: {}, s: 'all', f: 'en', a: '0', gone: 0, o: 'r' }), mem = { ...blank(), t: undefined, h: 0, v: 0 }; let full = false;
+  const book = NOTE(MINE, mem, (b, m, t) => ({ ...MERGE.cards(b && { ...blank(), ...b }, m, { ...blank(), ...t }), h: m.h || t.h, v: Math.max(m.v, t.v || 0), z: { ...t.z, ...m.z }, u: t.u }));
+  const load = () => { book.read(); mem.t ??= [today(), mem.d[today()]?.[0] || 0] }; load();
+  const save = () => { try { book.write(); full = false } catch (e) { full = true } CLOUD.touch() };
 
   /* ---------- 一組一組的卡片 ---------- */
   const phrases = $$('.ph>li').map(el => ({ el, k: PH, u: el.dataset.u, n: el.closest('main>section').id.slice(1), past: 'y' in el.dataset, w: $('.ph-w', el).innerHTML, m: $('.ph-m', el).innerHTML, e: $('.ph-e', el).innerHTML, t: $('.ph-t', el).innerHTML, x: $('.ph-n', el)?.innerHTML || '', p: '', y: $$('.ph-y', el).map(y => y.outerHTML).join(''), s: el.dataset.s?.split(' ') || [] }));
@@ -26,7 +27,7 @@ const CARDS = (() => {
   }
   const own = new Map(); let decks = [BASE], all = phrases, seen = 0, lost = false;
   const rebuild = () => { decks = [...(mem.gone ? [] : [BASE]), ...[...own.values()].sort((a, b) => a.at - b.at).map(dress)]; all = decks.flatMap(D => D.cards) };
-  const fetchOwn = () => STORE.all().then(l => { own.clear(); l.forEach(D => own.set(D.id, D)); lost = false; seen = mem.v; rebuild() }, () => { lost = true }).then(() => refresh());
+  const fetchOwn = () => STORE.all().then(l => { own.clear(); l.forEach(D => own.set(D.id, D)); lost = false; seen = mem.v; rebuild() }, () => { lost = true }).then(() => refresh()); let loaded;
   const deckOf = k => decks.find(D => D.id === k), of = n => phrases.filter(c => c.n === n);
 
   const rec = c => mem.c[c.u];
@@ -91,7 +92,7 @@ const CARDS = (() => {
   function frame(name, x) {
     const box = document.createElement('div'); box.className = 'ses' + (x.run ? ' all' : ''); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', name);
     box.innerHTML = '<header class="ses-top"><button type="button" class="ses-x" aria-label="結束"></button><p class="ses-n"></p><button type="button" class="ses-u" aria-label="回到上一張" disabled></button><i class="ses-p"></i></header><div class="ses-card" aria-live="polite"></div><footer class="ses-act"></footer>';
-    LAYER.open(box, () => { hush(); ses = null; refresh() }); ses = { box, undo: [], ...x };
+    LAYER.open(box, () => { hush(); ses = null; refresh(); CLOUD.soon() }); ses = { box, undo: [], ...x };
     $('.ses-x', box).addEventListener('click', LAYER.close); $('.ses-u', box).addEventListener('click', undo);
     box.addEventListener('click', e => { if (!ses) return; const b = e.target.closest('[data-say]'); if (b) { e.stopPropagation(); speak(ses.c, b.dataset.say); return } if (ses.stage === 'front' && e.target.closest('.ses-card')) flip() });
     ask();
@@ -281,8 +282,8 @@ ${D.groups.length > 1 ? `<ol class="cd-decks">${D.groups.map(g => `<li data-n="$
     $$('.cd-now dd', P).forEach((x, i) => x.textContent = [n, p.L.length, p.R.length][i]);
     go.hidden = !sum && !unseen(p); go.classList.toggle('ghost', !sum); go.textContent = sum ? (log ? '繼續背' : '開始背') : '再背 10 個新的'; go.dataset.more = sum ? '' : 1;
     const R = rest(); $('.cd-all', P).hidden = !decks.length; $('.cd-all', P).textContent = '一次背全部' + (R ? `，還有 ${R.q.length} 張` : '');
-    $('.cd-say', P).textContent = full ? '進度存不下來：這台裝置給網站的空間滿了。先到下面存一份備份。' : !decks.length ? '還沒有牌組。匯入自己的單字，或把學測片語放回來。' : !begun ? '看到正面，先自己想答案，再翻面對。' : !sum ? `今天背完了。${tom ? `明天有 ${tom} 個要複習。` : ''}` : log ? `今天學了 ${log[0]} 個新的，複習了 ${log[1]} 個。` : '';
-    $('.cd-home', P).hidden = !(/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) || navigator.standalone || matchMedia('(display-mode:standalone)').matches;
+    $('.cd-say', P).textContent = full ? '進度存不下來：這台裝置給網站的空間滿了。先到下面存一份備份檔。' : !decks.length ? '還沒有牌組。匯入自己的單字，或把學測片語放回來。' : !begun ? '看到正面，先自己想答案，再翻面對。' : !sum ? `今天背完了。${tom ? `明天有 ${tom} 個要複習。` : ''}` : log ? `今天學了 ${log[0]} 個新的，複習了 ${log[1]} 個。` : '';
+    $('.cd-ios', P).hidden = !(/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) || navigator.standalone || matchMedia('(display-mode:standalone)').matches;
     $('.dk-lost', P).hidden = !lost; $('.dk-re', P).hidden = !mem.gone; const z = $('.dk-bin', P); z.hidden = !bin; z.innerHTML = bin ? `<span>刪掉了「${esc(bin.D.name)}」。</span><button type="button" data-do="undrop">復原</button>` : ''; panels(); $$('.seg[data-set]', P).forEach(g => $$('button', g).forEach(b => b.setAttribute('aria-pressed', String(mem[g.dataset.set] === b.dataset.v))));
     const k = { k: 0, r: 0, l: 0, x: 0 }; all.forEach(c => k[kind(c)]++); const bar = $('.cd-bar', P); for (const i in k) { const b = $('i.' + i, bar); if (b) { b.style.flexGrow = k[i]; b.hidden = !k[i] } $(`.cd-key .${i} b`, P).textContent = k[i] } bar.style.setProperty('--x', k.x); bar.setAttribute('aria-label', `記牢了 ${k.k} 個，複習中 ${k.r} 個，學習中 ${k.l} 個，還沒背 ${k.x} 個`);
     const w = [...Array(7)].map((_, i) => i ? due(p.d + i, true) : p.L.length + p.R.length), top = Math.max(...w); $('.cd-week', P).hidden = !top;
@@ -300,7 +301,8 @@ ${D.groups.length > 1 ? `<ol class="cd-decks">${D.groups.map(g => `<li data-n="$
   /* ---------- 按鈕 ---------- */
   document.addEventListener('click', e => {
     const b = e.target.closest('button'); if (b && !ses) {
-      const d = b.dataset, li = b.closest('.dk'), k = b.closest('[data-k]')?.dataset.k;
+      const d = b.dataset, li = b.closest('.dk'), k = b.closest('[data-k]')?.dataset.k, late = (b.matches('.cd-go') || d.deck || 'all' in d) && CLOUD.ready();
+      if (late) { if (b.ariaBusy !== 'true') { b.ariaBusy = 'true'; late.then(() => { b.ariaBusy = null; if (b.isConnected && b.offsetParent && !LAYER.on) b.click() }) } return }      /* 剛打開，別台裝置的進度還沒拿到：等一下再開始 */
       if (b.matches('.cd-go')) { if (d.more) extra(10); start() }
       else if (d.do === 'undrop') undrop(); else if (d.do === 'rejoin') rejoin(); else if ('all' in d) choose(d.all);
       else if (b.matches('.dk-h')) { unfolded = unfolded === k ? '' : k; act(li); panels() }
@@ -324,20 +326,32 @@ ${D.groups.length > 1 ? `<ol class="cd-decks">${D.groups.map(g => `<li data-n="$
   let bin = null; const changed = () => { seen = ++mem.v; save(); rebuild(); refresh() };
   async function drop(k) {
     if (k === PH) { mem.gone = 1; bin = null }
-    else { const c = Object.fromEntries(Object.entries(mem.c).filter(([u]) => u.startsWith(k + '.'))); await STORE.del(k); bin = { D: own.get(k), c, g: mem.g[k] }; own.delete(k); for (const u in c) delete mem.c[u]; delete mem.g[k] }
+    else { const c = Object.fromEntries(Object.entries(mem.c).filter(([u]) => u.startsWith(k + '.'))); await STORE.del(k); bin = { D: own.get(k), c, g: mem.g[k] }; own.delete(k); for (const u in c) delete mem.c[u]; delete mem.g[k]; mem.z = { ...mem.z, [k]: 1 } }
     if (unfolded === k) unfolded = ''; changed(); const b = $(k === PH ? '.dk-re' : '.dk-bin button'), r = b.getBoundingClientRect(); b.focus({ preventScroll: true }); if (r.top < 90 || r.bottom > innerHeight - 20) scrollTo(0, scrollY + r.top - innerHeight / 2);      /* 復原的按鈕要看得到 */
   }
-  async function undrop() { const { D, c, g } = bin; try { await STORE.put(D) } catch (e) { $('.dk-bin span').textContent = '沒有復原，再按一次試試。'; return } bin = null; own.set(D.id, D); Object.assign(mem.c, c); if (g) mem.g[D.id] = g; unfolded = D.id; changed(); $(`.dk[data-k="${D.id}"] .dk-h`).focus({ preventScroll: true }) }
+  async function undrop() { const { D, c, g } = bin; try { await STORE.put(D) } catch (e) { $('.dk-bin span').textContent = '沒有復原，再按一次試試。'; return } bin = null; own.set(D.id, D); Object.assign(mem.c, c); if (g) mem.g[D.id] = g; if (mem.z) delete mem.z[D.id]; unfolded = D.id; changed(); $(`.dk[data-k="${D.id}"] .dk-h`).focus({ preventScroll: true }) }
   function rejoin() { mem.gone = 0; changed(); if (cur === 'P') $('.dk[data-k=ph] .dk-h').focus({ preventScroll: true }) }
   /* 改了單字的拼法：代號會變，進度跟著搬過去。to 是空的就是刪掉這張卡 */
   function move(from, to) { if (to && mem.c[from]) mem.c[to] = mem.c[from]; delete mem.c[from]; save() }
   function unfold(k, jump = true) { unfolded = k; page(); const li = $(`.dk[data-k="${k}"]`); if (!li || !jump) return; scrollTo(0, scrollY + li.getBoundingClientRect().top - 90); $('.dk-h', li).focus({ preventScroll: true }) }
+
+  /* ---------- 同步用的（99-cloud.js） ---------- */
+  const give = () => { const o = {}; for (const k in blank()) o[k] = mem[k]; return o };
+  /* 換成合好的：C 進度、R 還沒背完的、L 全部的牌組。正在背的時候也會來：手上這張沒有變就不動它 */
+  async function take(C, R, L) {
+    const old = new Map(own), c = ses?.c, r = c && JSON.stringify(rec(c)), { gone } = mem; Object.assign(mem, C); own.clear(); L.forEach(D => own.set(D.id, D)); const put = L.filter(D => old.get(D.id) !== D), del = [...old.keys()].filter(k => !own.has(k));
+    if (put.length || del.length || mem.gone !== gone) { seen = ++mem.v; rebuild() } if (mem.z) for (const k in mem.z) if (own.has(k)) delete mem.z[k]; if (!ses?.run) keep(R); save();
+    if (!ses) refresh(); else if (ses.stage !== 'end') { const q = ses.run; if (q) { const n = q.q.length; q.q = q.q.filter(card); q.n -= n - q.q.length } const now = card(c.u); if (!now || JSON.stringify(rec(now)) !== r) ask(); else { ses.c = now; if (!q) { const p = piles(ses.s); ses.count = [fresh(p, left), p.L.length, p.R.length] } top() } }
+    if (!lost) { for (const D of put) await STORE.put(D); for (const k of del) await STORE.del(k) }      /* 讀不到 IndexedDB 的時候只放在記憶體裡，不去動它 */
+  }
+  /* 先讀最新的：可能在另一個分頁背過、匯入過 */
+  const latest = async () => { load(); await loaded; if (lost || mem.v !== seen) await (loaded = fetchOwn()) };
 
   /* ---------- 給 app.js 用的 ---------- */
   let cur = ''; const show = id => { if (id !== 'P') bin = null; cur = id; if (id === 'P') page(); else list(id) };
   const refresh = () => { tally(); if (!cur) return; show(cur); if (part(cur)) COVER.opener(cur) };
   const again = () => { if (ses) return; load(); if (mem.v !== seen) fetchOwn(); else refresh() };      /* 可能在另一個分頁背過、匯入過，先讀最新的 */
   document.addEventListener('visibilitychange', () => { if (!document.hidden) again() }); addEventListener('storage', e => { if (e.key === MINE) again() });
-  rebuild(); tally(); fetchOwn();
-  return { show, part, start, put, drop, move, unfold, when, kind, rec, mem, total: phrases.length, past: phrases.filter(c => c.past).length, get daily() { return mem.gone ? 0 : mem.n }, get phrases() { return !mem.gone }, get own() { return [...own.values()].sort((a, b) => a.at - b.at) }, raw: k => own.get(k), card: u => all.find(c => c.u === u) };
+  rebuild(); tally(); loaded = fetchOwn();
+  return { show, part, start, put, drop, move, unfold, when, kind, rec, mem, blank, save, give, take, latest, get run() { try { return ses?.run || JSON.parse(localStorage.getItem(RUN)) } catch (e) { return null } }, get studying() { return !!ses }, get been() { return all.filter(been).length }, total: phrases.length, past: phrases.filter(c => c.past).length, get daily() { return mem.gone ? 0 : mem.n }, get phrases() { return !mem.gone }, get own() { return [...own.values()].sort((a, b) => a.at - b.at) }, raw: k => own.get(k), card: u => all.find(c => c.u === u) };
 })();
