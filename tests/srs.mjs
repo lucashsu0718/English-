@@ -35,4 +35,18 @@ ok('每張卡在考前一週一定會再出現一次', () => {
   console.log('   模擬', Object.keys(cards).length, '張');
 });
 ok('考前一週的複習平均分在七天', () => { const c = Array(7).fill(0); for (let i = 0; i < 700; i++) c[SRS.answer([2, D, 20, 250, 0, 5, 0], 3, T, 'k' + i)[1] - (SRS.EXAM - 7)]++; assert.ok(Math.min(...c) > 60 && Math.max(...c) < 145, String(c)) });
+ok('一次背全部：沒背過的，第一眼就會 → 4～8 天後，挑最空的一天', () => {
+  assert.deepEqual(SRS.pass(undefined, true, T, u).slice(0, 7), [2, D + 4, 4, 250, 0, 1, 0]); assert.equal(SRS.pass(null, true, T, u, d => d === D + 6 ? 2 : 9)[1], D + 6);
+});
+ok('一次背全部：不熟 → 和重來一樣；後來記得 → 明天', () => {
+  const a = SRS.pass(undefined, false, T, u); assert.deepEqual(a, SRS.answer(null, 1, T, u)); assert.deepEqual(SRS.pass(a, true, T + 6e4, u).slice(0, 4), [2, D + 1, 1, 250]);
+  const b = SRS.pass([2, D + 9, 12, 250, 0, 4, 0], false, T, u); assert.deepEqual([b[0], b[3], b[6]], [3, 230, 1]); assert.deepEqual(SRS.pass(b, true, T + 6e4, u), [2, D + 1, 1, 230, 0, 6, 1]);
+});
+ok('一次背全部：到期的照「良好」，還沒到期的不動', () => { const r = [2, D, 3, 250, 0, 4, 0], x = [2, D + 5, 9, 250, 0, 4, 0]; assert.deepEqual(SRS.pass(r, true, T, u), SRS.answer(r, 3, T, u)); assert.deepEqual(SRS.pass(x, true, T, u), x) });
+ok('一次背全部：一天背 900 張，不會全部擠在同一天回來', () => {
+  const c = {}, n = {}, busy = d => n[d] || 0; let s = 0; for (let i = 0; i < 900; i++) { const k = 'w' + i; let r = undefined; if (i % 5 < 2) r = SRS.pass(r, false, T + s++, k); r = SRS.pass(r, true, T + s++, k, busy); c[k] = r; n[r[1]] = busy(r[1]) + 1 }
+  const v = [1, 2, 3, 4, 5, 6, 7, 8].map(k => busy(D + k)); assert.equal(v.reduce((a, b) => a + b), 900); assert.ok(Math.max(...v) <= 125 && v[0] >= 100, String(v)); console.log('   接下來八天', v.join('、'));
+});
+ok('一次背全部：少的時候，不熟的全部排在明天', () => { const n = {}; for (let i = 0; i < 60; i++) { const r = SRS.pass(SRS.pass(undefined, false, T, 'w' + i), true, T, 'w' + i, d => n[d] || 0); n[r[1]] = (n[r[1]] || 0) + 1 } assert.deepEqual(n, { [D + 1]: 60 }) });
+ok('一次背全部：不會排到學測那天以後', () => { for (let d = D; d < SRS.EXAM - SRS.WEEK; d++) for (let i = 0; i < 20; i++) { const t = T + (d - D) * 864e5; for (const r of [undefined, [1, 0, 0, 250, 0, 1, 0]]) { const a = SRS.pass(r, true, t, 'k' + i, x => x % 7); assert.ok(a[1] > d && a[1] < SRS.EXAM, `${d - D} ${a}`) } } });
 console.log(`排程 ${n} 項都通過`);

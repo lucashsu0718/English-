@@ -19,5 +19,10 @@ const LAYER = (() => {
   function fit() { if (!now || !vv) return; const up = vv.scale < 1.02 && innerHeight - vv.height > 90, s = now.box.style; s.top = up ? vv.offsetTop + 'px' : ''; s.height = up ? vv.height + 'px' : ''; s.bottom = up ? 'auto' : '' }
   vv?.addEventListener('resize', fit); vv?.addEventListener('scroll', fit);
   addEventListener('keydown', e => { if (now && e.key === 'Escape' && !e.isComposing && e.keyCode !== 229) { e.stopImmediatePropagation(); close() } }, true);      /* 輸入法選字時的 Esc 不算 */
-  return { open, close, popped, get on() { return !!now } };
+  /* 一頁的外框：上面是標題和關閉，中間可以捲動（.sh-in），下面放按鈕（.ses-act）。匯入、看全部的卡、一次背全部的選項用它 */
+  function sheet(name, label = name) {
+    const b = document.createElement('div'); b.className = 'ses sheet'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-modal', 'true'); b.setAttribute('aria-label', label);
+    b.innerHTML = '<header class="ses-top"><button type="button" class="ses-x" aria-label="關閉"></button><p class="sh-t"></p></header><div class="sh-main"><div class="sh-in"></div></div><footer class="ses-act"></footer>'; b.querySelector('.sh-t').textContent = name; b.querySelector('.ses-x').addEventListener('click', close); return b;
+  }
+  return { open, close, popped, sheet, get on() { return !!now } };
 })();

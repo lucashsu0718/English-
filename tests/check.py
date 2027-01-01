@@ -1,4 +1,4 @@
-"""整站檢查：每一節都打開、每一題都作答一次、互動文意選填做一次、把片語背完一天、播一次朗讀、匯入各種檔案的單字、刪除牌組，量四種螢幕寬度有沒有左右捲動，也看主控台有沒有錯誤。
+"""整站檢查：每一節都打開、每一題都作答一次、互動文意選填做一次、把片語背完一天、播一次朗讀、匯入各種檔案的單字、刪除牌組、一次背全部，量四種螢幕寬度有沒有左右捲動，也看主控台有沒有錯誤。
 
 用法（在儲存庫根目錄）：python3 tests/check.py
 需要 Python 的 Playwright：pip install playwright && playwright install chromium
@@ -202,6 +202,41 @@ async def removing(pg, bad):
     await pg.click('.dk-re'); await pg.wait_for_timeout(150); m = await mem(); ok('放回來，進度還在', await names() == ['學測片語'] and await nums('.dk .dk-n i') == [17, 0, 0] and m['c'] == {u: r for u, r in before['c'].items() if '.' not in u}, await nums('.dk .dk-n i')); await drop('學測片語'); await pg.evaluate("location.hash = '#s31'"); await pg.wait_for_timeout(200); await pg.click('#s31 [data-deck]'); await pg.wait_for_timeout(350); ok('從那一節放回來直接背', await pg.locator('.ses').count() == 1 and await pg.inner_text('#s31 [data-deck]') == '背這一節'); await pg.click('.ses-x'); await pg.wait_for_timeout(420)
     print(f'刪除牌組檢查了 {n_ok[0]} 項')
 
+async def sweeping(pg, bad):
+    """一次背全部：範圍和數量、不熟的隔幾張再出現、回到上一張、離開再接著背、算進進度的規則、刪掉牌組"""
+    n_ok = [0]
+    def ok(name, cond, more=''):
+        n_ok[0] += 1
+        if not cond: bad.append(f'一次背全部：{name} {more}')
+    nums = lambda s: pg.evaluate(f"[...document.querySelectorAll('{s}')].map(x => +x.textContent)"); mem = lambda: pg.evaluate("JSON.parse(localStorage.getItem('cloze-p') || '{}')"); word = lambda: pg.evaluate("document.querySelector('.ses .fc-w').firstChild.textContent"); label = lambda: pg.inner_text('.cd-all'); go = '.sheet .ses-act .btn'
+    async def one(g): await pg.click('.ses-go'); await pg.click(f'.ses [data-g="{g}"]')
+    async def leave(): await pg.click('.ses-x'); await pg.wait_for_timeout(420)
+    await pg.set_viewport_size(dict(width=390, height=844)); await pg.evaluate("localStorage.clear(); STORE.swap([])"); await pg.goto(HOME + '#sP'); await pg.reload(wait_until='networkidle'); await pg.wait_for_timeout(300)
+    W = 'kite zebra apple banana cherry grape lemon mango orange peach'.split(); await pg.click('[data-im]'); await pg.fill('#im-t', 'Unit 1\n' + '\n'.join(f'{w} 意思{w}' for w in W) + '\nUnit 2\nplum 李子\nolive 橄欖'); await pg.wait_for_timeout(420); await pg.fill('.im-n input', '水果'); await pg.click('.im-go'); await pg.wait_for_selector('.im-end'); await pg.click('.im-back'); await pg.wait_for_timeout(420); k = await pg.evaluate("CARDS.own[0].id")
+    # 選範圍
+    await pg.click('.cd-all'); ok('全部牌組', await pg.inner_text(go) == '開始，一共 566 張' and await pg.input_value('#al-s') == ''); t = await pg.locator('#al-s option').all_inner_texts(); ok('範圍的選單', [t[0], t[1], t[2].strip(), t[-3], t[-1].strip()] == ['全部牌組（566 張）', '學測片語（554 張）', '考過的片語（272 張）', '水果（12 張）', 'Unit 2（2 張）'], t[:3] + t[-3:]); await pg.click('[data-al=f] [data-w=b]'); ok('沒有背過的就不能開始', await pg.locator(go).is_disabled() and await pg.inner_text(go) == '沒有這種卡片')
+    await leave(); await pg.click(f'.dk[data-k="{k}"] [data-all]'); ok('從某一組按進來', await pg.input_value('#al-s') == k and await pg.inner_text(go) == '開始，一共 12 張'); await pg.select_option('#al-s', k + '/0'); ok('只背一個小組', await pg.inner_text(go) == '開始，一共 10 張'); await pg.click('[data-al=o] [data-w=o]'); await pg.click(go)
+    # 背：照順序、不熟的隔 8 張再出現、回到上一張
+    ok('照順序，從第一個開始', await word() == 'kite' and (await pg.inner_text('.ses-n')).split() == ['0', '/', '10', '張']); await pg.click('.ses-go'); ok('只有兩個按鈕，寫清楚下次什麼時候', await pg.locator('.ses [data-g]').all_inner_texts() == ['等一下再出現\n不熟', '4 天後再複習\n記得'], await pg.locator('.ses [data-g]').all_inner_texts()); await pg.click('.ses .g1'); ok('不熟的會記下來', '1\n不熟' in await pg.inner_text('.ses-n') or '1不熟' in (await pg.inner_text('.ses-n')).replace('\n', ''), await pg.inner_text('.ses-n'))
+    await pg.click('.ses-u'); ok('回到上一張', await word() == 'kite' and not (await mem())['c'] and '不熟' not in await pg.inner_text('.ses-n')); await one(1); got = []
+    for _ in range(8): got.append(await word()); await one(3)
+    ok('中間隔了 8 張', got == W[1:9] and await word() == 'kite', got)
+    # 離開、重新整理、接著背
+    await pg.go_back(); await pg.wait_for_timeout(450); ok('離開後寫著還有幾張', await label() == '一次背全部，還有 2 張', await label()); await pg.reload(wait_until='networkidle'); await pg.wait_for_timeout(300); ok('重新整理之後還在', await label() == '一次背全部，還有 2 張'); await pg.click('.cd-all'); ok('上次背到哪裡', 'Unit 1。背過 8 張，還有 2 張' in await pg.inner_text('.al-last') and (await pg.inner_text(go)).startswith('重新開始')); await pg.click('.al-last .btn'); await pg.wait_for_timeout(150); ok('接著背同一張', await word() == 'kite'); await one(3); ok('剩最後一張', await word() == 'peach'); await pg.keyboard.press('Space'); await pg.keyboard.press('2'); await pg.wait_for_timeout(100)
+    ok('背完的畫面', '全部背完了' in await pg.inner_text('.ses-end') and '一共 10 張，不熟的 1 張' in await pg.inner_text('.ses-end') and 'kite' in await pg.inner_text('.ses-end ul'), await pg.inner_text('.ses-end')); m = await mem(); day = await pg.evaluate('SRS.dayOf(Date.now())'); r = {w: m['c'][u] for w, u in zip(W, await pg.evaluate("CARDS.own[0].c.map(c => c[0])"))}
+    ok('不熟的明天複習，記得的分散在 4～8 天後', r['kite'][:2] == [2, day + 1] and sorted(x[1] - day for w, x in r.items() if w != 'kite') == [4, 4, 5, 5, 6, 6, 7, 7, 8], [x[1] - day for x in r.values()]); ok('算進今天的份量', m['d'][str(day)] == [10, 0, 1] and m['g'][k]['t'] == [day, 10])
+    await pg.click('.ses-more'); await pg.wait_for_timeout(150); ok('再背一次不熟的', await word() == 'kite' and '1 張' in await pg.inner_text('.ses-n')); await one(3); ok('這次都記得', '每一張都記得' in await pg.inner_text('.ses-end')); ok('明天的複習沒有被改掉', (await mem())['c'] == m['c']); await pg.click('.ses-ok'); await pg.wait_for_timeout(420); ok('背完就不再寫還有幾張', await label() == '一次背全部'); ok('這一組今天剩下沒背過的', await nums(f'.dk[data-k="{k}"] .dk-n i') == [2, 0, 0], await nums(f'.dk[data-k="{k}"] .dk-n i'))
+    # 到期的照良好、還沒到期的不動；早就會了的不算
+    u = await pg.evaluate("CARDS.own[0].c.map(c => c[0])"); await pg.evaluate(f"const m = JSON.parse(localStorage.getItem('cloze-p')); m.c['{u[1]}'] = [2, {day}, 3, 250, 0, 4, 0]; m.c['{u[2]}'] = [9, 0, 0, 250, 0, 0, 0]; localStorage.setItem('cloze-p', JSON.stringify(m))"); await pg.reload(wait_until='networkidle'); await pg.wait_for_timeout(300); await pg.click('.cd-all'); await pg.select_option('#al-s', k); ok('早就會了的不算', await pg.inner_text(go) == '開始，一共 11 張'); before = (await mem())['c']
+    for w, n in (('x', 2), ('w', 0), ('b', 9)): await pg.click(f'[data-al=f] [data-w={w}]'); ok(f'篩選 {w}', await pg.inner_text(go) == (f'開始，一共 {n} 張' if n else '沒有這種卡片'), await pg.inner_text(go))
+    await pg.click(go); await pg.wait_for_timeout(150); await pg.evaluate("(() => { let n = 0; while (document.querySelector('.ses-go') && n++ < 50) { document.querySelector('.ses-go').click(); document.querySelector('.ses .g3').click() } })()"); a = (await mem())['c']; ok('只有到期的那張往後排', a[u[1]][1] > day and a[u[1]][2] > 3 and {x: v for x, v in a.items() if x != u[1]} == {x: v for x, v in before.items() if x != u[1]}); await pg.click('.ses-ok'); await pg.wait_for_timeout(420)
+    # 片語：打散、朗讀；背到一半刪掉牌組也不會壞；清除進度
+    await pg.click('.cd-all'); await pg.select_option('#al-s', 'ph/31'); await pg.click('[data-al=o] [data-w=r]'); await pg.click(go); await pg.wait_for_timeout(200); await pg.click('.ses .say-b'); await pg.wait_for_function('_a.at(-1)?.currentTime > .1', timeout=8000); ok('朗讀', '/say/' in await pg.evaluate('_a.at(-1).src')); q = await pg.evaluate("JSON.parse(localStorage.getItem('cloze-r')).q"); o = await pg.evaluate("[...document.querySelectorAll('#s31 .ph>li')].map(x => x.dataset.u)"); ok('打散，一張都沒少', q != o and sorted(q) == sorted(o)); await leave()
+    await pg.click('.cd-all'); await pg.select_option('#al-s', k); await pg.click(go); await pg.wait_for_timeout(200); await one(1); await leave(); ok('重新開始會蓋掉上次的', await label() == '一次背全部，還有 11 張'); await pg.evaluate(f"CARDS.unfold('{k}')"); await pg.click(f'.dk[data-k="{k}"] [data-do=drop]'); await pg.click(f'.dk[data-k="{k}"] [data-do=dropped]'); await pg.wait_for_timeout(200); ok('牌組刪掉了', await label() == '一次背全部'); await pg.click('.dk-bin button'); await pg.wait_for_timeout(200); ok('復原之後可以接著背', await label() == '一次背全部，還有 11 張')
+    await pg.click('.cd-clr button'); await pg.click('.cd-clr .bad'); await pg.wait_for_timeout(150); ok('清除進度也一起清', await label() == '一次背全部')
+    for w in (320, 360, 1440): await pg.set_viewport_size(dict(width=w, height=800)); await pg.click('.cd-all'); ok(f'{w}px 左右不會捲動', await pg.evaluate("(() => { const m = document.querySelector('.sh-main'); return m.scrollWidth <= m.clientWidth && [...document.querySelectorAll('.al-r .seg button')].every(b => b.scrollWidth <= b.clientWidth + 1) })()")); await leave()
+    await pg.set_viewport_size(dict(width=390, height=844)); print(f'一次背全部檢查了 {n_ok[0]} 項')
+
 async def main():
     srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8765', '-d', str(ROOT)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
     bad = []; audio_files(bad)
@@ -214,7 +249,7 @@ async def main():
                 pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
                 await pg.goto(HOME, wait_until='networkidle')
                 await sections(pg, w, bad)
-                if w == 390: await cloze(pg, bad); await cards(pg, bad); await imports(ctx, pg, bad); await removing(pg, bad)
+                if w == 390: await cloze(pg, bad); await cards(pg, bad); await imports(ctx, pg, bad); await removing(pg, bad); await sweeping(pg, bad)
                 bad += [f'{w}px 主控台：{e}' for e in errs]
                 await ctx.close()
             await b.close()

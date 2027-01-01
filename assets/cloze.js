@@ -117,9 +117,18 @@ const SRS = (() => {
     if (g === 3 && k + 1 < st.length) return [s, m + st[k + 1], i, e, k + 1, n, l];
     const v = place(u, n, s === 3 ? (g === 4 ? i + 1 : i) : g === 4 ? EASY : GRADUATE, d); return [2, d + v, v, e, 0, n, l];
   }
+  /* 「一次背全部」用的，只有記得和不熟兩種答案，不管時間到了沒。
+     不熟：和「重來」一樣。記得：時間到了的照「良好」，還沒到的不動；沒背過、第一眼就會的，排到 4～8 天後；剛才不熟、後來記得的，排到明天，明天滿了就往後兩天排。
+     一次背幾百張，不能全部擠在同一天回來：busy(第幾天) 是那天已經有幾張，挑比較空的那一天 */
+  const ROOM = 100;
+  function pass(r, ok, t, u, busy = () => 0) {
+    if (!ok) return answer(r, 1, t, u); const d = dayOf(t); if (r && r[0] === 2) return r[1] <= d ? answer(r, 3, t, u) : r;
+    const span = r ? [1, 2, 3] : [4, 5, 6, 7, 8], n = span.map(k => busy(d + k)), calm = span[n.indexOf(Math.min(...n))], k = r ? span.find((_, i) => n[i] < ROOM) ?? calm : calm;
+    const v = d < EXAM - WEEK && d + k >= EXAM ? EXAM - WEEK + hash(u) % WEEK - d : k, [, , , e, , c, l] = r || [1, 0, 0, EASE, 0, 0, 0]; return [2, d + v, v, e, 0, c + 1, l];
+  }
   /* 按鈕上的字：多久之後再出現 */
   const wait = (r, t) => r[0] === 2 ? (v => v < 60 ? v + ' 天' : Math.round(v / 30) + ' 個月')(r[1] - dayOf(t)) : Math.max(1, r[1] - minOf(t)) + ' 分';
-  return { EXAM, WEEK, dayOf, minOf, hash, answer, wait };
+  return { EXAM, WEEK, dayOf, minOf, hash, answer, pass, wait };
 })();
 /* 讀單字：把貼上的文字、文字檔、CSV、Anki 的 .apkg 讀成一列一列，再猜每一欄是什麼。只有計算，不碰畫面；tests/read.mjs 會單獨測它。
    讀出來的東西叫 sheet：{ name 牌組名, rows: [{ f: [每一欄的文字], g: 小組 }], cols: [欄位名稱], bad: [讀不懂的行], lost: { img, snd } }
@@ -440,7 +449,12 @@ const LAYER = (() => {
   function fit() { if (!now || !vv) return; const up = vv.scale < 1.02 && innerHeight - vv.height > 90, s = now.box.style; s.top = up ? vv.offsetTop + 'px' : ''; s.height = up ? vv.height + 'px' : ''; s.bottom = up ? 'auto' : '' }
   vv?.addEventListener('resize', fit); vv?.addEventListener('scroll', fit);
   addEventListener('keydown', e => { if (now && e.key === 'Escape' && !e.isComposing && e.keyCode !== 229) { e.stopImmediatePropagation(); close() } }, true);      /* 輸入法選字時的 Esc 不算 */
-  return { open, close, popped, get on() { return !!now } };
+  /* 一頁的外框：上面是標題和關閉，中間可以捲動（.sh-in），下面放按鈕（.ses-act）。匯入、看全部的卡、一次背全部的選項用它 */
+  function sheet(name, label = name) {
+    const b = document.createElement('div'); b.className = 'ses sheet'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-modal', 'true'); b.setAttribute('aria-label', label);
+    b.innerHTML = '<header class="ses-top"><button type="button" class="ses-x" aria-label="關閉"></button><p class="sh-t"></p></header><div class="sh-main"><div class="sh-in"></div></div><footer class="ses-act"></footer>'; b.querySelector('.sh-t').textContent = name; b.querySelector('.ses-x').addEventListener('click', close); return b;
+  }
+  return { open, close, popped, sheet, get on() { return !!now } };
 })();
 /* 開場：113～115 學測文意選填的三十個選項，加上第二篇的句型字，像遠近不同的星星慢慢飄；往下捲時往上散開。
    字的顏色是它的詞性。只用 Canvas 2D，不需要 WebGL；減少動態時只畫一張不動的。 */
@@ -597,9 +611,9 @@ const CARDS = (() => {
   const AHEAD = 20;                     /* 沒有別的卡時，20 分鐘內要出現的學習卡先拿出來，和 Anki 一樣 */
   const SOLID = 7;                      /* 間隔幾天以上算「記牢了」 */
   const today = () => SRS.dayOf(Date.now());
-  /* c 每張卡的紀錄、d 每天 [新的, 複習, 按重來]、s 先背哪些片語、f 卡片正面、a 自動唸、h 用過朗讀、v 牌組改過幾次、gone 學測片語刪掉了（內容在各節裡，進度留著，隨時放得回來）。
+  /* c 每張卡的紀錄、d 每天 [新的, 複習, 按重來]、s 先背哪些片語、f 卡片正面、a 自動唸、h 用過朗讀、v 牌組改過幾次、gone 學測片語刪掉了（內容在各節裡，進度留著，隨時放得回來）、o 一次背全部的順序（r 打散、o 照順序）。
      每一組各有 n 每天新的、x [哪一天, 多加幾個]、t [哪一天, 已經拿了幾個]：片語的放在最外層，匯入的放在 g[組的代號] */
-  const mem = { c: {}, d: {}, x: [0, 0], n: 20, g: {}, s: 'all', f: 'en', a: '0', h: 0, v: 0, gone: 0 }; let full = false;
+  const mem = { c: {}, d: {}, x: [0, 0], n: 20, g: {}, s: 'all', f: 'en', a: '0', h: 0, v: 0, gone: 0, o: 'r' }; let full = false;
   const load = () => { try { Object.assign(mem, JSON.parse(localStorage.getItem(MINE))) } catch (e) { } mem.t ??= [today(), mem.d[today()]?.[0] || 0] }; load();
   const save = () => { try { localStorage.setItem(MINE, JSON.stringify(mem)); full = false } catch (e) { full = true } };
 
@@ -676,15 +690,19 @@ const CARDS = (() => {
 
   /* ---------- 背的時候：蓋住整個畫面 ---------- */
   let ses = null;
-  function start(s = '') {
-    if (ses) return; load(); const d = today(), [k, g] = s.split('/'), box = document.createElement('div'); if (k && !deckOf(k)) return;
-    box.className = 'ses'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', '背單字卡');
+  /* 外框。x：這次背的狀態；有 run 的是「一次背全部」，沒有的是照時間背 */
+  function frame(name, x) {
+    const box = document.createElement('div'); box.className = 'ses' + (x.run ? ' all' : ''); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', name);
     box.innerHTML = '<header class="ses-top"><button type="button" class="ses-x" aria-label="結束"></button><p class="ses-n"></p><button type="button" class="ses-u" aria-label="回到上一張" disabled></button><i class="ses-p"></i></header><div class="ses-card" aria-live="polite"></div><footer class="ses-act"></footer>';
-    const left = new Map(decks.filter(D => !k || D.id === k).map(D => [D.id, g ? Math.max(quota(D.id, d), 10) : quota(D.id, d)]));      /* left：每一組這次還要拿幾個新的 */
-    ses = { box, s, left, mix: 0, n: 0, fresh: 0, seen: 0, again: new Map(), undo: [] }; LAYER.open(box, () => { hush(); ses = null; refresh() });
+    LAYER.open(box, () => { hush(); ses = null; refresh() }); ses = { box, undo: [], ...x };
     $('.ses-x', box).addEventListener('click', LAYER.close); $('.ses-u', box).addEventListener('click', undo);
     box.addEventListener('click', e => { if (!ses) return; const b = e.target.closest('[data-say]'); if (b) { e.stopPropagation(); speak(ses.c, b.dataset.say); return } if (ses.stage === 'front' && e.target.closest('.ses-card')) flip() });
     ask();
+  }
+  function start(s = '') {
+    if (ses) return; load(); const d = today(), [k, g] = s.split('/'); if (k && !deckOf(k)) return;
+    const left = new Map(decks.filter(D => !k || D.id === k).map(D => [D.id, g ? Math.max(quota(D.id, d), 10) : quota(D.id, d)]));      /* left：每一組這次還要拿幾個新的 */
+    frame('背單字卡', { s, left, mix: 0, n: 0, fresh: 0, seen: 0, again: new Map() });
   }
   const left = k => ses.left.get(k) || 0;
   /* 新的從哪一組拿：還沒拿的份量最多的那一組，所以幾組會輪流出現 */
@@ -696,23 +714,30 @@ const CARDS = (() => {
     if (nl || p.R.length) { if (!p.R.length) return next(p); ses.mix += nl / (nl + p.R.length); if (ses.mix >= 1) { ses.mix--; return next(p) } return p.R[0] }
     return l && rec(l)[1] <= p.m + AHEAD ? l : null;
   }
+  /* 最上面那一排：照時間背的是三疊各剩幾張，一次背全部的是背過幾張、不熟幾張 */
+  function top() {
+    const { box, c, count, run } = ses, N = $('.ses-n', box), bar = f => $('.ses-p', box).style.setProperty('--f', f.toFixed(3)); $('.ses-u', box).disabled = !ses.undo.length;
+    if (run) { const k = run.n - run.q.length; N.innerHTML = `<span><b class="num">${k}</b>/ ${run.n} 張</span>${run.bad.length ? `<span class="l"><b class="num">${run.bad.length}</b>不熟</span>` : ''}`; return bar(k / run.n) }
+    const at = !c ? -1 : !rec(c) ? 0 : rec(c)[0] === 2 ? 2 : 1, rest = count[0] + count[1] + count[2];
+    N.innerHTML = ['新的', '學習中', '複習'].map((t, i) => `<span class="${'nlr'[i]}${i === at ? ' on' : ''}"><b class="num">${count[i]}</b>${t}</span>`).join(''); bar(ses.n / Math.max(1, ses.n + rest));
+  }
   function draw(open) {
-    const { box, c, count } = ses, at = !c ? -1 : !rec(c) ? 0 : rec(c)[0] === 2 ? 2 : 1, rest = count[0] + count[1] + count[2];
-    $('.ses-n', box).innerHTML = ['新的', '學習中', '複習'].map((t, i) => `<span class="${'nlr'[i]}${i === at ? ' on' : ''}"><b class="num">${count[i]}</b>${t}</span>`).join(''); $('.ses-p', box).style.setProperty('--f', (ses.n / Math.max(1, ses.n + rest)).toFixed(3)); $('.ses-u', box).disabled = !ses.undo.length;
-    const card = $('.ses-card', box), was = open && $('.fc-q', card)?.getBoundingClientRect().top; card.innerHTML = face(c, mem.f, open); card.scrollTop = 0; mark(on);
+    const { box, c } = ses; top(); const card = $('.ses-card', box), was = open && $('.fc-q', card)?.getBoundingClientRect().top; card.innerHTML = face(c, mem.f, open); card.scrollTop = 0; mark(on);
     if (open && !Cloze.still.matches) { const q = $('.fc-q', card), dy = was - q.getBoundingClientRect().top; q.animate?.([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 340, easing: 'cubic-bezier(.22,.61,.21,1)' }) }      /* 翻面時，正面的字滑到上面，答案在下面出現 */
   }
-  function ask(c = pick()) {
-    hush(); if (!c) return end(); ses.c = c; ses.stage = 'front'; draw(false); { const p = piles(ses.s); warm(c, ...[...p.N.values()].flatMap(n => n.slice(0, 2)), ...p.R.slice(0, 2)) } const act = $('.ses-act', ses.box);
+  function ask(c = ses.run ? card(ses.run.q[0]) : pick()) {
+    hush(); if (!c) return ses.run ? finish() : end(); ses.c = c; ses.stage = 'front'; draw(false); if (ses.run) warm(...ses.run.q.slice(0, 4).map(card)); else { const p = piles(ses.s); warm(c, ...[...p.N.values()].flatMap(n => n.slice(0, 2)), ...p.R.slice(0, 2)) } const act = $('.ses-act', ses.box);
     act.innerHTML = `${rec(c) ? '' : '<button type="button" class="ses-k">早就會了，不用背</button>'}<button type="button" class="btn ses-go">顯示答案</button>`;
     $('.ses-go', act).addEventListener('click', flip); $('.ses-k', act)?.addEventListener('click', known); $('.ses-go', act).focus({ preventScroll: true });
   }
   function flip() {
     if (ses.stage !== 'front') return; const { c, box } = ses, t = Date.now(), act = $('.ses-act', box); ses.stage = 'back'; draw(true);
-    act.innerHTML = '<div class="ses-g">' + ['重來', '困難', '良好', '簡單'].map((n, i) => `<button type="button" class="g${i + 1}" data-g="${i + 1}"><small>${SRS.wait(SRS.answer(rec(c), i + 1, t, c.u), t)}</small><b>${n}</b></button>`).join('') + '</div>';
-    $$('[data-g]', act).forEach(b => b.addEventListener('click', () => press(+b.dataset.g))); $('.g3', act).focus({ preventScroll: true }); if (mem.a === '1') speak(c, 'w');
+    act.innerHTML = ses.run ? `<div class="ses-g two"><button type="button" class="g1" data-g="1"><small>等一下再出現</small><b>不熟</b></button><button type="button" class="g3" data-g="3"><small>${SRS.wait(SRS.pass(rec(c), true, t, c.u, busy), t)}後再複習</small><b>記得</b></button></div>`
+      : '<div class="ses-g">' + ['重來', '困難', '良好', '簡單'].map((n, i) => `<button type="button" class="g${i + 1}" data-g="${i + 1}"><small>${SRS.wait(SRS.answer(rec(c), i + 1, t, c.u), t)}</small><b>${n}</b></button>`).join('') + '</div>';
+    $$('[data-g]', act).forEach(b => b.addEventListener('click', () => answer(+b.dataset.g))); $('.g3', act).focus({ preventScroll: true }); if (mem.a === '1') speak(c, 'w');
   }
   function toast(t) { if (!ses) return; $('.ses-msg', ses.box)?.remove(); const m = document.createElement('p'); m.className = 'ses-msg'; m.setAttribute('role', 'status'); m.textContent = t; ses.box.append(m); setTimeout(() => m.remove(), 4000) }
+  const answer = g => ses.run ? tell(g > 1) : press(g);
   /* 按下之前先記住，才能回到上一張 */
   const note = d => ses.undo.push({ c: ses.c, r: rec(ses.c), d, day: mem.d[d] && [...mem.d[d]], t: conf(ses.c.k).t, left: new Map(ses.left), mix: ses.mix, n: ses.n, fresh: ses.fresh, seen: ses.seen, again: new Map(ses.again) });
   function press(g) {
@@ -722,8 +747,9 @@ const CARDS = (() => {
     if (!r) { day[0]++; conf(c.k).t = [d, took(c.k, d) + 1]; ses.left.set(c.k, left(c.k) - 1); ses.fresh++ } else if (r[0] === 2) { day[1]++; ses.seen++ } if (g === 1) { day[2]++; ses.again.set(c.u, (ses.again.get(c.u) || 0) + 1) }
     ses.n++; for (const k in mem.d) if (k < d - 60) delete mem.d[k]; save(); ask(); if (full) toast('進度存不下來：這台裝置給網站的空間滿了。');
   }
-  function known() { note(today()); mem.c[ses.c.u] = [9, 0, 0, 250, 0, 0, 0]; save(); ask() }
+  function known() { const r = ses.run; r ? snap(today()) : note(today()); mem.c[ses.c.u] = [9, 0, 0, 250, 0, 0, 0]; save(); if (r) { r.q.shift(); keep(r) } ask() }
   function undo() {
+    if (ses.run) return unsnap();
     const u = ses.undo.pop(); if (!u) return; if (u.r) mem.c[u.c.u] = u.r; else delete mem.c[u.c.u]; if (u.day) mem.d[u.d] = u.day; else delete mem.d[u.d]; conf(u.c.k).t = u.t;
     for (const k of ['left', 'mix', 'n', 'fresh', 'seen', 'again']) ses[k] = u[k]; save(); const p = piles(ses.s); ses.count = [fresh(p, left), p.L.length, p.R.length]; ask(u.c);
   }
@@ -740,12 +766,58 @@ const CARDS = (() => {
     for (; k > 0; k--) { const best = on.filter(([id, n]) => n.length > (give.get(id) || 0)).sort((a, b) => (give.get(a[0]) || 0) - (give.get(b[0]) || 0))[0]; if (!best) break; give.set(best[0], (give.get(best[0]) || 0) + 1) }
     for (const [id, v] of give) { const c = conf(id); c.x = [d, Math.max(took(id, d) - c.n, c.x[0] === d ? c.x[1] : 0) + v] } save(); return give;
   }
+  /* ---------- 一次背全部 ----------
+     選好範圍，每一張都背到，不管每天幾個、也不管時間到了沒。按「不熟」的隔幾張再出現，記得了才算過。結果也算進進度，規則在 SRS.pass。
+     還沒背完的存在 localStorage 的 cloze-r，離開再回來可以接著背：{ s 範圍, t 範圍的名稱, n 一共幾張, q 剩下的代號（第一個就是現在這張）, bad 按過不熟的 } */
+  const RUN = KEY + '-r', GAP = 8, card = u => all.find(c => c.u === u), busy = d => due(d, true);
+  const keep = r => { try { if (r) localStorage.setItem(RUN, JSON.stringify(r)); else localStorage.removeItem(RUN) } catch (e) { full = true } };
+  /* 上次沒背完的。牌組可能刪掉了、單字可能改過，找不到的就跳過 */
+  function rest() {
+    let r; try { r = JSON.parse(localStorage.getItem(RUN)) } catch (e) { } if (!r) return null; const has = new Map(all.map(c => [c.u, c])), q = r.q.filter(u => has.has(u) && rec(has.get(u))?.[0] !== 9);
+    return q.length ? { ...r, n: r.n - r.q.length + q.length, q, bad: r.bad.filter(u => has.has(u)) } : null;
+  }
+  /* 範圍裡的卡。f：x 還沒背的、b 背過的、w 不熟的（忘過、按過困難、正在學的）。按過「早就會了」的都不算；ph/past 是考過的片語 */
+  const WHICH = [['', '全部'], ['x', '還沒背的'], ['b', '背過的'], ['w', '不熟的']];
+  const pool = (s = '', f = '') => { const [k, g] = s.split('/'); return all.filter(c => { const r = rec(c); return (!k || c.k === k) && (!g || (g === 'past' ? c.past : c.n === g)) && r?.[0] !== 9 && (f === 'x' ? !r : f === 'b' ? !!r : f === 'w' ? !!r && (r[6] > 0 || r[0] !== 2 || r[3] < 250) : true) }) };
+  /* 範圍的選單：全部牌組 → 每一組 → 裡面的小組 */
+  const ranges = () => [...(decks.length > 1 ? [['', '全部牌組', 0]] : []), ...decks.flatMap(D => [[D.id, D.name, 0], ...(D === BASE ? [['ph/past', '考過的片語', 1]] : []), ...(D.groups.length > 1 ? D.groups.map(g => [`${D.id}/${g.n}`, D === BASE ? `第 ${g.n} 節　${g.name}` : g.name || '沒有名稱', 1]) : [])])];
+  function choose(s) {
+    if (ses || !decks.length) return; load(); const R = rest(), b = LAYER.sheet('一次背全部'), L = ranges(), seg = (id, name, items) => `<div class="al-r"><span id="al-${id}">${name}</span><div class="seg" role="group" aria-labelledby="al-${id}" data-al="${id}">${items.map(([v, t]) => `<button type="button" data-w="${v}">${t}</button>`).join('')}</div></div>`; let f = '';
+    $('.sh-in', b).innerHTML = (R ? `<div class="al-last"><p><b>上次還沒背完</b><span>${esc(R.t)}。背過 ${R.n - R.q.length} 張，還有 ${R.q.length} 張。</span></p><button type="button" class="btn">接著背</button></div>` : '')
+      + `<div class="al-r"><label for="al-s">範圍</label><select id="al-s">${L.map(([v, t, sub]) => `<option value="${v}">${sub ? '　' : ''}${esc(t)}（${pool(v).length} 張）</option>`).join('')}</select></div>${seg('f', '要背哪些', WHICH)}${seg('o', '順序', [['r', '打散'], ['o', '照順序']])}
+<p class="im-p">範圍裡的每一張都會背到，不受每天幾個的限制。按「不熟」的，隔幾張會再出現，到記得為止。</p><p class="im-p">結果會算進進度：記得的過幾天再複習，不熟的這幾天就會再看到。背到一半可以離開，下次接著背。</p>`;
+    $('.ses-act', b).innerHTML = `<button type="button" class="btn${R ? ' ghost' : ''}"></button>`; const sel = $('select', b), go = $('.ses-act .btn', b); sel.value = L.some(x => x[0] === s) ? s : L[0][0];
+    const show = () => { const n = pool(sel.value, f).length; go.disabled = !n; go.textContent = n ? `${R ? '重新開始' : '開始'}，一共 ${n} 張` : '沒有這種卡片'; $$('.seg button', b).forEach(x => x.setAttribute('aria-pressed', String(x.dataset.w === (x.parentNode.dataset.al === 'f' ? f : mem.o)))) };
+    sel.addEventListener('change', show); $$('.seg button', b).forEach(x => x.addEventListener('click', () => { if (x.parentNode.dataset.al === 'f') f = x.dataset.w; else { mem.o = x.dataset.w; save() } show() }));
+    go.addEventListener('click', () => sweep(pool(sel.value, f), sel.value, L.find(x => x[0] === sel.value)[1] + (f ? '，' + WHICH.find(x => x[0] === f)[1] : ''), mem.o === 'r')); $('.al-last .btn', b)?.addEventListener('click', () => frame('一次背全部', { run: R }));
+    LAYER.open(b); show(); $('.al-last .btn', b)?.focus({ preventScroll: true }) ?? $('.ses-x', b).focus({ preventScroll: true });
+  }
+  function sweep(cards, s, t, mix) {
+    const q = cards.map(c => c.u); if (mix) for (let i = q.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [q[i], q[j]] = [q[j], q[i]] }
+    const run = { s, t, n: q.length, q, bad: [] }; keep(run); frame('一次背全部', { run });
+  }
+  const snap = d => { const { c, run, undo } = ses; undo.push({ c, r: rec(c), d, day: mem.d[d] && [...mem.d[d]], t: conf(c.k).t, q: [...run.q], bad: [...run.bad] }); if (undo.length > 50) undo.shift() };
+  function unsnap() {
+    const u = ses.undo.pop(); if (!u) return; if (u.r) mem.c[u.c.u] = u.r; else delete mem.c[u.c.u]; if (u.day) mem.d[u.d] = u.day; else delete mem.d[u.d]; conf(u.c.k).t = u.t; ses.run.q = u.q; ses.run.bad = u.bad; save(); keep(ses.run); ask(u.c);
+  }
+  function tell(ok) {
+    if (ses.stage !== 'back') return; const { c, run } = ses, t = Date.now(), d = SRS.dayOf(t), r = rec(c); snap(d); if (!Object.keys(mem.c).length) navigator.storage?.persist?.().catch(() => { });
+    const day = mem.d[d] ??= [0, 0, 0]; mem.c[c.u] = SRS.pass(r, ok, t, c.u, busy); if (!r) { day[0]++; conf(c.k).t = [d, took(c.k, d) + 1] } else if (r[0] === 2) day[1]++;
+    run.q.shift(); if (!ok) { day[2]++; if (!run.bad.includes(c.u)) run.bad.push(c.u); run.q.splice(GAP, 0, c.u) } save(); keep(run); ask(); if (full) toast('進度存不下來：這台裝置給網站的空間滿了。');
+  }
+  function finish() {
+    const { box, run } = ses, bad = run.bad.map(card).filter(Boolean), tom = due(today() + 1); ses.stage = 'end'; ses.c = null; keep(null); top();
+    $('.ses-card', box).innerHTML = `<div class="ses-end"><h2>全部背完了。</h2><p>一共 ${run.n} 張，${bad.length ? `不熟的 ${bad.length} 張。` : '每一張都記得。'}${tom ? `明天有 ${tom} 個要複習。` : ''}</p>${bad.length ? `<h3>這一輪不熟的</h3><ul>${bad.slice(0, 60).map(c => `<li><b class="en">${c.w}</b><span>${c.m}</span></li>`).join('')}</ul>${bad.length > 60 ? '<p>先列前 60 張。</p>' : ''}` : ''}</div>`; $('.ses-card', box).scrollTop = 0;
+    const act = $('.ses-act', box); act.innerHTML = `${bad.length ? `<button type="button" class="btn ghost ses-more">再背一次不熟的 ${bad.length} 張</button>` : ''}<button type="button" class="btn ses-ok">先到這裡</button>`;
+    $('.ses-ok', act).addEventListener('click', LAYER.close); $('.ses-more', act)?.addEventListener('click', () => sweep(bad, run.s, run.t.replace(/，這一輪不熟的$/, '') + '，這一輪不熟的', true)); $('.ses-ok', act).focus({ preventScroll: true });
+  }
+
   addEventListener('keydown', e => {
     if (!ses || e.ctrlKey || e.metaKey || e.altKey) return; const k = e.key.toLowerCase(), at = document.activeElement, go = k === ' ' || k === 'enter';
     if (k === 'u' || k === 'z') undo();
     else if (k === 'r' && ses.c && (ses.stage === 'back' || mem.f === 'en')) speak(ses.c, 'w');
-    else if (ses.stage === 'back' && /^[1-4]$/.test(k)) press(+k);
-    else if (go && !at?.closest?.('.ses button')) { e.preventDefault(); if (ses.stage === 'front') flip(); else if (ses.stage === 'back') press(3) }      /* 焦點在按鈕上時，交給那顆按鈕 */
+    else if (ses.stage === 'back' && /^[1-4]$/.test(k)) answer(+k);
+    else if (go && !at?.closest?.('.ses button')) { e.preventDefault(); if (ses.stage === 'front') flip(); else if (ses.stage === 'back') answer(3) }      /* 焦點在按鈕上時，交給那顆按鈕 */
   }, true);
 
   /* ---------- 各節的進度、導覽列上的數字 ---------- */
@@ -764,7 +836,7 @@ const CARDS = (() => {
   function row(D) {
     const li = document.createElement('li'); li.className = 'dk'; li.dataset.k = D.id;
     li.innerHTML = `<button type="button" class="dk-h" aria-expanded="false"><span class="dk-t"><b>${esc(D.name)}</b><small></small><span class="vh"></span></span><span class="dk-n num" aria-hidden="true"><i class="n"></i><i class="l"></i><i class="r"></i></span></button>
-<div class="dk-b" hidden><button type="button" class="btn dk-go" data-deck="${D.id}"></button><div class="dk-act"></div><div class="cd-set"><div class="cd-row"><span id="n-${D.id}">每天新的</span><div class="step" role="group" aria-labelledby="n-${D.id}"><button type="button" data-step="-5" aria-label="少 5 個"></button><output></output><button type="button" data-step="5" aria-label="多 5 個"></button></div></div><p class="cd-plan"></p></div>
+<div class="dk-b" hidden><div class="dk-two"><button type="button" class="btn dk-go" data-deck="${D.id}"></button><button type="button" class="btn ghost" data-all="${D.id}">一次背全部</button></div><div class="dk-act"></div><div class="cd-set"><div class="cd-row"><span id="n-${D.id}">每天新的</span><div class="step" role="group" aria-labelledby="n-${D.id}"><button type="button" data-step="-5" aria-label="少 5 個"></button><output></output><button type="button" data-step="5" aria-label="多 5 個"></button></div></div><p class="cd-plan"></p></div>
 ${D.groups.length > 1 ? `<ol class="cd-decks">${D.groups.map(g => `<li data-n="${g.n}"><button type="button" data-deck="${D.id}/${g.n}"><span class="t">${esc(g.name) || '沒有名稱'}</span><span class="c"></span></button></li>`).join('')}</ol>` : ''}</div>`;
     act(li); return li;
   }
@@ -811,6 +883,7 @@ ${D.groups.length > 1 ? `<ol class="cd-decks">${D.groups.map(g => `<li data-n="$
     const P = $('#sP'), p = piles(), n = fresh(p), sum = n + p.L.length + p.R.length, log = mem.d[p.d], begun = Object.keys(mem.c).length > 0, go = $('.cd-go', P), tom = due(p.d + 1);
     $$('.cd-now dd', P).forEach((x, i) => x.textContent = [n, p.L.length, p.R.length][i]);
     go.hidden = !sum && !unseen(p); go.classList.toggle('ghost', !sum); go.textContent = sum ? (log ? '繼續背' : '開始背') : '再背 10 個新的'; go.dataset.more = sum ? '' : 1;
+    const R = rest(); $('.cd-all', P).hidden = !decks.length; $('.cd-all', P).textContent = '一次背全部' + (R ? `，還有 ${R.q.length} 張` : '');
     $('.cd-say', P).textContent = full ? '進度存不下來：這台裝置給網站的空間滿了。先到下面存一份備份。' : !decks.length ? '還沒有牌組。匯入自己的單字，或把學測片語放回來。' : !begun ? '看到正面，先自己想答案，再翻面對。' : !sum ? `今天背完了。${tom ? `明天有 ${tom} 個要複習。` : ''}` : log ? `今天學了 ${log[0]} 個新的，複習了 ${log[1]} 個。` : '';
     $('.cd-home', P).hidden = !(/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) || navigator.standalone || matchMedia('(display-mode:standalone)').matches;
     $('.dk-lost', P).hidden = !lost; $('.dk-re', P).hidden = !mem.gone; const z = $('.dk-bin', P); z.hidden = !bin; z.innerHTML = bin ? `<span>刪掉了「${esc(bin.D.name)}」。</span><button type="button" data-do="undrop">復原</button>` : ''; panels(); $$('.seg[data-set]', P).forEach(g => $$('button', g).forEach(b => b.setAttribute('aria-pressed', String(mem[g.dataset.set] === b.dataset.v))));
@@ -824,7 +897,7 @@ ${D.groups.length > 1 ? `<ol class="cd-decks">${D.groups.map(g => `<li data-n="$
   }
   function clear(begun) {
     const c = $('.cd-clr'); c.innerHTML = ''; if (!begun) return; const btn = (t, f, k = '') => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.className = k; b.addEventListener('click', f); c.append(b) };
-    btn('清除單字卡的進度', () => { c.innerHTML = '<span>清除後，每一張都會變回還沒背。匯入的單字會留著。</span>'; btn('確定清除', () => { mem.c = {}; mem.d = {}; mem.x = mem.t = [0, 0]; for (const k in mem.g) mem.g[k].x = mem.g[k].t = [0, 0]; save(); refresh() }, 'bad'); btn('先不要', page) });
+    btn('清除單字卡的進度', () => { c.innerHTML = '<span>清除後，每一張都會變回還沒背。匯入的單字會留著。</span>'; btn('確定清除', () => { mem.c = {}; mem.d = {}; mem.x = mem.t = [0, 0]; for (const k in mem.g) mem.g[k].x = mem.g[k].t = [0, 0]; save(); keep(null); refresh() }, 'bad'); btn('先不要', page) });
   }
 
   /* ---------- 按鈕 ---------- */
@@ -832,7 +905,7 @@ ${D.groups.length > 1 ? `<ol class="cd-decks">${D.groups.map(g => `<li data-n="$
     const b = e.target.closest('button'); if (b && !ses) {
       const d = b.dataset, li = b.closest('.dk'), k = b.closest('[data-k]')?.dataset.k;
       if (b.matches('.cd-go')) { if (d.more) extra(10); start() }
-      else if (d.do === 'undrop') undrop(); else if (d.do === 'rejoin') rejoin();
+      else if (d.do === 'undrop') undrop(); else if (d.do === 'rejoin') rejoin(); else if ('all' in d) choose(d.all);
       else if (b.matches('.dk-h')) { unfolded = unfolded === k ? '' : k; act(li); panels() }
       else if (d.deck) { if (mem.gone && d.deck.startsWith(PH)) rejoin(); if (d.more) extra(10, d.deck); start(d.deck) }
       else if (d.step) { const C = conf(k); C.n = Math.min(100, Math.max(0, C.n + +d.step)); save(); if (cur === 'P') page(); tally() }
@@ -910,12 +983,8 @@ const IMPORT = (() => {
     const one = unique(cards), first = L[0], name = !L.length ? '' : L.every(S => S.name === first.name) && first.name ? first.name : '我的單字';
     return { L, cards: one, twice: cards.length - one.length, bad, img, snd, name: name.slice(0, 60) };
   }
-  function shell(name, label) {
-    const b = document.createElement('div'); b.className = 'ses sheet'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-modal', 'true'); b.setAttribute('aria-label', label || name);
-    b.innerHTML = `<header class="ses-top"><button type="button" class="ses-x" aria-label="關閉"></button><p class="sh-t">${esc(name)}</p></header><div class="sh-main"><div class="sh-in"></div></div><footer class="ses-act"></footer>`; $('.ses-x', b).addEventListener('click', LAYER.close); return b;
-  }
   function open() {
-    box = shell('匯入單字');
+    box = LAYER.sheet('匯入單字');
     $('.sh-in', box).innerHTML = `<label class="im-l" for="im-t">貼上單字，一行一個</label>
 <textarea id="im-t" rows="6" placeholder="abandon 拋棄&#10;get rid of 擺脫&#10;ability n. 能力" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></textarea>
 <p class="im-p">英文和中文中間空一格就好。從 Quizlet、Excel、Google 試算表複製過來的也可以直接貼。</p>
@@ -985,7 +1054,7 @@ const IMPORT = (() => {
   /* ---------- 看全部的卡：查、改、加、刪 ---------- */
   const FIELDS = [['w', '英文', 2], ['p', '音標、詞性', 3], ['m', '中文', 4], ['e', '例句', 5], ['t', '例句翻譯', 6], ['x', '備註', 7]];
   function browse(k, q = '') {
-    if (!CARDS.raw(k)) return; const b = shell(CARDS.raw(k).name, '看全部的卡'), main = $('.sh-in', b); let room = 100, edit = null;
+    if (!CARDS.raw(k)) return; const b = LAYER.sheet(CARDS.raw(k).name, '看全部的卡'), main = $('.sh-in', b); let room = 100, edit = null;
     main.innerHTML = '<div class="br-top"><input type="search" aria-label="在這一組裡找" placeholder="找英文或中文" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="search"><button type="button" class="btn ghost br-add">加一個</button><select aria-label="只看一個小組"></select></div><p class="im-p br-n" role="status"></p><div class="br-new"></div><ul class="br-l"></ul><button type="button" class="btn ghost br-more">再看 100 個</button>'; $('.ses-act', b).remove();
     const find = $('input', main), pick = $('select', main), ul = $('.br-l', main), slot = $('.br-new', main), info = $('.br-n', main); find.value = q;
     const low = s => s.toLowerCase(), hits = () => { const v = low(find.value.trim()), g = pick.value; return CARDS.raw(k).c.filter(x => (g === '' || x[1] === +g) && (!v || low(bare(x.slice(2).join('\n'))).includes(v))) };

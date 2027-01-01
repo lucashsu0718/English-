@@ -28,7 +28,16 @@ const SRS = (() => {
     if (g === 3 && k + 1 < st.length) return [s, m + st[k + 1], i, e, k + 1, n, l];
     const v = place(u, n, s === 3 ? (g === 4 ? i + 1 : i) : g === 4 ? EASY : GRADUATE, d); return [2, d + v, v, e, 0, n, l];
   }
+  /* 「一次背全部」用的，只有記得和不熟兩種答案，不管時間到了沒。
+     不熟：和「重來」一樣。記得：時間到了的照「良好」，還沒到的不動；沒背過、第一眼就會的，排到 4～8 天後；剛才不熟、後來記得的，排到明天，明天滿了就往後兩天排。
+     一次背幾百張，不能全部擠在同一天回來：busy(第幾天) 是那天已經有幾張，挑比較空的那一天 */
+  const ROOM = 100;
+  function pass(r, ok, t, u, busy = () => 0) {
+    if (!ok) return answer(r, 1, t, u); const d = dayOf(t); if (r && r[0] === 2) return r[1] <= d ? answer(r, 3, t, u) : r;
+    const span = r ? [1, 2, 3] : [4, 5, 6, 7, 8], n = span.map(k => busy(d + k)), calm = span[n.indexOf(Math.min(...n))], k = r ? span.find((_, i) => n[i] < ROOM) ?? calm : calm;
+    const v = d < EXAM - WEEK && d + k >= EXAM ? EXAM - WEEK + hash(u) % WEEK - d : k, [, , , e, , c, l] = r || [1, 0, 0, EASE, 0, 0, 0]; return [2, d + v, v, e, 0, c + 1, l];
+  }
   /* 按鈕上的字：多久之後再出現 */
   const wait = (r, t) => r[0] === 2 ? (v => v < 60 ? v + ' 天' : Math.round(v / 30) + ' 個月')(r[1] - dayOf(t)) : Math.max(1, r[1] - minOf(t)) + ' 分';
-  return { EXAM, WEEK, dayOf, minOf, hash, answer, wait };
+  return { EXAM, WEEK, dayOf, minOf, hash, answer, pass, wait };
 })();

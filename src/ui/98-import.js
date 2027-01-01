@@ -37,12 +37,8 @@ const IMPORT = (() => {
     const one = unique(cards), first = L[0], name = !L.length ? '' : L.every(S => S.name === first.name) && first.name ? first.name : '我的單字';
     return { L, cards: one, twice: cards.length - one.length, bad, img, snd, name: name.slice(0, 60) };
   }
-  function shell(name, label) {
-    const b = document.createElement('div'); b.className = 'ses sheet'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-modal', 'true'); b.setAttribute('aria-label', label || name);
-    b.innerHTML = `<header class="ses-top"><button type="button" class="ses-x" aria-label="關閉"></button><p class="sh-t">${esc(name)}</p></header><div class="sh-main"><div class="sh-in"></div></div><footer class="ses-act"></footer>`; $('.ses-x', b).addEventListener('click', LAYER.close); return b;
-  }
   function open() {
-    box = shell('匯入單字');
+    box = LAYER.sheet('匯入單字');
     $('.sh-in', box).innerHTML = `<label class="im-l" for="im-t">貼上單字，一行一個</label>
 <textarea id="im-t" rows="6" placeholder="abandon 拋棄&#10;get rid of 擺脫&#10;ability n. 能力" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></textarea>
 <p class="im-p">英文和中文中間空一格就好。從 Quizlet、Excel、Google 試算表複製過來的也可以直接貼。</p>
@@ -112,7 +108,7 @@ const IMPORT = (() => {
   /* ---------- 看全部的卡：查、改、加、刪 ---------- */
   const FIELDS = [['w', '英文', 2], ['p', '音標、詞性', 3], ['m', '中文', 4], ['e', '例句', 5], ['t', '例句翻譯', 6], ['x', '備註', 7]];
   function browse(k, q = '') {
-    if (!CARDS.raw(k)) return; const b = shell(CARDS.raw(k).name, '看全部的卡'), main = $('.sh-in', b); let room = 100, edit = null;
+    if (!CARDS.raw(k)) return; const b = LAYER.sheet(CARDS.raw(k).name, '看全部的卡'), main = $('.sh-in', b); let room = 100, edit = null;
     main.innerHTML = '<div class="br-top"><input type="search" aria-label="在這一組裡找" placeholder="找英文或中文" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="search"><button type="button" class="btn ghost br-add">加一個</button><select aria-label="只看一個小組"></select></div><p class="im-p br-n" role="status"></p><div class="br-new"></div><ul class="br-l"></ul><button type="button" class="btn ghost br-more">再看 100 個</button>'; $('.ses-act', b).remove();
     const find = $('input', main), pick = $('select', main), ul = $('.br-l', main), slot = $('.br-new', main), info = $('.br-n', main); find.value = q;
     const low = s => s.toLowerCase(), hits = () => { const v = low(find.value.trim()), g = pick.value; return CARDS.raw(k).c.filter(x => (g === '' || x[1] === +g) && (!v || low(bare(x.slice(2).join('\n'))).includes(v))) };
