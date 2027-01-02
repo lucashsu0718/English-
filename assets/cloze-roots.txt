@@ -1,0 +1,2335 @@
+#字首
+ab: abs a3 ~ad3|離開、從|拉丁
+ad: ac af ag al an ap ar as at a ab2|往、向|拉丁|也常只是加強語氣
+ambi: amb am|兩邊、周圍|拉丁
+amphi:|兩邊|希臘
+ana: an3|往上、分開來|希臘
+ante: anti2 ant2 ~an4 ~anc|在前面|拉丁
+anti: ant|反對、對抗|希臘
+an2: a2|沒有、不|希臘|在子音前面只寫 a-
+a6:|在…上|古英文 on-
+all2:|別的|希臘 allos
+apo: ap2|離開|希臘
+arch: archi|首要的|希臘
+auto: aut|自己|希臘
+be:|使、完全|古英文
+be2:|由、因為（by）|古英文
+bene: ben beni|好|拉丁
+bi: bin ba|兩個|拉丁
+by:|旁邊|古英文
+cata: cat cath|往下、完全|希臘
+circum: circu|周圍|拉丁
+com: con col cor co ~coun ~cou|一起、完全|拉丁
+contra: contro ~counter ~contr ~cont|相反、對抗|拉丁
+de:|往下、離開|拉丁|也有「完全」或「相反」的意思
+dia: di3|穿過、之間|希臘
+di2:|兩個|希臘
+dis: di dif ~de2 ~des|分開、不|拉丁
+down:|往下|古英文
+dys:|壞、困難|希臘
+em2: en4|在…裡|希臘|原形是 en-，在 p、b、m 前面寫 em-
+en: em|使、進入|拉丁 in-，經過古法文變成 en-
+epi: ep eph|在上面、之後|希臘
+equi: equ|相等|拉丁
+e2:|沒有意思|古法文|拉丁文 sp-、st-、sc- 開頭的字，到了古法文前面會多一個 e
+ex: e ef ec ~es ~s2 ~is ~a4 ~as2|往外、出來|拉丁|也有「完全」的意思
+ec2: ex2|在外面|希臘|原形是 ek-、ex-
+extra: extro|超出…外面|拉丁
+eu:|好|希臘
+for:|完全、離開|古英文
+for2:|外面、越過界線|拉丁 foris，經過古法文變成 for-
+fore:|前面、預先|古英文
+hemi:|一半|希臘
+hetero:|不同的|希臘
+homo2:|相同的|希臘
+hyper:|超過|希臘
+hypo: hyp|在下面|希臘
+in: im il ir|往內、在…上|拉丁
+in2: im2 il2 ir2 i2 ig2 ~en2|不|拉丁
+infra:|在下面|拉丁
+inter: intel ~enter ~entre|在…之間|拉丁
+intro:|往裡面|拉丁
+mal: male mali|壞|拉丁
+meta: met meth|之後、改變|希臘
+mis:|錯誤地|古英文
+mis2:|不好地|拉丁 minus，經過古法文變成 mes-、mis-
+mono: mon2|一個|希臘
+multi:|多|拉丁
+ne: neg2 n2|不|拉丁
+non:|不、非|拉丁
+of2:|工作|拉丁 opus
+ob: oc of op o os2|對著、擋在前面|拉丁
+omni:|全部|拉丁
+out:|超過、外面|古英文
+over:|過度、在上面|古英文
+pan:|全部|希臘
+para: par2|旁邊|希臘
+para2:|擋住、保護|義大利文 parare
+per: pel ~par ~pil|穿過、徹底|拉丁
+peri:|周圍|希臘
+poly:|多|希臘
+post:|在後面|拉丁
+pre:|在前面、預先|拉丁 prae-
+pro: prod pr ~pur ~por ~prof2|往前、代替|拉丁
+pro2: pr2|在前面|希臘
+proto:|最先的|希臘
+re: red ~ren ~r|回來、再一次|拉丁|也常只是加強語氣
+re2:|事物|拉丁 res
+retro:|往回|拉丁
+se:|分開、沒有|拉丁
+self:|自己|古英文
+semi:|一半|拉丁
+sub: suc suf sug sum2 sup sur2 sus su ~sou|在下面|拉丁|也有「往上」或「接著」的意思
+super: supr ~sur ~sover ~sopr|在上面、超過|拉丁
+syn: sym syl sy|一起|希臘
+tele:|遠|希臘
+tri:|三個|拉丁、希臘
+trans: tran tra ~tres|穿過、到另一邊|拉丁
+ultra:|超過|拉丁
+un:|不、相反的動作|古英文
+un2:|一個|拉丁 unus
+under:|在下面、不足|古英文
+up:|往上|古英文
+vice:|代替的、副的|拉丁
+with:|對著、離開|古英文
+#字尾
+ion tion sion ation ition cion ication ison|名詞|動作或結果
+ment|名詞|動作或結果
+ance ence anc enc|名詞|動作、性質
+ice|名詞|狀態、行為
+ade|名詞|動作、東西
+ancy ency|名詞|狀態、性質
+ity ety ty ti|名詞|性質、狀態
+ness|名詞|性質、狀態
+hood|名詞|身分、時期
+ship|名詞|身分、關係、能力
+dom|名詞|狀態、領域
+th|名詞|性質、動作
+ure ur ture|名詞|動作或結果
+age|名詞|動作、總稱、費用
+ism|名詞|主義、行為
+ist|名詞|做某事的人
+er ier yer|名詞|做的人或東西
+or our tor|名詞|做的人、東西，或一種狀態
+eer|名詞|做某事的人
+ee|名詞|被…的人
+ess ress|名詞|女性
+ery ry|名詞|地方、總稱、行為
+cy acy|名詞|狀態、職位
+itude itud tude tud|名詞|狀態
+ics|名詞|學科
+logy ology|名詞|學科
+um ium us is|名詞|名詞的結尾（拉丁文、希臘文）
+mony|名詞|狀態、結果
+cle cule cul ule icle|名詞|小的東西
+et ette let|名詞|小的東西
+el le|名詞|小的東西、工具
+man|名詞|人
+able ible uble ble|形容詞|可以…的、值得…的
+ably ibly|副詞|可以…地
+abil ibil bil|形容詞|可以…的（-able、-ible 後面接 -ity 時的樣子）
+al ial ual|形容詞或名詞|有關…的；接在動詞後面時是名詞
+ic tic atic etic|形容詞或名詞|有關…的
+ique|形容詞或名詞|有關…的（法文寫法）
+ical|形容詞|有關…的
+ive ative itive tive iv tiv|形容詞或名詞|有…性質的
+ous ious eous uous ose|形容詞|充滿…的
+ful|形容詞|充滿…的
+less|形容詞|沒有…的
+ant ent|形容詞或名詞|正在…的；做…的人或東西
+ary tary ari|形容詞或名詞|有關…的；人、地方、東西
+ory|形容詞或名詞|有…性質的；地方、東西
+ar|形容詞或名詞|有關…的；人
+ile il|形容詞|容易…的、有關…的
+ine|形容詞或名詞|有關…的
+id|形容詞|有…狀態的
+an ian ean ain|形容詞或名詞|…的；…的人
+ese|形容詞或名詞|…國的；…人、…語
+some|形容詞|引起…的
+esque|形容詞|有…風格的
+eur|名詞|做的人（法文寫法）
+sis osis esis|名詞|過程、狀態（希臘文）
+ia|名詞|狀態、病（希臘文）
+ed|形容詞|被…的、有…的
+ing|形容詞或名詞|正在…的；…的動作
+y|名詞或形容詞|狀態、行為；有…的
+ate|動詞、形容詞或名詞|使、做；有…的
+at|動詞|使、做（-ate 後面再接字尾，e 就不見了）
+fy|動詞|使變成
+ize iz ise|動詞|使…化
+ish|動詞或形容詞|使、做；像…的
+en|動詞或形容詞|使變成；…做的
+esc|動詞|開始、漸漸
+ly|副詞|…地
+ward wards|副詞或形容詞|往…方向
+wise|副詞|以…方式
+ite|形容詞、動詞或名詞|有…性質的
+ard|名詞|做某事的人
+ster|名詞|人
+ern|形容詞|方向的
+#其他
+act|做|拉丁 agere
+aero air|空氣|希臘 aer
+agri|田地|拉丁 ager
+ang|角|拉丁 angulus
+arche|最初的|希臘 arkhe
+aristo|最好的|希臘 aristos
+astr|星星|希臘 astron
+bari|重、低沉|希臘 barys
+bio|生命|希臘 bios
+bond|遊蕩|拉丁
+bureau|辦公桌|法文
+centri|中心|希臘 kentron
+corn|角|拉丁 cornu
+cycle|輪子、圓|希臘 kyklos
+demo|人民|希臘 demos
+electro|電|希臘 elektron
+fact fic fer|做|拉丁 facere
+form|形狀|拉丁 forma
+gen|產生|希臘 genos
+grad|步、級|拉丁 gradus
+graph|寫、畫|希臘 graphein
+helio|太陽|希臘 helios
+herbi|草|拉丁 herba
+horti|花園|拉丁 hortus
+hydro|水|希臘 hydor
+kilo|一千|希臘
+legis|法律|拉丁 lex
+log|說、學問|希臘 logos
+manu|手|拉丁 manus
+mega|巨大|希臘
+metr|測量|希臘 metron
+micro|小|希臘
+pen|幾乎|拉丁 paene
+phil|愛|希臘 philos
+photo|光|希臘 phos
+physi|身體|希臘 physis
+psych|心靈|希臘 psykhe
+radio|光線、電波|拉丁 radius
+sim|一個|拉丁 simplus
+stereo|立體、固定|希臘 stereos
+stetho|胸部|希臘 stethos
+sui|自己|拉丁 sui
+therm|熱|希臘 thermos
+xeno|外國人|希臘 xenos
+along|沿著
+anchor|主持、固定
+any|任何
+arm|手臂
+baby|寶寶
+ball|球
+be|是
+birth|出生
+blue|藍色
+board|板子
+boat|船
+body|身體
+bone|骨頭
+book|書
+bow|弓
+break|打破
+bring|帶來
+broad|廣
+brow|眉毛
+brush|刷子
+bullet|子彈
+butter|奶油
+by|旁邊
+bye|再見
+card|卡片
+case|盒子
+chair|椅子
+check|支票
+child|小孩
+chop|快
+clock|時鐘
+cloth|布
+coast|海岸
+coat|外套
+coming|來
+copy|複製
+crack|裂開
+craft|船、交通工具
+cup|杯子
+cur|短
+cut|切
+daughter|女兒
+day|日子
+dead|死
+dough|麵團
+dragon|龍
+drug|藥
+ear|耳朵
+eat|吃
+either|其中一個
+father|父親
+fif|五
+fill|裝滿
+finger|手指
+fire|火
+fisher|漁夫
+fit|合身
+flash|閃光
+folk|民間
+foot|腳
+forth|往前
+four|四
+frame|框架
+fresh|新的
+friend|朋友
+glass|玻璃
+guard|看守
+guide|引導
+gull|鷗
+hair|頭髮
+hall|大廳
+hand|手
+head|頭
+here|這裡
+high|高
+honey|蜂蜜
+hopper|跳的東西
+how|怎麼
+human|人類
+keeper|看管的人
+key|按鍵
+kill|殺
+lace|帶子
+land|陸地
+lap|疊
+large|大
+lash|睫毛
+law|法律
+lay|一般的
+lid|蓋子
+life|生活、生命
+lift|拉提
+light|光
+like|一樣
+lip|嘴唇
+load|裝載
+long|長
+loud|大聲
+ma|媽
+mail|郵件
+maker|製造的人
+mark|記號
+mate|夥伴
+melon|瓜
+mid|中間
+mother|母親
+mud|泥巴
+neath|下面
+net|網
+new|新
+news|新聞
+nine|九
+none|沒有
+noon|中午
+off|離開
+on|在…上
+other|其他
+out|外面
+over|翻過去
+pa|爸
+pack|包包
+paper|紙
+pea|豌豆
+person|人
+piece|作品
+pin|針
+pipe|管子
+place|地方
+plane|飛機
+proof|防止
+put|放
+quake|震動
+ready|準備好
+road|路
+robe|長袍
+room|房間
+rubber|橡膠
+safe|安全
+sea|海
+see|看
+seven|七
+sex|性別
+shep|羊
+shield|盾
+shop|店
+short|短
+sick|生病
+sid|邊
+side|邊
+single|單一
+six|六
+skirt|邊緣
+sky|天空
+smart|聰明
+smith|鐵匠
+so|這樣
+soft|軟
+some|某個
+son|兒子
+sore|痛
+space|太空
+speed|速度
+spoon|湯匙
+spot|點
+spread|散開
+stairs|樓梯
+stand|站
+step|步、後來組成的
+stone|石頭
+stream|水流
+taker|拿的人
+taking|承受
+tape|帶子
+tender|看管的人
+there|那裡
+thing|東西
+though|雖然
+tie|領帶
+tight|緊
+time|時間
+to|到
+tooth|牙齒
+track|軌道
+trade|貿易
+treat|對待
+up|往上
+violet|紫色
+war|戰爭
+water|水
+way|路
+wear|穿
+web|網路
+weed|草
+week|星期
+well|好好地
+what|什麼
+wheel|輪子
+when|何時
+where|哪裡
+while|一段時間
+whol|整個
+wide|廣
+wife|妻子
+word|字
+work|工作
+worthy|值得的
+writ|寫
+yard|院子
+#字根
+=act ag ig am say|做、推動|拉丁 agere，過去分詞 actus|agere 的 ag 到了複合字裡變成 ig；actus 去掉字尾是 act；exam 來自 exigere「秤、檢查」，essay 是它經過古法文變來的
+act 行動;act-ion 行動;act-ive 活躍的;act-iv-ate 啟動;act-iv-ity 活動;act-iv-ist 社運人士;act-or 演員;act-ress 女演員;act-ual 實際的;act-ual-ly 事實上;re-act 反應;re-act-ion 反應;inter-act 互動;inter-act-ion 互動;inter-act-ive 互動的;trans-act-ion 交易;ex-act 確切的;ex-act-ly 正好;in2-act-ive 不活動的;en-act 制定（法律）;ag-ent 代理人;ag-ency 代辦處;ag-enda9 議程;ag-ile 敏捷的;ag-it-ate 煽動;nav-ig-ate 航行;amb-ig-u-ous 模稜兩可的;amb-ig-u-ity 模稜兩可;radio-act-ive 有放射性的;ex-am 考試;ex-am-in-e 檢查;ex-am-in-ation 考試;ex-am-in-er 主考官;ex-am-in-ee 應試者;es-say 短文;en-act-ment 制定;act-ual-ity 現實
+=ac acu eag eg acerb|尖、酸|拉丁 acus 針、acer 尖銳的、acidus 酸的|都從「尖」來：味道尖的是酸；經過古法文變成 eag、eg：eager 是「心很尖銳」，vinegar 是「酸的酒」
+ac-id 酸;ac-id-ic 酸性的;acu-te 急性的、敏銳的;eag-er9 渴望的;eag-er9-ly 渴望地;vin-eg-ar9 醋;ex-acerb-ate 使惡化
+=ali alter altru|別的、另一個|拉丁 alius、alter|alter 是兩個裡的另一個
+ali-en 外國的、外星人;ali-en-ate 使疏遠;ali-bi 不在場證明;alter 改變;alter-n-ate 輪流的;alter-n-at-ive 替代方案;altru-ism 利他主義;altru-ist-ic 利他的
+=alt hanc|高|拉丁 altus|enhance 是「弄高」：alt 經過古法文變成 haut，再變成 hance
+alt-i-tude 高度;en-hanc-e 提高;en-hanc-e-ment 提升;ex-alt 讚揚
+=am amat em|愛、朋友|拉丁 amare 愛、amicus 朋友|enemy 是「不是朋友」：in-（不）＋ amicus，經過古法文變成 enemy
+amat-eur 業餘的;am-i-able 和藹的;en2-em-y 敵人
+=ambul|走|拉丁 ambulare
+ambul-ance 救護車
+=anim|心、生命|拉丁 animus 心、anima 氣息
+anim-al 動物;anim-ate 使有活力;anim-at-ion 動畫;un2-anim-ous 全體一致的
+=ann enn|年|拉丁 annus|複合字裡 a 變 e
+ann-u-al 每年的;ann-i-vers-ary 週年紀念;mill-enn-i-um 一千年;cent-enn-i-al 一百週年;per-enn-i-al 長年的
+=anthrop|人|希臘 anthropos
+anthrop-o-logy 人類學;anthrop-o-log-ist 人類學家;phil-anthrop-y 慈善;phil-anthrop-ist 慈善家
+=apt ept att|適合|拉丁 aptus|複合字裡 a 變 e；attitude 是 aptitude 經過義大利文變來的
+ad-apt 適應;ad-apt-ation 改編;apt 易於、恰當的;apt-i-tude 天資;ad-ept 熟練的;att-i-tude 態度
+=aqua aqu|水|拉丁 aqua
+aqua-r-ium 水族館;aqua-tic 水生的;aqu-e-duct 水道橋
+=arch archi archae|首領、最初的|希臘 arkhein 統治、開始
+mon2-arch 君主;mon2-arch-y 君主制;an2-arch-y 無政府狀態;archi-tect 建築師;archi-tect-ure 建築;arch-ive9 檔案;arch-a-ic 古老的;archae-o-logy 考古學;archae-o-log-ist 考古學家;hier9-arch-y 階級制度;archi-tect-ur-al 建築的;archi-pelago9 群島
+=art ert|技藝|拉丁 ars，字幹 art-|加了否定的 in- 變成 ert
+art 藝術;art-ist 藝術家;art-ist-ic 藝術的;art-i-fact 手工藝品;art-i-fic-i-al 人造的;art-work 藝術品;in2-ert 無行動力的;art-i-san9 工匠
+=articul artic|關節、小段|拉丁 artus 關節，articulus 小關節
+artic-le 文章、物品;articul-ate 口齒清晰的
+=astr aster|星星|希臘 astron、aster|disaster 是「星象不好」
+astr-o-naut 太空人;astr-o-nom-y 天文學;astr-o-nom-er 天文學家;dis-aster 災難;dis-astr-ous 災難性的;astr-o-logy 占星術;aster-isk9 星號
+=aud audit ed ey|聽|拉丁 audire，過去分詞 auditus|加了 ob- 之後 au 變 oe，再變成 obey
+aud-i-ence 觀眾;aud-i-o 聲音的;audit-or-ium 禮堂;audit 查帳;ob-ey 服從;ob-ed-i-ent 服從的;ob-ed-i-ence 服從;dis-ob-ey 不服從;aud-ible 聽得見的;audit-ion 試鏡;audit-ory 聽覺的
+=aug auct auth aux|增加、創造|拉丁 augere，過去分詞 auctus|auctor 是「使東西增加的人」，就是作者
+aug-ment 增加;auct-ion 拍賣;auth-or 作者;auth-or-ity 權威;auth-or-ize 授權;auth-or-it-at-ive 權威性的;aux-il-i-ary 輔助的
+=avi|鳥|拉丁 avis
+avi-at-ion 航空
+=bol blem bl|丟、投|希臘 ballein，名詞 bole、blema|元音會變：bal、bol、ble
+pro2-blem 問題;sym-bol 象徵;sym-bol-ic 象徵的;sym-bol-ize 象徵;em2-blem 標誌;meta-bol-ism 新陳代謝;para-bl-e 寓言;hyper-bol-e 誇飾
+=bar|棒子、阻擋|中古拉丁 barra
+bar 酒吧、棒;bar-r-ier 障礙;bar-tender 酒保;em-bar-go 禁運
+=bat batt|打|晚期拉丁 battuere
+batt-le 戰役;com-bat 戰鬥;de-bat-e 辯論;batt-er 連續猛擊;batt-er-y 電池;re-bat-e 折扣;a-bat-e 減弱
+=bell bel|戰爭|拉丁 bellum
+re-bel 反叛;re-bell-ion 叛亂;re-bell-i-ous 反叛的;bell-i-ger-ent 好戰的
+=beau bell|美|拉丁 bellus|法文變成 beau
+beau-ty 美;beau-ti-ful 美麗的;beau-ti-fy 美化;em-bell-ish 美化
+=bene beni bon boun|好|拉丁 bene 好好地、bonus 好的|bonus 經過古法文變成 boun
+bene-fit 好處;bene-fic-i-al 有益的;bene-vol-ent 仁慈的;bon-us 獎金;beni-gn 良性的;bene-fact-or 恩人;bene-fic-i-ary 受益人;boun-ty 慷慨;boun-ti-ful 豐富的
+=bever|喝|拉丁 bibere|經過古法文 b 變 v
+bever-age 飲料
+=bio bi|生命|希臘 bios
+bio-logy 生物學;bio-log-ic-al 生物的;bio-log-ist 生物學家;bio-graph-y 傳記;auto-bio-graph-y 自傳;anti-bio-tic 抗生素;bio-chem-istr9-y 生物化學;bio-techn-o-logy 生物科技;bio-di-vers-ity 生物多樣性;sym-bio-sis 共生;amphi-bi-an 兩棲動物
+=brev brief bridg|短|拉丁 brevis|v 在古法文字尾變 f；abbreviate 經過法文變成 abridge
+brief 簡短的;brief-ly 簡短地;brief-case 公事包;ab2-brev-i-ate 縮寫;ab2-brev-i-at-ion 縮寫;brief-ing 簡報;a-bridg-e 節縮
+=cad cas cid chanc cay chute|掉下、發生|拉丁 cadere，過去分詞 casus|複合字裡 a 變 i；經過古法文變成 chance、decay、chute
+ac-cid-ent 意外;ac-cid-ent-al 意外的;in-cid-ent 事件;in-cid-ent-al 附帶的;co-in-cid-e 同時發生;co-in-cid-ence 巧合;oc-cas-ion 場合;oc-cas-ion-al 偶爾的;cas-e 情況;cas-u-al 隨意的;cas-u-al-ty 傷亡人員;chanc-e 機會;de-cay 腐爛;cas-c-ade 小瀑布;de-cad-ent 頹廢的;para2-chute 降落傘
+=cid cis scis chis|切、殺|拉丁 caedere，過去分詞 caesus|複合字裡 ae 變 i。和 accident 的 cid（掉下）不是同一個
+de-cid-e 決定;de-cis-ion 決定;de-cis-ive 決定性的;con-cis-e 簡潔的;pre-cis-e 精確的;pre-cis-ion 精確;sui-cid-e 自殺;homi-cid-e 殺人;pest-i-cid-e 殺蟲劑;in-sect-i-cid-e 殺蟲劑;scis-s-or-s 剪刀;geno-cid-e 種族屠殺;in-cis-ive 一針見血的;chis-el9 鑿子
+=calc calcul chalk|石灰、小石子|拉丁 calx 石灰、calculus 小石子|以前用小石子算數
+calc-i-um 鈣;calcul-ate 計算;calcul-at-ion 計算;calcul-at-or 計算機;chalk 粉筆;calcul-us 微積分
+=cand chand cens|白、發亮|拉丁 candere|羅馬的候選人穿白袍，所以叫 candidate；incense 是「點燃的東西」
+cand-le 蠟燭;cand-id 坦率的;cand-id-ate 候選人;cand-id-acy 候選資格;chand-el-ier 吊燈;in-cens-e 香
+=chant cent charm|唱|拉丁 canere、cantare|法文變成 chant；複合字裡 a 變 e；charm 本來是「唱出來的咒語」
+chant 反覆唱誦;en-chant 使陶醉;ac-cent 口音;in-cent-ive 誘因;charm 魅力;charm-ing 迷人的
+=cap capt cept ceiv cip cup ceit ceip chas catch cuper cover|拿、抓|拉丁 capere，過去分詞 captus|複合字裡 a 變 i、e（cip、cept）；經過古法文變成 ceive；chase、catch、purchase 來自 captiare；recover 是 recuperare 變來的，和 cover（蓋住）不是同一個字
+cap-able 有能力的;cap-abil-ity 能力;cap-ac-ity 容量;capt-ive 俘虜;capt-iv-ity 囚禁;capt-ure 捕捉;capt-ion 圖片說明;capt-iv-ate 迷住;ac-cept 接受;ac-cept-able 可接受的;ac-cept-ance 接受;con-cept 概念;con-cept-ion 觀念;con-ceiv-e 構想;con-ceit 自負;de-ceiv-e 欺騙;de-ceit 欺騙;de-cept-ion 欺騙;de-cept-ive 騙人的;ex-cept 除了;ex-cept-ion 例外;ex-cept-ion-al 出色的;per-ceiv-e 察覺;per-cept-ion 知覺;per-cept-ive 敏銳的;re-ceiv-e 收到;re-ceiv-er 聽筒;re-ceip-t 收據;re-cept-ion 接待;re-cip-e 食譜;re-cip-i-ent 接受者;inter-cept 攔截;anti2-cip-ate 預期;anti2-cip-at-ion 預期;part-i-cip-ate 參加;part-i-cip-at-ion 參加;part-i-cip-ant 參加者;part-i-cip-le 分詞;prin-cip-al 校長、主要的;prin-cip-le 原則;oc-cup-y 佔據;oc-cup-ation 職業;sus-cept-ible 易受影響的;muni-cip-al 市政的;chas-e 追;pur-chas-e 購買;e-man-cip-ate 解放;re-cept-ion-ist 接待員;catch 抓住;re-cover 恢復;re-cover-y 恢復;re-cuper-ate 復原;con-ceiv-able 可想像的;in2-con-ceiv-able 難以想像的;in2-cap-able 沒能力的;un-ac-cept-able 無法接受的
+=capit cap chap chief chiev chef catt|頭|拉丁 caput，字幹 capit-|經過古法文變成 chief；achieve 是「做到頭」；cattle 本來是「財產」，和 capital 同源
+capit-al 首都、資金;capit-al-ism 資本主義;capit-al-ist 資本家;cap-tain9 船長;cap-e 海角;chap-ter9 章;chief 首領、主要的;a-chiev-e 達成;a-chiev-e-ment 成就;mis2-chief 惡作劇;mis2-chiev-ous 調皮的;hand-ker9-chief 手帕;chef 主廚;catt-le9 牛;per+capit-a 每人平均的
+=car carr charg char|車、載|晚期拉丁 carrus 車|法文變成 charge，原意是「裝上車」
+car 車;carr-y 攜帶;carr-i-er 運送者;carr-i-age 馬車;car-go9 貨物;charg-e 收費、充電;dis-charg-e 排放;car-eer9 職業;car-i-cat-ure 諷刺漫畫;over-charg-e 超收;re-charg-e 再充電;char-iot9 雙輪戰車
+=carn|肉|拉丁 caro，字幹 carn-|carnival 是「把肉拿走」，齋戒前的狂歡
+carn-i-val 嘉年華會;carn-ation 康乃馨;in-carn-ation 化身;re-in-carn-ation 輪迴;carn-i-vor-e 肉食動物;carn-i-vor-ous 肉食的
+=caus cus|原因、理由|拉丁 causa|複合字裡 au 變 u
+caus-e 導致;be2-caus-e 因為;ac-cus-e 指控;ac-cus-ation 指控;ex-cus-e 藉口
+=cav cag jail|空洞|拉丁 cavus|cavea 經過古法文變成 cage；jail 是「小籠子」變來的
+cav-e 洞穴;cav-ity 蛀洞;cag-e 籠子;ex-cav-ate 挖掘;cav-ern 大洞穴;con-cav-e 凹的;jail 監獄
+=ced ceed cess ceas ces|走、讓步|拉丁 cedere，過去分詞 cessus|英文動詞有的寫 cede，有的寫 ceed；cease 來自 cessare 停
+pro-ceed 前進;pro-ced-ure 程序;pro-cess 過程;pro-cess-ion 隊伍;suc-ceed 成功;suc-cess 成功;suc-cess-ful 成功的;suc-cess-ion 連續;suc-cess-ive 連續的;suc-cess-or 繼承者;ex-ceed 超過;ex-ceed-ing-ly 極度地;ex-cess 過量;ex-cess-ive 過度的;ac-cess 接近、使用權;ac-cess-ible 可取得的;ac-cess-ory 配件;con-ced-e 承認;con-cess-ion 讓步;pre-ced-e 在前;pre-ced-ent 先例;pre-de-cess-or 前任;re-cess 休息;re-cess-ion 不景氣;an4-ces-t-or 祖先;ne-cess-ary 必要的;ne-cess-ity 必需品;ceas-e 停止;un-pre-ced-ent-ed 史無前例的;pre-ced-ence 優先;in2-cess-ant 不停的;de-ceas-ed 已故的;an4-ces-t-r-al 祖先的;pro-cess-ing 處理;suc-cess-ful-ly 成功地;ac-cess-ibil-ity 可及性
+=celer|快|拉丁 celer
+ac-celer-ate 加速;ac-celer-at-ion 加速
+=cell ceal|藏、小房間|拉丁 celare 藏、cella 儲藏室
+cell 細胞;cell-ar 地窖;con-ceal 隱藏;cell-phone 手機;cell-ul-ar 細胞的
+=cel cell culm colum colon|高、突出|拉丁 -cellere 聳起
+ex-cel 勝過;ex-cell-ent 優秀的;ex-cell-ence 優秀;culm-in-ate 達到頂點;colum-n 圓柱、專欄;colum-n-ist 專欄作家;colon-el9 上校
+=cent|一百|拉丁 centum
+cent 分;cent-ur-y 世紀;per-cent 百分之;per-cent-age 百分比;cent-i-meter 公分;cent-i-grad-e 攝氏的;cent-enn-i-al 一百週年;cent-i-ped-e 蜈蚣
+=centr center|中心|希臘 kentron，拉丁 centrum
+center 中心;centr-al 中央的;con-centr-ate 專心;con-centr-at-ion 專心;ec2-centr-ic 古怪的
+=cern cert cret creet cree crimin crime|分開、判別|拉丁 cernere 篩、分，過去分詞 cretus、certus
+con-cern 關心;con-cern-ing 關於;dis-cern 辨別;cert-ain 確定的;un-cert-ain 不確定的;cert-ain-ty 確定的事;cert-ain-ly 當然;cert-i-fy 證明;cert-i-fic-ate 證書;as-cert-ain 查明;se-cret 秘密;se-cret-ary 秘書;dis-creet 謹慎的;dis-cret-e 分開的;crime 罪;crimin-al 罪犯;dis-crimin-ate 歧視、區別;dis-crimin-at-ion 歧視;con-cert 音樂會;dis-cret-ion 謹慎;de-cree 法令
+=chron|時間|希臘 khronos
+chron-ic 慢性的;chron-ic-le 編年史;chron-o-log-ic-al 按時間順序的;syn-chron-ize 使同步
+=cit|叫、激起|拉丁 citare
+cit-e 引用;re-cit-e 背誦;re-cit-al 獨奏會;ex-cit-e 使興奮;ex-cit-e-ment 興奮;in-cit-e 煽動;cit-ation 引文;soli9-cit 懇求;re-sus-cit-ate 使甦醒
+=civ cit citiz|公民、城市|拉丁 civis 公民、civitas 城市|civitas 經過法文變成 city
+civ-ic 公民的;civ-il 公民的、文明的;civ-il-i-an 平民;civ-il-ize 使文明;civ-il-iz-ation 文明;cit-y 城市;citiz-en9 公民
+=claim clam|喊|拉丁 clamare|經過古法文變成 claim
+claim 宣稱;ex-claim 大叫;ex-clam-ation 驚嘆;pro-claim 宣布;pro-clam-ation 宣布;ac-claim 稱讚;re-claim 取回;clam-or 喧鬧;clam-or-ous 吵鬧的
+=clar clear|清楚|拉丁 clarus
+clear 清楚的;clear-ly 清楚地;clar-ity 清楚;clar-i-fy 澄清;clar-i-fic-ation 澄清;de-clar-e 宣布;de-clar-ation 宣言;clear-ance 清倉
+=clud clus clos claus claustr|關|拉丁 claudere，過去分詞 clausus|複合字裡 au 變 u；經過法文變成 close
+con-clud-e 下結論;con-clus-ion 結論;con-clus-ive 決定性的;in-clud-e 包含;in-clud-ing 包括;in-clus-ive 包含的;ex-clud-e 排除;ex-clus-ion 排除;ex-clus-ive 獨有的;clos-e 關;clos-ure 關閉;clos-et 衣櫥;dis-clos-e 揭露;dis-clos-ure 揭露;en-clos-e 圍住、附上;en-clos-ure 圍場;claus-e 子句;claustr-o-phob-ia 幽閉恐懼症;se-clud-e 使隔離;claustr-o-phob-ic 有幽閉恐懼症的
+=clin clim|傾斜|拉丁 clinare、希臘 klinein|氣候（climate）和太陽照射的傾斜角度有關；climax 本來是梯子；clinic 本來是病人躺的床
+in-clin-e 傾向;in-clin-ation 傾向;de-clin-e 下降、婉拒;clin-ic 診所;clin-ic-al 臨床的;clim-ate9 氣候;clim-ax 高潮;re-clin-e 斜倚
+=cogn gnos gnor quaint not notor no know cunn|知道、認識|拉丁 (g)noscere，過去分詞 notus；希臘 gignoskein|單獨用時 g 掉了（notice），前面有字首時 g 還在（ignore）；acquaint 是經過古法文變來的；英文自己的 know 是同源的親戚，k 和 g 本來是同一個音
+re-cogn-ize 認出;re-cogn-i-tion 認出;cogn-it-ive 認知的;cogn-i-tion 認知;i2-gnor-e 忽視;i2-gnor-ant 無知的;i2-gnor-ance 無知;dia-gnos-e 診斷;dia-gnos-is 診斷;ac-quaint 使認識;ac-quaint-ance 認識的人;quaint 古雅的;not-ice 注意到;not-ice-able 顯著的;not-i-fy 通知;not-ion 觀念;notor-i-ous 惡名昭彰的;no-ble 高貴的;a2-gnos-tic 不可知論者;know 知道;know-ledge9 知識;ac9-know-ledge9 承認;un-know-n 未知的;cunn-ing 狡猾的
+=cult col|耕作、居住|拉丁 colere，過去分詞 cultus
+cult-ure 文化;cult-ur-al 文化的;cult-iv-ate 培養;agri-cult-ure 農業;agri-cult-ur-al 農業的;col-on-y 殖民地;col-on-i-al 殖民的;col-on-ist 殖民者;cult 異教;multi-cult-ur-al 多元文化的;horti-cult-ure 園藝
+=commun common mun muni|共同、義務|拉丁 communis 共同的、munus 義務|immune 是「不用盡義務」，免除
+common 普通的;common-ly 通常地;common-plac-e 常見的事;commun-ity 社區;commun-ic-ate 溝通;commun-ic-at-ion 溝通;commun-ic-at-ive 溝通的;commun-ism 共產主義;commun-ist 共產主義者;im2-mun-e 免疫的;im2-mun-ity 免疫力;tele-commun-ic-at-ion 電信;muni-cip-al 市政的;un-common 不尋常的
+=cord cour|心|拉丁 cor，字幹 cord-|經過古法文變成 cour
+ac-cord 一致;ac-cord-ance 一致;ac-cord-ing-ly 因此;re-cord 紀錄;re-cord-er 錄音機;cord-i-al 熱忱的;cour-age 勇氣;cour-age-ous 勇敢的;en-cour-age 鼓勵;en-cour-age-ment 鼓勵;dis-cour-age 使氣餒;dis-cour-age-ment 氣餒;ac-cord-ion9 手風琴;ac-cord-ing 根據;con-cord 和諧;dis-cord 不和
+=corp corpor|身體|拉丁 corpus，字幹 corpor-
+corp-se9 屍體;corp-s9 部隊;corpor-ate 公司的;corpor-ation 公司;in-corpor-ate 納入
+=cosm|宇宙、秩序、打扮|希臘 kosmos
+cosm-ic 宇宙的;cosm-etic 化妝的;cosm-etic-s 化妝品;cosm-o-polit-an 國際化的;micro-cosm 縮影;cosm-os 宇宙
+=count put|算、想|拉丁 putare 算、想，computare|computare 經過古法文變成 count
+count 數;count-able 可數的;count-less 無數的;count-er 櫃台;ac-count 帳戶;ac-count-ant 會計師;ac-count-able 應負責的;ac-count-ing 會計;dis-count 折扣;com-put-e 計算;com-put-er 電腦;com-put-er-ize 電腦化;dis-put-e 爭論;re-put-ation 名聲;de-put-y 代理人;am-put-ate 截肢
+=cover|蓋住|拉丁 cooperire|經過古法文 covrir
+cover 蓋住;cover-age 新聞報導;dis-cover 發現;dis-cover-y 發現;un-cover 揭露;cover-t 暗中的
+=crac crat|統治|希臘 kratos 力量
+demo-crac-y 民主;demo-crat 民主主義者;demo-crat-ic 民主的;aristo-crat 貴族;aristo-crac-y 貴族;bureau-crac-y 官僚體制;bureau-crat 官僚;aristo-crat-ic 貴族的
+=creat cre cret cresc creas crew cruit|生長、創造|拉丁 crescere 長大（過去分詞 cretus）、creare 創造|經過古法文變成 crease、crew、cruit
+creat-e 創造;creat-ion 創造;creat-ive 有創意的;creat-iv-ity 創意;creat-or 創造者;creat-ure 生物;re-creat-ion 娛樂;re-creat-ion-al 娛樂的;in-creas-e 增加;in-creas-ing-ly 越來越;de-creas-e 減少;con-cret-e 具體的、混凝土;crew 全體工作人員;re-cruit 招募;re-cruit-ment 招募;cresc-ent 新月;in-cre-ment 增加量
+=cred creed grant|相信|拉丁 credere|grant 也是它經過古法文變來的
+cred-it 信用;cred-ible 可信的;cred-ibil-ity 可信度;in2-cred-ible 難以置信的;creed 信條;cred-it-or 債權人;dis-cred-it 使丟臉;ac-cred-it 認可;cred-ent-i-al-s 資歷;grant 給予、同意
+=crit cris|判斷|希臘 krinein，形容詞 kritikos
+crit-ic 評論家;crit-ic-al 批評的、關鍵的;crit-ic-ism 批評;crit-ic-ize 批評;crit-erion9 標準;cris-is 危機;hypo-crit-e 偽君子;hypo-cris-y 虛偽;crit-ic-al-ly 批判地、嚴重地
+=cruc cross cruis crus|十字|拉丁 crux，字幹 cruc-
+cross 十字、穿越;cross-ing 十字路口;cruc-i-al 關鍵的;cruis-e 巡航;cruis-er 巡洋艦;a6-cross 橫越;crus-ade 十字軍;cruc-i-fy 釘在十字架上;ex-cruc-i-at-ing 極痛苦的
+=cur sur|照料、小心|拉丁 cura|se- 是「沒有」：secure 是「不用操心」，經過法文變成 sure
+cur-e 治癒;cur-i-ous 好奇的;cur-i-os-ity 好奇心;ac-cur-ate 準確的;ac-cur-acy 準確;in2-ac-cur-ate 不準確的;se-cur-e 安全的;se-cur-ity 安全;cur-at-or 館長;sur-e 確定的;sur-e-ly 確實;as-sur-e 保證;as-sur-ance 保證;en-sur-e 確保;in-sur-e 投保;in-sur-ance 保險;re-as-sur-e 使放心;mani-cur-e 修指甲;pro-cur-e 取得;in2-se-cur-e 不安全的;in2-se-cur-ity 不安全感;re-as-sur-ance 安慰;re-as-sur-ing 使人安心的;ped-i-cur-e 修腳
+=curr cur curs cours cour corr|跑、流|拉丁 currere，過去分詞 cursus|經過法文變成 course
+curr-ent 目前的、水流;curr-ent-ly 目前;curr-ency 貨幣;oc-cur 發生;oc-curr-ence 發生;re-cur 再發生;ex-curs-ion 短途旅行;cours-e 課程、路線;dis-cours-e 論述;inter-cours-e 交流;cour-i-er 快遞員;curr-i-cul-um 全部課程;corr-idor9 走廊;con-curr-ent 同時發生的;in-cur 招致;pre-curs-or 先驅;curs-or 游標;extra-curr-i-cul-ar 課外的
+=circ circul circle circu circum search|圓、環|拉丁 circus 環、circulus 小圈|search 是「繞著圈子找」，來自 circare，經過古法文變來的
+circle 圓圈;circul-ate 循環;circul-at-ion 循環;circul-ar 圓形的;circu-it 電路;circ-us 馬戲團;circum-st-ance 情況;circum-fer-ence 圓周;semi-circle 半圓;en-circle 環繞;search 搜尋;re-search 研究;re-search-er 研究人員
+=cycl cycle cyclo|輪子、圓|希臘 kyklos
+cycle 循環;bi-cycle 腳踏車;mot-or-cycle 機車;tri-cycle 三輪車;re-cycle 回收;cycl-ist 騎腳踏車的人;en4-cyclo-ped-ia 百科全書;cycl-one9 氣旋;cycl-ing 騎腳踏車
+=custom costum|習慣|拉丁 consuetudo|經過古法文 costume
+custom 習俗;custom-ary 習慣的;custom-er 顧客;custom-s 海關;ac-custom 使習慣;ac-custom-ed 習慣的;costum-e 服裝;custom-ize 訂做
+=chem|化學|中古拉丁 alchimia 鍊金術，來自阿拉伯文
+chem-ist 化學家;chem-istr9-y 化學;chem-ic-al 化學的;bio-chem-istr9-y 生物化學;chem-o-therap-y 化療
+=consult counsel|商量|拉丁 consulere|和 council（議會）不是同一個字
+consult 諮詢;consult-ant 顧問;consult-at-ion 諮詢;counsel 勸告;counsel-or 輔導老師;counsel-ing 諮商
+=contra counter countr|相反、對著|拉丁 contra|經過古法文變成 counter；country 本來是「在你對面的那片土地」
+contra-ry 相反的;counter-part 對應的人或物;en-counter 遇到;counter-act 抵銷;counter 反駁;counter-clock-wise 逆時針的;countr-y 國家、鄉下;countr-y-side 鄉間
+=bureau|辦公桌、辦公室|法文 bureau
+bureau 局、處;bureau-crac-y 官僚體制;bureau-crat 官僚
+=chair cathedr|座位|希臘 kathedra|大教堂（cathedral）是主教座位所在的地方
+chair 椅子;chair-man 主席;arm-chair 扶手椅;wheel-chair 輪椅;cathedr-al 大教堂
+=damn demn damag|損害、判罪|拉丁 damnum 損失|複合字裡 a 變 e；damage 是經過古法文變來的
+damn 詛咒;damag-e 損害;con-demn 譴責
+=dat dit don dot dos d dow rend rent|給|拉丁 dare 給（過去分詞 datus）、donare 贈送；希臘 didonai|複合字裡 a 變 i；經過古法文變成 der、render
+dat-a 資料;dat-e 日期;e-dit 編輯;e-dit-ion 版本;e-dit-or 編輯;e-dit-or-i-al 社論;don-ate 捐贈;don-at-ion 捐贈;don-or 捐贈者;par-don 原諒;en-dow 賦予;rend-er9 使變成、提供;sur-rend-er9 投降;dos-e 一劑;dos-age 劑量;anti-dot-e 解藥;an2-ec2-dot-e 軼事;ad-d 增加;ad-d-i-tion 增加;ad-d-i-tion-al 額外的;rent 租金;ad-d-i-tive 添加物;up-dat-e 更新;out-dat-ed 過時的;rent-al 租金;rend-er9-ing 表演、翻譯
+=deb du debt deav|欠、應該|拉丁 debere，過去分詞 debitus|經過古法文變成 due、duty；debt 的 b 是後來照拉丁文加回去的，所以不發音
+debt 債;debt-or 債務人;du-e 到期的、應得的;du-ty 責任;du-ti-ful 盡責的;deb-it 借方;en-deav-or9 努力
+=dec decim dean dim|十|拉丁 decem、希臘 deka|十二月在古羅馬的曆法是第十個月；dean 本來是「管十個人的人」
+dec-ade 十年;Dec-ember9 十二月;decim-al 小數的;dean 系主任、院長;dim-e 一角硬幣
+=dem demo|人民|希臘 demos
+demo-crac-y 民主;epi-dem-ic 流行病;pan-dem-ic 全球大流行;demo-graph-ic 人口的;demo-crat-ic 民主的
+=dent|牙齒|拉丁 dens，字幹 dent-
+dent-al 牙齒的;dent-ist 牙醫;dent 凹痕
+=di dis2 journ|日子|拉丁 dies 日子、diurnus 每天的|diurnus 經過古法文變成 jour；dismal 是 dies mali「壞日子」
+di-ary 日記;dis2-mal 陰鬱的;journ-al 日誌、期刊;journ-al-ist 記者;journ-al-ism 新聞業;journ-ey9 旅程;ad-journ 休會;di-al 撥號、刻度盤
+=dict dic di dex dit ach|說|拉丁 dicere 說（過去分詞 dictus）、dicare 宣告
+dict-ate 口述;dict-at-ion 聽寫;dict-at-or 獨裁者;dict-ion-ary 字典;ad-dict 使上癮;ad-dict-ion 上癮;ad-dict-ive 使人上癮的;contra-dict 反駁;contra-dict-ion 矛盾;contra-dict-ory 矛盾的;pre-dict 預測;pre-dict-ion 預測;pre-dict-able 可預測的;ver-dict 裁決;in-dic-ate 指出;in-dic-at-ion 跡象;in-dic-at-or 指標;de-dic-ate 奉獻;de-dic-at-ion 奉獻;con-di-tion 情況;con-di-tion-al 有條件的;in-dex 索引;pre-dic-a-ment 困境;juris-dict-ion 管轄權;un-pre-dict-able 無法預測的;dit-to9 同上;pre-ach 講道;pre-ach-er 牧師;con-di-tion-ing 調節
+=dign dain|值得、尊貴|拉丁 dignus|經過古法文變成 dain
+dign-ity 尊嚴;dign-i-fy 使有尊嚴;in2-dign-ant 憤慨的;dis-dain 鄙視;in2-dign-ation 憤慨;dain-ty 精緻的
+=doc doct|教|拉丁 docere，過去分詞 doctus
+doct-or 醫生;doc-u-ment 文件;doc-u-ment-ary 紀錄片;doct-r-ine 教義;doc-ile 溫順的
+=dogm dox|意見、認為|希臘 dokein 認為
+dogm-a 教條;para-dox 自相矛盾;ortho9-dox 正統的
+=dol|痛、悲傷|拉丁 dolere
+con-dol-ence 弔唁
+=dom domin dam dang dung domain|家、主人、統治|拉丁 domus 家、dominus 主人|danger 本來是「主人的權力」，落在別人手裡就危險
+dom-est9-ic 家庭的、國內的;domin-ate 支配;domin-ant 主導的;domin-ance 支配;pre-domin-ant 主要的;domain 領域;dang-er9 危險;dang-er9-ous 危險的;en-dang-er9 使瀕危;en-dang-er9-ed 瀕臨絕種的;ma9-dam 女士;dom-e 圓頂;dung-eon9 地牢;con-domin-ium 公寓大廈
+=dorm|睡|拉丁 dormire
+dorm-i-t-ory 宿舍;dorm 宿舍;dorm-ant 休眠的
+=du dou dub doub doz|二|拉丁 duo 二、duplex 兩倍的、dubius 在兩邊之間的|懷疑就是「在兩個之間猶豫」
+du-al 雙重的;du-et 二重唱;dou-ble 兩倍的;doub-t 懷疑;doub-t-ful 懷疑的;un-doub-t-ed-ly 無疑地;dub-i-ous 可疑的;du-plic-ate 複製;doz-en9 一打;un-doub-t-ed 無疑的;doub-t-less 無疑地
+=duc duct duk duch du|引導、帶|拉丁 ducere，過去分詞 ductus
+e-duc-ate 教育;e-duc-at-ion 教育;e-duc-at-ion-al 教育的;e-duc-at-or 教育者;con-duct 進行、行為;con-duct-or 指揮、車掌;intro-duc-e 介紹;intro-duct-ion 介紹;pro-duc-e 生產;pro-duc-er 製造者;pro-duct 產品;pro-duct-ion 生產;pro-duct-ive 有生產力的;pro-duct-iv-ity 生產力;re-duc-e 減少;re-duct-ion 減少;in-duc-e 引誘、導致;de-duct 扣除;de-duc-e 推論;se-duc-e 引誘;re-pro-duc-e 繁殖;re-pro-duct-ion 繁殖;re-pro-duct-ive 生殖的;duk-e 公爵;duch-ess 公爵夫人;ab-duct 綁架;semi-con-duct-or 半導體;by-pro-duct 副產品;aqu-e-duct 水道橋;con-duc-ive 有助於…的;sub-du-e 征服;via-duct 高架橋;counter-pro-duct-ive 適得其反的;un-pro-duct-ive 沒效率的;e-duc-at-ed 受過教育的
+=dur|硬、持續|拉丁 durus 硬的、durare 持續
+dur-able 耐用的;dur-ation 持續期間;dur-ing 在…期間;en-dur-e 忍受、持續;en-dur-ance 耐力;dur-abil-ity 耐用
+=dynam dynas|力量|希臘 dynamis
+dynam-ic 有活力的;dynam-ite 炸藥;dynas-ty 朝代
+=eco|家、環境|希臘 oikos 家|經濟（economy）是「管家」，生態（ecology）是「地球這個家」
+eco-logy 生態學;eco-log-ic-al 生態的;eco-nom-y 經濟;eco-nom-ic 經濟的;eco-nom-ic-al 節省的;eco-nom-ics 經濟學;eco-nom-ist 經濟學家;eco-sy-stem 生態系;eco_friend-ly 環保的
+=empt ampl sampl eem empl prompt m ransom|拿、買|拉丁 emere，過去分詞 emptus|example 本來是「拿出來的一個」，sample 是它的縮短；ransom 是 redemption 經過古法文變來的
+ex-empt 免除的;ex-ampl-e 例子;sampl-e 樣本;prompt 迅速的;red-eem 贖回;pre-m-ium 保險費;ex-empl-i-fy 作為例子;im-prompt-u 即興的;red-empt-ion 贖回;ransom 贖金
+=equ equi|相等|拉丁 aequus
+equ-al 平等的;equ-al-ity 平等;equ-ation 方程式;equ-at-or 赤道;equi-val-ent 相等的;ad-equ-ate 足夠的;in2-ad-equ-ate 不足的;in2-equ-al-ity 不平等;equi-libr-ium 平衡;un-equ-al 不平等的;equ-ate 視為相等;equ-it-able 公平的
+=erg surg organ|工作|希臘 ergon 工作、organon 工具|surgeon 是「用手工作的人」（希臘 kheir 手 ＋ ergon）；英文自己的 work 是同源的親戚
+en4-erg-y 精力;en4-erg-etic 精力充沛的;all-erg-y 過敏;all-erg-ic 過敏的;surg-eon9 外科醫生;surg-ery 手術;organ 器官;organ-ic 有機的;organ-ism 生物;organ-ize 組織;organ-iz-ation 組織;organ-iz-er 組織者;surg-ic-al 外科的;syn-erg-y 協力
+=err|走偏、犯錯|拉丁 errare
+err 犯錯;err-or 錯誤;err-on-e-ous 錯誤的;err-atic 不穩定的
+=ess est sent senc ent|存在、是|拉丁 esse，現在分詞 -sens、ens|present 是「在面前」，absent 是「不在」
+ess-ence 本質;ess-ent-i-al 必要的;ab-sent 缺席的;ab-senc-e 缺席;pre-sent 出席的、現在;pre-senc-e 出席;pre-sent-ation 報告;re-pre-sent 代表;re-pre-sent-ation 代表;re-pre-sent-at-ive 代表;inter-est 興趣;inter-est-ed 感興趣的;inter-est-ing 有趣的;ent-ity 實體;pre-sent-ly 目前;ab-sent-mind-ed 心不在焉的
+=estim esteem aim|評估|拉丁 aestimare|經過古法文變成 esteem、aim
+estim-ate 估計;over-estim-ate 高估;under-estim-ate 低估;esteem 尊重;aim 目標;self_esteem 自尊;estim-ation 估計
+=ev etern age|時代、年紀|拉丁 aevum|aeternus、aetas 都是從它變來的；age 是經過古法文變來的
+medi-ev-al 中世紀的;long-ev-ity 長壽;prim-ev-al 原始的;etern-al 永恆的;etern-ity 永恆;age 年齡、時代
+=fab fam fat fess fant fai phet phe fac|說|拉丁 fari 說、fama 名聲、fateri 承認；希臘 phanai 說|過去分詞 fessus 變成 fess；infant 是「還不會說話的」；fairy 是從 fata（命運女神）變來的
+fab-le 寓言;fab-ul-ous 極好的;fam-e 名聲;fam-ous 有名的;in2-fam-ous 惡名昭彰的;fat-e 命運;fat-al 致命的;fat-al-ity 死亡者;in2-fant 嬰兒;con-fess 坦白;con-fess-ion 坦白;pro-fess-ion 職業;pro-fess-ion-al 專業的;pro-fess-or 教授;pre-fac-e 序言;pro2-phet 先知;pro2-phe-cy 預言;in2-fant-ry 步兵;fai-ry 仙女;un-pro-fess-ion-al 不專業的;fat-e-ful 決定命運的;eu-phe-m-ism 委婉語
+=fabric forg|製造|拉丁 faber 工匠、fabrica 工坊|forge 也是它經過古法文變來的
+fabric 布料;fabric-ate 捏造;forg-e 偽造、鍛造
+=fac fact fect fic feat feit fit fy fair fash feas|做|拉丁 facere，過去分詞 factus|複合字裡 a 變 e、i（fect、fic）；經過古法文變成 feat、feit、fit、fair、fash
+fact 事實;fact-or 因素;fact-ory 工廠;fac-il-ity 設施;fac-il-it-ate 促進;fac-ul-ty 全體教師、能力;manu-fact-ure 製造;manu-fact-ur-er 製造商;satis-fact-ion 滿意;satis-fact-ory 令人滿意的;satis-fy 使滿意;af-fect 影響;af-fect-ion 喜愛;af-fect-ion-ate 深情的;ef-fect 效果;ef-fect-ive 有效的;ef-fect-ive-ness 效力;de-fect 缺點;de-fect-ive 有缺陷的;in-fect 感染;in-fect-ion 感染;in-fect-i-ous 傳染性的;per-fect 完美的;per-fect-ion 完美;im2-per-fect 不完美的;ef-fic-i-ent 有效率的;ef-fic-i-ency 效率;in2-ef-fic-i-ent 沒效率的;suf-fic-i-ent 足夠的;in2-suf-fic-i-ent 不足的;suf-fic-e 足夠;de-fic-i-ency 不足;de-fic-it 赤字;of2-fic-e 辦公室;of2-fic-er 軍官、警官;of2-fic-i-al 官方的;pro-fit 利潤;pro-fit-able 獲利的;bene-fit 好處;bene-fic-i-al 有益的;dif-fic-ult9 困難的;dif-fic-ult9-y 困難;feat-ure 特色;feat 功績;de2-feat 打敗;feas-ible 可行的;fash-ion 時尚;fash-ion-able 流行的;counter-feit 偽造的;for2-feit 喪失;sacr-i-fic-e 犧牲;pro-fic-i-ency 精通;pro-fic-i-ent 精通的;art-i-fic-i-al 人造的;af-fair 事務;sign-i-fic-ant 重要的;sign-i-fic-ance 重要性;spec-i-fic 特定的;terr-i-fic 極好的;sci-ent-i-fic 科學的;pac-i-fic 和平的;con-fect-ion-ery 糖果糕點;dis-in-fect 消毒;dis-satis-fact-ion 不滿;horr-i-fic 可怕的;fact-ion 派系;fac-simil-e 傳真;art-i-fact 手工藝品;un-fash-ion-able 不流行的;ef-fect-ive-ly 有效地
+=fac face fic|臉、表面|拉丁 facies|複合字裡 a 變 i；surface 的 sur- 是「上面」
+face 臉;fac-i-al 臉部的;sur-face 表面;super-fic-i-al 表面的;fac-ade 建築物正面;face-lift 整容
+=fail fals faul|欺騙、失誤|拉丁 fallere，過去分詞 falsus|經過古法文變成 fail、fault
+fail 失敗;fail-ure 失敗;fals-e 錯誤的;faul-t 過失;faul-t-y 有缺陷的;de-faul-t 預設、拖欠;fals-i-fy 竄改
+=fend fens fenc|打|拉丁 -fendere，過去分詞 -fensus|fence 是 defence 縮短來的
+de-fend 防衛;de-fend-ant 被告;de-fens-e 防衛;de-fens-ive 防禦的;de-fens-ible 可防禦的;of-fend 冒犯;of-fend-er 犯罪者;of-fens-e 冒犯;of-fens-ive 冒犯的;fenc-e 籬笆;fend-er 擋泥板
+=fer fert|帶、拿|拉丁 ferre|大部分的動詞重音在後面時寫兩個 r：preferred
+re-fer 提到、參考;re-fer-ence 參考;re-fer-ee 裁判;pre-fer 偏好;pre-fer-ence 偏好;pre-fer-able 更好的;trans-fer 轉移;dif-fer 不同;dif-fer-ent 不同的;dif-fer-ence 差別;dif-fer-ent-i-ate 區分;in2-dif-fer-ent 冷漠的;in2-dif-fer-ence 冷漠;con-fer 商談、授予;con-fer-ence 會議;in-fer 推論;in-fer-ence 推論;of-fer 提供;of-fer-ing 供品;suf-fer 受苦;suf-fer-ing 痛苦;fert-ile 肥沃的;fert-il-ity 肥沃;fert-il-iz-er 肥料;circum-fer-ence 圓周;de2-fer 延期;con9-i-fer 針葉樹;in2-fert-ile 不孕的
+=ferv ferm|熱、沸騰|拉丁 fervere
+ferv-ent 熱烈的;ferm-ent 發酵;ferv-or 熱情
+=fest feast|節慶|拉丁 festus、feriae 節日|經過古法文變成 feast；市集的 fair 也是它變來的
+fest-iv-al 節慶;fest-ive 歡樂的;feast 盛宴;fest-iv-ity 慶祝活動
+=fid fi faith fed fy|相信、信任|拉丁 fidere 相信、fides 信任、foedus 盟約|經過古法文變成 faith、fy
+con-fid-ent 有信心的;con-fid-ence 信心;con-fid-ent-i-al 機密的;con-fid-e 吐露;faith 信念;faith-ful 忠實的;faith-ful-ly 忠實地;fid-el-ity 忠誠;de2-fy 違抗;de2-fi-ance 違抗;de2-fi-ant 違抗的;fed-er-al 聯邦的;fed-er-ation 聯邦;self_con-fid-ence 自信;fi-anc-é 未婚夫;un-faith-ful 不忠的
+=figur fict feign fain|塑造、想像|拉丁 fingere，過去分詞 fictus；figura 形狀|經過古法文變成 feign
+figur-e 身材、數字;fict-ion 小說;fict-ion-al 虛構的;fict-i-t-i-ous 虛構的;feign 假裝;con-figur-ation 配置;non-fict-ion 非小說;fain-t 昏倒、微弱的
+=fil|線|拉丁 filum|file 本來是把文件串在線上；profile 是用線勾出輪廓
+fil-e 檔案;pro-fil-e 輪廓、簡介;fil-a-ment 細絲
+=fin|結束、界線|拉丁 finis|finance 本來是「把帳結清」
+fin-al 最後的;fin-al-ly 最後;fin-al-e9 終曲;fin-al-ist 決賽選手;fin-al-ize 完成;fin-ish 完成;fin-ite 有限的;in2-fin-ite 無限的;in2-fin-ity 無限;de-fin-e 下定義;de-fin-i-tion 定義;de-fin-ite 明確的;de-fin-ite-ly 肯定地;in2-de-fin-ite 不確定的;con-fin-e 限制;con-fin-e-ment 監禁;re-fin-e 提煉;re-fin-e-ment 改良;fin-e 好的、罰款;fin-ance 財務;fin-anc-i-al 財務的;semi-fin-al 準決賽;de-fin-i-tive 決定性的;fin-esse9 手腕;af-fin-ity 喜好、密切關係
+=firm farm|堅定、固定|拉丁 firmus|farm 本來是「固定的租金」
+firm 堅定的;con-firm 確認;con-firm-ation 確認;af-firm 斷言;af-firm-at-ive 肯定的;re-af-firm 重申;in2-firm-ary 醫務室;farm 農場;farm-er 農夫;firm-ly 堅定地
+=fix|固定|拉丁 figere，過去分詞 fixus
+fix 修理、固定;pre-fix 字首;suf-fix 字尾;fix-ture 固定設備;af-fix 附加、詞綴
+=flam flamm|火焰、燃燒|拉丁 flamma、flagrare
+flam-e 火焰;in-flamm-ation 發炎;flamm-able 易燃的;flam-ing 燃燒的;in-flamm-at-ory 發炎的
+=flat flav|吹|拉丁 flare，過去分詞 flatus
+in-flat-e 使膨脹;in-flat-ion 通貨膨脹;de-flat-e 洩氣;flav-or 味道
+=flect flex|彎|拉丁 flectere，過去分詞 flexus
+re-flect 反射、反映;re-flect-ion 反射、深思;re-flect-ive 反射的;flex-ible 有彈性的;flex-ibil-ity 彈性;re-flex 反射動作;in2-flex-ible 沒彈性的;flex 彎曲;de-flect 使偏離
+=flict|打|拉丁 fligere，過去分詞 flictus
+con-flict 衝突;in-flict 使遭受;af-flict 使痛苦;con-flict-ing 互相衝突的;af-flict-ion 痛苦
+=flor flour flower|花|拉丁 flos，字幹 flor-|經過古法文變成 flower、flour；麵粉是「麥子最好的部分」
+flower 花;flour 麵粉;flour-ish 繁榮;flor-ist 花商;flor-al 花的
+=flu flux fluct|流|拉丁 fluere，過去分詞 fluxus|influenza 是義大利文的 influence，以前認為是星星的影響
+flu-ent 流利的;flu-ency 流利;flu-ent-ly 流利地;flu-id 液體;in-flu-ence 影響;in-flu-ent-i-al 有影響力的;in-flu-enza9 流行性感冒;flu 流感;af-flu-ent 富裕的;fluct-u-ate 波動;super-flu-ous 多餘的;in-flux 湧入
+=fort forc|強|拉丁 fortis|經過古法文變成 force
+fort 堡壘;fort-i-fy 加強;fort-ress 要塞;ef-fort 努力;ef-fort-less 不費力的;com-fort 安慰;com-fort-able 舒服的;un-com-fort-able 不舒服的;dis-com-fort 不適;forc-e 力量;forc-e-ful 有力的;forc-ibly 強行地;en-forc-e 執行;en-forc-e-ment 執行;re-in-forc-e 加強;re-in-forc-e-ment 加強;fort-e 強項;work-forc-e 勞動力
+=fortun|運氣|拉丁 fortuna
+fortun-e 財富、運氣;fortun-ate 幸運的;fortun-ate-ly 幸運地;un-fortun-ate 不幸的;un-fortun-ate-ly 不幸地;mis-fortun-e 不幸
+=form|形狀|拉丁 forma
+form 形式;form-al 正式的;in2-form-al 非正式的;form-al-ity 正式手續;form-at 格式;form-ation 形成;form-ul-a 公式;form-ul-ate 制定;in-form 通知;in-form-ation 資訊;in-form-at-ive 增廣見聞的;re-form 改革;re-form-er 改革者;trans-form 轉變;trans-form-ation 轉變;trans-form-er 變壓器;uni-form 制服;con-form 遵守;con-form-ity 遵從;con-form-ist 循規蹈矩的人;de-form 使變形;mis-in-form 誤導;trans-form-at-ive 有改變力的;plat-form 月台、平台;de-form-ity 畸形
+=found fund|底、基礎|拉丁 fundus
+found 建立;found-ation 基礎;found-er 創立者;fund 資金;fund-a-ment-al 基本的;pro-found 深奧的;fund-ing 資金
+=fus fund fut found|倒、融化|拉丁 fundere，過去分詞 fusus|和上面的 fund「底」不是同一個
+con-fus-e 使困惑;con-fus-ion 困惑;con-fus-ed 困惑的;con-fus-ing 令人困惑的;re-fus-e 拒絕;re-fus-al 拒絕;re-fund 退款;fus-e 保險絲;fus-ion 融合;dif-fus-e 擴散;in-fus-e 注入;trans-fus-ion 輸血;pro-fus-e 大量的;fut-ile 徒勞的;con-found 使困惑
+=frag fract frail fring|打破|拉丁 frangere，過去分詞 fractus|複合字裡變成 fring；經過古法文變成 frail
+frag-ile 易碎的;frag-ment 碎片;fract-ion 分數、小部分;fract-ure 骨折;frail 虛弱的;in-fring-e 侵犯;frail-ty 虛弱
+=front|前額、前面|拉丁 frons，字幹 front-
+front 前面;front-ier9 邊境;con-front 面對;con-front-ation 對抗;af-front 冒犯
+=frig friger fridg|冷|拉丁 frigus
+re-friger-at-or 冰箱;re-friger-ate 冷藏;fridg-e 冰箱;frig-id 寒冷的
+=fug|逃|拉丁 fugere
+re-fug-e 避難所;re-fug-ee 難民;fug-it-ive 逃犯
+=funct|執行|拉丁 fungi，過去分詞 functus
+funct-ion 功能;funct-ion-al 功能的;mal-funct-ion 故障;dys-funct-ion 功能失調;de-funct 已停用的
+=discipl|學習|拉丁 discere 學習，discipulus 學生
+discipl-ine 紀律;discipl-e 門徒;discipl-in-ary 紀律的
+=gam|結婚|希臘 gamos
+mono-gam-y 一夫一妻制;bi-gam-y 重婚
+=gen gn germ gin gent geno gine|生、種類、出身|拉丁 genus 種類、gignere 生；希臘 genos|前面有字首時只剩 gn（pregnant、malignant）
+gen-e 基因;gen-etic 基因的;gen-etic-s 遺傳學;gen-er-ate 產生;gen-er-at-ion 世代;gen-er-at-or 發電機;gen-er-al 一般的;gen-er-al-ize 歸納;gen-er-al-ly 一般來說;gen-er-ous 慷慨的;gen-er-os-ity 慷慨;gen-i-us 天才;gen-u-ine 真正的;gent-le9 溫和的;gent-le9-man 紳士;in-gen-i-ous 巧妙的;in-gen-u-ity 足智多謀;en-gine 引擎;en-gin-eer 工程師;en-gin-eer-ing 工程學;pre-gn-ant 懷孕的;pre-gn-ancy 懷孕;indi9-gen-ous 原住民的;geno-cid-e 種族屠殺;hydr-o-gen 氫;oxy9-gen 氧;nitro9-gen 氮;de-gen-er-ate 惡化;germ 細菌;gen-re9 類型;con-gen-i-al 意氣相投的;photo-gen-ic 上相的;homo2-gen-e-ous 同質的;gen-der9 性別;beni-gn 良性的;mali-gn-ant 惡性的;re-gen-er-ate 再生;gen-e-sis 起源;pro-gen-y 後代;hetero-gen-e-ous 各種各樣的
+=geo|地|希臘 ge
+geo-graph-y 地理;geo-graph-ic-al 地理的;geo-metr-y 幾何學;geo-metr-ic 幾何的;geo-logy 地質學;geo-therm-al 地熱的;geo-log-ist 地質學家
+=ger gest gist|帶、運|拉丁 gerere，過去分詞 gestus
+gest-ure 手勢;di-gest 消化;di-gest-ion 消化;di-gest-ive 消化的;sug-gest 建議;sug-gest-ion 建議;sug-gest-ive 引起聯想的;con-gest-ion 壅塞;ex-ag-ger-ate 誇大;ex-ag-ger-at-ion 誇大;re-gist-er9 登記;re-gist-r-at-ion 登記;in2-di-gest-ion 消化不良;bell-i-ger-ent 好戰的
+=glob|球|拉丁 globus
+glob-e 地球;glob-al 全球的;glob-al-iz-ation 全球化
+=glor|榮耀|拉丁 gloria
+glor-y 榮耀;glor-i-ous 光榮的;glor-i-fy 讚美
+=grad gress gree gred|步、走|拉丁 gradus 一步、gradi 走，過去分詞 gressus|複合字裡 a 變 e；degree 是經過古法文變來的
+grad-e 等級;grad-u-al 逐漸的;grad-u-al-ly 逐漸地;grad-u-ate 畢業;grad-u-at-ion 畢業;under-grad-u-ate 大學生;post-grad-u-ate 研究生;de-gree 程度;pro-gress 進步;pro-gress-ive 進步的;ag-gress-ive 有侵略性的;ag-gress-ion 侵略;con-gress 國會;con-gress-man 國會議員;in-gred-i-ent 成分;up-grad-e 升級;de-grad-e 降級;trans-gress 違反;down-grad-e 降級;ag-gress-or 侵略者
+=graph gram gramm|寫、畫|希臘 graphein 寫、gramma 寫下的東西
+graph 圖表;graph-ic 圖像的;photo-graph 照片;photo-graph-er 攝影師;photo-graph-y 攝影;photo-graph-ic 攝影的;auto-graph 親筆簽名;bio-graph-y 傳記;auto-bio-graph-y 自傳;geo-graph-y 地理;para-graph 段落;tele-graph 電報;tele-gram 電報;calli9-graph-y 書法;gramm-ar 文法;gramm-at-ic-al 文法的;pro2-gram 節目、程式;dia-gram 圖表;kilo-gram 公斤;gram 公克;demo-graph-ic 人口的;bio-graph-ic-al 傳記的;choreo-graph-y 編舞;biblio-graph-y 參考書目;topo-graph-y 地形;pro2-gramm-er 程式設計師;holo9-gram 全像圖
+=grat grac gree|感謝、高興|拉丁 gratus|經過古法文變成 grace、agree
+grat-e-ful 感激的;grat-i-tude 感激;con-grat-ul-ate 恭喜;con-grat-ul-at-ion 恭喜;grac-e 優雅;grac-e-ful 優雅的;grac-i-ous 親切的;dis-grac-e 恥辱;dis-grac-e-ful 可恥的;a-gree 同意;a-gree-ment 協議;a-gree-able 愉快的;dis-a-gree 不同意;dis-a-gree-ment 爭執;grat-i-fy 使高興;grat-i-fic-ation 滿足;in2-grat-i-tude 忘恩負義
+=grav griev grief|重|拉丁 gravis|經過古法文變成 grief
+grav-ity 重力;grav-e 嚴重的;grief 悲痛;griev-e 悲傷;ag-grav-ate 使惡化;griev-ous 嚴重的;grav-it-ation 引力
+=greg|一群|拉丁 grex，字幹 greg-
+con-greg-ation 會眾;se-greg-ate 隔離;ag-greg-ate 總計;greg-ari-ous 愛交際的;de-se-greg-ate 廢除種族隔離
+=habit hibit|有、住|拉丁 habere，過去分詞 habitus|複合字裡 a 變 i
+habit 習慣;habit-u-al 習慣的;habit-at9 棲息地;in-habit 居住於;in-habit-ant 居民;ex-hibit 展示;ex-hibit-ion 展覽;pro-hibit 禁止;pro-hibit-ion 禁止;in-hibit 抑制;co-habit 同居
+=able abil habil|能夠|拉丁 habilis（來自 habere）|h 掉了；rehabilitate 裡還看得到
+able 能夠;abil-ity 能力;en-able 使能夠;dis-able 使失能;dis-abil-ity 身心障礙;un-able 不能;in2-abil-ity 無能;re-habil-it-ate 使康復
+=hal|呼吸|拉丁 halare
+ex-hal-e 吐氣;in-hal-e 吸氣
+=heir herit hered|繼承|拉丁 heres，字幹 hered-|經過古法文變成 heir，h 不發音
+heir 繼承人;herit-age 遺產;in-herit 繼承;in-herit-ance 繼承;hered-it-ary 遺傳的;hered-ity 遺傳
+=her hes|黏住|拉丁 haerere，過去分詞 haesus|hesitate 是「黏住不動」
+ad-her-e 黏附、遵守;ad-hes-ive 黏著劑;co-her-ent 連貫的;co-hes-ion 凝聚力;hes-it-ate 猶豫;hes-it-at-ion 猶豫;hes-it-ant 猶豫的;in-her-ent 固有的;co-hes-ive 有凝聚力的;ad-her-ence 遵守
+=horr hor|發抖|拉丁 horrere
+horr-or 恐怖;horr-ible 可怕的;horr-i-fy 使恐懼;horr-i-fic 可怕的;ab-hor 憎惡
+=host hospit hostil hot|客人、陌生人|拉丁 hospes 主人、客人，hostis 陌生人、敵人
+host 主人;host-ess 女主人;hospit-al 醫院;hospit-able 好客的;hospit-al-ity 好客;hospit-al-ize 使住院;host-el9 青年旅館;hot-el9 旅館;hostil-e 有敵意的;hostil-ity 敵意
+=hum human homi humil humbl|人、土|拉丁 homo 人、humus 土|人是「從土裡來的」；humble 是「貼近地面」；posthumous 原本是 postumus（最後的），後來聯想到「埋進土裡」才多了 h
+human 人類;human-e 人道的;human-ity 人性;human-it-ari-an 人道主義的;human-ism 人文主義;homi-cid-e 殺人;humbl-e 謙虛的;humil-ity 謙虛;humil-i-ate 羞辱;super-human 超人的;ex-hum-e 掘出;in2-human 不人道的;post-hum-ous 死後的
+=hydr|水|希臘 hydor
+hydr-o-gen 氫;carb-o-hydr-ate 碳水化合物;de-hydr-ate 脫水;hydr-ant 消防栓;hydr-aul9-ic 液壓的
+=ident|相同|晚期拉丁 identitas（來自 idem 同一個）
+ident-ity 身分;ident-i-fy 辨認;ident-i-fic-ation 身分證明;ident-ic-al 一模一樣的
+=imag imit|像、模仿|拉丁 imago 圖像、imitari 模仿
+imag-e 圖像;imag-in-e 想像;imag-in-able 可想像的;imag-in-ary 想像的;imag-in-ation 想像力;imag-in-at-ive 有想像力的;imit-ate 模仿;imit-at-ion 模仿;un-imag-in-able 難以想像的
+=insul isol isl|島|拉丁 insula|經過義大利文變成 isol；isle 也是它
+insul-ate 隔熱;isol-ate 隔離;isol-at-ion 隔離;pen9-insul-a 半島;isl-e 小島;insul-in9 胰島素
+=it i iss ish|走|拉丁 ire，過去分詞 itus|issue 是經過古法文變來的；perish 是「走光、走掉」
+ex-it 出口;in-it-i-al 最初的;in-it-i-ate 開始;in-it-i-at-ive 主動;trans-it 運輸;trans-it-ion 轉變;amb-it-ion 抱負;amb-it-i-ous 有抱負的;circu-it 電路;per-ish 死亡;iss-ue9 議題、發行;trans-it-ive 及物的;trans-i-ent 短暫的;in-it-i-at-ion 開始;it-iner9-ary 行程;ob-it-u-ary 訃聞;in-it-i-al-ly 起初
+=ject jet jac|丟|拉丁 jacere，過去分詞 jactus|複合字裡 a 變 e；jet 是經過法文變來的
+ob-ject 物品、反對;ob-ject-ion 反對;ob-ject-ive 客觀的、目標;sub-ject 主題、科目;sub-ject-ive 主觀的;re-ject 拒絕;re-ject-ion 拒絕;pro-ject 計畫;pro-ject-ion 投影、預測;pro-ject-or 投影機;in-ject 注射;in-ject-ion 注射;ad-ject-ive 形容詞;inter-ject-ion 感嘆詞;jet 噴射機;e-ject 彈出;de-ject-ed 沮喪的;con-ject-ure 推測;jet+lag9 時差;ad-jac-ent 鄰近的;tra-ject-ory 軌道
+=jud judg jur juris just|法律、正當|拉丁 jus，字幹 jur-；judex 法官|經過古法文變成 judge
+judg-e 法官、判斷;judg-ment 判斷;judg-e-ment 判斷;jud-ic-i-al 司法的;pre-jud-ice 偏見;just 公正的;just-ice 正義;in2-just-ice 不公;just-i-fy 證明有理;just-i-fic-ation 正當理由;un-just 不公平的;jur-y 陪審團;in2-jur-e 使受傷;in2-jur-y 傷害;juris-dict-ion 管轄權;per-jur-y 偽證;jur-or 陪審員
+=join joint junct just|連接|拉丁 jungere，過去分詞 junctus|經過古法文變成 join；adjust 是「靠到旁邊」（拉丁 juxta，也是從 jungere 來的）
+join 加入;joint 關節、共同的;con-junct-ion 連接詞;ad-join 鄰接;junct-ion 交叉口;dis-joint-ed 不連貫的;ad-just 調整;ad-just-ment 調整;sub-junct-ive 假設語氣;re-join 重新加入
+=juven jun|年輕|拉丁 juvenis
+juven-ile 青少年的;jun-ior9 年紀較小的;re-juven-ate 恢復活力
+=labor lab|工作、辛苦|拉丁 labor
+labor 勞力;labor-at-ory 實驗室;lab 實驗室;col-labor-ate 合作;col-labor-at-ion 合作;e-labor-ate 精心製作的;labor-i-ous 費力的;labor-er 勞工;col-labor-at-ive 合作的
+=laps|滑、跌|拉丁 labi，過去分詞 lapsus
+col-laps-e 倒塌;e-laps-e 時間流逝;laps-e 疏失;re-laps-e 復發
+=lat|帶、拿|拉丁 latus（ferre 的過去分詞）|和 fer 是同一個動詞的兩種樣子：refer、relate
+trans-lat-e 翻譯;trans-lat-ion 翻譯;trans-lat-or 譯者;re-lat-e 有關;re-lat-ed 有關的;re-lat-ion 關係;re-lat-ion-ship 關係;re-lat-ive 親戚、相對的;re-lat-ive-ly 相對地;legis-lat-ion 立法;legis-lat-ive 立法的;legis-lat-or 立法者;legis-lat-ure 立法機關;super-lat-ive 最高級的;cor-re-lat-ion 關聯;cor-re-lat-e 相關;e-lat-ed 興高采烈的;un-re-lat-ed 無關的;re-lat-iv-ity 相對論
+=later|側邊|拉丁 latus，字幹 later-|和上面的 lat「帶」只是剛好長得一樣
+later-al 側面的;col-later-al 擔保品;uni-later-al 單方面的;bi-later-al 雙邊的
+=lav laund laundr lut lug lot|洗|拉丁 lavare、luere，過去分詞 lautus、-lutus|經過古法文變成 laund；lavish 本來是「水倒個不停」
+laund-ry 洗衣;lav-at-ory 盥洗室;lav-ish 揮霍的;di-lut-e 稀釋;laund-er 洗燙;laundr-o-mat9 自助洗衣店;lot-ion 乳液;de2-lug-e 洪水
+=lig li ly leag|綁、連結|拉丁 ligare|經過古法文變成 ly、li、league；religion 的來源有兩種說法，這是最常見的一種
+re-lig-ion 宗教;re-lig-i-ous 宗教的;ob-lig-ation 義務;ob-lig-e 迫使;ob-lig-at-ory 義務的;leag-ue9 聯盟;li-able 有責任的;li-abil-ity 責任;al-ly 盟友;al-li-ance 聯盟;re-ly 依賴;re-li-able 可靠的;re-li-abil-ity 可靠;re-li-ance 依賴;lig-a-ment 韌帶;r-al-ly 集會;un-re-li-able 不可靠的
+=lect leg lig less lit|選、讀、收集|拉丁 legere，過去分詞 lectus|複合字裡 e 變 i（lig）；lesson 是 lectio「讀」經過古法文變來的；elite 是「被選出來的」
+col-lect 收集;col-lect-ion 收藏;col-lect-ive 集體的;col-lect-or 收藏家;e-lect 選舉;e-lect-ion 選舉;se-lect 挑選;se-lect-ion 挑選;se-lect-ive 挑剔的;neg2-lect 忽視;re-col-lect 回想;re-col-lect-ion 回憶;intel-lect 智力;intel-lect-u-al 智力的;intel-lig-ent 聰明的;intel-lig-ence 智力;intel-lig-ible 可理解的;e-leg-ant 優雅的;e-leg-ance 優雅;e-lig-ible 有資格的;lect-ure 演講;lect-ur-er 講師;leg-end9 傳說;leg-end9-ary 傳奇的;di-lig-ent 勤勉的;di-lig-ence 勤勉;less-on9 課;neg2-lig-ence 疏忽;neg2-lig-ent 疏忽的;neg2-lig-ible 微不足道的;dia-lect 方言;e-lect-or-al 選舉的;e-lect-ive 選修的;intel-lect-u-al-ly 智力上;leg-ible 易讀的;col-lect-ive-ly 集體地;e-lig-ibly 合格地;e-lit-e 菁英;e-lect-or-ate 選民
+=leg legis loy leag|法律、委派|拉丁 lex，字幹 leg-；legare 委派|經過古法文變成 loyal
+leg-al 合法的;il2-leg-al 非法的;legis-lat-ion 立法;legis-lat-ive 立法的;leg-it-im-ate 合法的;priv-i-leg-e 特權;loy-al 忠誠的;loy-al-ty 忠誠;col-leg-e 學院;de-leg-ate 代表;de-leg-at-ion 代表團;leg-acy 遺產;leg-al-ize 合法化;dis-loy-al 不忠的;under-priv-i-leg-ed 弱勢的;col-leag-ue9 同事;leg-it-im-ate-ly 合法地
+=lev liev lief val|輕、舉起|拉丁 levis 輕的、levare 舉起|經過古法文變成 lieve、lief
+e-lev-ate 提高;e-lev-at-or 電梯;e-lev-at-ion 海拔;re-lev-ant 相關的;re-lev-ance 關聯;ir2-re-lev-ant 不相關的;re-liev-e 減輕;re-lief 安心、救濟;lev-er 槓桿;lev-er-age 影響力;al-lev-i-ate 減輕;lev-y 徵稅;carn-i-val 嘉年華會;re-lev-ant-ly 相關地
+=liber liver|自由|拉丁 liber|經過古法文變成 deliver
+liber-al 自由的;liber-ate 解放;liber-ty 自由;de-liver 遞送;de-liver-y 遞送;liber-at-ion 解放
+=libr|書|拉丁 liber，字幹 libr-|和上面的 liber「自由」不是同一個字
+libr-ary 圖書館;libr-ari-an 圖書館員
+=liber libr level|秤、平衡|拉丁 libra 天平|deliberate 是「在心裡秤一秤」；level 是經過古法文變來的
+de-liber-ate 刻意的;de-liber-ate-ly 故意地;equi-libr-ium 平衡;level 水平
+=lic leis|允許|拉丁 licere|經過古法文變成 leisure
+lic-ense9 執照;leis-ure 閒暇;leis-ure-ly 悠閒的;lic-ence 執照;il2-lic-it 非法的
+=limin limit|界線、門檻|拉丁 limes，字幹 limit-；limen 門檻
+limit 限制;limit-ation 限制;limit-ed 有限的;un-limit-ed 無限的;e-limin-ate 消除;pre-limin-ary 初步的;e-limin-at-ion 消除
+=lin line lign|線|拉丁 linea 線、linum 亞麻
+line 線;lin-e-ar 線性的;lin-er 班輪;lin-en 亞麻布;out-line 大綱;dead-line 截止日期;air-line 航空公司;under-line 畫底線;guide-line 準則;on-line 線上的;lin-e-age 血統;stream-line 流線型;pipe-line 管線;coast-line 海岸線;sky-line 天際線;head-line 頭條;a-lign 對齊;a-lign-ment 對齊
+=lingu langu|舌頭、語言|拉丁 lingua|經過古法文變成 language
+langu-age 語言;lingu-ist 語言學家;bi-lingu-al 雙語的;lingu-ist-ic 語言的;lingu-ist-ic-s 語言學;multi-lingu-al 多語的
+=liqu|液體|拉丁 liquere
+liqu-id 液體;liqu-or 烈酒
+=linqu lic|留下|拉丁 linquere，過去分詞 -lictus
+re-lic 遺物;re-linqu-ish 放棄;de-linqu-ent 有過失的
+=liter letter|字母|拉丁 littera|經過古法文變成 letter
+letter 信、字母;liter-al 字面的;liter-al-ly 照字面地;liter-ary 文學的;liter-at-ure 文學;liter-acy 識字;liter-ate 識字的;il2-liter-ate 不識字的;il2-liter-acy 文盲;ob-liter-ate 消滅
+=loc|地方|拉丁 locus
+loc-al 當地的;loc-ate 位於;loc-at-ion 地點;re-loc-ate 搬遷;al-loc-ate 分配;loc-o-mot-ive 火車頭;loc-al-ity 地點;dis-loc-ate 使脫臼;al-loc-at-ion 分配
+=log logy logu|說話、學問|希臘 logos 說的話、道理|-logy 是「關於某件事的學問」
+log-ic 邏輯;log-ic-al 合邏輯的;il2-log-ic-al 不合邏輯的;apo-log-y 道歉;apo-log-ize 道歉;apo-log-etic 道歉的;dia-logu-e 對話;pro2-logu-e 序幕;mono-logu-e 獨白;epi-logu-e 結語;cata-log 目錄;cata-logu-e 目錄;ana-log-y 類比;bio-logy 生物學;eco-logy 生態學;psych-o-logy 心理學;psych-o-log-ist 心理學家;psych-o-log-ic-al 心理的;techn-o-logy 科技;techn-o-log-ic-al 科技的;geo-logy 地質學;myth-o-logy 神話;soci-o-logy 社會學;zo-o-logy 動物學;path-o-logy 病理學;ideo-logy 意識形態;termin-o-logy 術語;methodo9-logy 方法論;tri-logy 三部曲;chron-o-log-ic-al 按時間順序的;astr-o-logy 占星術;anthrop-o-logy 人類學;neur-o-logy 神經學;log-o9 標誌
+=loqu|說|拉丁 loqui，過去分詞 locutus
+e-loqu-ent 有口才的;e-loqu-ence 口才;col-loqu-i-al 口語的
+=long leng ling|長|拉丁 longus|英文自己的 long、length 是同源的親戚
+long-i-tude 經度;pro-long 延長;long-ev-ity 長壽;ob-long 長方形的;long 長的;leng-th 長度;leng-th-en 加長;leng-th-y 冗長的;ling-er9 逗留
+=luc lumin lustr lun|光|拉丁 lux、lumen 光，luna 月亮，lustrare 照亮|英文自己的 light（光）是同源的親戚
+il-lumin-ate 照亮;lumin-ous 發光的;il-lustr-ate 說明;il-lustr-at-ion 插圖;lun-ar 月亮的;lun-at-ic 瘋子;trans-luc-ent 半透明的;lumin-ary 傑出人物;e-luc-id-ate 闡明;il-lustr-i-ous 著名的
+=lud lus|玩、戲弄|拉丁 ludere，過去分詞 lusus
+il-lus-ion 錯覺;de-lus-ion 妄想;pre-lud-e 前奏;al-lud-e 暗指;lud-i-cr-ous 荒唐的;dis-il-lus-ion 使幻滅;al-lus-ion 暗示;e-lud-e 逃避;e-lus-ive 難捉摸的
+=lut|泥、弄髒|拉丁 lutum 泥|和 dilute（沖淡）的 lut 不是同一個
+pol9-lut-e 汙染;pol9-lut-ion 汙染;pol9-lut-ant 汙染物
+=magn maj max mast mistr may|大|拉丁 magnus 大、major 更大、maximus 最大、magister 主人|比較級 major、最高級 maximus；經過古法文變成 master、mayor
+magn-i-fy 放大;magn-i-fic-ent 壯觀的;magn-i-tude 規模;maj-or 主要的;maj-or-ity 多數;maj-est9-y 威嚴;maj-est9-ic 雄偉的;max-im-um 最大量;max-im-ize 使最大化;mast-er9 主人、精通;mast-er9-y 精通;mast-er9-piece 傑作;may-or 市長;magn-ate 巨頭;mistr-ess 女主人
+=mal mali male|壞、惡|拉丁 malus
+mal-ice 惡意;mal-ic-i-ous 惡意的;mali-gn-ant 惡性的;mal-nutr-i-tion 營養不良;mal-funct-ion 故障;mal-aria9 瘧疾;dis2-mal 陰鬱的;mal-treat-ment 虐待;male-vol-ent 惡意的;mal-treat 虐待
+=man manu main mani|手|拉丁 manus|maintain 是「用手拿著」（manu tenere），經過古法文變成 main
+manu-al 手工的、手冊;manu-fact-ure 製造;manu-script 手稿;man-age9 管理;man-age9-ment 管理;man-ag9-er 經理;man-age9-able 易管理的;mani-pul-ate 操縱;main-tain 維持;main-ten-ance 維修;mani-cur-e 修指甲;man-n-er9 方式;man-n-er9-s 禮貌;e-man-cip-ate 解放;man-euver9 演習、操縱;mani-fest9 顯露、明顯的;mani-fest9-ation 顯示
+=mand mend|委託、命令|拉丁 mandare|複合字裡 a 變 e
+com-mand 命令;com-mand-er 指揮官;de-mand 要求;de-mand-ing 費力的;mand-at-ory 強制的;mand-ate 授權;com-mend 稱讚;re-com-mend 推薦;re-com-mend-ation 推薦
+=man mans main|停留|拉丁 manere，過去分詞 mansus|經過古法文變成 main
+re-main 留下;re-main-d-er9 剩餘物;re-main-ing 剩下的;per-man-ent 永久的;mans-ion 豪宅;per-man-ent-ly 永久地
+=mar|海|拉丁 mare
+mar-ine 海洋的;mar-i-time9 海事的;sub-mar-ine 潛水艇;mar-in-er 水手
+=merc merch mark mercen|貨物、買賣|拉丁 merx，字幹 merc-|mercy 本來是「報酬」，後來變成「恩惠」
+mark-et9 市場;mark-et9-ing 行銷;merch-ant 商人;merch-and9-ise9 商品;com-merc-e 商業;com-merc-i-al 商業的、廣告;super-mark-et9 超級市場;merc-y 仁慈;merc-i-ful 仁慈的;mercen-ary 傭兵
+=mater matern metro matt|母親|拉丁 mater；希臘 meter|material 是「東西的母體」；metropolis 是「母城」
+matern-al 母親的;matern-ity 母性;metro-polis 大都市;metro-polit-an 大都會的;mater-i-al 材料;mater-i-al-ism 物質主義;mater-i-al-ist-ic 物質主義的;metro 地鐵;matt-er9 事情、物質
+=matur|成熟|拉丁 maturus
+matur-e 成熟的;matur-ity 成熟;im2-matur-e 不成熟的;pre-matur-e 過早的
+=mechan machin|機器|希臘 mekhane|拉丁文寫成 machina
+machin-e 機器;machin-ery 機械;mechan-ic 技工;mechan-ic-al 機械的;mechan-ic-s 力學;mechan-ism 機制
+=medi mean|中間|拉丁 medius|經過古法文變成 mean
+medi-um 媒介;medi-a 媒體;medi-ate 調停;medi-ev-al 中世紀的;im2-medi-ate 立即的;im2-medi-ate-ly 立即;inter-medi-ate 中級的;multi-medi-a 多媒體;mean-s 方法;mean-tim-e 同時;mean-whil-e 同時;medi-ocre9 平庸的;inter-medi-ary 中間人;medi-at-or 調停者;Medi-terr-an-e-an 地中海的
+=med medic|治療、衡量|拉丁 mederi 治療、meditari 仔細想
+medic-al 醫學的;medic-ine9 藥;medic-ation 藥物治療;re-med-y 治療法;med-it-ate 沉思;med-it-at-ion 冥想;pre-med-it-at-ed 預謀的;para-medic 護理人員
+=memo memor member membr mem|記得|拉丁 memor|經過古法文變成 member；member「成員」是另一個字
+memor-y 記憶;memor-i-al 紀念的;memor-ize 背下來;memor-able 難忘的;com-memor-ate 紀念;re-member 記得;re-membr-ance 紀念;memo 備忘錄;mem-oir9 回憶錄;im2-memor-i-al 遠古的
+=ment min mne mon monit monu monst monstr mind mani mat|心、想、提醒|拉丁 mens 心智、monere 提醒|monere 去掉字尾是 mon；demonstrate 是「指給人看」；英文自己的 mind 是同源的親戚
+ment-al 心智的;ment-al-ity 心態;ment-ion 提到;com-ment 評論;com-ment-ary 評論;com-ment-at-or 評論員;de-ment-ia 失智症;re-min-isc9-ent 懷舊的;re-min-isc9-e 回想;monit-or 監視器;monu-ment 紀念碑;monu-ment-al 巨大的;monst-er9 怪物;de-monstr-ate 示範;de-monstr-at-ion 示範;sum2-mon 召喚;monstr-ous 怪異的;a2-mne-s-ia 失憶;monit-or-ing 監控;mind 心、介意;re-mind 提醒;re-mind-er 提醒;mani-a 狂熱;mani-ac 瘋子;ad-mon-ish 告誡;auto-mat-ic 自動的;auto-mat-ic-al-ly 自動地;ab-sent-mind-ed 心不在焉的
+=mon monet|錢|拉丁 moneta（女神 Juno Moneta 神殿旁的鑄幣廠）|mint 是很早就借進英文的
+mon-ey 錢;monet-ary 貨幣的
+=merg mers|浸、沉|拉丁 mergere，過去分詞 mersus
+e-merg-e 浮現;e-merg-ence 出現;e-merg-ency 緊急情況;sub-merg-e 淹沒;merg-e 合併;im-mers-e 使沉浸;merg-er 合併;im-mers-ion 沉浸;e-merg-ing 新興的
+=merit|應得|拉丁 merere，過去分詞 meritus
+merit 優點
+=meter metr mens meas|測量|希臘 metron、拉丁 metiri（過去分詞 mensus）|經過古法文變成 measure
+meter 公尺;kilo-meter 公里;cent-i-meter 公分;milli-meter 公釐;therm-o-meter 溫度計;baro9-meter 氣壓計;speed-o-meter 速度計;dia-meter 直徑;geo-metr-y 幾何學;sym-metr-y 對稱;sym-metr-ic-al 對稱的;metr-ic 公制的;meas-ure 測量;meas-ure-ment 測量;meas-ur-able 可測量的;di-mens-ion 尺寸;im2-mens-e 巨大的;para-meter 參數;peri-meter 周長
+=migr|遷移|拉丁 migrare
+migr-ate 遷移;migr-at-ion 遷移;migr-ant 移居者;im-migr-ate 移入;im-migr-ant 移民;im-migr-at-ion 移民;e-migr-ate 移出;e-migr-ant 移出者;e-migr-at-ion 移出
+=milit|士兵|拉丁 miles，字幹 milit-
+milit-ary 軍事的;milit-ant 好戰的;milit-ia 民兵
+=mill mil milli|一千|拉丁 mille|一英里本來是一千個（雙）步
+mil-e 英里;mill-ion9 百萬;mill-ion9-aire9 百萬富翁;mill-enn-i-um 一千年;milli-meter 公釐;mil-e-stone 里程碑;mil-e-age 里程
+=min minim minis minut minc men|小|拉丁 minor 更小、minimus 最小、minuere 變小|比較級 minor、最高級 minimus；minister 本來是「地位較小的人」，也就是僕人；menu 是「小張的清單」
+min-or 較小的;min-or-ity 少數;minim-um 最小量;minim-al 最小的;minim-ize 使最小化;minim-al-ist 極簡主義者;min-us 減;minut-e 分鐘、微小的;minis-ter9 部長;minis-tr-y 部;ad-minis-ter9 管理;ad-minis-tr-at-ion 行政;ad-minis-tr-at-ive 行政的;ad-minis-tr-at-or 行政人員;ad-minis-tr-ate 管理;di-min-ish 減少;men-u 菜單;minc-e 切碎
+=min menac|突出、威脅|拉丁 minere 突出、minari 威脅
+pro-min-ent 突出的;pro-min-ence 顯著;e-min-ent 傑出的;im-min-ent 迫近的;menac-e 威脅;e-min-ence 卓越
+=mir marv|驚奇、看|拉丁 mirari|經過古法文變成 marvel
+mir-a-cle 奇蹟;mir-a-cul-ous 奇蹟般的;mir-r-or 鏡子;ad-mir-e 欽佩;ad-mir-able 值得欽佩的;ad-mir-ation 欽佩;ad-mir-er 仰慕者;marv-el9 驚奇;marv-el9-ous 了不起的;mir-age9 海市蜃樓
+=misc mix medd|混合|拉丁 miscere，過去分詞 mixtus|經過古法文變成 medd
+mix 混合;mix-ture 混合物;misc-ell9-an-e-ous 各式各樣的;medd-le9 干涉;mix-er 攪拌器
+=miser|悲慘|拉丁 miser
+miser-y 悲慘;miser-able 悲慘的;miser 守財奴;com-miser-ate 同情
+=mit miss mis mess mitt|送、放|拉丁 mittere，過去分詞 missus|經過古法文變成 mise、mess
+ad-mit 承認、准許進入;ad-miss-ion 入場、入學許可;ad-mitt-ance 進入;ad-miss-ible 可接受的;per-mit 允許;per-miss-ion 允許;per-miss-ible 可允許的;sub-mit 提交;sub-miss-ion 提交;com-mit 犯（罪）、承諾;com-mit-ment 承諾;com-mitt-ee9 委員會;com-miss-ion 委員會、佣金;com-miss-ion-er 委員;o-mit 省略;o-miss-ion 省略;e-mit 排放;e-miss-ion 排放;trans-mit 傳送;trans-miss-ion 傳送;dis-miss 解散、解雇;dis-miss-al 解雇;miss-ion 任務;miss-ion-ary 傳教士;miss-ile 飛彈;pro-mis-e 承諾;pro-mis-ing 有前途的;com-pro-mis-e 妥協;pre-mis-e 前提;mess-age 訊息;mess-enger9 信差;inter-miss-ion 中場休息;inter-mitt-ent 間歇的;re-mitt-ance 匯款;de2-mis-e 終止;mess 混亂;mess-y 雜亂的
+=mob mot mov mo mut|動|拉丁 movere，過去分詞 motus
+mov-e 移動;mov-e-ment 運動;mov-ing 感人的;mov-ie 電影;mov-able 可移動的;mot-ion 動作;mot-ion-less 不動的;mot-ive 動機;mot-iv-ate 激勵;mot-iv-at-ion 動機;mot-or 馬達;mot-or-ist 開車的人;mot-or-cycle 機車;pro-mot-e 促進、升遷;pro-mot-ion 促銷、升遷;re-mov-e 移除;re-mov-al 移除;re-mot-e 遙遠的;e-mot-ion 情緒;e-mot-ion-al 情緒的;mob-ile 移動的;mob-il-ity 流動性;mob-il-ize 動員;auto-mob-ile 汽車;mo-ment 片刻;mo-ment-ary 短暫的;mo-ment-um 動力;mo-ment-ous 重大的;mob 暴民;mot-if 主題;com-mot-ion 騷動;de-mot-e 降職;mut-in-y 叛變;loc-o-mot-ive 火車頭;im2-mob-ile 不動的
+=mod|方式、尺度|拉丁 modus|modern 是「現在這種方式的」
+mod-e 模式;mod-el 模型、模特兒;mod-er-ate 適度的;mod-er-at-ion 適度;mod-er-at-or 主持人;mod-ern9 現代的;mod-ern9-ize 現代化;mod-ern9-iz-ation 現代化;mod-ern9-ity 現代性;mod-est9 謙虛的;mod-est9-y 謙虛;mod-i-fy 修改;mod-i-fic-ation 修改;ac-com-mod-ate 容納;ac-com-mod-ation 住宿;com-mod-ity 商品;mod-ul-e 模組;out-mod-ed 過時的
+=mort|死|拉丁 mors，字幹 mort-|mortgage 是「死的抵押」：還清或還不出來，抵押都結束
+mort-al 會死的;mort-al-ity 死亡率;im2-mort-al 不朽的;im2-mort-al-ity 不朽;mort-gage 抵押貸款;mort-i-fy 使受辱;mort-ician9 殯葬業者
+=mount|山、上升|拉丁 mons，字幹 mont-|經過古法文變成 mount
+mount 登上;mount-ain9 山;mount-ain9-ous 多山的;mount-ain9-eer 登山者;mount-ain9-eer-ing 登山;a-mount 數量;sur-mount 克服;par-a-mount 最重要的;dis-mount 下馬;mount-ing 增加的
+=mult multi|多|拉丁 multus
+multi-ple 多重的;multi-ply 乘;multi-plic-ation 乘法;mult-i-tude 大量;multi-cult-ur-al 多元文化的;multi-medi-a 多媒體;multi-nat-ion-al 跨國的
+=mus|繆思、藝術|希臘 mousa（掌管藝術的女神）|museum 是「繆思的殿堂」
+mus-ic 音樂;mus-ic-al 音樂的;mus-ic-i-an 音樂家;mus-e-um 博物館
+=mut|改變、交換|拉丁 mutare
+mut-u-al 互相的;mut-ation 突變;com-mut-e 通勤;com-mut-er 通勤者;mut-ate 突變;mut-ant 突變的
+=myst|神祕|希臘 mysterion
+myst-er-y 謎;myst-er-i-ous 神祕的;myst-ic 神祕的;myst-ic-al 神祕的;myst-i-fy 使困惑
+=nat naiss naiv|出生|拉丁 nasci，過去分詞 natus|經過法文變成 naiss、naive；naive 是「像剛出生的」
+nat-ion 國家;nat-ion-al 國家的;nat-ion-al-ity 國籍;nat-ion-al-ism 民族主義;nat-ion-al-ist 民族主義者;nat-ion-wide 全國的;inter-nat-ion-al 國際的;nat-ive 本地的;nat-ure 自然;nat-ur-al 自然的;nat-ur-al-ly 自然地;nat-ur-al-ist 博物學家;super-nat-ur-al 超自然的;un-nat-ur-al 不自然的;in-nat-e 天生的;pre-nat-al 產前的;re-naiss-ance 文藝復興;naiv-e 天真的;multi-nat-ion-al 跨國的;nat-ur-al-ize 歸化
+=nav naus naut|船|拉丁 navis、希臘 naus|nausea 本來是「暈船」
+nav-y 海軍;nav-al 海軍的;nav-ig-ate 航行;nav-ig-at-ion 導航;nav-ig-at-or 領航員;astr-o-naut 太空人;naus-ea 噁心;naut-ic-al 航海的
+=nect nex|綁|拉丁 nectere，過去分詞 nexus
+con-nect 連接;con-nect-ion 連接;dis-con-nect 切斷;con-nect-ed 有關聯的;an-nex 併吞;inter-con-nect-ed 互相連結的
+=neg ny ni|否定|拉丁 negare|經過古法文變成 ny；negotiate 是 neg + otium「沒有閒」，也就是在做生意
+neg-at-ive 否定的;neg-ate 否定;de-ny 否認;de-ni-al 否認;neg-oti9-ate 談判;neg-oti9-at-ion 談判
+=nerv neur|神經|拉丁 nervus、希臘 neuron
+nerv-e 神經;nerv-ous 緊張的;neur-o-logy 神經學;nerv-ous-ness 緊張;un-nerv-ing 使人不安的;neur-on 神經元
+=nul null nihil|沒有|拉丁 nullus、nihil
+null 無效的;an-nul 取消;nul-l-i-fy 使無效;an-nihil-ate 殲滅
+=noc nox nuis|傷害|拉丁 nocere|innocent 是「沒有傷害人的」；經過古法文變成 nuis
+in2-noc-ent 無辜的;in2-noc-ence 清白;nuis-ance 討厭的人或事;nox-i-ous 有毒的;ob-nox-i-ous 討厭的
+=nomin noun onym nown|名字|拉丁 nomen，字幹 nomin-；希臘 onoma|經過古法文變成 noun、nown
+nomin-ate 提名;nomin-at-ion 提名;nomin-ee 被提名人;noun 名詞;pro-noun 代名詞;an2-onym-ous 匿名的;syn-onym 同義字;ant-onym 反義字;acr9-onym 首字母縮寫;re-nown 名聲;re-nown-ed 有名的;de-nomin-ation 面額;nomin-al 名義上的;pseud9-onym 筆名;syn-onym-ous 同義的
+=nounc nunci|宣告|拉丁 nuntiare|動詞寫 ounce，名詞寫 unci：pronounce → pronunciation
+an-nounc-e 宣布;an-nounc-e-ment 宣布;an-nounc-er 播報員;pro-nounc-e 發音;pro-nunci-ation 發音;de-nounc-e 譴責;re-nounc-e 放棄;pro-nounc-ed 顯著的;e-nunci-ate 清楚地說
+=nom|法則、管理、分配|希臘 nomos
+eco-nom-y 經濟;astr-o-nom-y 天文學;auto-nom-y 自治;auto-nom-ous 自治的;eco-nom-ist 經濟學家;eco-nom-ic 經濟的;eco-nom-ic-al 節省的;eco-nom-ics 經濟學;astr-o-nom-er 天文學家;gastro9-nom-y 美食學;astr-o-nom-ic-al 天文的;nom-ad9 遊牧民;nom-ad9-ic 遊牧的
+=norm|規範|拉丁 norma 木工的角尺
+norm 規範;norm-al 正常的;ab-norm-al 不正常的;e-norm-ous 巨大的;norm-al-ly 通常;e-norm-ity 嚴重性
+=not|記號|拉丁 nota
+not-e 筆記;not-e-book 筆記本;not-able 顯著的;not-ably 特別是;not-ed 有名的;de-not-e 表示;foot-not-e 註腳;con-not-ation 言外之意;not-e-worth-y 值得注意的;an-not-ate 註解
+=nov new neo|新|拉丁 novus、希臘 neos|英文自己的 new 是同源的親戚
+nov-el 小說、新奇的;nov-el-ist 小說家;nov-el-ty 新奇;nov-ice9 新手;in-nov-ate 創新;in-nov-at-ion 創新;in-nov-at-ive 創新的;re-nov-ate 翻修;re-nov-at-ion 翻修;new 新的;re-new 更新;re-new-al 更新;re-new-able 可再生的;neo-n9 氖、霓虹燈;new-s 新聞;new-s-paper 報紙;new-ly-wed 新婚的人;new-ly 新近
+=numer numb|數字|拉丁 numerus|經過古法文變成 number
+numb-er 數字;numer-ous 許多的;in2-numer-able 數不清的;numer-al 數字;numer-ic-al 數字的;e-numer-ate 列舉;out-numb-er 數量超過;numer-acy 算術能力
+=nutr nour nurs nurt|養|拉丁 nutrire|經過古法文變成 nour、nurs
+nutr-i-tion 營養;nutr-i-t-i-ous 有營養的;nutr-i-ent 營養素;nutr-i-tion-ist 營養師;nour-ish 滋養;nour-ish-ment 營養;nurs-e 護理師;nurs-ery 托兒所;nurt-ure 養育;mal-nutr-i-tion 營養不良;nurs-ing 護理
+=op opt ops|眼睛、看|希臘 opsis、optikos
+opt-ic-al 視覺的;opt-ic 眼睛的;opt-ic-i-an 配鏡師;syn-ops-is 大綱;aut-ops-y 驗屍;opt-ics 光學;my9-op-ia 近視
+=ocul|眼睛|拉丁 oculus
+bin-ocul-ar-s 雙筒望遠鏡;in-ocul-ate 接種
+=oper|工作|拉丁 opus，複數 opera
+oper-ate 操作;oper-at-ion 操作、手術;oper-at-or 接線生、操作員;oper-at-ion-al 運作的;co-oper-ate 合作;co-oper-at-ion 合作;co-oper-at-ive 合作的;oper-a 歌劇
+=opt|選擇|拉丁 optare
+opt 選擇;opt-ion 選擇;opt-ion-al 可選擇的;ad-opt 採用、收養;ad-opt-ion 採用;ad-opt-ive 收養的
+=optim|最好|拉丁 optimus
+optim-ism 樂觀;optim-ist 樂觀的人;optim-ist-ic 樂觀的;optim-al 最佳的;optim-um 最佳的;optim-ize 最佳化
+=or orat ora|說、嘴|拉丁 os 嘴（字幹 or-）、orare 說、祈求
+or-al 口頭的;orat-or 演說家;ad-or-e 崇拜;ad-or-able 可愛的;ora-cle 神諭
+=ord ordin|順序|拉丁 ordo，字幹 ordin-
+ord-er9 順序;ord-er9-ly 整齊的;dis-ord-er9 混亂;ordin-ary 普通的;extra-ordin-ary 非凡的;co-ordin-ate 協調;co-ordin-at-ion 協調;sub-ordin-ate 下屬的;extra-ordin-ari-ly 非凡地;co-ordin-at-or 協調者
+=ori origin ort|升起、開始|拉丁 oriri|太陽升起的地方是東方，所以 orient 是東方
+ori-ent 使朝向、東方;ori-ent-al 東方的;ori-ent-ation 方向;origin 起源;origin-al 原來的;origin-al-ity 獨創性;origin-ate 發源;ab-ort-ion 墮胎;origin-al-ly 起初;ab-origin-al 原住民的;ab-origin-e 原住民
+=orn|裝飾|拉丁 ornare
+orn-a-ment 裝飾品;ad-orn 裝飾;orn-ate 華麗的
+=mend|缺點|拉丁 mendum|和 recommend（委託）的 mend 不是同一個
+mend 修補;a4-mend 修正;a4-mend-ment 修正案
+=myth|神話|希臘 mythos 故事
+myth 神話;myth-o-logy 神話;myth-ic-al 神話的
+=oct|八|拉丁 octo、希臘 okto|十月在古羅馬的曆法是第八個月
+Oct-ober9 十月;oct-o-pus 章魚;oct-ave9 八度音
+=membr member|成員、身體的一部分|拉丁 membrum|和 remember（記得）的 member 不是同一個
+member 成員;member-ship 會員資格;membr-ane9 薄膜
+=pac peac pay peas|和平、平息|拉丁 pax，字幹 pac-；pacare 平息|付錢（pay）本來是「讓債主平息」；經過古法文變成 peace、pay
+peac-e 和平;peac-e-ful 和平的;pac-i-fic 和平的;pac-i-fy 平息;pay 付;pay-ment 付款;re-pay 償還;pay-able 應付的;pay-check 薪水支票;ap-peas-e 安撫;pac-ifist9 和平主義者
+=pact pag|固定、訂下|拉丁 pangere，過去分詞 pactus
+com-pact 小型的、緊密的;im-pact 影響;pact 協定;pag-e 頁;pro-pag-anda9 宣傳;pro-pag-ate 繁殖、傳播
+=pan pani pant|麵包|拉丁 panis|company 是「一起吃麵包的人」
+com-pan-y 公司、陪伴;com-pani-on 同伴;ac-com-pan-y 陪伴;com-pani-on-ship 友誼;pant-ry 食品儲藏室;ac-com-pani-ment 伴奏
+=par pair para2 sever|準備、安排|拉丁 parare|經過古法文變成 pair、pear
+pre-par-e 準備;pre-par-ation 準備;re-pair 修理;se-par-ate 分開;se-par-at-ion 分開;sever-al 數個;sever 切斷;ap-par-at-us 器具;par-ade 遊行;para2-chute 降落傘;para2-sol 陽傘;in2-se-par-able 分不開的;pre-par-at-ory 預備的
+=par pear|出現、看得見|拉丁 parere|經過古法文變成 pear
+ap-pear 出現;ap-pear-ance 外表;dis-ap-pear 消失;ap-par-ent 明顯的;ap-par-ent-ly 顯然;trans-par-ent 透明的;dis-ap-pear-ance 消失;trans-par-ency 透明
+=par pair peer pir|相等、一對|拉丁 par|經過古法文變成 pair、peer
+pair 一對;com-par-e 比較;com-par-ison 比較;com-par-able 可比較的;com-par-at-ive 比較的;com-par-at-ive-ly 比較地;peer 同輩;in2-com-par-able 無比的;um9-pir-e 裁判;par-ity 同等;dis-par-ity 差異
+=par|生、生育|拉丁 parere
+par-ent 父母;par-ent-al 父母的;grand-par-ent 祖父母;single_par-ent 單親
+=part port|部分|拉丁 pars，字幹 part-|portion 是它的變形；proportion 是「照份」
+part 部分;part-i-al 部分的;part-ly 部分地;part-ner9 夥伴;part-ner9-ship 合夥;part-i-cip-ate 參加;part-i-cip-ant 參加者;part-i-cip-at-ion 參加;part-i-cle 粒子;part-i-cul-ar 特定的;part-i-cul-ar-ly 特別;a-part 分開;a-part-ment 公寓;com-part-ment 隔間;de-part 離開;de-part-ure 離開;de-part-ment 部門;part-y 派對、政黨;port-ion 部分;pro-port-ion 比例;part-ing 離別;im-part 傳授;part-i-tion 隔板;part-i-cip-le 分詞;counter-part 對應的人或物;im2-part-i-al 公正的;pro-port-ion-al 成比例的;part-i-al-ly 部分地;de-part-ed 離開的、已故的
+=pass pac pas past|步、通過|拉丁 passus 一步|pace 是經過古法文變來的
+pass 通過;pass-age 通道、段落;pass-enger9 乘客;pass-port 護照;pass-er-by 路人;pass-word 密碼;over-pass 天橋;under-pass 地下道;by-pass 繞道;pac-e 步調;sur-pass 勝過;com-pass 指南針;tres-pass 侵入;en-com-pass 包含;past 過去的;pas-tim-e 消遣;pass-er 過路人
+=pass pat|忍受、感受|拉丁 pati，過去分詞 passus|病人是「受苦的人」，耐心是「忍得住」
+pat-i-ent 病人、有耐心的;pat-i-ence 耐心;im2-pat-i-ent 不耐煩的;im2-pat-i-ence 不耐煩;pass-ion 熱情;pass-ion-ate 熱情的;pass-ive 被動的;com-pass-ion 同情;com-pass-ion-ate 有同情心的;com-pat-ible 相容的;in2-com-pat-ible 不相容的;out-pat-i-ent 門診病人
+=path|感覺、病痛|希臘 pathos
+sym-path-y 同情;sym-path-etic 同情的;sym-path-ize 同情;em2-path-y 同理心;path-etic 可憐的;a2-path-y 冷漠;path-o-logy 病理學;tele-path-y 心電感應;path-o-gen 病原體;anti-path-y 反感;psych-o-path 精神病患
+=patri pater patron pattern|父親|拉丁 pater，字幹 patr-|pattern 和 patron 本來是同一個字，意思是「照著做的樣子」
+patri-ot 愛國者;patri-ot-ic 愛國的;patri-ot-ism 愛國心;patron 贊助人;patron-age 贊助;patron-ize 光顧;pater-n-al 父親的;pattern 圖案、模式;ex-patri-ate 僑民
+=ped pod pus pion|腳|拉丁 pes，字幹 ped-；希臘 pous，字幹 pod-|pioneer 本來是「走在前面的步兵」
+ped-al 踏板;ped-estri9-an 行人;ex-ped-i-tion 遠征;oct-o-pus 章魚;tri-pod 三腳架;im-ped-e 阻礙;im-ped-i-ment 障礙;pion-eer 先鋒;cent-i-ped-e 蜈蚣;ped-i-cur-e 修腳;ex-ped-ite 加速;ped-e-stal9 基座;pod-ium 講台
+=ped|小孩、教育|希臘 pais，字幹 paid-|和腳的 ped 不是同一個
+en4-cyclo-ped-ia 百科全書;ped-iatr-ic-i-an 小兒科醫生;ped-agog9-y 教學法
+=pel puls peal push|推、驅使|拉丁 pellere，過去分詞 pulsus|經過古法文變成 peal、push
+com-pel 強迫;com-puls-ory 強制的;com-puls-ion 強迫;ex-pel 驅逐;ex-puls-ion 驅逐;pro-pel 推進;pro-pel-l-er 螺旋槳;re-pel 擊退;im-puls-e 衝動;im-puls-ive 衝動的;puls-e 脈搏;ap-peal 吸引、呼籲;ap-peal-ing 吸引人的;dis-pel 驅散;re-pel-l-ent 驅蟲劑;com-pel-l-ing 令人信服的;re-puls-ive 令人厭惡的;im-pel 驅使;push 推
+=pen pun pain|處罰、痛|拉丁 poena、punire|經過古法文變成 pain、pun
+pen-al-ty 處罰;pen-al 刑罰的;pun-ish 處罰;pun-ish-ment 處罰;pain 痛;pain-ful 痛苦的;pain-s-taking 辛勤的;pain-less 無痛的;pen-al-ize 處罰;pain-kill-er 止痛藥
+=pend pens pond pound pois|掛、秤、付|拉丁 pendere，過去分詞 pensus|以前用秤稱銀子付錢，所以「掛」和「付」是同一個字；spend 是 expend 掉了前面的 ex
+de-pend 依靠;de-pend-ent 依賴的;de-pend-able 可靠的;de-pend-ence 依賴;in2-de-pend-ent 獨立的;in2-de-pend-ence 獨立;sus-pend 懸掛、暫停;sus-pens-e 懸疑;sus-pens-ion 暫停;ex-pend 花費;ex-pend-i-ture 支出;ex-pens-e 費用;ex-pens-ive 昂貴的;in2-ex-pens-ive 便宜的;pend-ing 懸而未決的;com-pens-ate 補償;com-pens-at-ion 補償;pens-ion 退休金;pens-ive 沉思的;s2-pend 花費;in2-dis-pens-able 不可或缺的;dis-pens-e 分發;dis-pens-able 可有可無的;pond-er9 沉思;pound 磅;pend-ant 垂飾;ap-pend-ix9 附錄、盲腸;im-pend-ing 即將發生的;inter-de-pend-ent 互相依賴的;pro-pens-ity 傾向;pend-ul-um 鐘擺;s2-pend-ing 支出;pois-e 鎮定
+=peri pert per pir|嘗試、冒險|拉丁 experiri 嘗試、periculum 危險
+ex-peri-ence 經驗;ex-peri-enc-ed 有經驗的;ex-peri-ment 實驗;ex-peri-ment-al 實驗的;ex-pert 專家;ex-pert-ise 專門知識;per-il9 危險;pir-ate 海盜;in2-ex-peri-enc-ed 沒經驗的;em2-pir-ic-al 經驗的;per-il9-ous 危險的
+=pet petit peat|追求、要求|拉丁 petere|經過古法文變成 peat；repeat 是「再求一次」
+com-pet-e 競爭;com-pet-i-tion 競爭;com-pet-i-tive 競爭的;com-pet-i-tor 競爭者;com-pet-ent 有能力的;com-pet-ence 能力;ap-pet-ite9 胃口;petit-ion 請願;re-peat 重複;re-pet-i-tion 重複;re-peat-ed-ly 重複地;re-pet-i-tive 重複的;per-pet-u-al 永久的;im-pet-us 推動力;centri-pet-al 向心的;in2-com-pet-ent 無能的;ap-pet-iz-er 開胃菜;re-peat-ed 重複的
+=phil|愛|希臘 philos
+phil-o-soph-y 哲學;phil-o-soph-er 哲學家;phil-o-soph-ic-al 哲學的;phil-harmon-ic 愛好音樂的;phil-anthrop-y 慈善
+=phob|害怕|希臘 phobos
+phob-ia 恐懼症;claustr-o-phob-ia 幽閉恐懼症;xeno-phob-ia 仇外;claustr-o-phob-ic 有幽閉恐懼症的
+=phon phone|聲音|希臘 phone
+tele-phone 電話;phone 電話;micro-phone 麥克風;sym-phon-y 交響樂;phon-etic 語音的;saxo9-phone 薩克斯風;head-phone 頭戴式耳機;ear-phone 耳機;phon-ic-s 自然發音;cell-phone 手機;smart-phone 智慧型手機;mega-phone 擴音器
+=photo phen phas pha fant fanc phant|光、顯現|希臘 phos，字幹 phot-；phainein 顯現|經過古法文 ph 變 f；fancy 是 fantasy 縮短的
+photo-graph 照片;photo 照片;photo-graph-er 攝影師;photo-graph-y 攝影;photo-graph-ic 攝影的;photo-syn-thes-is 光合作用;fant-as9-y 幻想;fant-as9-tic 極好的;fanc-y 花俏的;phen-omen9-on9 現象;phen-omen9-al 非凡的;phas-e 階段;em2-phas-is 強調;em2-phas-ize 強調;em2-pha-tic 強調的;phant-om9 幽靈;photo-copy 影印
+=phys physi|自然、身體|希臘 physis
+phys-ic-s 物理;phys-ic-al 身體的;phys-ic-i-an 內科醫生;phys-ic-ist 物理學家;physi-o-log-ic-al 生理的;phys-ique 體格;phys-ic-al-ly 身體上;physi-o-logy 生理學
+=pict paint pig|畫|拉丁 pingere，過去分詞 pictus|經過古法文變成 paint
+pict-ure 圖畫;pict-ur-esque 如畫的;paint 畫、油漆;paint-er 畫家;paint-ing 畫作;de-pict 描繪;pig-ment 顏料;pict-or-i-al 圖畫的;paint-brush 畫筆
+=plac pleas plea plead|使高興、平息|拉丁 placere、placare|經過古法文變成 please、plead
+pleas-e 使高興;pleas-ant 愉快的;pleas-ure 樂趣;un-pleas-ant 不愉快的;dis-pleas-e 使不悅;com-plac-ent 自滿的;plac-id 平靜的;plea 懇求;plead 懇求;plac-ebo9 安慰劑;im2-plac-able 無法平息的;pleas-ing 令人愉快的
+=plain plan pian|平、清楚|拉丁 planus|explain 是「攤平來講」；piano 在義大利文是「平、輕聲」
+plain 平原、清楚的;plan-e 飛機、平面;ex-plain 解釋;ex-plan-ation 解釋;ex-plan-at-ory 說明的;plan 計畫;pian-o9 鋼琴;pian-ist 鋼琴家
+=plant|種|拉丁 planta|種的時候用腳底（planta）踩實
+plant 植物;plant-ation 農場;im-plant 植入;trans-plant 移植;trans-plant-ation 移植;sup-plant 取代;plant-er 播種機
+=plaud plaus plod plos|拍打|拉丁 plaudere，過去分詞 plausus|explode 本來是「用拍手把演員趕下台」
+ap-plaud 鼓掌;ap-plaus-e 掌聲;ex-plod-e 爆炸;ex-plos-ion 爆炸;ex-plos-ive 爆炸性的;plaus-ible 似乎合理的
+=ple plet pli ply plish plen plus plur pul|填滿、更多|拉丁 plere 填滿（過去分詞 -pletus）、plenus 滿的、plus 更多|經過古法文變成 ply、plish；supply 的 ply 和摺疊的 ply 不是同一個；英文自己的 full 是同源的親戚
+com-plet-e 完整的;com-plet-ion 完成;com-plet-e-ly 完全地;in2-com-plet-e 不完整的;com-ple-ment 補充;com-pli-ment 讚美;com-pli-ment-ary 贈送的;com-ply 遵守;com-pli-ance 遵守;sup-ply 供應;sup-pli-er 供應商;sup-ple-ment 補充;sup-ple-ment-ary 補充的;im-ple-ment 實施;ac-com-plish 完成;ac-com-plish-ment 成就;plen-ty 大量;plen-ti-ful 豐富的;de-plet-e 耗盡;re-plen-ish 補充;plur-al 複數的;plus 加;sur-plus 過剩;com-ple-ment-ary 互補的;im-ple-ment-ation 實施;ac-com-plish-ed 有造詣的;mani-pul-ate 操縱
+=plic ply pli ploy ploit plex plo ple play pl ble plight|摺|拉丁 plicare，過去分詞 plicatus|經過古法文變成 ply、ploy、play；simple 是「只摺一次」，complex 是「摺在一起」
+ap-ply 申請、應用;ap-plic-ation 申請、應用;ap-plic-ant 申請人;ap-plic-able 適用的;ap-pli-ance 家電;re-ply 回答;im-ply 暗示;im-plic-ation 暗示;im-plic-it 含蓄的;ex-plic-it 明確的;com-plic-ate 使複雜;com-plic-at-ed 複雜的;com-plic-at-ion 併發症;com-plex 複雜的;com-plex-ity 複雜;per-plex 使困惑;em-ploy 雇用;em-ploy-er 雇主;em-ploy-ee 員工;em-ploy-ment 就業;un-em-ploy-ed 失業的;un-em-ploy-ment 失業;ex-ploit 剝削、利用;ex-ploit-ation 剝削;de2-ploy 部署;dis-play 展示;multi-ply 乘;multi-ple 多重的;multi-plic-ation 乘法;sim-ple 簡單的;sim-plic-ity 簡單;sim-pl-i-fy 簡化;sim-pl-y 僅僅;tri-ple 三倍的;dou-ble 兩倍的;du-plic-ate 複製;di2-plo-ma9 文憑;di2-plo-mat9 外交官;di2-plo-mat9-ic 外交的;di2-plo-mac9-y 外交;re-plic-a 複製品;ac-com-plic-e 共犯;pli-er-s 鉗子;re-plic-ate 複製;com-plex-ion 膚色;im-plic-ate 牽連;plight 困境
+=plor|哭、喊|拉丁 plorare|explore 本來是獵人「大聲喊，把獵物趕出來」
+ex-plor-e 探索;ex-plor-ation 探索;ex-plor-er 探險家;de-plor-e 譴責;im-plor-e 懇求;un-ex-plor-ed 未探索的
+=point punct pung poign punch|刺、點|拉丁 pungere，過去分詞 punctus|經過古法文變成 point
+point 點、指;ap-point 任命;ap-point-ment 約會;dis-ap-point 使失望;dis-ap-point-ed 失望的;dis-ap-point-ment 失望;punct-u-al 準時的;punct-u-al-ity 準時;punct-u-ate 加標點;punct-u-at-ion 標點;punct-ure 刺穿;pung-ent 刺鼻的;view-point 觀點;poign-ant 令人心酸的;stand-point 立場;pin-point 精確指出;point-less 無意義的;punch 用拳打、打洞
+=polis polit polic|城市、公民|希臘 polis|policy 和 police 本來是同一個字，意思是「治理城市」
+polit-ic-s 政治;polit-ic-al 政治的;polit-ic-i-an 政治人物;polic-e 警察;polic-y 政策;metro-polit-an 大都會的;metro-polis 大都市;cosm-o-polit-an 國際化的;polic-e-man 警察
+=polish polite|磨亮|拉丁 polire，過去分詞 politus|有禮貌是「磨過的」
+polish 擦亮;polite 有禮貌的;im2-polite 沒禮貌的;polite-ly 有禮貌地;polite-ness 禮貌
+=popul publ peopl pub|人民|拉丁 populus、publicus|經過古法文變成 people
+peopl-e 人們;popul-ar 受歡迎的;popul-ar-ity 流行;popul-ation 人口;publ-ic 公眾的;publ-ic-ation 出版;publ-ic-ity 宣傳;publ-ish 出版;publ-ish-er 出版社;publ-ic-ize 宣傳;re2-publ-ic 共和國;re2-publ-ic-an 共和黨的;popul-ate 居住於;popul-ous 人口多的;un-popul-ar 不受歡迎的;pub 酒吧;publ-ic-ly 公開地
+=port sport|帶、搬|拉丁 portare|重要（important）是「帶進來很多影響的」；sport 是 disport（把心思帶開）縮短來的
+port-able 可攜帶的;port-er 搬運工;port 港口;im-port 進口;im-port-ant 重要的;im-port-ance 重要性;ex-port 出口;re-port 報告;re-port-er 記者;sup-port 支持;sup-port-er 支持者;sup-port-ive 支持的;trans-port 運輸;trans-port-ation 運輸;op-port-un-ity 機會;pass-port 護照;air-port 機場;port-folio 作品集;de-port 驅逐出境;sport 運動;sport-s-man 運動員;un-im-port-ant 不重要的;re-port-ed-ly 據說;sea-port 海港;op-port-un-ist-ic 投機的
+=pos posit pon pound post paus|放|拉丁 ponere，過去分詞 positus；pausare 停|法文的 poser 來自 pausare，後來和 ponere 混在一起；經過古法文變成 pound
+pos-e 擺姿勢;posit-ion 位置;posit-ive 正面的;pos-ture 姿勢;com-pos-e 組成;com-pos-er 作曲家;com-posit-ion 作文;com-posit-e 合成的;com-pon-ent 成分;com-pound 化合物;com-pos-ure 鎮定;com-post 堆肥;de-com-pos-e 分解;ex-pos-e 暴露;ex-pos-ure 暴露;ex-posit-ion 博覽會;op-pos-e 反對;op-posit-e 相反的;op-posit-ion 反對;op-pon-ent 對手;pro-pos-e 提議;pro-pos-al 提案;pro-posit-ion 主張;pur-pos-e 目的;sup-pos-e 認為;sup-pos-ed-ly 據說;dis-pos-e 處理;dis-pos-al 處理;dis-pos-able 用完即丟的;dis-posit-ion 性情;de-posit 存款;im-pos-e 強加;im-pos-ing 壯觀的;pre-posit-ion 介系詞;post-pon-e 延後;post-pon-e-ment 延期;paus-e 暫停;post 郵件、職位;post-age 郵資;post-er 海報;post-al 郵政的;post-card 明信片;ex-pon-ent-i-al 指數的;re-pos-e 休息;ap-posit-ion 同位語;out-post 前哨;op-pos-ing 對立的;im-post-or 冒牌者
+=poss potent power pos|能夠、力量|拉丁 posse 能夠、potens 有力的|possess 是「坐在主人的位子上」（potis + sedere）；經過古法文變成 power
+poss-ible 可能的;poss-ibil-ity 可能性;im2-poss-ible 不可能的;poss-ibly 可能;potent-i-al 潛力;potent 強有力的;power 力量;power-ful 強大的;power-less 無力的;em-power 授權;over-power 制伏;super-power 超級強國;pos-sess 擁有;im2-potent 無能的;pos-sess-ion 擁有物;pos-sess-ive 佔有欲強的
+=preci prais pric priz pret|價值|拉丁 pretium|經過古法文變成 praise、price、prize；interpret 可能是「在中間講價的人」
+preci-ous 珍貴的;ap-preci-ate 欣賞、感激;ap-preci-at-ion 欣賞;pric-e 價格;pric-e-less 無價的;prais-e 讚美;ap-prais-al 評估;ap-prais-e 評估;priz-e 獎;inter-pret 解釋;inter-pret-ation 解釋;inter-pret-er 口譯員;de-preci-ate 貶值
+=prehend prehens pris prent pren|抓住|拉丁 prehendere，過去分詞 prehensus|經過古法文變成 prise；prison 是「抓起來的地方」
+com-prehend 理解;com-prehens-ion 理解力;com-prehens-ive 全面的;ap-prehend 逮捕、領會;ap-prehens-ive 憂慮的;pris-on 監獄;pris-on-er 囚犯;im-pris-on 監禁;im-pris-on-ment 監禁;enter-pris-e 企業;sur-pris-e 驚喜;sur-pris-ing 令人驚訝的;sur-pris-ing-ly 令人驚訝地;com-pris-e 包含;ap-prent-ic-e 學徒;entre-pren-eur 企業家
+=press print|壓|拉丁 premere，過去分詞 pressus|經過古法文變成 print
+press 壓;press-ure 壓力;press-ing 緊急的;com-press 壓縮;de-press 使沮喪;de-press-ed 沮喪的;de-press-ion 沮喪;de-press-ing 令人沮喪的;ex-press 表達;ex-press-ion 表達;ex-press-ive 表情豐富的;im-press 使印象深刻;im-press-ion 印象;im-press-ive 令人印象深刻的;op-press 壓迫;op-press-ion 壓迫;op-press-ive 壓迫的;sup-press 壓抑;print 印刷;print-er 印表機;im-print 印記;re-press 壓抑;es-press-o 濃縮咖啡;blue-print 藍圖;im-press-ed 印象深刻的;finger-print 指紋;foot-print 腳印;re-print 再版
+=prim prin prem prior pri|第一、先|拉丁 primus 第一、prior 較早的、princeps 首領（primus + capere）
+prim-e 首要的;prim-ary 主要的;prim-ari-ly 主要地;prim-i-tive 原始的;prem-ier9 總理、首要的;prin-c-e 王子;prin-c-ess 公主;prin-cip-al 校長、主要的;prin-cip-le 原則;prior 先前的;prior-ity 優先;prim-ate 靈長類;prem-iere9 首映;prim-ev-al 原始的;pri-stine9 原始的、乾淨的
+=priv|單獨、個人|拉丁 privus
+priv-ate 私人的;priv-acy 隱私;priv-i-leg-e 特權;de-priv-e 剝奪;priv-at-ize 民營化;under-priv-i-leg-ed 弱勢的
+=prob prov proof|測試、證明|拉丁 probare|經過古法文變成 prove、proof
+prov-e 證明;proof 證據;ap-prov-e 贊成;ap-prov-al 贊成;dis-ap-prov-e 不贊成;dis-prov-e 反駁;prob-able 可能的;prob-ably 大概;prob-abil-ity 可能性;prob-e 探查;prob-ation 緩刑;water-proof 防水的;bullet-proof 防彈的;prov-en 被證實的
+=propri proper|自己的|拉丁 proprius|經過古法文變成 proper
+proper 適當的;proper-ty 財產;proper-ly 適當地;im2-proper 不適當的;ap-propri-ate 適當的;in2-ap-propri-ate 不適當的;propri-et-or 業主;ap-propri-ate-ly 適當地
+=psych|心靈|希臘 psykhe
+psych-o-logy 心理學;psych-o-log-ist 心理學家;psych-o-log-ic-al 心理的;psych-iatr-y 精神病學;psych-iatr-ist 精神科醫生;psych-iatr-ic 精神病的;psych-ic 通靈的;psych-o-therap-y 心理治療
+=pur purg|純、乾淨|拉丁 purus
+pur-e 純的;pur-i-fy 淨化;pur-ity 純淨;pur-i-tan9 清教徒;purg-e 清除;im2-pur-e 不純的;pur-i-fic-ation 淨化;im2-pur-ity 雜質;pur-e-ly 純粹地
+=qual|哪一種|拉丁 qualis
+qual-ity 品質;qual-i-fy 使合格;qual-i-fi-ed 合格的;qual-i-fic-ation 資格;dis-qual-i-fy 取消資格;qual-i-tat9-ive 質的
+=quant|多少|拉丁 quantus
+quant-ity 數量;quant-i-tat9-ive 量的;quant-i-fy 量化
+=quart squar squad quarant|四|拉丁 quattuor 四、quartus 第四|以前船隻要隔離四十天，所以檢疫叫 quarantine；經過古法文變成 square、squad
+quart-er 四分之一;quart 夸脫;quart-er-ly 每季的;quart-et9 四重奏;squar-e 正方形;squad 小隊;quarant-ine 隔離檢疫;quart-er-s 住處;head-quart-er-s 總部
+=quer quir quest quisit|尋求、問|拉丁 quaerere，過去分詞 quaesitus|複合字裡 ae 變 i（quir、quisit）；經過古法文變成 quest、conquer
+quest-ion 問題;quest-ion-able 可疑的;quest-ion-naire9 問卷;quest 追求;quer-y 詢問;re-quest 要求;re-quir-e 需要;re-quir-e-ment 要求;in-quir-e 詢問;in-quir-y 詢問;ac-quir-e 獲得;ac-quisit-ion 獲得;con-quer 征服;con-quer-or 征服者;con-quest 征服;ex-quisit-e 精緻的;pre-re-quisit-e 先決條件;in-quisit-ive 好問的;un-quest-ion-able 無疑的
+=quiet quit quite quil|安靜、放開|拉丁 quies，字幹 quiet-|經過古法文變成 quit、quite；quite 是「完全放開」，所以是「完全」
+quiet 安靜的;quit 放棄;quite 相當;ac-quit 宣告無罪;tran-quil 寧靜的;tran-quil-ity 寧靜;tran-quil-iz-er 鎮定劑;quiet-ly 安靜地
+=radi ray|光線|拉丁 radius|經過古法文變成 ray
+radi-o 收音機;radi-us 半徑;radi-ate 散發;radi-at-ion 輻射;radi-ant 容光煥發的;radi-at-or 暖氣;ray 光線;radi-um 鐳
+=radic radish|根|拉丁 radix，字幹 radic-
+radic-al 激進的、根本的;radish 小蘿蔔;e-radic-ate 根除;radic-al-ly 徹底地
+=rap rapt rav|奪取|拉丁 rapere，過去分詞 raptus|經過古法文變成 rav
+rap-id 快速的;rap-id-ly 快速地;rap-e 強暴;rav-age 蹂躪;rapt-ure 狂喜;rav-en9-ous 極餓的
+=rat reas ratio|計算、道理|拉丁 reri，過去分詞 ratus；ratio 計算、理由|經過古法文變成 reason
+rat-e 比率;rat-ing 等級;ratio 比例;rat-ion 配給;rat-ion-al 理性的;ir2-rat-ion-al 不理性的;reas-on 理由;reas-on-able 合理的;un-reas-on-able 不合理的;reas-on-ing 推理;over-rat-ed 評價過高的;rat-ion-al-ize 合理化;rat-i-fy 批准
+=real|事物|拉丁 res|republic 是「公眾的事」（res publica）
+real 真的;real-ly 真正地;real-ity 現實;real-ize 了解、實現;real-iz-ation 領悟;real-ist 現實主義者;real-ist-ic 實際的;real-ism 現實主義;un-real 不真實的;un-real-ist-ic 不切實際的;sur-real 超現實的
+=rect reg rig roy rul regul reign regim rail dress realm|直、引導、統治|拉丁 regere，過去分詞 rectus；rex 國王|複合字裡 e 變 i（rig）；經過古法文變成 roy、reign、rule、dress
+di-rect 直接的、指導;di-rect-ion 方向;di-rect-or 導演、主任;di-rect-ly 直接地;di-rect-ory 通訊錄;in2-di-rect 間接的;cor-rect 正確的;cor-rect-ion 改正;in2-cor-rect 不正確的;e-rect 直立的;rect-angl-e 長方形;rect-i-fy 矯正;reg-ion 地區;reg-ion-al 區域的;regim-e 政權;regim-ent 軍團;regul-ar 規律的;regul-ar-ity 規律;ir2-regul-ar 不規則的;regul-ate 管制;regul-at-ion 規定;roy-al 皇家的;roy-al-ty 皇室、版稅;reign 統治;rul-e 規則;rul-er 統治者、尺;rul-ing 裁決;ad-dress 地址、演說;dress 洋裝;rail 鐵軌;rail-road 鐵路;rail-way 鐵路;de2-rail 出軌;rail-ing 欄杆;cor-rig-ible 可改正的;reg-al 帝王的;regul-at-or 管理者;realm 領域;dress-er 梳妝台;cor-rect-ly 正確地;rect-angul-ar 長方形的
+=surg sourc surrect|升起、湧出|拉丁 surgere（sub- + regere），過去分詞 surrectus|經過古法文變成 source
+surg-e 激增;sourc-e 來源;re-sourc-e 資源;re-sourc-e-ful 足智多謀的;re-surrect-ion 復活;in-surg-ent 叛亂者;out-sourc-e 外包;re-surg-ence 復甦
+=rid ris|笑|拉丁 ridere，過去分詞 risus
+rid-i-cul-ous 荒謬的;rid-i-cul-e 嘲笑;de-ris-ion 嘲笑;de-rid-e 嘲笑
+=riv|岸、溪流|拉丁 ripa 岸、rivus 溪流|對手（rival）是「共用一條溪的人」；arrive 是「靠岸」；經過古法文 p 變 v
+ar-riv-e 到達;ar-riv-al 到達;riv-er 河;riv-al 對手;riv-al-ry 競爭;de-riv-e 源自;de-riv-at-ive 衍生物;riv-er-side 河邊;un-riv-al-ed 無敵的
+=robu robor|強壯|拉丁 robur 橡木、力量
+robu-st9 強健的;cor-robor-ate 證實
+=rog|要求、問|拉丁 rogare
+ar-rog-ant 傲慢的;ar-rog-ance 傲慢;inter-rog-ate 審問;pre-rog-at-ive 特權;de-rog-at-ory 貶低的;sur2-rog-ate 代理的
+=rot rol roll round|輪子、轉|拉丁 rota，rotulus 小輪子、rotundus 圓的|經過古法文變成 roll、round；control 是「對照用的卷軸」
+rot-ate 旋轉;rot-at-ion 旋轉;rot-ary 旋轉的;roll 滾;roll-er 滾輪;en-roll 註冊;en-roll-ment 註冊;cont-rol 控制;cont-rol-l-er 控制器;rol-e 角色;round 圓的;a6-round 環繞;un-cont-rol-l-able 無法控制的;roll-er+coaster9 雲霄飛車;rot-at-ing 旋轉的
+=rupt rout|打破、斷|拉丁 rumpere，過去分詞 ruptus|route 是「打通的路」；經過古法文變成 rout
+inter-rupt 打斷;inter-rupt-ion 打斷;cor-rupt 腐敗的;cor-rupt-ion 貪汙;bank-rupt 破產的;bank-rupt-cy 破產;dis-rupt 擾亂;dis-rupt-ion 中斷;dis-rupt-ive 擾亂的;e-rupt 爆發;e-rupt-ion 爆發;ab-rupt 突然的;rupt-ure 破裂;rout-e 路線;rout-ine 例行公事;un-inter-rupt-ed 不間斷的
+=emper empir empr imper|命令、統治|拉丁 imperare（in- ＋ parare 安排）|經過古法文變成 emper、empire
+emper-or 皇帝;empr-ess 皇后;empir-e 帝國;imper-i-al 帝國的;imper-at-ive 必要的、祈使句;imper-i-al-ism 帝國主義
+=iatr|治療|希臘 iatros 醫生
+psych-iatr-y 精神病學;psych-iatr-ist 精神科醫生;psych-iatr-ic 精神病的;ped-iatr-ic-i-an 小兒科醫生
+=rig|僵硬|拉丁 rigere|和 corrigible 的 rig（引導）不是同一個
+rig-id 嚴格的、僵硬的;rig-id-ity 僵硬;rig-or 嚴厲;rig-or-ous 嚴格的
+=prot proto|最先的|希臘 protos|蛋白質是「最重要的東西」
+prot-ein9 蛋白質;proto-typ-e 原型;prot-agon-ist 主角
+=sacr secr saint sanct|神聖|拉丁 sacer 神聖的、sanctus 聖的|複合字裡 a 變 e（secr）；經過古法文變成 saint
+sacr-ed 神聖的;sacr-i-fic-e 犧牲;saint 聖人;sanct-u-ary 避難所、聖殿;con-secr-ate 使神聖;sanct-ion 制裁、批准
+=sal sauc saus salad|鹽|拉丁 sal|以前軍人領買鹽的錢，所以薪水是 salary；經過古法文變成 sau
+sal-ary 薪水;sal-t 鹽;sal-t-y 鹹的;salad 沙拉;sauc-e 醬汁;sauc-er 茶碟;saus-age9 香腸;sal-ine 含鹽的;sal-in-ity 鹽度
+=sult sal sail sault ult sil|跳|拉丁 salire，過去分詞 saltus|複合字裡 a 變 u（sult）、i（sil）；經過古法文變成 sail、sault
+in-sult 侮辱;re-sult 結果;as-sault 攻擊;as-sail 攻擊;ex-ult 狂喜;re-sil-i-ent 有彈性的;re-sil-i-ence 韌性;sal-i-ent 顯著的;re-sult-ing 因而發生的
+=salv sav saf salut|安全、救|拉丁 salvus 安全的、salus 健康|經過古法文變成 save、safe
+sav-e 拯救、節省;sav-ing-s 積蓄;sav-i-or 救星;saf-e 安全的;saf-e-ty 安全;saf-e-guard 保護;un-saf-e 不安全的;salut-e 敬禮;salv-ation 拯救;salv-age 搶救;saf-e-ly 安全地
+=san sanit|健康、乾淨|拉丁 sanus 健康的、sanitas 健康
+san-e 神智正常的;in2-san-e 瘋的;san-ity 神智正常;in2-san-ity 瘋狂;sanit-ation 衛生設備;sanit-ary 衛生的;sanit-iz-er 消毒劑;sanit-ize 消毒
+=satis satur sat asset|足夠、滿|拉丁 satis 足夠、satur 飽的|asset 是法文 assez「足夠」變來的；英文自己的 sad 本來也是「飽了」
+satis-fy 使滿意;satis-fact-ion 滿意;satis-fact-ory 令人滿意的;satis-fi-ed 滿意的;dis-satis-fact-ion 不滿;satis-fy-ing 令人滿足的;satur-ate 使飽和;satur-at-ed 飽和的;asset 資產;sat-ire9 諷刺;in2-sat-i-able 不知足的;un-satis-fact-ory 不令人滿意的
+=scal scend scent scan|爬|拉丁 scandere|複合字裡 a 變 e（scend、scent）
+de-scend 下降;de-scend-ant 後代;de-scent 下降、血統;a-scend 上升;a-scent 上升;tran-scend 超越;scal-e 規模、刻度;e2-scal-at-or 電扶梯;e2-scal-ate 升級;scan 掃描;scan-n-er 掃描器;large_scal-e 大規模的;con-de-scend 屈尊;con-de-scend-ing 高高在上的
+=sci|知道|拉丁 scire
+sci-ence 科學;sci-ent-ist 科學家;sci-ent-i-fic 科學的;con-sci-ence 良心;con-sci-ous 有意識的;con-sci-ous-ness 意識;un-con-sci-ous 無意識的;con-sci-ent-i-ous 認真負責的;sub-con-sci-ous 潛意識的;con-sci-ous-ly 有意識地
+=scop skep|看|希臘 skopein
+micro-scop-e 顯微鏡;tele-scop-e 望遠鏡;scop-e 範圍;horo-scop-e 星座運勢;skep-tic 懷疑者;skep-tic-al 懷疑的;stetho-scop-e 聽診器;micro-scop-ic 微小的;skep-tic-ism 懷疑
+=scrib script|寫|拉丁 scribere，過去分詞 scriptus|動詞寫 scrib，名詞寫 script：describe → description
+de-scrib-e 描述;de-script-ion 描述;de-script-ive 描述的;pre-scrib-e 開藥方、規定;pre-script-ion 處方;sub-scrib-e 訂閱;sub-script-ion 訂閱;sub-scrib-er 訂戶;in-scrib-e 刻寫;in-script-ion 刻文;script 劇本;manu-script 手稿;tran-script 成績單、文字紀錄;tran-scrib-e 抄寫;Script-ure 聖經;con-script 徵召;a-scrib-e 歸因於;post-script 附筆;scrib-ble9 潦草地寫
+=sect seg sex|切|拉丁 secare，過去分詞 sectus
+sect-ion 部分;sect-or 部門;in-sect 昆蟲;inter-sect 相交;inter-sect-ion 十字路口;seg-ment 部分;sex 性別;sex-u-al 性的;sex-y 性感的;dis-sect 解剖;in-sect-i-cid-e 殺蟲劑;bi-sect 二等分;sex-ism 性別歧視;sex-u-al-ity 性;hetero-sex-u-al 異性戀的;homo2-sex-u-al 同性戀的
+=sed sid sess sieg sedent|坐|拉丁 sedere，過去分詞 sessus|複合字裡 e 變 i（sid）；英文自己的 sit、seat、set 是同源的親戚
+pre-sid-ent 總統;pre-sid-ent-i-al 總統的;pre-sid-e 主持;pre-sid-ency 總統職位;re-sid-e 居住;re-sid-ent 居民;re-sid-ence 住所;re-sid-ent-i-al 住宅的;re-sid-ue9 殘留物;sess-ion 會議、一段時間;pos-sess 擁有;pos-sess-ion 擁有物;pos-sess-ive 佔有欲強的;ob-sess 使著迷;ob-sess-ion 著迷;ob-sess-ive 著迷的;as-sess 評估;as-sess-ment 評估;sub-sid-e 消退;sub-sid-y 補助金;sub-sid-ize 補助;sub-sid-i-ary 子公司;sieg-e 圍攻;be-sieg-e 圍攻;sedent-ary 久坐的;sed-i-ment 沉積物;super-sed-e 取代;sed-at-ive 鎮靜劑;as-sid-u-ous 勤勉的;in-sid-i-ous 陰險的;dis-sid-ent 異議人士;sed-ate 鎮定的;re-sid-u-al 剩餘的
+=semin|種子|拉丁 semen，字幹 semin-|seminar 本來是「苗圃」
+semin-ar 研討會;dis-semin-ate 散播;semin-ary 神學院;semin-al 影響深遠的
+=sen sir|老、年長|拉丁 senex 老的、senior 更老的|經過古法文變成 sir
+sen-ior9 年長的;sen-ior9-ity 年資;sen-ate 參議院;sen-at-or 參議員;sir 先生;sen-ile 年老的
+=sens sent senti scent|感覺、想|拉丁 sentire，過去分詞 sensus|scent 的 c 是後人多加的
+sens-e 感覺;sens-ible 明智的;sens-i-tive 敏感的;sens-i-tiv-ity 敏感;sens-ation 轟動、感覺;sens-ation-al 轟動的;sens-or 感應器;sens-or-y 感官的;sens-e-less 無意義的;non-sens-e 胡說;in2-sens-i-tive 不敏感的;con-sent 同意;con-sens-us 共識;re-sent 怨恨;re-sent-ment 怨恨;re-sent-ful 憤恨的;sent-ence 句子、判刑;senti-ment 感情;senti-ment-al 多愁善感的;scent 氣味;dis-sent 異議;as-sent 同意;sent-i-ent 有知覺的;sens-u-al 感官的
+=sequ secut ecut sec su suit|跟隨|拉丁 sequi，過去分詞 secutus|經過古法文變成 su、suit：pursue、suit（一套）
+sequ-ence 順序;con-sequ-ence 後果;con-sequ-ent 隨之發生的;con-sequ-ent-ly 因此;con-secut-ive 連續的;sub-sequ-ent 隨後的;sub-sequ-ent-ly 隨後;sequ-el9 續集;ex-ecut-e 執行;ex-ecut-ion 執行;ex-ecut-ive 主管;pro-secut-e 起訴;pro-secut-ion 起訴;pro-secut-or 檢察官;per-secut-e 迫害;per-secut-ion 迫害;sec-ond9 第二、秒;sec-ond9-ary 次要的;su-e 控告;pur-su-e 追求;pur-suit 追求;en-su-e 接著發生;suit 西裝、適合;suit-e 套房;suit-able 適合的;suit-case 手提箱;law-suit 訴訟;sequ-ent-i-al 連續的;en-su-ing 接著發生的;un-suit-able 不適合的
+=sert seri ert|連接、排列|拉丁 serere，過去分詞 sertus
+in-sert 插入;seri-es 系列;as-sert 主張;as-sert-ion 主張;as-sert-ive 有主見的;de-sert 沙漠、拋棄;de-sert-ed 荒廢的;ex-ert 施加;ex-ert-ion 努力;dis-sert-ation 論文;in-sert-ion 插入;seri-al 連續的
+=sever|嚴厲|拉丁 severus
+sever-e 嚴重的;sever-e-ly 嚴重地;per-sever-e 堅持;per-sever-ance 毅力;sever-ity 嚴重性
+=serv serg sert|服務、保存|拉丁 servire 服務、servare 保存|拉丁文是兩個不同的動詞，拼法一樣，所以放在一起；deserve 是「服務得好，值得」；dessert 是「收走餐具」之後吃的
+serv-e 服務;serv-ice 服務;serv-ant 僕人;serv-er 伺服器;serv-ing 一份;con-serv-e 保存;con-serv-at-ive 保守的;con-serv-at-ion 保育;pre-serv-e 保存;pre-serv-at-ion 保存;pre-serv-at-ive 防腐劑;re-serv-e 預約、保留;re-serv-at-ion 預約;re-serv-oir9 水庫;re-serv-ed 含蓄的;ob-serv-e 觀察;ob-serv-at-ion 觀察;ob-serv-er 觀察者;ob-serv-ant 觀察敏銳的;ob-serv-at-ory 天文台;de-serv-e 值得;serg-e-ant 中士;serv-i-tud-e 奴役;con-serv-at-ion-ist 保育人士;serv-ice-able 耐用的;sub-serv-i-ent 卑躬屈膝的;des-sert 甜點
+=sign seal|記號|拉丁 signum|resign 是「簽字取消」；經過古法文變成 seal
+sign 標誌、簽名;sign-al 信號;sign-at-ure 簽名;sign-i-fy 表示;sign-i-fic-ant 重要的;sign-i-fic-ance 重要性;as-sign 指派;as-sign-ment 作業;de-sign 設計;de-sign-er 設計師;de-sign-ate 指定;re-sign 辭職;re-sign-ation 辭職;seal 封印;in2-sign-i-fic-ant 不重要的;sign-i-fic-ant-ly 顯著地;en-sign 旗;sign-board 招牌;in-sign-ia 徽章
+=simil sembl simul|一樣、一起|拉丁 similis 相像的、simul 同時|經過古法文變成 sembl；英文自己的 same、seem 是同源的親戚
+simil-ar 相似的;simil-ar-ity 相似;simil-ar-ly 同樣地;as-simil-ate 同化;re-sembl-e 像;re-sembl-ance 相似;as-sembl-e 集合、組裝;as-sembl-y 集會、組裝;simul-at-ion 模擬;simul-ate 模擬;simul-tan9-e-ous 同時的;simul-tan9-e-ous-ly 同時地;dis-simil-ar 不同的;fac-simil-e 傳真;simil-e 明喻;simul-at-or 模擬器;en-sembl-e 合奏
+=stat stit sist ist st sta stin stic stas stem stabl|站、立|拉丁 stare 站、sistere 使站、statuere 設立；希臘 stasis|複合字裡 stat- 變 stit-；ex- 後面的 s 併進 x，寫成 exist；經過古法文開頭加 e：estate、establish；英文自己的 stand 是同源的親戚
+as-sist 協助;as-sist-ance 協助;as-sist-ant 助理;con-sist 組成;con-sist-ent 一致的;con-sist-ency 一致;in2-con-sist-ent 不一致的;in-sist 堅持;in-sist-ence 堅持;per-sist 持續;per-sist-ent 堅持的;per-sist-ence 堅持;re-sist 抵抗;re-sist-ance 抵抗;re-sist-ant 抵抗的;ir2-re-sist-ible 無法抗拒的;ex-ist 存在;ex-ist-ence 存在;ex-ist-ing 現有的;co-ex-ist 共存;stat-e 狀態、州;stat-e-ment 聲明;stat-e-ly 莊嚴的;stat-ion 車站;stat-ion-ary 靜止的;stat-ion-ery 文具;stat-ue 雕像;stat-us 地位;stat-ist-ic-s 統計;stat-ist-ic-al 統計的;stat-ure 身材;stat-ic 靜止的;stat-es-man 政治家;e2-stat-e 地產;e2-stabl-ish 建立;e2-stabl-ish-ment 機構;sta-ble 穩定的;sta-bil-ity 穩定;sta-bil-ize 使穩定;un-sta-ble 不穩定的;in2-sta-bil-ity 不穩定;con-st-ant 持續的;con-st-ant-ly 不斷地;in-st-ant 立即的;in-st-ant-ly 立即;in-st-ance 例子;di-st-ance 距離;di-st-ant 遙遠的;circum-st-ance 情況;sub-st-ance 物質;sub-st-ant-i-al 大量的;sub-st-ant-i-ate 證實;con-stit-ut-e 構成;con-stit-ut-ion 憲法;con-stit-ut-ion-al 憲法的;con-stit-u-ent 成分、選民;in-stit-ut-e 機構;in-stit-ut-ion 機構;sub-stit-ut-e 代替;sub-stit-ut-ion 代替;super-stit-ion 迷信;super-stit-i-ous 迷信的;pro-stit-ut-e 娼妓;ob-sta-cle 障礙;e2-stabl-ish-ed 已建立的;de-stin-y 命運;de-stin-ation 目的地;de-stin-ed 注定的;sta-ge9 舞台、階段;arm-i-stic-e 停戰;sub-sist 維持生活;sub-sist-ence 維持生活;st-ance 立場;st-anza9 詩節;contra-st 對比;re-st 其餘;co-st 花費;co-st-ly 昂貴的;ob-stin-ate 頑固的;re-in-stat-e 恢復;de-stit-ut-e 貧困的;ec2-stas-y 狂喜;sy-stem 系統;sy-stem-at-ic 有系統的;eco-sy-stem 生態系;therm-o-stat 恆溫器;ar-re-st 逮捕;re-e2-stabl-ish 重建;sol-stic-e 至日;well_e2-stabl-ish-ed 根基穩固的
+=soci|同伴|拉丁 socius
+soci-al 社會的;soci-ety 社會;soci-o-logy 社會學;soci-al-ize 社交;soci-al-ism 社會主義;soci-al-ist 社會主義者;soci-able 善交際的;as-soci-ate 聯想;as-soci-at-ion 協會;anti-soci-al 反社會的;as-soci-at-ed 有關聯的;soci-o-log-ist 社會學家;dis-soci-ate 使分離
+=sol|單獨|拉丁 solus
+sol-e 唯一的;sol-o 獨奏;sol-i-tary 孤獨的;sol-i-tud-e 獨處;de-sol-ate 荒涼的;sol-e-ly 僅僅;sol-o-ist 獨奏者
+=sol|太陽|拉丁 sol
+sol-ar 太陽的;para2-sol 陽傘;sol-stic-e 至日
+=sol|安慰|拉丁 solari
+con-sol-e 安慰;con-sol-ation 安慰;sol-ac-e 慰藉;in2-con-sol-able 無法安慰的
+=solid sold|堅固|拉丁 solidus|軍人領的是金幣 solidus，所以士兵叫 soldier；經過古法文變成 sold
+solid 固體的;solid-ity 堅固;solid-ar-ity 團結;con-solid-ate 鞏固;sold-i-er 士兵;solid-i-fy 凝固
+=solv solut solu|鬆開、解開|拉丁 solvere，過去分詞 solutus|動詞寫 solv，名詞寫 solut：solve → solution
+solv-e 解決;solut-ion 解決辦法;solv-ent 溶劑;re-solv-e 決心;re-solut-ion 決心;re-solut-e 堅決的;dis-solv-e 溶解;ab-solut-e 絕對的;ab-solut-e-ly 絕對;solu-ble 可溶的;un-solv-ed 未解決的;dis-solut-ion 解散;ab-solv-e 赦免;in2-solv-ent 破產的;in2-solu-ble 不溶的;re-solv-ed 下定決心的
+=son sound|聲音|拉丁 sonus|經過古法文變成 sound
+sound 聲音;son-ic 音速的;ultra-son-ic 超音波的;ultra-sound 超音波;re-son-ate 共鳴;re-son-ance 共鳴;uni-son 一致;super-son-ic 超音速的;son-ata9 奏鳴曲;con-son-ant 子音;son-net9 十四行詩;dis-son-ance 不和諧;re-sound-ing 響亮的;sound-track 原聲帶
+=soph|智慧|希臘 sophos
+phil-o-soph-y 哲學;phil-o-soph-er 哲學家;phil-o-soph-ic-al 哲學的;soph-ist-ic-at-ed 精密的、世故的;soph-o-more9 大二學生;soph-ist-ic-at-ion 世故
+=sort|種類|拉丁 sors 籤|本來是用抽籤分類
+sort 種類;as-sort-ed 各式各樣的;as-sort-ment 各類物品;con-sort-i-um 財團
+=spect spec spic pect spis spit spi spy spectr|看|拉丁 specere，過去分詞 spectus|ex- 後面的 s 併進 x，寫成 expect；複合字裡 e 變 i（spic）；經過古法文變成 spit、spis：despite、despise；spy 是日耳曼語的親戚
+in-spect 檢查;in-spect-ion 檢查;in-spect-or 檢查員;re-spect 尊敬;re-spect-able 可敬的;re-spect-ful 恭敬的;re-spect-ive 各自的;re-spect-ive-ly 各自地;dis-re-spect 不尊敬;ex-pect 期待;ex-pect-ation 期待;ex-pect-ancy 預期;un-ex-pect-ed 意外的;un-ex-pect-ed-ly 意外地;pro-spect 前景;pro-spect-ive 可能成為的;a-spect 方面;per-spect-ive 觀點;su-spect 懷疑;su-spic-ion 懷疑;su-spic-i-ous 可疑的;spect-a-cle 奇觀;spect-a-cul-ar 壯觀的;spect-at-or 觀眾;spectr-um 光譜;spec-i-al 特別的;spec-i-al-ist 專家;spec-i-al-ize 專攻;spec-i-al-ty 專長;spec-i-al-ly 特別地;e2-spec-i-al-ly 特別;spec-i-es 物種;spec-i-fy 詳述;spec-i-fic 特定的;spec-i-fic-al-ly 明確地;spec-i-fic-ation 規格;spec-i-men9 標本;spec-ul-ate 推測;spec-ul-at-ion 推測;spec-ul-at-ive 推測的;con-spic-u-ous 顯眼的;de-spis-e 鄙視;de-spit-e 儘管;spit-e 惡意;retro-spect 回顧;intro-spect-ive 內省的;circum-spect 謹慎的;spic-e 香料;spic-y 辣的;spy 間諜;e2-spi-on9-age 間諜活動;spect-er9 幽靈;au9-spic-i-ous 吉利的;de-spic-able 卑鄙的;re-spit-e 喘息
+=spair sper|希望|拉丁 sperare|經過古法文變成 spair
+de-spair 絕望;de-sper-ate 絕望的、極度渴望的;pro-sper 繁榮;pro-sper-ity 繁榮;pro-sper-ous 繁榮的;de-sper-at-ion 絕望;de-sper-ate-ly 拚命地
+=spers spars|撒|拉丁 spargere，過去分詞 sparsus|複合字裡 a 變 e
+di-spers-e 驅散;spars-e 稀少的;spars-e-ly 稀疏地;di-spers-al 散布
+=spher|球|希臘 sphaira
+spher-e 球體、領域;atmo9-spher-e 大氣、氣氛;hemi-spher-e 半球;spher-ic-al 球形的;atmo9-spher-ic 大氣的;strat-o-spher-e 平流層;bio-spher-e 生物圈
+=spir pir spirit|呼吸|拉丁 spirare|ex- 後面的 s 併進 x，寫成 expire
+in-spir-e 激勵;in-spir-ation 靈感;in-spir-ing 激勵人心的;ex-pir-e 到期;ex-pir-ation 到期;re-spir-ation 呼吸;re-spir-at-ory 呼吸的;a-spir-e 渴望;a-spir-ation 抱負;per-spir-e 流汗;per-spir-ation 汗水;con-spir-e 密謀;con-spir-acy 陰謀;spirit 精神;spirit-u-al 精神的;tran-spir-e 發生;con-spir-at-or 陰謀者
+=splend|發光|拉丁 splendere
+splend-id 壯麗的;splend-or 壯麗
+=spond spons spous|承諾|拉丁 spondere，過去分詞 sponsus|回應是「承諾回來」；經過古法文變成 spouse（立下承諾的人）
+re-spond 回應;re-spons-e 回應;re-spons-ible 負責的;re-spons-ibil-ity 責任;ir2-re-spons-ible 不負責任的;cor-re-spond 符合、通信;cor-re-spond-ence 通信;cor-re-spond-ent 特派員;spons-or 贊助者;spons-or-ship 贊助;spous-e 配偶;re-spond-ent 受訪者;re-spons-ive 反應快的;cor-re-spond-ing 對應的;un-re-spons-ive 沒反應的;re-spons-ive-ness 反應能力
+=stinct stingu stig tinct tingu|刺|拉丁 stinguere、instigare 刺；希臘 stigma 刺出的記號|ex- 後面的 s 併進 x，寫成 extinct
+di-stinct 明顯的、不同的;di-stinct-ion 區別;di-stinct-ive 有特色的;di-stingu-ish 區分;di-stingu-ish-ed 傑出的;in-stinct 本能;in-stinct-ive 本能的;ex-tinct 滅絕的;ex-tinct-ion 滅絕;ex-tingu-ish 熄滅;ex-tingu-ish-er 滅火器;in-stig-ate 教唆;stig-ma9 汙名
+=strict string strain stress strait stig|拉緊|拉丁 stringere，過去分詞 strictus|經過古法文變成 strain、stress、strait
+strict 嚴格的;re-strict 限制;re-strict-ion 限制;di-strict 地區;con-strict 收縮;string-ent 嚴格的;strain 拉緊、壓力;re-strain 抑制;re-strain-t 克制;con-strain 限制;con-strain-t 限制;stress 壓力;stress-ful 壓力大的;di-stress 苦惱;strait 海峽;a-string-ent 收斂的;di-strain 扣押;strict-ly 嚴格地;re-strict-ed 受限的;pre-stig-e 名望;pre-stig-i-ous 有名望的
+=struct stru stroy str|建造|拉丁 struere，過去分詞 structus|經過古法文變成 stroy
+struct-ure 結構;struct-ur-al 結構的;con-struct 建造;con-struct-ion 建造;con-struct-ive 建設性的;re-con-struct 重建;re-con-struct-ion 重建;de-stroy 摧毀;de-struct-ion 破壞;de-struct-ive 破壞性的;in-struct 指導;in-struct-ion 指示;in-struct-or 教練;in-stru-ment 工具、樂器;in-stru-ment-al 有幫助的;ob-struct 阻礙;ob-struct-ion 阻礙;con-stru-e 解釋;infra-struct-ure 基礎建設;indu9-str-y 工業、勤勞;indu9-str-i-al 工業的;indu9-str-i-ous 勤勞的;indu9-str-i-al-ize 工業化;self_de-struct-ive 自我毀滅的;mis-con-stru-e 誤解;in-struct-ive 有教育意義的
+=stud|熱衷、用功|拉丁 studere
+stud-y 讀書;stud-ent 學生;stud-i-o 工作室;stud-i-ous 好學的
+=suad suas|勸|拉丁 suadere，過去分詞 suasus
+per-suad-e 說服;per-suas-ion 說服;per-suas-ive 有說服力的;dis-suad-e 勸阻
+=sum sumpt|拿、用掉|拉丁 sumere（sub- ＋ emere 拿），過去分詞 sumptus|動詞寫 sum，名詞寫 sumpt：consume → consumption
+as-sum-e 假定;as-sumpt-ion 假定;con-sum-e 消耗;con-sum-er 消費者;con-sumpt-ion 消耗;re-sum-e 重新開始、（résumé）履歷;pre-sum-e 推測;pre-sumpt-ion 推測;pre-sum-ably 大概;sumpt-u-ous 豪華的;re-sumpt-ion 重新開始;pre-sumpt-u-ous 自以為是的;time_con-sum-ing 耗時的
+=sum summ|最高、總數|拉丁 summus 最高的、summa 總和|羅馬人由下往上加，總數寫在最上面
+sum 總數;summ-ary 摘要;summ-ar-ize 摘要;summ-it9 山頂、高峰會;con-summ-ate 完美的
+=super supr sover sopr|上面、超過|拉丁 super|經過古法文變成 sur、sover；soprano 是義大利文
+super 超級的;super-i-or 較好的;super-i-or-ity 優越;super-b 極好的;supr-eme9 最高的;sover-eign9 君主;sover-eign9-ty 主權;in2-super-able 無法克服的;sopr-ano9 女高音;supr-em9-acy 至高無上
+=stimul|刺、刺激|拉丁 stimulus 趕牛的刺棒
+stimul-ate 刺激;stimul-us 刺激;stimul-at-ion 刺激;stimul-ant 興奮劑;stimul-at-ing 刺激的
+=tact tang tag tain tig teg tam ting tire tast task tax|碰|拉丁 tangere，過去分詞 tactus；taxare 估價|複合字裡 a 變 i、e：contiguous、integrate；經過古法文變成 tain、taste、task；entire 是「沒有被碰過的」，也就是完整的
+con-tact 接觸;in2-tact 完整的;tact 機智;tact-ful 圓滑的;tang-ible 有形的;in2-tang-ible 無形的;con-tag-i-ous 傳染的;con-tag-ion 傳染;at-tain 達到;at-tain-ment 成就;con-tam-in-ate 污染;con-tam-in-at-ion 污染;in2-teg-r-ity 正直、完整;in2-teg-r-ate 整合;in2-teg-r-at-ion 整合;in2-teg-r-al 不可或缺的;in2-teg-er 整數;en2-tire 全部的;en2-tire-ly 完全地;tast-e 味道;tast-y 美味的;tast-e-less 沒味道的;tax 稅;tax-i 計程車;task 任務;tax-ation 課稅;tact-ile 觸覺的;con-tig-u-ous 相鄰的;dis-in2-teg-r-ate 瓦解;con-ting-ent 視情況而定的
+=tail|切|古法文 taillier（晚期拉丁 taliare）|retail 是「切成小份再賣」
+tail-or 裁縫師;de-tail 細節;re-tail 零售;re-tail-er 零售商;de-tail-ed 詳細的;en-tail 需要、牽涉
+=tain ten tin tent tinu|拿住、保持|拉丁 tenere，過去分詞 tentus|複合字裡 e 變 i（tin）；經過古法文變成 tain
+con-tain 包含;con-tain-er 容器;con-tent 內容、滿足的;con-tent-ment 滿足;main-tain 維持;main-ten-ance 維修;ob-tain 獲得;re-tain 保留;re-tent-ion 保留;sus-tain 維持;sus-tain-able 永續的;sus-tain-abil-ity 永續性;enter-tain 娛樂;enter-tain-ment 娛樂;enter-tain-er 藝人;de-tain 拘留;de-tent-ion 拘留;abs-tain 戒除;abs-tin-ence 節制;per-tain 有關;per-tin-ent 相關的;con-tin-ent 大陸;con-tin-ent-al 大陸的;con-tinu-e 繼續;con-tinu-al 不斷的;con-tinu-ous 連續的;con-tinu-ity 連續;dis-con-tinu-e 停止;ten-ant 房客;ten-nis9 網球;ten-et 信條;ten-ure 任期;ten-ac-i-ous 堅持的;ten-ac-ity 堅持;sus-ten-ance 維持生命的食物;lieu9-ten-ant 中尉;dis-con-tent 不滿;re-tin-ue9 隨從;ten-or 男高音;re-tent-ive 記憶力好的;coun-ten-ance 面容;im2-per-tin-ent 無禮的;con-tinu-ous-ly 連續地;un-sus-tain-able 無法持續的
+=tect til|蓋|拉丁 tegere，過去分詞 tectus|偵測（detect）是「把蓋子拿開」
+pro-tect 保護;pro-tect-ion 保護;pro-tect-ive 保護的;de-tect 偵測;de-tect-ive 偵探;de-tect-ion 偵測;de-tect-or 偵測器;til-e 瓷磚;un-de-tect-ed 未被發現的
+=techn tech|技術|希臘 tekhne
+techn-ic-al 技術的;techn-ic-i-an 技術人員;techn-ique 技巧;techn-o-logy 科技;techn-o-log-ic-al 科技的;tech 科技;poly-techn-ic 工藝學校;high_tech 高科技的;bio-techn-o-logy 生物科技;techn-ic-al-ly 技術上
+=tect|建造|希臘 tekton 木匠
+archi-tect 建築師;archi-tect-ure 建築;archi-tect-ur-al 建築的
+=temper|調節、混合|拉丁 temperare
+temper 脾氣;temper-at-ure 溫度;temper-ate 溫和的;temper-a-ment 性情;temper-a-ment-al 喜怒無常的;temper-ance 節制
+=tempor temp tens|時間|拉丁 tempus，字幹 tempor-|經過古法文變成 tense（時態）
+tempor-ary 暫時的;tempor-ari-ly 暫時地;con-tempor-ary 當代的;temp-o 節奏;tens-e 時態;tempor-al 時間的;ex-tempor-an-e-ous 即席的;temp-est9 暴風雨
+=tempt tent|嘗試|拉丁 temptare
+tempt 引誘;tempt-ation 誘惑;at-tempt 嘗試;tempt-ing 誘人的;tent-at-ive 暫定的、試探性的
+=tend tens tent|伸、拉緊|拉丁 tendere，過去分詞 tensus、tentus|動詞寫 tend，名詞寫 tens、tent：extend → extension、extent
+tend 傾向;tend-ency 傾向;at-tend 參加;at-tend-ance 出席;at-tend-ant 服務員;at-tent-ion 注意;at-tent-ive 專注的;ex-tend 延伸;ex-tens-ion 延伸;ex-tens-ive 廣泛的;ex-tent 程度;in-tend 打算;in-tent 意圖;in-tent-ion 意圖;in-tent-ion-al 故意的;in-tens-e 強烈的;in-tens-ity 強度;in-tens-i-fy 加強;in-tens-ive 密集的;pre-tend 假裝;pre-tens-e 假裝;con-tend 競爭;con-tent-ion 爭論;con-tend-er 競爭者;tens-e 緊張的;tens-ion 緊張;tent 帳篷;hyper-tens-ion 高血壓;super-in-tend-ent 主管;os2-tens-ible 表面上的;por-tend 預示;tend-on9 肌腱;pre-tent-i-ous 做作的;con-tent-i-ous 有爭議的;well_in-tent-ion-ed 好意的;in2-at-tent-ive 不專心的;un-at-tend-ed 無人看管的;un-in-tent-ion-al 無意的
+=tenu|細、薄|拉丁 tenuis|英文自己的 thin 是同源的親戚
+ex-tenu-ate 減輕;at-tenu-ate 減弱;tenu-ous 薄弱的
+=termin term|界線、結束|拉丁 terminus
+term 學期、用語;termin-al 航廈、末期的;termin-ate 終止;de-termin-e 決定;de-termin-ation 決心;de-termin-ed 堅決的;ex-termin-ate 消滅;termin-o-logy 術語;mid-term 期中考;long_term 長期的;short_term 短期的;in2-de-termin-ate 不確定的;pre-de-termin-e 預先決定;in2-termin-able 沒完沒了的
+=terr|土地|拉丁 terra
+terr-i-t-ory 領土;terr-i-t-or-i-al 領土的;terr-ain 地形;terr-ace9 露台、梯田;Medi-terr-an-e-an 地中海的;sub-terr-an-e-an 地下的;terr-estri9-al 陸地的;extra-terr-estri9-al 外星的
+=terr ter|嚇|拉丁 terrere|和土地的 terr 不是同一個
+terr-or 恐怖;terr-ible 可怕的;terr-ibly 可怕地;terr-i-fy 使害怕;terr-i-fic 極好的;terr-or-ist 恐怖分子;terr-or-ism 恐怖主義;de-ter 阻止;terr-i-fy-ing 嚇人的;terr-or-ize 恐嚇;de-terr-ent 威懾物
+=test|證明、作證|拉丁 testis 證人、testari 作證|contest 是「雙方一起找證人」；和考試的 test 不是同一個
+pro-test 抗議;con-test 比賽;con-test-ant 參賽者;test-i-fy 作證;test-i-mony 證詞;at-test 證明;de-test 憎恨;test-a-ment 證明;Pro-test-ant 新教徒;un-con-test-ed 無人競爭的
+=test|測試|拉丁 testum 試金用的陶鍋
+test 測驗;test-ing 測試
+=text tiss tl|織|拉丁 texere，過去分詞 textus|文章是「織出來的字」；經過古法文變成 tiss
+text 文字;text-book 課本;text-ile 紡織品;text-ure 質地;con-text 上下文;pre-text 藉口;tiss-ue9 組織、衛生紙;text-u-al 文本的;sub-tl-e 微妙的;hyper-text 超文本
+=the theo thus|神|希臘 theos
+theo-logy 神學;en4-thus-i-asm9 熱忱;en4-thus-i-ast9-ic 熱情的;en4-thus-i-ast9 愛好者;a2-the-ist 無神論者;a2-the-ism 無神論;theo-log-ic-al 神學的
+=thes them thet|放|希臘 tithenai
+thes-is 論文;hypo-thes-is 假說;syn-thes-is 合成;syn-thet-ic 合成的;photo-syn-thes-is 光合作用;them-e 主題;par2-en4-thes-is 括號;hypo-thet-ic-al 假設的;epi-thet 稱號;anti-thes-is 對立面;syn-thes-ize 合成
+=thea theor|看|希臘 thea 觀看、theoria 觀察
+thea-ter9 劇院;theor-y 理論;theor-et-ic-al 理論的;theor-em 定理;theor-ize 建立理論;thea-tr-ic-al 戲劇的;amphi-thea-ter9 圓形劇場
+=therap|治療|希臘 therapeuein
+therap-y 治療;therap-ist 治療師;psych-o-therap-y 心理治療;therap-eut9-ic 治療的;chem-o-therap-y 化療;physi-o-therap-y 物理治療
+=therm|熱|希臘 thermos
+therm-o-meter 溫度計;therm-al 熱的;therm-os9 保溫瓶;therm-o-stat 恆溫器
+=tim|害怕|拉丁 timere
+tim-id 膽小的;in-tim-id-ate 恐嚇;in-tim-id-at-ion 恐嚇;in-tim-id-at-ing 嚇人的;tim-id-ity 膽小
+=tir|拉|法文 tirer|退休是「往後拉開」
+re-tir-e 退休;re-tir-e-ment 退休;re-tir-ed 退休的
+=toler|忍受|拉丁 tolerare
+toler-able 可忍受的;toler-ance 容忍;toler-ant 寬容的;toler-ate 容忍;in2-toler-able 無法忍受的;in2-toler-ance 不容忍
+=tom|切|希臘 tomos|atom 是「不能再切的」
+a2-tom 原子;a2-tom-ic 原子的;ana-tom-y 解剖學;epi-tom-e 典型;dicho9-tom-y 二分法;ana-tom-ic-al 解剖的
+=ton tun|聲調|希臘 tonos|經過古法文變成 tune
+ton-e 語氣;in-ton-at-ion 語調;mono-ton-ous 單調的;mono-ton-y 單調;tun-e 曲調;bari-ton-e 男中音;ton-ic 補品;tun-er 調音師;over-ton-e 弦外之音;at-tun-ed 習慣於
+=ton tun tound|打雷|拉丁 tonare|被雷打到，所以是「嚇一大跳」
+as2-ton-ish 使驚訝;as2-ton-ish-ment 驚訝;as2-ton-ish-ing 驚人的;s2-tun 使震驚;de-ton-ate 引爆;as2-tound 使震驚
+=torr toast|烤乾|拉丁 torrere，過去分詞 tostus|英文自己的 thirst 是同源的親戚
+torr-ent 激流;torr-ent-i-al 傾瀉的;toast 吐司;toast-er 烤麵包機;torr-id 炎熱的
+=tort torch tor torqu|扭|拉丁 torquere，過去分詞 tortus|火把（torch）是用扭在一起的麻繩做的
+tort-ure 折磨;dis-tort 扭曲;dis-tort-ion 扭曲;tor-ment 折磨;torch 火把;re-tort 反駁;ex-tort 敲詐;con-tort 扭曲;ex-tort-ion 敲詐;tort-u-ous 彎曲的;torqu-e 扭力
+=tot|全部|拉丁 totus
+tot-al 總數;tot-al-ly 完全地;tot-al-it-ari-an 極權的;tot-al-ity 全部
+=tour tourn turn torn|轉|希臘 tornos、拉丁 tornare（車床）|經過古法文變成 tour
+tour 旅遊;tour-ist 觀光客;tour-ism 觀光業;tourn-a-ment 錦標賽;turn 轉;re-turn 返回;over-turn 推翻;at-torn-ey9 律師;con-tour 輪廓;de2-tour 繞道;turn-out 出席人數;turn-over 營業額
+=tox|毒|希臘 toxon 弓（塗在箭上的毒）
+tox-ic 有毒的;in-tox-ic-at-ed 喝醉的;tox-in 毒素;de-tox 排毒;in-tox-ic-ate 使喝醉;tox-ic-ity 毒性
+=tract treat trac trail train trait tray|拉|拉丁 trahere，過去分詞 tractus|經過古法文變成 treat、train、trait、tray
+at-tract 吸引;at-tract-ion 吸引力;at-tract-ive 吸引人的;un-at-tract-ive 不吸引人的;con-tract 合約、收縮;con-tract-ion 收縮;con-tract-or 承包商;dis-tract 使分心;dis-tract-ion 分心;ex-tract 抽取;ex-tract-ion 抽取;abs-tract 抽象的;abs-tract-ion 抽象;sub-tract 減去;sub-tract-ion 減法;tract-or 拖拉機;trac-e 追蹤;treat 對待;treat-ment 治療;treat-y 條約;mal-treat-ment 虐待;mis-treat 虐待;re-treat 撤退;re-tract 撤回;pro-tract-ed 拖延的;trail 小徑;trail-er 預告片;train 訓練;train-ing 訓練;train-er 教練;train-ee 實習生;trait 特徵;por-trait 肖像;por-tray 描繪;por-tray-al 描繪;de-tract 減損;in2-tract-able 難處理的;treat-ise9 論文;dis-tract-ed 分心的;sub-con-tract-or 轉包商;un-treat-ed 未處理的;tract 一大片土地;pre-treat-ment 預先處理
+=tradi trait tray treas|交給|拉丁 tradere（trans- 過去 ＋ dare 給）|傳統是「交下來的」，叛徒是「把人交出去的」；經過古法文變成 tray
+tradi-tion 傳統;tradi-tion-al 傳統的;trait-or 叛徒;be-tray 背叛;be-tray-al 背叛;trait-or-ous 叛國的;treas-on9 叛國;tradi-tion-al-ly 傳統上
+=trem|發抖|拉丁 tremere|經過古法文變成 tremble
+trem-ble9 發抖;trem-end9-ous 巨大的;trem-or 震動;trem-ul-ous 發抖的
+=trib|分配|拉丁 tribuere
+con-trib-ut-e 貢獻;con-trib-ut-ion 貢獻;con-trib-ut-or 貢獻者;dis-trib-ut-e 分配;dis-trib-ut-ion 分配;dis-trib-ut-or 經銷商;at-trib-ut-e 歸因於、特質;trib-ut-e 敬意;re-trib-ut-ion 報應;trib-ut-ary 支流;trib-un-al 法庭;trib-e 部落;trib-al 部落的;re-dis-trib-ut-e 重新分配
+=trit tri|磨|拉丁 terere，過去分詞 tritus
+at-trit-ion 耗損;con-trit-e 懊悔的;de-tri-ment 損害;de-tri-ment-al 有害的;trit-e 陳腐的;de-trit-us 碎屑
+=trop troph|轉|希臘 tropos 轉、trope 擊退敵人|熱帶是「太陽轉回頭的地方」；獎盃本來是「敵人轉身逃跑的紀念」
+trop-ic 熱帶;trop-ic-al 熱帶的;troph-y 獎盃;sub-trop-ic-al 亞熱帶的;helio-trop-e 向陽植物
+=troph|養|希臘 trophe
+a2-troph-y 萎縮
+=turb troubl|攪亂|拉丁 turbare|經過古法文變成 trouble
+dis-turb 打擾;dis-turb-ance 打擾;dis-turb-ing 令人不安的;turb-ul-ent 動盪的;turb-ul-ence 亂流;troubl-e 麻煩;troubl-e-some 麻煩的;troubl-ed 煩惱的;troubl-e-mak-er 惹麻煩的人;per-turb 使不安;turb-in-e 渦輪機;un-dis-turb-ed 未受打擾的
+=trud trus|推、擠|拉丁 trudere，過去分詞 trusus
+in-trud-e 闖入;in-trud-er 侵入者;in-trus-ion 侵入;pro-trud-e 突出;in-trus-ive 侵擾的;abs-trus-e 深奧的;ob-trus-ive 突兀的;un-ob-trus-ive 不顯眼的;ex-trud-e 擠出
+=tuit tut|照顧、注意看|拉丁 tueri，過去分詞 tutus、tuitus
+tuit-ion 學費;tut-or 家教;in-tuit-ion 直覺;in-tuit-ive 直覺的;tut-or-i-al 輔導課;tut-el-age 指導
+=tum tub|腫|拉丁 tumere 腫、tuber 腫塊
+tum-or 腫瘤;tum-ult9 騷動;tum-ult9-u-ous 喧鬧的;pro-tub-er-ance 隆起;tub-er-cul-osis 肺結核;tub-er 塊莖
+=typ typo|打、印出的樣子|希臘 typos
+typ-e 類型、打字;typ-ic-al 典型的;typ-ist 打字員;proto-typ-e 原型;typ-ic-al-ly 通常;stereo-typ-e 刻板印象;typ-e-writ-er 打字機;typ-i-fy 作為典型;stereo-typ-ic-al 刻板印象的;typo 打字錯誤;arche-typ-e 原型;typ-o-graph-y 排版
+=tyr|暴君|希臘 tyrannos
+tyr-ant 暴君;tyr-ann9-y 暴政
+=ultim ultra ulter outr|超過、最後|拉丁 ultra 超過、ultimus 最後的|經過古法文變成 outr
+ultim-ate 最終的;ultim-ate-ly 最後;ultra-violet 紫外線的;outr-age 憤慨;outr-age-ous 駭人的;ulter-i-or 別有用心的;ultim-at-um 最後通牒;ultra-son-ic 超音波的;ultra-sound 超音波;pen-ultim-ate 倒數第二的
+=umbr omb|影子|拉丁 umbra|經過義大利文變成 ombrella，再變成 umbrella；經過法文變成 ombr
+umbr-ell9-a 雨傘;s9-omb-er9 昏暗的;umbr-age 不快
+=und ound|波浪、流|拉丁 unda、undare|經過古法文變成 ound
+ab-und-ant 豐富的;ab-und-ance 豐富;ab-ound 大量存在;sur-r9-ound 圍繞;sur-r9-ound-ing-s 環境;red-und-ant 多餘的;in-und-ate 淹沒;und-ul-ate 起伏;sur-r9-ound-ing 周圍的;red-und-ancy 多餘;super-ab-und-ant 過多的
+=uni un un2 on ounc inch|一|拉丁 unus
+uni-on 聯盟;un-ique 獨特的;uni-t 單位;uni-te 聯合;uni-ty 團結;uni-form 制服;uni-fy 統一;uni-vers-e 宇宙;uni-vers-al 普遍的;uni-vers-ity 大學;re-uni-on 團聚;uni-son 一致;uni-later-al 單方面的;un2-anim-ous 全體一致的;on-ion 洋蔥;re-uni-te 重聚;inch 英寸;ounc-e 盎司;uni-corn 獨角獸;uni-fic-ation 統一;uni-cycle 單輪車;uni-form-ity 一致;uni-t-ed 團結的;dis-un-ity 不團結;uni-sex 男女通用的;un-ique-ness 獨特性;uni-form-ed 穿制服的
+=urb|城市|拉丁 urbs
+urb-an 都市的;sub-urb 郊區;sub-urb-an 郊區的;urb-an-iz-ation 都市化;urb-an-e 文雅的;urb-an-ize 都市化
+=urg|催促|拉丁 urgere
+urg-e 催促;urg-ent 緊急的;urg-ency 緊急;urg-ent-ly 緊急地
+=us uten util|用|拉丁 uti，過去分詞 usus
+us-e 使用;us-e-ful 有用的;us-e-less 無用的;us-er 使用者;us-age 用法;us-u-al 平常的;us-u-al-ly 通常;un-us-u-al 不尋常的;ab-us-e 濫用;ab-us-ive 辱罵的;mis-us-e 誤用;re-us-e 再利用;re-us-able 可重複使用的;uten-sil9 用具;util-ity 公用事業;util-ize 利用;util-it-ari-an 功利的;per-us-e 細讀;over-us-e 過度使用;us-urp9 篡奪;dis-us-e 不用;us-ed 二手的;un-us-ed 未使用的;us-er_friend-ly 好用的;un-us-u-al-ly 異常地;util-iz-ation 利用
+=vac vacu van void vain vast wast|空|拉丁 vacare 空著、vanus 空的、vacuus 空的、vastus 空曠的|經過古法文變成 void、vain
+vac-ant 空的;vac-ancy 空缺;vac-ation 假期;vac-ate 空出;vacu-um 真空、吸塵器;e-vacu-ate 撤離;e-vacu-at-ion 撤離;van-ish 消失;van-ity 虛榮;vain 徒勞的;a4-void 避免;a4-void-able 可避免的;a4-void-ance 避免;void 空的;de2-void 缺乏的;vast 廣大的;un-a4-void-able 不可避免的;de-vast-ate 摧毀;de-vast-at-ing 毀滅性的;de-vast-at-ion 破壞;vast-ly 極大地;wast-e 浪費;wast-e-ful 浪費的
+=vad vas|走|拉丁 vadere，過去分詞 vasus|英文自己的 wade 是同源的親戚
+in-vad-e 入侵;in-vad-er 入侵者;in-vas-ion 入侵;e-vad-e 逃避;e-vas-ion 逃避;per-vad-e 瀰漫;per-vas-ive 普遍的;in-vas-ive 侵入性的;e-vas-ive 閃爍其詞的;non-in-vas-ive 非侵入性的
+=vag|遊蕩|拉丁 vagari
+vag-u-e 模糊的;extra-vag-ant 奢侈的;vag-a-bond 流浪者;extra-vag-ance 奢侈;vag-u-e-ly 模糊地;vag-ary 變幻莫測
+=val vail valu valor valid|強、價值|拉丁 valere|經過古法文變成 vail、valu
+valu-e 價值;valu-able 有價值的;in2-valu-able 無價的;valu-e-less 沒價值的;valid 有效的;valid-ity 有效;in2-valid 無效的;valid-ate 證實;a-vail-able 可得到的;a-vail-abil-ity 可得性;a-vail 有助於;un-a-vail-able 得不到的;pre-vail 盛行;pre-val-ent 普遍的;pre-val-ence 盛行;pre-vail-ing 盛行的;e-valu-ate 評估;e-valu-at-ion 評估;val-i-ant 英勇的;valor 勇氣;equi-val-ent 相等的;equi-val-ence 相等;de-valu-e 貶值;con-val-esc-e 康復;ambi-val-ent 矛盾的;val-our 勇氣;valu-ation 估價;in2-valid-ate 使無效;under-valu-e 低估;counter-vail 抵銷
+=vari var|變化、不同|拉丁 varius
+vari-ous 各種的;vari-ety 多樣性;vari-able 多變的;vari-ation 變化;var-y 變化;in2-vari-ably 總是;vari-ant 變體;vari-ed 多變的;un-vari-ed 不變的;vari-ance 差異
+=veg vig vigil veill|有活力、醒著|拉丁 vegere 使有活力、vigil 醒著的、vigere 有活力|英文自己的 wake、watch 是同源的親戚
+veg-et-able 蔬菜;veg-et-ari-an 素食者;veg-et-at-ion 植被;vig-or 活力;vig-or-ous 有活力的;vigil-ant 警覺的;veg-an 純素者;vigil 守夜;in-vig-or-ate 使有活力;sur-veill-ance 監視;vigil-ance 警覺;in-vigil-at-or 監考人員;veg-gie9 蔬菜
+=vehic vect vex|載、帶|拉丁 vehere，過去分詞 vectus
+vehic-le 車輛;con-vex 凸的;vect-or 向量;in-vect-ive 謾罵
+=vi via vey voy voic|路|拉丁 via|經過古法文變成 vey、voy；trivial 是「三條路口的閒聊」
+via 經由;con-vey 傳達;con-vey-or 輸送帶;voy-age 航行;ob-vi-ous 明顯的;ob-vi-ous-ly 明顯地;pre-vi-ous 先前的;pre-vi-ous-ly 先前;de-vi-ate 偏離;de-vi-at-ion 偏離;tri-vi-al 瑣碎的;en-voy 使者;con-voy 護送;tri-vi-a 瑣事;im2-per-vi-ous 不透水的;via-duct 高架橋;de-vi-ous 不正直的;in-voic-e 發票
+=velop|包、捲|古法文 voloper（字源不確定）
+de2-velop 發展;de2-velop-ment 發展;en-velop-e 信封;en-velop 包圍;de2-velop-er 開發商;de2-velop-ing 開發中的;de2-velop-ed 已開發的;under-de2-velop-ed 低度開發的;re-de2-velop 重新開發;de2-velop-ment-al 發展的
+=veloc|快|拉丁 velox
+veloc-ity 速度
+=ven vent venu|來|拉丁 venire，過去分詞 ventus|經過古法文變成 venue、avenue
+con-ven-i-ent 方便的;con-ven-i-ence 便利;in2-con-ven-i-ent 不方便的;in2-con-ven-i-ence 不便;con-ven-e 召集;con-vent-ion 慣例、大會;con-vent-ion-al 傳統的;un-con-vent-ion-al 非傳統的;e-vent 事件;e-vent-u-al 最終的;e-vent-u-al-ly 最後;pre-vent 預防;pre-vent-ion 預防;pre-vent-ive 預防的;in-vent 發明;in-vent-ion 發明;in-vent-or 發明家;in-vent-ive 有創意的;in-vent-ory 存貨清單;inter-ven-e 介入;inter-vent-ion 介入;ad-vent-ure 冒險;ad-vent-ur-ous 愛冒險的;vent-ure 冒險;re-venu-e 收入;a-venu-e 大道;venu-e 場地;ad-vent 出現;sou-ven-ir9 紀念品;co-ven-ant 契約;circum-vent 規避;con-vent 女修道院;contra-ven-e 違反;un-e-vent-ful 平靜無事的;mis2-ad-vent-ure 不幸事故;pre-vent-able 可預防的;re-in-vent 徹底改造
+=vent|風|拉丁 ventus|英文自己的 wind 是同源的親戚
+vent-il-ate 使通風;vent-il-at-ion 通風;vent 通風口;vent-il-at-or 呼吸器
+=vend|賣|拉丁 vendere
+vend-or 小販;vend-ing 販賣;vend 販賣
+=veng vindic|報仇|拉丁 vindicare|經過古法文變成 veng
+re-veng-e 報復;a-veng-e 報仇;veng-e-ance 報仇;vindic-t-ive 懷恨的;vindic-ate 證明清白;veng-e-ful 想報仇的
+=ver|真|拉丁 verus|very 本來是「真的」
+ver-y 非常;ver-i-fy 證實;ver-dict 裁決;ver-i-fic-ation 證實;ver-it-able 名副其實的;ver-ac-ity 真實;ver-i-fi-able 可證實的
+=verb|話、字|拉丁 verbum
+verb 動詞;verb-al 口頭的;ad-verb 副詞;pro-verb 諺語;verb-os-e 冗長的;non-verb-al 非語言的;verb-at-im 逐字的;verb-al-ly 口頭上;verb-i-age 冗詞;pro-verb-i-al 眾所周知的
+=verg|傾向、彎|拉丁 vergere
+con-verg-e 聚集;di-verg-e 分歧;verg-e 邊緣;di-verg-ent 分歧的;con-verg-ence 匯集;di-verg-ence 分歧
+=vert vers vorc vort|轉|拉丁 vertere，過去分詞 versus|動詞寫 vert，名詞寫 vers：convert → conversion
+ad-vert-ise 登廣告;ad-vert-ise-ment 廣告;ad-vert-is-er 廣告主;ad-vert-is-ing 廣告業;ad-vers-e 不利的;ad-vers-ity 逆境;ad-vers-ary 對手;con-vert 轉變;con-vers-ion 轉變;con-vert-ible 可轉換的;con-vers-e 交談、相反的;con-vers-ation 對話;con-vers-ation-al 會話的;contro-vers-y 爭議;contro-vers-i-al 有爭議的;di-vers-e 多樣的;di-vers-ity 多樣性;di-vers-i-fy 使多樣化;di-vers-ion 轉移;di-vert 轉移;di-vorc-e 離婚;re-vers-e 相反的;re-vers-al 逆轉;re-vert 恢復;in-vert 倒置;in-vers-ion 倒裝;vers-e 詩句;vers-ion 版本;vers-at-ile 多才多藝的;vers-us 對抗;uni-vers-e 宇宙;uni-vers-al 普遍的;uni-vers-ity 大學;vert-ic-al 垂直的;vert-ig-o 暈眩;ann-i-vers-ary 週年紀念;tra-vers-e 橫越;intro-vert 內向的人;extro-vert 外向的人;a3-vert 避開;a3-vers-ion 厭惡;per-vers-e 反常的;sub-vert 顛覆;ob-vers-e 正面;ir2-re-vers-ible 不可逆的;in2-ad-vert-ent-ly 不小心地;bio-di-vers-ity 生物多樣性;vert-ebr9-a 脊椎骨;vert-ebr9-ate 脊椎動物;in2-vert-ebr9-ate 無脊椎動物;intro-vert-ed 內向的;extro-vert-ed 外向的;con-vers-e-ly 相反地;well_vers-ed 精通的;vort-ex 漩渦
+=vest|衣服|拉丁 vestis|投資（invest）是「替錢換一件衣服」
+in-vest 投資;in-vest-ment 投資;in-vest-or 投資者;vest 背心;di-vest 剝除;tra-vest-y 拙劣的模仿
+=vestig|腳印、追蹤|拉丁 vestigium
+in-vestig-ate 調查;in-vestig-at-ion 調查;in-vestig-at-or 調查員;vestig-e 痕跡;in-vestig-at-ive 調查的
+=vic viti|缺點、惡|拉丁 vitium
+vic-e 惡習;vic-i-ous 惡毒的;viti-ate 損害
+=vicin vill|村莊、附近|拉丁 vicus 村、villa 農莊|經過古法文變成 village
+vicin-ity 附近;vill-age 村莊;vill-ag-er 村民;vill-a 別墅;vill-ain 壞人
+=vict vinc vanqu|征服|拉丁 vincere，過去分詞 victus|動詞寫 vinc，名詞寫 vict：convince → conviction；和受害者的 victim 不是同一個
+vict-or 勝利者;vict-or-y 勝利;vict-or-i-ous 勝利的;con-vinc-e 說服;con-vinc-ing 有說服力的;con-vict 定罪;con-vict-ion 定罪、信念;in2-vinc-ible 無敵的;vanqu-ish 擊敗;e-vict 驅逐;un-con-vinc-ing 沒說服力的;con-vinc-ed 確信的;e-vict-ion 驅逐;e-vinc-e 表明
+=vid vis view vy vey vi voy vist vic prud|看|拉丁 videre，過去分詞 visus|經過古法文變成 view、vey；羨慕（envy）是「往人家那裡看」
+vis-ion 視力;vis-ible 看得見的;in2-vis-ible 看不見的;vis-ibil-ity 能見度;vis-u-al 視覺的;vis-u-al-ize 想像;vis-it 拜訪;vis-it-or 訪客;vis-a 簽證;vid-e-o 影片;e-vid-ent 明顯的;e-vid-ence 證據;e-vid-ent-ly 明顯地;pro-vid-e 提供;pro-vis-ion 供應;pro-vis-ion-al 暫時的;pro-vid-er 供應者;re-vis-e 修訂;re-vis-ion 修訂;super-vis-e 監督;super-vis-or 主管;super-vis-ion 監督;ad-vis-e 建議;ad-vic-e 忠告;ad-vis-er 顧問;ad-vis-or-y 顧問的;tele-vis-ion 電視;view 景色、看;view-er 觀眾;view-point 觀點;inter-view 面試;inter-view-er 面試官;inter-view-ee 受訪者;re-view 複習;pre-view 預告;sur-vey 調查;en-vy 羨慕;en-vi-ous 羨慕的;im2-pro-vis-e 即興創作;vist-a 景色;en-vis-ion 想像;pro-vid-ed 只要;in-vid-i-ous 招人嫉恨的;vis-age 面容;pur-vey-or 供應商;prud-ent 謹慎的;prud-ence 謹慎;im2-prud-ent 輕率的;pro-vid-ence 天意;re-vis-it 重訪;clair9-voy-ant 有預知能力的;vis-ion-ary 有遠見的;tele-vis-e 播送;inter-view-ing 面試;over-view 概觀;vis-or 遮陽板;en-vi-able 令人羨慕的;vid-e-o-tape 錄影帶;ad-vis-or 顧問
+=vid vis vic|分開|拉丁 dividere，過去分詞 divisus|device 本來是「分開、設計出來的東西」
+di-vid-e 分割;di-vis-ion 分割、部門;di-vis-ible 可除盡的;di-vid-end9 股息;in2-di-vid-u-al 個人;in2-di-vid-u-al-ity 個性;in2-di-vid-u-al-ly 個別地;de2-vic-e 裝置;de2-vis-e 設計;sub-di-vid-e 再細分;in2-di-vid-u-al-ism 個人主義;di-vis-ive 造成分裂的;in2-di-vis-ible 不可分割的
+=viol|力、侵犯|拉丁 violare
+viol-ate 違反;viol-at-ion 違反;viol-ent 暴力的;viol-ence 暴力;non-viol-ent 非暴力的;viol-at-or 違反者;viol-ent-ly 猛烈地;in2-viol-able 不可侵犯的
+=viv vit vi vict|活、生命|拉丁 vivere 活著、vita 生命|經過法文變成 viable
+sur-viv-e 生存;sur-viv-al 生存;sur-viv-or 生還者;re-viv-e 復甦;re-viv-al 復興;viv-id 生動的;viv-id-ly 生動地;vit-al 重要的、生命的;vit-al-ity 活力;vit-a-min9 維他命;vi-able 可行的;re-vit-al-ize 使恢復生機;con-viv-i-al 歡樂的;vict-ual-s 食物;viv-ac-i-ous 活潑的;vi-abil-ity 可行性;vit-al-ly 極其;sur-viv-ing 倖存的
+=voc vok vow voic vocab vouch|叫、聲音|拉丁 vocare 叫、vox 聲音（字幹 voc-）|動詞寫 vok，名詞寫 voc：provoke → provocation；經過古法文變成 voic、vow
+voc-al 聲音的;voc-al-ist 歌手;voc-ation 職業;voc-ation-al 職業的;vocab-ul-ary 字彙;voic-e 聲音;vow-el 母音;ad-voc-ate 提倡;ad-voc-acy 提倡;pro-vok-e 激怒;pro-voc-at-ive 挑釁的;e-vok-e 喚起;re-vok-e 撤銷;in-vok-e 援引;equi-voc-al 模稜兩可的;vouch-er 票券;vouch 擔保;con-vok-e 召集;con-voc-ation 集會;voc-i-fer-ous 大聲疾呼的;ir2-re-voc-able 無法挽回的;pro-voc-ation 挑釁;un-equi-voc-al 明確的;e-voc-at-ive 引起回憶的;a3-voc-ation 嗜好;voic-e-mail 語音信箱;a-vow 公開承認
+=vol volunt|意願|拉丁 velle 想要、voluntas 意願
+volunt-ary 自願的;volunt-eer 志工;bene-vol-ent 仁慈的;male-vol-ent 惡意的;vol-i-tion 意志;in2-volunt-ary 非自願的;volunt-ari-ly 自願地;bene-vol-ence 仁慈
+=vol volat|飛|拉丁 volare
+vol-ley9 齊射;vol-ley9-ball 排球;volat-ile 易變的;volat-il-ity 易變
+=volv volut volu volt vault|捲、轉|拉丁 volvere，過去分詞 volutus|動詞寫 volv，名詞寫 volut：revolve → revolution
+in-volv-e 牽涉;in-volv-e-ment 牽涉;in-volv-ed 有關的;re-volv-e 旋轉;re-volv-er 左輪手槍;re-volut-ion 革命;re-volut-ion-ary 革命的;re-volut-ion-ize 徹底改革;re-volt 反抗;e-volv-e 演變;e-volut-ion 演化;e-volut-ion-ary 演化的;volu-me 音量、冊;volu-min9-ous 大量的;vault 拱頂、金庫;con-volut-ed 複雜的;de-volv-e 移交;re-volt-ing 令人作嘔的;un-in-volv-ed 無關的;volu-ble 健談的
+=vor vour|吞吃|拉丁 vorare|經過古法文變成 vour
+carn-i-vor-e 肉食動物;de-vour 狼吞虎嚥;herb-i-vor-e 草食動物;omni-vor-e 雜食動物;vor-ac-i-ous 貪吃的;omni-vor-ous 雜食的;carn-i-vor-ous 肉食的;herb-i-vor-ous 草食的
+=vot vow vout|發誓|拉丁 vovere，過去分詞 votus|經過古法文變成 vow
+vot-e 投票;vot-er 選民;de-vot-e 奉獻;de-vot-ion 奉獻;de-vot-ed 忠實的;vow 誓言;de-vot-ee 愛好者;de-vout 虔誠的
+=vulg|一般大眾|拉丁 vulgus
+vulg-ar 粗俗的;di-vulg-e 洩漏;vulg-ar-ity 粗俗
+=vuln|傷口|拉丁 vulnus，字幹 vulner-
+vuln-er-able 脆弱的;vuln-er-abil-ity 脆弱;in2-vuln-er-able 刀槍不入的
+=zo zod|動物|希臘 zoion
+zo-o 動物園;zo-o-logy 動物學;zo-o-log-ist 動物學家;zo-o-log-ic-al 動物學的;zod-iac9 黃道帶
+=vicar|代替|拉丁 vicarius
+vicar-i-ous 間接感受到的;vicar-i-ous-ly 間接地
+=trag|山羊|希臘 tragos|悲劇本來是「山羊之歌」
+trag-ed-y 悲劇;trag-ic 悲劇的
+=academ|學院|希臘 Akademeia（柏拉圖教書的園子）
+academ-y 學院;academ-ic 學術的;academ-ia 學術界
+=acoust|聽|希臘 akouein
+acoust-ic 聲音的
+=acr agri grim|田地|拉丁 ager|pilgrim 來自 peregrinus「從田野那一邊來的人」；英文自己的 acre 是同源的親戚
+acr-e 英畝;agri-cult-ure 農業;agri-cult-ur-al 農業的;pil-grim 朝聖者
+=agon|比賽、掙扎|希臘 agon
+agon-y 極度痛苦;agon-ize 苦惱;agon-iz-ing 折磨人的;ant-agon-ist 對手;prot-agon-ist 主角
+=air aero aer|空氣|希臘 aer
+air 空氣;air-line 航空公司;air-port 機場;air-craft 飛行器;air-plane 飛機;air-mail 航空郵件;air-tight 密閉的;air-way 航線、呼吸道;aero-spac-e 航太;aer-i-al 空中的;aero-bic9-s 有氧運動
+=al ol ul|成長|拉丁 alere 養、alescere 長大|複合字裡 a 變 o、u
+ad-ol-esc-ent 青少年;ad-ol-esc-ence 青春期;ad-ul-t 成人;ad-ul-t-hood 成年;co-al-i-tion 聯盟
+=all allel|別的|希臘 allos|parallel 是「在彼此的旁邊」
+par2-allel 平行的;all-erg-y 過敏;all-erg-ic 過敏的
+=ambass embass|使者、任務|中古拉丁 ambactia|經過古法文變成 embass
+ambass-ador9 大使;embass-y 大使館
+=ampl|大、寬|拉丁 amplus
+ampl-e 充足的;ampl-i-fy 放大;ampl-i-fi-er 擴大器
+=ang anx angu|勒緊、擠|拉丁 angere|英文的 anger 是同源的親戚（古北歐文）
+anx-i-ous 焦慮的;anx-i-ety 焦慮;angu-ish 極度痛苦;ang-er9 生氣;ang-r-y 生氣的
+=angl angul|角|拉丁 angulus
+angl-e 角度;tri-angl-e 三角形;rect-angl-e 長方形;rect-angul-ar 長方形的
+=ant anc vanc vant van|前面、以前|拉丁 ante；ab ante「從前面」|ab ante 經過古法文變成 avancer、avant，advance 的 d 是後人多加的
+anc-i-ent 古老的;ant-ique 古董;ant-iqu9-ity 古代;ad3-vanc-e 前進;ad3-vanc-ed 先進的;ad3-vanc-e-ment 進步;ad3-vant-age 優點;ad3-vant-age-ous 有利的;dis-ad3-vant-age 缺點;dis-ad3-vant-ag-ed 弱勢的;vant-age 優勢;van-guard 先鋒
+=arc arch|弓、弧形|拉丁 arcus
+arch 拱門;arc 弧;arch-er 弓箭手;arch-ery 射箭
+=arct|熊、北方|希臘 arktos 熊|北方的天空有大熊座；antarctic 是「北方的對面」
+arct-ic 北極的;ant-arct-ic 南極的
+=argu|說清楚、爭論|拉丁 arguere
+argu-e 爭論;argu-ment 爭論、論點;argu-able 可爭論的
+=arm|武器、裝備|拉丁 arma|alarm 本來是喊「拿起武器！」（義大利文 all'arme）
+arm-y 軍隊;arm-or 盔甲;arm-s 武器;al-arm 警報;arm-ed 武裝的;dis-arm 解除武裝;arm-i-stic-e 停戰;arm-ament9 軍備
+=athl|比賽|希臘 athlon
+athl-ete9 運動員;athl-etic 運動的;athl-etic-s 體育
+=ban band|命令、宣布|日耳曼語 bann|abandon 是「交給別人管」，bandit 是「被下令趕走的人」
+ban 禁止;a-band-on9 放棄;band-it9 強盜;ban-ish 驅逐
+=band bind bond bound bundl|綁|日耳曼語，英文自己的字|母音一直換：bind、bound、bond、band
+bind 綁;bound 被綁的、一定會的;bond 結合、關係;bond-age 束縛;band 帶子、樂團;band-age 繃帶;bundl-e 一捆;rubber+band 橡皮筋
+=bank banqu bench|長凳、桌子|日耳曼語 bank|以前換錢的人坐在長凳前做生意；破產（bankrupt）是「凳子被打斷」
+bank 銀行;bank-er 銀行家;bank-rupt 破產的;bank-rupt-cy 破產;banqu-et9 宴會;bench 長凳
+=barb beard|鬍子|拉丁 barba|英文自己的 beard 是同源的親戚
+barb-er 理髮師;barb-er-shop 理髮店;beard 鬍子
+=bark barg|船|晚期拉丁 barca
+em-bark 上船、開始;dis-em-bark 下船;barg-e 駁船
+=bas bat bet|走、踏腳的地方|希臘 bainein 走、basis 腳踏的底座|acrobat 是「踮著腳尖走的人」
+bas-e 基礎;bas-ic 基本的;bas-ic-s 基礎;bas-is 基礎;bas-e-ment 地下室;bas-e-ball 棒球;bas-e-less 沒根據的;bas-ic-al-ly 基本上;acr9-o-bat 特技演員;dia-bet-es9 糖尿病
+=bibl biblio|書|希臘 biblion
+bibl-e 聖經;biblio-graph-y 參考書目
+=bin|兩個兩個|拉丁 bini
+com-bin-e 結合;com-bin-ation 組合;bin-ary 二進位的;bin-ocul-ar-s 雙筒望遠鏡
+=blank|白|古法文 blanc
+blank 空白的;blank-et9 毯子
+=bomb|轟的一聲|希臘 bombos
+bomb 炸彈;bomb-ard 轟炸;bomb-er 轟炸機;bomb-ing 爆炸
+=brac|手臂|拉丁 bracchium
+em-brac-e 擁抱;brac-e-let 手鐲;brac-e 支撐
+=brut|笨重、野蠻|拉丁 brutus
+brut-e 殘暴的人;brut-al 殘忍的;brut-al-ity 殘忍
+=bull boil bill bowl|泡泡、圓球、印章|拉丁 bulla|圓圓的都是它：水滾的泡、子彈、蓋圓章的文件
+boil 煮沸;bull-et9 子彈;bull-et9-in9 公告;bill 帳單;bowl-ing 保齡球
+=bulg budg|袋子|拉丁 bulga|budget 是「小錢袋」
+budg-et 預算;bulg-e 凸起
+=cabin|小屋|晚期拉丁 capanna
+cabin 小屋、機艙;cabin-et 櫥櫃、內閣
+=caf coff|咖啡|阿拉伯文 qahwa
+coff-ee9 咖啡;caf-e9 咖啡館;caf-e9-teria9 自助餐廳;caf-feine9 咖啡因;de-caf 無咖啡因咖啡
+=cal scald chal|熱|拉丁 calere|經過古法文變成 chal
+cal-or-ie9 卡路里;scald 燙傷;non-chal-ant 冷淡的
+=camer chamber comrad|房間|希臘 kamara 拱頂的房間|照相機以前叫「暗房」（camera obscura）；comrade 是「同寢室的人」
+camer-a 照相機;chamber 房間;comrad-e 同志
+=camp champ|田野、戰場|拉丁 campus|經過古法文變成 champ
+camp 露營;camp-us 校園;camp-aign9 活動、戰役;camp-er 露營者;champ-ion9 冠軍;champ-ion9-ship 冠軍賽;champ-agne9 香檳
+=can cann chann|管子、蘆葦|希臘 kanna|經過古法文變成 channel
+can-al 運河;chann-el9 頻道、海峽;can-e 藤條、手杖;can-yon9 峽谷;cann-on9 大砲
+=cap cape chap|斗篷、帽子|晚期拉丁 cappa|escape 是「丟下斗篷逃走」；handicap 是 hand in cap
+cap 帽子;cape 斗篷;es-cap-e 逃跑;chap-el 小教堂;hand-i-cap 障礙
+=car char cher|親愛|拉丁 carus|經過古法文變成 char、cher
+char-ity 慈善;char-it-able 慈善的;cher-ish 珍惜;car-ess 撫摸
+=carb carbon|炭|拉丁 carbo
+carbon 碳;carb-o-hydr-ate 碳水化合物;carbon-ated9 含碳酸的
+=card chart cart|紙|希臘 khartes
+card 卡片;card-board 硬紙板;post-card 明信片;dis-card 丟棄;chart 圖表;cart-oon9 卡通;cart-on9 紙盒;chart-er9 憲章、包租
+=carp cerpt scarc|摘、採|拉丁 carpere|複合字裡 a 變 e；scarce 來自 ex-carpere「挑剩的」
+carp-et9 地毯;ex-cerpt 摘錄;scarc-e 稀少的;scarc-e-ly 幾乎不;scarc-ity 稀少
+=cash case cass caps|盒子|拉丁 capsa
+cash 現金;cash-ier 收銀員;case 盒子、箱子;suit-case 手提箱;brief-case 公事包;book-case 書櫃;cass-ette 卡帶;caps-ule 膠囊
+=cast|丟、投|古北歐文 kasta
+cast 投、演員陣容;broad-cast 廣播;fore-cast 預報;news-cast 新聞報導;news-cast-er 新聞播報員;over-cast 陰天的;out-cast 被排斥的人;re-cast 重鑄;down-cast 垂頭喪氣的
+=caut|小心|拉丁 cavere，過去分詞 cautus
+caut-ion 小心;caut-i-ous 小心的;pre-caut-ion 預防措施;caut-i-ous-ly 小心地
+=caval chival|馬|拉丁 caballus|經過古法文變成 chival
+caval-ry 騎兵;chival-ry 騎士精神
+=celebr|很多人去的、有名的|拉丁 celeber
+celebr-ate 慶祝;celebr-at-ion 慶祝;celebr-ity 名人
+=cemeter|睡覺的地方|希臘 koimeterion
+cemeter-y 墓地
+=ceremon|儀式|拉丁 caerimonia
+ceremon-y 典禮;ceremon-i-al 儀式的
+=chang|交換、改變|拉丁 cambiare|經過古法文變成 change
+chang-e 改變;ex-chang-e 交換;chang-e-able 多變的;inter-chang-e-able 可互換的;un-chang-ed 不變的;ever_chang-ing 不斷變化的
+=character|刻出來的記號|希臘 kharakter
+character 個性、角色;character-ist-ic 特徵;character-ize 以…為特色
+=chol|膽汁|希臘 khole|以前認為黑膽汁（melan 黑 ＋ khole）太多，人就會憂鬱
+melan9-chol-y 憂鬱;chol-e-sterol9 膽固醇;chol-era9 霍亂
+=chor choir carol choreo|合唱、跳舞|希臘 khoros
+chor-us 合唱團、副歌;choir 唱詩班;carol 頌歌;choreo-graph-y 編舞
+=chord cord|弦、繩子|希臘 khorde
+cord 細繩;chord 和弦;cord-less 無線的
+=class|等級|拉丁 classis
+class 班級、等級;class-ic 經典的;class-ic-al 古典的;class-i-fy 分類;class-i-fic-ation 分類;class-i-fi-ed 分類的;class-mate 同班同學;class-room 教室
+=concil council|集合、開會|拉丁 concilium
+council 議會;re-concil-e 和解;re-concil-i-ation 和解;council-or 議員
+=cook cuis cuit kitch|煮|拉丁 coquere|經過古法文變成 cuis、cuit；biscuit 是「烤兩次」
+cook 煮;cook-er 炊具;cuis-ine9 菜餚;bis9-cuit 餅乾;kitch-en9 廚房
+=corn horn|角|拉丁 cornu|英文自己的 horn 是同源的親戚
+corn-er9 角落;uni-corn 獨角獸;horn 角、喇叭
+=coron crown|王冠|拉丁 corona
+crown 王冠;coron-ation 加冕典禮
+=court|院子、宮廷|拉丁 cohors
+court 法院、球場;court-yard 庭院;court-e-ous 有禮貌的;court-e-sy9 禮貌
+=crud cruel|生的、粗的|拉丁 crudus
+crud-e 粗糙的、未提煉的;cruel 殘忍的;cruel-ty 殘忍
+=cumul|堆|拉丁 cumulus
+ac-cumul-ate 累積;ac-cumul-at-ion 累積;cumul-at-ive 累積的
+=curv curb|彎|拉丁 curvus|經過古法文變成 curb
+curv-e 曲線;curb 抑制、路邊
+=cuss cue quash|搖、打|拉丁 quatere，過去分詞 quassus|複合字裡 qua 變 cu；rescue 是「搖出來」
+dis-cuss 討論;dis-cuss-ion 討論;res9-cue 拯救;s2-quash 壓扁;per-cuss-ion 打擊樂器;con-cuss-ion 腦震盪
+=decor dec|合適、漂亮|拉丁 decere 合適、decus 裝飾
+decor-ate 裝飾;decor-at-ion 裝飾;decor-at-ive 裝飾性的;dec-ent 體面的;dec-ency 體面;in2-dec-ent 不雅的
+=delic delight|誘人、喜悅|拉丁 delicere（de- ＋ lacere 引誘）|經過古法文變成 delight，gh 是後人多加的
+delic-i-ous 美味的;delic-ate 精緻的、脆弱的;delic-acy 佳餚;delight 高興;delight-ful 令人高興的;delight-ed 高興的
+=dens|密|拉丁 densus
+dens-e 密集的;dens-ity 密度;con-dens-e 濃縮;dens-e-ly 密集地
+=digit|手指、數字|拉丁 digitus|以前用手指算數
+digit 數字;digit-al 數位的
+=disc disk dish desk|圓盤|希臘 diskos|一路傳成盤子和桌子
+disc 唱片;disk 磁碟;dish 盤子、菜;desk 書桌;disc-o9 迪斯可
+=div de|神|拉丁 divus、deus
+div-ine 神的;div-in-ity 神性;de-ity 神
+=dram dras|做、演|希臘 dran
+dram-a 戲劇;dram-atic 戲劇性的;dram-atic-al-ly 戲劇性地;dram-at-ist 劇作家;dras-tic 激烈的
+=drom|跑|希臘 dromos
+syn-drom-e 症候群;aero-drom-e 機場
+=ease eas|輕鬆、舒服|古法文 aise|disease 本來是「不舒服」
+ease 輕鬆;eas-y 容易的;eas-i-ly 容易地;dis-ease 疾病;un-eas-y 不安的;un-eas-i-ness 不安
+=ed es|吃|拉丁 edere，過去分詞 esus|英文自己的 eat 是同源的親戚
+ed-ible 可食用的;ob-es-e 肥胖的;ob-es-ity 肥胖
+=ed od|唱歌|希臘 oide|tragedy 是「山羊之歌」，comedy 是「狂歡之歌」
+com9-ed-y 喜劇;com9-ed-i-an 喜劇演員;trag-ed-y 悲劇;mel9-od-y 旋律;par2-od-y 模仿
+=egor|公開說|希臘 agora 廣場
+cat-egor-y 種類;cat-egor-ize 分類;all9-egor-y 寓言
+=ego|我|拉丁 ego
+ego 自我;ego-ist 自我中心的人
+=electr|電、琥珀|希臘 elektron 琥珀|琥珀摩擦會產生靜電
+electr-ic 電的;electr-ic-al 電的;electr-ic-ity 電;electr-ic-i-an 電工;electr-on 電子;electr-on-ic 電子的;electr-on-ic-s 電子學;hydro-electr-ic 水力發電的
+=ethn|民族|希臘 ethnos
+ethn-ic 種族的;ethn-ic-ity 種族
+=eth|習慣、品格|希臘 ethos
+eth-ic 倫理;eth-ic-al 道德的;eth-ic-s 倫理學;un-eth-ic-al 不道德的
+=exter extern extrem extra strang|外面|拉丁 exter、extraneus|比較級 exterior、最高級 extremus；經過古法文變成 strange（外面來的）
+extern-al 外部的;exter-i-or 外部;extrem-e 極端的;extrem-e-ly 極度地;extrem-ist 極端分子;extra 額外的;strang-e 奇怪的;strang-er 陌生人;strang-e-ly 奇怪地
+=fam|餓|拉丁 fames
+fam-ine 飢荒;fam-ish-ed 很餓的
+=famil|家|拉丁 familia
+famil-y 家庭;famil-i-ar 熟悉的;famil-i-ar-ity 熟悉;un-famil-i-ar 不熟悉的;famil-i-ar-ize 使熟悉
+=fan|神殿|拉丁 fanum|在神殿裡「被神附身」的人，所以是狂熱；fan（粉絲）是 fanatic 縮短的
+fan-atic 狂熱者;fan 迷、粉絲;pro-fan-e 褻瀆的
+=far fare|走、過日子|古英文 faran|farewell 是「一路好走」
+fare 車費;fare-well 告別;wel-fare 福利;war-fare 戰爭;way-far-er 旅人
+=fascin|咒語、迷住|拉丁 fascinum
+fascin-ate 使著迷;fascin-at-ing 迷人的;fascin-at-ion 著迷
+=favor|喜歡、支持|拉丁 favere
+favor 幫忙;favor-ite9 最喜歡的;favor-able 有利的;un-favor-able 不利的
+=fem femin|女人|拉丁 femina|female 本來寫 femelle，後來受 male 影響才改
+fem-ale9 女性的;femin-ine 女性的;femin-ist 女性主義者;femin-ism 女性主義
+=fer|打|拉丁 ferire|和 refer 的 fer（帶）不是同一個
+inter-fer-e 干涉;inter-fer-ence 干涉
+=fier feroc|野的、兇猛|拉丁 ferus、ferox|經過古法文變成 fier
+fier-c-e 兇猛的;fier-c-e-ly 兇猛地;feroc-i-ous 兇猛的
+=foc fuel|火爐、焦點|拉丁 focus|一家人圍著火爐，所以是「中心」；經過古法文變成 fuel
+foc-us 焦點;foc-al 焦點的;fuel 燃料
+=foli foil folio|葉子|拉丁 folium|紙張一頁一頁像葉子
+foil 箔;foli-age 葉子;port-folio 作品集
+=for for2|外面|拉丁 foris|forest 是「圍牆外面的樹林」
+for-eign9 外國的;for-eign9-er 外國人;for-est9 森林;for2-feit 喪失
+=fragr|散發香味|拉丁 fragrare
+fragr-ant 芳香的;fragr-ance 香味
+=fran fren|心智、瘋狂|希臘 phren
+fran-tic 慌亂的;fren-zy9 瘋狂
+=fraud|欺騙|拉丁 fraus
+fraud 詐騙;fraud-ul-ent 欺詐的;de-fraud 詐取
+=frequ|常常|拉丁 frequens
+frequ-ent 頻繁的;frequ-ency 頻率;frequ-ent-ly 經常;in2-frequ-ent 不常的
+=frict|摩擦|拉丁 fricare
+frict-ion 摩擦
+=frustr|白費|拉丁 frustra
+frustr-ate 使挫折;frustr-at-ion 挫折;frustr-at-ed 沮喪的;frustr-at-ing 令人沮喪的
+=fum|煙|拉丁 fumus|perfume 本來是「燒香的煙」
+fum-e 煙霧;per-fum-e 香水
+=fur|狂怒|拉丁 furere
+fur-y 狂怒;fur-i-ous 狂怒的;in-fur-i-ate 激怒
+=furn form|提供、完成|古法文 fournir|perform 本來寫 parfournir「徹底完成」，後來受 form 影響才改
+furn-ish 提供家具;furn-i-ture 家具;per-form 表演、執行;per-form-er 表演者;per-form-ance 表演
+=gag wag gage|抵押、保證|古法文 gage|和英文的 wage 是同一個字的兩種寫法
+en-gag-e 從事、訂婚;en-gag-e-ment 訂婚;en-gag-ing 迷人的;wag-e 薪水;wag-e-s 薪水;mort-gage 抵押貸款
+=galax lact lettuc|奶|希臘 gala、拉丁 lac|銀河看起來像一條牛奶路；萵苣切開會流白色的汁
+galax-y 銀河系;lact-ose9 乳糖;lettuc-e 萵苣
+=giant gigant|巨人|希臘 gigas|經過古法文變成 giant
+giant 巨人;gigant-ic 巨大的
+=glac|冰|拉丁 glacies
+glac-i-er 冰河;glac-i-al 冰河的
+=gorg|喉嚨|古法文 gorge
+gorg-e 峽谷;gorg-e-ous 華麗的
+=govern|掌舵、治理|拉丁 gubernare
+govern 統治;govern-ment 政府;govern-or 州長;govern-ment-al 政府的
+=grand|大|拉丁 grandis
+grand 宏偉的;grand-father 祖父;grand-mother 祖母;grand-par-ent 祖父母;grand-son 孫子;grand-daughter 孫女;grand-child 孫子女;grand-pa 爺爺;grand-ma 奶奶
+=gross groc|大、一大批|晚期拉丁 grossus|grocer 本來是「批發商」
+gross 總共的、噁心的;groc-er 雜貨商;groc-ery 雜貨店;en-gross-ed 全神貫注的
+=guarant warrant|保證|古法文 garantir|北方的法文寫 w，中部的法文寫 gu，所以有兩種
+guarant-ee9 保證;warrant 授權令;warrant-y 保固
+=guard gard ward war warn|看守、注意|日耳曼語；古法文 garder|北方的法文寫 w（reward），中部的法文寫 gu（guard）；wardrobe 是「保管衣服的地方」
+guard 守衛;guard-i-an 監護人;body-guard 保鑣;life-guard 救生員;saf-e-guard 保護;re-gard 認為、尊重;re-gard-less 不管;re-gard-ing 關於;dis-re-gard 忽視;a4-ward 獎;re-ward 報酬;ward 病房;ward-rob-e 衣櫥;a9-war-e 察覺的;a9-war-e-ness 意識;be9-war-e 小心;un-a9-war-e 沒察覺的;warn 警告;warn-ing 警告;stew9-ward 空服員;stew9-ward-ess 女空服員
+=guis wis|樣子、方式|日耳曼語；古法文 guise
+dis-guis-e 偽裝;other-wis-e 否則;like-wis-e 同樣地;clock-wis-e 順時針的
+=gust|味道|拉丁 gustus
+dis-gust 使噁心;dis-gust-ing 噁心的;gust-o9 熱忱
+=harmon|和諧|希臘 harmonia
+harmon-y 和諧;harmon-i-ous 和諧的;harmon-ic-a 口琴;harmon-ic-al-ly 和諧地;phil-harmon-ic 愛好音樂的;harmon-ize 使和諧
+=haust|汲水、用光|拉丁 haurire，過去分詞 haustus
+ex-haust 使筋疲力盡;ex-haust-ed 筋疲力盡的;ex-haust-ion 疲憊;ex-haust-ive 徹底的;in2-ex-haust-ible 用不完的
+=heal hol whol|完整、健康|古英文 hal|「完整」的人就是健康的人；whole 的 w 是後人多加的
+heal 治癒;heal-th 健康;heal-th-y 健康的;heal-th-ful 有益健康的;un-heal-th-y 不健康的;whol-e 整個的;whol-e-some 有益健康的;hol-y 神聖的;hol-i-day 假日
+=hears|耙地|古法文 herse|rehearse 是「再耙一次」，就是重複練習
+re-hears-e 排練;re-hears-al 排練
+=herb|草|拉丁 herba
+herb 藥草;herb-al 藥草的;herb-i-vor-e 草食動物;herb-i-vor-ous 草食的
+=hero|英雄|希臘 heros
+hero 英雄;hero-ic 英勇的;hero-ine9 女英雄;hero-ism 英勇;hero-in9 海洛因
+=histor stor|故事、調查|希臘 historia|story 是 history 縮短的
+histor-y 歷史;histor-ic 歷史上重要的;histor-ic-al 歷史的;histor-i-an 歷史學家;pre-histor-ic 史前的;stor-y 故事
+=od|路|希臘 hodos|前面有字首時 h 常常掉了；method 是「跟著走的路」，period 是「繞一圈的路」
+meth-od 方法;peri-od 時期;peri-od-ic 週期性的;peri-od-ic-al 期刊;peri-od-ic-al-ly 定期地;epi-s9-od-e 一集、插曲;ex2-od-us 大批離去
+=hon honor|榮譽|拉丁 honor
+honor 榮譽;honor-able 可敬的;honor-ary 名譽的;dis-honor 恥辱;hon-est9 誠實的;hon-est9-y 誠實;dis-hon-est9 不誠實的;hon-est9-ly 誠實地
+=hour horo|時間、小時|希臘 hora|經過古法文變成 hour
+hour 小時;hour-ly 每小時的;horo-scop-e 星座運勢
+=horizon|界線|希臘 horizein 劃界線
+horizon 地平線;horizon-t-al 水平的;horizon-t-al-ly 水平地
+=hum humor|濕、體液|拉丁 umere 潮濕、umor 體液|以前認為體液決定人的心情
+hum-id 潮濕的;hum-id-ity 濕度;hum-id-i-fi-er 加濕器;humor 幽默;humor-ous 幽默的
+=ide ideo id|樣子、觀念|希臘 idea、eidos
+ide-a 想法;ide-al 理想的;ide-al-ist-ic 理想主義的;ide-al-ism 理想主義;ideo-logy 意識形態;id-ol9 偶像;id-ol9-ize 崇拜
+=idi idio|自己的、獨特的|希臘 idios
+idi-om9 慣用語;idi-ot9 白癡;idi-ot9-ic 愚蠢的;idio-sync9-rat9-ic 特有的
+=indulg|放縱|拉丁 indulgere
+indulg-e 放縱;indulg-ent 放縱的;indulg-ence 放縱
+=infer infra|下面|拉丁 inferus|比較級 inferior
+infer-i-or 較差的;infer-i-or-ity 自卑;infra-struct-ure 基礎建設
+=inter intern intim enter entr|裡面|拉丁 inter、intra|比較級 interior、最高級 intimus；經過古法文變成 enter
+inter-i-or 內部;intern-al 內部的;intern 實習生;intim-ate 親密的;intim-acy 親密;enter 進入;entr-ance 入口;entr-y 進入
+=invit|邀請|拉丁 invitare
+invit-e 邀請;invit-ation 邀請;invit-ing 誘人的
+=iron|假裝不知道|希臘 eironeia|和金屬的 iron（鐵）不是同一個字
+iron-y 諷刺;iron-ic 諷刺的;iron-ic-al-ly 諷刺地
+=irrit|激怒、刺激|拉丁 irritare
+irrit-ate 激怒;irrit-able 易怒的;irrit-at-ion 惱怒;irrit-abil-ity 易怒;irrit-at-ing 惱人的
+=janu janit|門|拉丁 janua 門、Janus 門神|一月是一年的大門
+Janu-ary 一月;janit-or 管理員
+=jeal zeal|熱切|希臘 zelos|經過古法文變成 jeal
+jeal-ous 嫉妒的;jeal-ous-y 嫉妒;zeal 熱忱;zeal-ous 熱心的
+=joy joic|高興|拉丁 gaudere|經過古法文變成 joy
+joy 喜悅;joy-ful 喜悅的;joy-ous 喜悅的;en-joy 享受;en-joy-able 愉快的;en-joy-ment 享受;re-joic-e 高興
+=lab lemm|拿|希臘 lambanein|syllable 是「拿在一起的字母」，dilemma 是「兩個都要拿」
+syl-lab-le9 音節;di2-lemm-a 進退兩難
+=lanc|秤盤|拉丁 lanx|balance 是「兩個盤子」
+ba-lanc-e 平衡;im2-ba-lanc-e 不平衡;un-ba-lanc-ed 不平衡的
+=larg|大|拉丁 largus
+larg-e 大的;larg-e-ly 大部分;en-larg-e 擴大;en-larg-e-ment 擴大
+=lat|寬|拉丁 latus|和 relate 的 lat（帶）只是剛好長得一樣
+lat-i-tude 緯度;di-lat-e 擴大
+=lax leas|鬆|拉丁 laxare|經過古法文變成 lease
+re-lax 放鬆;re-lax-ation 放鬆;re-lax-ed 放鬆的;re-lax-ing 令人放鬆的;re-leas-e 釋放;leas-e 租約
+=leo lion|獅子|希臘 leon|leopard 是「獅子 ＋ 豹」
+lion 獅子;leo-pard9 豹
+=lid lis|打、撞|拉丁 laedere，過去分詞 laesus|複合字裡 ae 變 i
+col-lid-e 相撞;col-lis-ion 相撞
+=lips|離開、缺|希臘 leipein
+ec2-lips-e 日蝕、月蝕;el9-lips-is 省略
+=luct|掙扎|拉丁 luctari
+re-luct-ant 不情願的;re-luct-ance 不情願;re-luct-ant-ly 不情願地
+=luxur|奢侈|拉丁 luxuria
+luxur-y 奢侈品;luxur-i-ous 奢侈的
+=lys lyz lyt|鬆開、分解|希臘 lyein
+ana-lys-is 分析;ana-lyz-e 分析;ana-lys-t 分析師;ana-lyt-ic-al 分析的;para-lyz-e 使麻痺;para-lys-is 麻痺;cata-lys-t 催化劑;dia-lys-is 洗腎
+=mag|魔法|希臘 magos 波斯的祭司
+mag-ic 魔法;mag-ic-al 神奇的;mag-ic-i-an 魔術師
+=magnet|磁鐵|希臘 magnes「Magnesia 的石頭」
+magnet 磁鐵;magnet-ic 磁性的;magnet-ism 磁力;electro-magnet-ic 電磁的
+=margin|邊|拉丁 margo，字幹 margin-
+margin 邊緣;margin-al 邊緣的;margin-al-ize 使邊緣化
+=marit marri marr|結婚|拉丁 maritus 丈夫|經過古法文變成 marry
+marr-y 結婚;marri-age 婚姻;marri-ed 已婚的;marit-al 婚姻的
+=mark|記號|日耳曼語，英文自己的字|remark 是「再標一次」，值得注意
+mark 記號;mark-er 麥克筆、標記;re-mark 評論;re-mark-able 非凡的;re-mark-ably 非常地;trad-e-mark 商標;land-mark 地標;book-mark 書籤;hall-mark 標記
+=mart march|戰神|拉丁 Mars，字幹 Mart-|三月是戰神的月份
+March 三月;mart-i-al 戰爭的
+=mascul mal|男人|拉丁 masculus|經過古法文變成 male；和 mal（壞）不是同一個
+mal-e 男性的;mascul-ine 男性的
+=mass|一大團|希臘 maza 大麥餅
+mass 大量、質量;mass-ive 巨大的;a-mass 累積
+=mathem math|學習、數學|希臘 mathema
+math 數學;mathem-atic-s 數學;mathem-atic-al 數學的;mathem-atic-i-an 數學家
+=metal medal|金屬|希臘 metallon|經過義大利文變成 medal
+metal 金屬;metal-l-ic 金屬的;medal 獎牌
+=mim|模仿|希臘 mimos
+mim-ic 模仿;mim-e 默劇;panto9-mim-e 默劇
+=min miner|礦|古法文 mine、中古拉丁 minera
+min-e 礦坑;min-er 礦工;miner-al 礦物;under-min-e 暗中破壞
+=mol|一大塊|拉丁 moles|molecule 是「一小塊」
+mol-e-cule 分子;mol-e-cul-ar 分子的;de-mol-ish 拆除
+=mono mon2 mon monk|一個、單獨|希臘 monos|和尚（monk）是「一個人住的人」
+mono-pol9-y 壟斷;mono-ton-ous 單調的;mono-ton-y 單調;mono-logu-e 獨白;mono-gam-y 一夫一妻制;mon2-arch 君主;mon2-arch-y 君主制;monk 和尚、修士;mon-astery9 修道院
+=mor|習俗、道德|拉丁 mos，字幹 mor-
+mor-al 道德的;mor-al-ity 道德;mor-al-e9 士氣;im2-mor-al 不道德的
+=mus|發呆、想|古法文 muser|和 music 的 mus（繆思）不是同一個
+a-mus-e 逗樂;a-mus-e-ment 娛樂;a-mus-ing 有趣的;mus-e 沉思
+=muscl muscul|肌肉|拉丁 musculus 小老鼠|羅馬人覺得手臂上的肌肉動起來像小老鼠
+muscl-e 肌肉;muscul-ar 肌肉發達的
+=narr|說故事|拉丁 narrare
+narr-ate 敘述;narr-at-or 敘述者;narr-at-ive 敘述;narr-at-ion 敘述
+=noy|討厭|拉丁 in odio「在厭惡中」，經過古法文變成 annoy
+an9-noy 使惱怒;an9-noy-ed 惱怒的;an9-noy-ance 惱人的事;an9-noy-ing 惱人的
+=nucle|核心|拉丁 nucleus 小堅果
+nucle-ar 核子的;nucle-us 核心
+=obscur|暗、不清楚|拉丁 obscurus
+obscur-e 模糊的、不出名的;obscur-ity 默默無聞
+=ole oil oliv|油、橄欖|拉丁 oleum、希臘 elaia
+oil 油;oil-y 油膩的;oliv-e 橄欖;petr-ole-um 石油
+=ov|蛋|拉丁 ovum
+ov-al 橢圓形的;ov-ary 卵巢
+=pan|一塊布、一片|拉丁 pannus
+pan-el 面板、小組;pan-e 窗玻璃
+=pand pans|展開|拉丁 pandere，過去分詞 pansus
+ex-pand 擴大;ex-pans-ion 擴張;ex-pans-e 廣闊的區域;ex-pans-ive 廣闊的
+=parl|說|古法文 parler
+parl-ia-ment 國會;parl-or9 客廳、店;parl-ia-ment-ary 議會的
+=past|麵糊、麵團|希臘 paste|和 past（過去）不是同一個字
+past-e 漿糊、貼;past-a 義大利麵;past-ry 糕點;tooth-past-e 牙膏
+=pat|打開|拉丁 patere
+pat-ent 專利
+=person|人|拉丁 persona 演員的面具
+person 人;person-al 個人的;person-al-ity 個性;person-al-ly 親自;person-nel9 人事部門;im2-person-al 沒有人情味的;person-al-ize 個人化
+=pessim|最壞|拉丁 pessimus
+pessim-ism 悲觀;pessim-ist 悲觀的人;pessim-ist-ic 悲觀的
+=pest|瘟疫、害蟲|拉丁 pestis
+pest 害蟲;pest-i-cid-e 殺蟲劑
+=petr|石頭|希臘 petra|石油是「石頭裡的油」
+petr-ole-um 石油;petr-i-fy 使嚇呆;petr-ol9 汽油
+=pharmac|藥|希臘 pharmakon
+pharmac-y 藥局;pharmac-ist 藥劑師;pharmac-eut9-ic-al 製藥的
+=phor pher|帶|希臘 pherein|和拉丁文的 fer（refer）是同源的親戚
+meta-phor 隱喻;meta-phor-ic-al 比喻的;peri-pher-al 周邊的;peri-pher-y 周圍;pher-o-mone9 費洛蒙
+=phras|說|希臘 phrazein
+phras-e 片語;para-phras-e 改寫
+=pi|虔誠、憐憫|拉丁 pius、pietas|經過古法文變成 pity
+pi-ety 虔誠;pi-ous 虔誠的;pi-ty 可憐、可惜;pi-ti-ful 可憐的;pi-ti-less 無情的
+=pil|柱子、堆|拉丁 pila
+pil-e 一堆;pil-l-ar 柱子
+=plac plat|平、寬|希臘 platys；拉丁 platea 寬的路|經過古法文變成 place（一塊寬的地方）
+plac-e 地方;re-plac-e 取代;re-plac-e-ment 取代;dis-plac-e 取代、使離開;plac-e-ment 安置;fire-plac-e 壁爐;work-plac-e 工作場所;common-plac-e 常見的事;birth-plac-e 出生地;plat-e 盤子;plat-form 月台、平台;plat-eau9 高原;ir2-re-plac-e-able 無可取代的
+=plain plaint plagu|捶胸、打擊|拉丁 plangere|和 plain（平）不是同一個；plague 是「被打了一下」
+com-plain 抱怨;com-plaint 抱怨;plaint-iff9 原告;plagu-e 瘟疫
+=plast|捏、塑造|希臘 plassein
+plast-ic 塑膠;plast-er9 灰泥、石膏
+=plumb plung plum|鉛|拉丁 plumbum|以前的水管是鉛做的；plunge 是「像鉛一樣沉下去」
+plumb-er 水管工;plung-e 跳入、暴跌;plum-met9 暴跌
+=pneumon|肺、呼吸|希臘 pneuma、pneumon
+pneumon-ia 肺炎
+=poe|創作|希臘 poiein
+poe-m 詩;poe-t 詩人;poe-t-ry 詩;poe-t-ic 詩的
+=pois pot|喝|拉丁 potare，名詞 potio|poison 本來只是「喝的東西」
+pois-on9 毒藥;pois-on9-ous 有毒的;pot-ion 藥水
+=pol|軸、極|希臘 polos
+pol-e 極;pol-ar 極地的;pol-ar-ize 使兩極化
+=poor pover|窮|拉丁 pauper|經過古法文變成 poor、pover
+poor 貧窮的;pover-ty 貧窮;im-pover-ish-ed 貧困的
+=pract pragm|做、實行|希臘 prassein
+pract-ice 練習;pract-ic-al 實際的;pract-ic-al-ly 幾乎;pract-i-tion-er 從業人員;pragm-atic 務實的;im2-pract-ic-al 不切實際的
+=pray prec|祈求|拉丁 precari
+pray 祈禱;pray-er 祈禱;prec-ari-ous 不穩定的
+=pred prey|獵物|拉丁 praeda
+prey 獵物;pred-at-or 掠食者;pred-at-ory 掠食性的
+=proach proxim|近|拉丁 prope、最高級 proximus|經過古法文變成 proach
+ap-proach 接近;re-proach 責備;ap-proxim-ate 大約的;ap-proxim-ate-ly 大約;proxim-ity 接近
+=prov proud prid|好處、有用|晚期拉丁 prode|經過古法文變成 prou；和 prove（證明）不是同一個
+im-prov-e 改善;im-prov-e-ment 改善;proud 驕傲的;prid-e 驕傲
+=ptom|掉下、碰上|希臘 piptein
+sym-ptom 症狀
+=pup pupp|娃娃、小孩|拉丁 pupa|瞳孔也叫 pupil，因為看進去有個小小的人影
+pup-il9 小學生、瞳孔;pupp-et 木偶;pupp-y 小狗
+=quarrel|抱怨|拉丁 queri
+quarrel 爭吵;quarrel-some 愛爭吵的
+=quot|第幾、多少|拉丁 quot|引用時要寫「第幾段」
+quot-e 引用;quot-ation 引文;quot-a 配額
+=rac|種族|義大利文 razza|和賽跑的 race 不是同一個字
+rac-e 種族;rac-i-al 種族的;rac-ism 種族歧視;rac-ist 種族主義者
+=rang rank|排、行列|古法文 rang
+rang-e 範圍;rank 排名;ar-rang-e 安排;ar-rang-e-ment 安排;rank-ing 排名;de2-rang-ed 精神錯亂的
+=ras raz|刮|拉丁 radere，過去分詞 rasus
+e-ras-e 擦掉;e-ras-er 橡皮擦;raz-or 刮鬍刀;ab-ras-ive 有磨蝕作用的
+=rept serp|爬|拉丁 repere、serpere
+rept-ile 爬蟲類;serp-ent 蛇
+=rhetor|演說|希臘 rhetor
+rhetor-ic 修辭;rhetor-ic-al 修辭的
+=rhino|鼻子|希臘 rhis|rhinoceros 是「鼻子上有角」
+rhino 犀牛;rhino-ceros9 犀牛
+=rhythm rhym|節奏|希臘 rhythmos|rhyme 經過古法文 rime 傳進來，後來照 rhythm 改了拼法
+rhythm 節奏;rhythm-ic 有節奏的;rhym-e 押韻
+=rit|儀式|拉丁 ritus
+rit-e 儀式;rit-u-al 儀式
+=rod ros|咬、侵蝕|拉丁 rodere，過去分詞 rosus|動詞寫 rod，名詞寫 ros：erode → erosion
+e-rod-e 侵蝕;e-ros-ion 侵蝕;cor-rod-e 腐蝕;cor-ros-ion 腐蝕;cor-ros-ive 腐蝕性的;rod-ent 齧齒動物
+=roman|羅馬|拉丁 Romanus|用羅馬的方言寫的冒險、愛情故事，就叫 romance
+roman-c-e 浪漫;roman-tic 浪漫的;roman-tic-ize 浪漫化
+=savag|森林|拉丁 silva|住在森林裡的，就是野生的
+savag-e 野蠻的
+=scen|舞台、景|希臘 skene 帳篷、舞台
+scen-e 場景;scen-ery 風景;scen-ic 風景優美的;scen-ario9 情節
+=schol school|學校|希臘 skhole 閒暇|有空閒才能讀書
+school 學校;schol-ar 學者;schol-ar-ship 獎學金;schol-ar-ly 學術的;pre-school 幼兒園
+=sculpt|雕刻|拉丁 sculpere
+sculpt-ure 雕像;sculpt-or 雕刻家
+=seren|平靜、晴朗|拉丁 serenus
+seren-e 平靜的;seren-ity 平靜
+=sider sir|星星|拉丁 sidus，字幹 sider-|consider 是「看著星星想」；desire 是「從星星那裡等東西」，經過古法文變成 desire
+con-sider 考慮;con-sider-able 相當大的;con-sider-ably 相當地;con-sider-ate 體貼的;con-sider-ation 考慮;con-sider-ing 就…來說;in2-con-sider-ate 不體貼的;re-con-sider 重新考慮;de-sir-e 渴望;de-sir-able 值得要的;un-de-sir-able 不受歡迎的
+=sil|安靜|拉丁 silere
+sil-ent 安靜的;sil-ence 安靜;sil-ent-ly 安靜地
+=sincer|乾淨、真實|拉丁 sincerus
+sincer-e 真誠的;sincer-e-ly 真誠地;sincer-ity 真誠;in2-sincer-e 不真誠的
+=singl singul|一個|拉丁 singulus
+singl-e 單一的;singul-ar 單數的
+=sit situ|位置|拉丁 situs|和 sit（坐）不是同一個字
+sit-e 地點;situ-ate 使位於;situ-at-ion 情況;web-sit-e 網站;on_sit-e 現場的
+=sorb sorpt|吸|拉丁 sorbere|動詞寫 sorb，名詞寫 sorpt：absorb → absorption
+ab-sorb 吸收;ab-sorpt-ion 吸收;ab-sorb-ed 全神貫注的;ab-sorb-ing 引人入勝的
+=spac spat|空間|拉丁 spatium
+spac-e 空間;spac-i-ous 寬敞的;spat-i-al 空間的;spac-e-craft 太空船;spac-e-ship 太空船;aero-spac-e 航太
+=spir|螺旋|希臘 speira|和 inspire 的 spir（呼吸）不是同一個
+spir-al 螺旋
+=spont|自己的意願|拉丁 sponte
+spont-an-e-ous 自發的;spont-an-e-ous-ly 自發地;spont-an-e-ity 自發性
+=stall|放東西的位置|日耳曼語；古法文 estal|英文自己的 stand 是同源的親戚
+in-stall 安裝;in-stall-ation 安裝;in-stall-ment 分期付款;stall 攤位;fore-stall 先發制人
+=staur stor|建立、修復|拉丁 -staurare|經過古法文變成 stor；restaurant 是「讓人恢復體力的地方」
+re-staur-ant 餐廳;re-stor-e 恢復;re-stor-ation 恢復;stor-e 商店、儲存;stor-age 儲存;drug-stor-e 藥妝店
+=strat street strateg|鋪開、軍隊|拉丁 stratus 鋪好的、希臘 stratos 軍隊|street 是「鋪好的路」；strategy 是「帶領軍隊」
+street 街道;strateg-y 策略;strateg-ic 策略的;strateg-ist 戰略家;strat-o-spher-e 平流層
+=stroph|轉|希臘 strephein|catastrophe 是「往下翻轉」
+cata-stroph-e 大災難;cata-stroph-ic 災難性的;apo-stroph-e 撇號
+=stup|發呆、嚇呆|拉丁 stupere
+stup-id 愚蠢的;stup-id-ity 愚蠢;stup-end9-ous 驚人的
+=styl|筆、風格|拉丁 stilus 寫字的尖筆
+styl-e 風格;styl-ish 時髦的;styl-ist 造型師;hair-styl-e 髮型;life-styl-e 生活方式
+=surd|聾、聽不進去|拉丁 surdus
+ab-surd 荒謬的;ab-surd-ity 荒謬
+=tabl|板子、桌子|拉丁 tabula
+tabl-e 桌子、表格;tabl-et 平板、藥片;tabl-e-cloth 桌布;time-tabl-e 時刻表;tabl-e-spoon 大湯匙
+=tach tack|釘住、固定|古法文 atachier|attack 是 attach 經過義大利文變來的
+at-tach 附上;at-tach-ment 附件;at-tach-ed 依戀的;de2-tach 分開;de2-tach-ed 分離的;at-tack 攻擊
+=tact tax|排列|希臘 tassein|和 tact（碰）不是同一個
+tact-ic 策略;tact-ic-s 戰術;tact-ic-al 戰術的;syn-tax 句法
+=tedi|厭煩|拉丁 taedium
+tedi-ous 冗長乏味的;tedi-um 乏味
+=templ|神殿、觀察的地方|拉丁 templum
+templ-e 廟;con-templ-ate 沉思;con-templ-at-ion 沉思
+=tempt|輕視|拉丁 contemnere，過去分詞 contemptus|和 tempt（引誘）不是同一個
+con-tempt 輕視;con-tempt-u-ous 輕蔑的;con-tempt-ible 可鄙的
+=terg|擦|拉丁 tergere
+de-terg-ent 清潔劑
+=titl|標題|拉丁 titulus
+titl-e 標題;en-titl-e 使有資格;en-titl-ed 有資格的;sub-titl-e 字幕;en-titl-e-ment 權利
+=top topo|地方|希臘 topos|topic 本來是「大家常去的地方」，也就是常講的事
+top-ic 主題;top-ic-al 時事的;topo-graph-y 地形;u9-top-ia 烏托邦
+=trauma|傷口|希臘 trauma
+trauma 創傷;trauma-t-ic 創傷的
+=treasur|寶藏|希臘 thesauros
+treasur-e 寶藏;treasur-er 財務主管;treasur-y 國庫
+=tri try|篩選、試|古法文 trier
+try 嘗試;tri-al 試驗、審判;tri-ed 試過的
+=tric trigu|困難、糾纏|拉丁 tricae
+in-tric-ate 錯綜複雜的;in-tric-acy 錯綜複雜;in-trigu-e 激起好奇心;in-trigu-ing 有趣的
+=triev|找到|古法文 trouver
+re-triev-e 取回;re-triev-al 取回;re-triev-er 尋回犬
+=triumph|勝利|拉丁 triumphus
+triumph 勝利;triumph-ant 勝利的;triumph-al 凱旋的
+=tw twi|二|古英文 twa
+tw-o 二;twi-c-e 兩次;tw-in 雙胞胎;tw-elve9 十二;tw-en-ty9 二十;be9-tw-een9 在…之間;twi-light 暮光;twi-st9 扭
+=utr|兩者之一|拉丁 uter|neutral 是「兩邊都不是」
+ne-utr-al 中立的;ne-utr-al-ity 中立;ne-utr-al-ize 使無效
+=vacc|牛|拉丁 vacca|最早的疫苗是用牛痘做的
+vacc-ine9 疫苗;vacc-in9-ate 接種疫苗;vacc-in9-at-ion 接種疫苗
+=val wall|牆|拉丁 vallum|interval 是「兩道牆之間」
+inter-val 間隔;wall 牆
+=vapor|蒸氣|拉丁 vapor
+vapor 蒸氣;e-vapor-ate 蒸發;e-vapor-at-ion 蒸發
+=vas vess|容器|拉丁 vas|經過古法文變成 vessel
+vas-e 花瓶;vess-el 船、容器
+=veal veil vel|面紗、布|拉丁 velum|經過古法文變成 veil、veal
+veil 面紗;un-veil 揭開;re-veal 透露;re-veal-ing 透露內情的;re-vel-ation 揭露
+=veter vet|老|拉丁 vetus，字幹 veter-|獸醫以前照顧的是拉車的老牲口
+veter-an 老兵;veter-in9-ari-an 獸醫;vet 獸醫
+=vibr|搖動|拉丁 vibrare
+vibr-ate 震動;vibr-at-ion 震動;vibr-ant 充滿活力的
+=victim|犧牲品|拉丁 victima|和 victory 的 vict（征服）不是同一個
+victim 受害者;victim-ize 使受害
+=vin win|葡萄酒|拉丁 vinum|vinegar 是「酸掉的酒」
+win-e 葡萄酒;vin-e 葡萄藤;vin-e-yard 葡萄園;vin-eg-ar9 醋
+=virtu|男子氣概、德行|拉丁 vir 男人、virtus 德行
+virtu-e 美德;virtu-ous 有德行的;virtu-al 虛擬的、幾乎是的;virtu-al-ly 幾乎
+=viron|圓圈、周圍|古法文 viron
+en-viron-ment 環境;en-viron-ment-al 環境的;en-viron-ment-al-ly 環境上;en-viron-ment-al-ist 環保人士
+=vit|避開|拉丁 vitare|和 vital 的 vit（生命）不是同一個
+in2-e-vit-able 不可避免的;in2-e-vit-ably 必然地;in2-e-vit-abil-ity 必然性
+=wis wit wiz|知道、聰明|古英文 witan
+wis-e 聰明的;wis-dom 智慧;wit 機智;wit-t-y 機智的;wit-ness 目擊者;wiz-ard 巫師;un-wit-t-ing-ly 不知不覺地
+=curt|短|拉丁 curtus|curtail 原本寫成 curtal，受到 tail（尾巴）影響才變成現在的拼法
+curt-ail9 縮減
+=all al|全部|英文自己的字
+all 全部的;al-most 幾乎;al-ready 已經;al-way-s 總是;al-so 也;al-though 雖然;al-to-gether 完全、總共;over-all 整體的;al-one 獨自
+=after|之後|英文自己的字
+after 在…之後;after-noon 下午;after-ward 後來;after-wards 後來;here-after 今後;there-after 此後
+=awe aw|敬畏、害怕|英文自己的字
+awe 敬畏;aw-ful 糟糕的;awe-some 很棒的、令人敬畏的
+=back|後面、背|英文自己的字
+back 背、後面;back-ward 向後的;back-wards 向後;back-ground 背景;back-bone 脊椎;back-pack 背包;cut-back 削減;draw-back 缺點;feed-back 回饋;set-back 挫折
+=bak batch|烤|英文自己的字
+bak-e 烘烤;bak-ery 麵包店;bak-er 麵包師;batch 一批（本來是一爐）
+=bare|光光的、沒有遮蓋|英文自己的字
+bare 赤裸的;bare-ly 幾乎不;bare-foot 赤腳的
+=bath|洗澡|英文自己的字
+bath 洗澡;bath-e 洗澡、沐浴;bath-room 浴室
+=bear birth burd born|帶著、生|英文自己的字|母音一直換：bear、bore、born
+bear 忍受、熊;birth 出生;birth-day 生日;burd-en 負擔;born 出生的;un-bear-able 無法忍受的
+=believ belief|相信|英文自己的字|動詞結尾是有聲的 v，名詞變成無聲的 f
+believ-e 相信;belief 信念;believ-able 可信的;dis-belief 不相信;un-believ-able 難以置信的
+=bit bitt bait|咬|英文自己的字|苦（bitter）是「會咬舌頭的」
+bit-e 咬;bitt-er 苦的;bit 一點點;bait 餌
+=black|黑|英文自己的字
+black 黑色;black-en 變黑;black-board 黑板;black-out 停電;black-smith 鐵匠;black-mail 勒索
+=blood bleed|血|英文自己的字|名詞 oo，動詞 ee，和 food／feed 一樣
+blood 血;blood-y 血淋淋的;bleed 流血
+=bloom blossom|開花|英文自己的字
+bloom 開花;blossom 花、開花
+=board|板子|英文自己的字
+board 板子、上船;a6-board 在船上、在車上;black-board 黑板;card-board 硬紙板;cup-board 櫥櫃;key-board 鍵盤;sign-board 招牌
+=bod body|身體|英文自己的字
+body 身體;bod-i-ly 身體的;body-guard 保鑣;no-body 沒有人;some-body 某人;anti-body 抗體
+=bor|鑽、無聊|英文自己的字
+bor-e 使無聊;bor-ed 無聊的;bor-ing 無聊的;bor-e-dom 無聊
+=break|打破|英文自己的字|早餐是「打破禁食」（break ＋ fast）
+break 打破;break-fast 早餐;break-down 故障、崩潰;break-through 突破;break-up 分手;day-break 破曉;out-break 爆發
+=breath|呼吸|英文自己的字|動詞多一個 e，th 變成有聲的
+breath 氣息;breath-e 呼吸;breath-taking 令人屏息的
+=bright|明亮|英文自己的字
+bright 明亮的;bright-en 使明亮
+=broad breadth|寬|英文自己的字
+broad 寬的;broad-en 拓寬;breadth 寬度;a6-broad 在國外;broad-cast 廣播
+=bus|忙|英文自己的字|business 是「忙的事」
+bus-y 忙碌的;bus-i-ness 生意、事務
+=care|在乎、照顧|英文自己的字
+care 在乎、照顧;care-ful 小心的;care-ful-ly 小心地;care-less 粗心的;care-free 無憂無慮的;care-taker 看管人
+=child|小孩|英文自己的字
+child 小孩;child-hood 童年;child-ish 幼稚的;child-like 天真的;step-child 繼子女;grand-child 孫子女
+=chill cool cold|冷|英文自己的字
+cold 冷的;cool 涼的;chill 寒意;chill-y 寒冷的
+=choos choic|選|英文自己的字
+choos-e 選擇;choic-e 選擇
+=clean|乾淨|英文自己的字
+clean 乾淨的;clean-er 清潔工、清潔劑;clean-s-e 洗淨;clean-l-i-ness 清潔
+=cloth|布|英文自己的字
+cloth 布;cloth-e 給…穿衣;cloth-es 衣服;cloth-ing 衣物;tabl-e-cloth 桌布
+=come com|來|英文自己的字|welcome 本來是「想要的客人」
+come 來;be-come 變成;over-come 克服;in-come 收入;out-come 結果;wel9-come 歡迎;new-com-er 新來的人;forth-com-ing 即將到來的
+=dark|暗|英文自己的字
+dark 黑暗的;dark-en 變暗;dark-ness 黑暗
+=day dai daw|白天、日子|英文自己的字
+day 日子、白天;dai-ly 每天的;daw-n 黎明;day-break 破曉;birth-day 生日;week-day 平日;some-day 將來有一天;to-day 今天;hol-i-day 假日
+=dead die death|死|英文自己的字
+die 死;dead 死的;death 死亡;dead-ly 致命的;dead-line 截止日期
+=deal|分、交易|英文自己的字|ordeal 本來是「分配、判決」，用受苦來判斷有沒有罪
+deal 處理、交易;deal-er 商人;or9-deal 磨難
+=deep dep|深|英文自己的字
+deep 深的;deep-en 加深;dep-th 深度;deep-ly 深深地
+=ditch dig|挖|英文自己的字
+dig 挖;ditch 水溝
+=do deed|做|英文自己的字
+do 做;deed 行為;in-deed 的確;un-do 解開;out-do 勝過;over-do 做得過火
+=door|門|英文自己的字
+door 門;in-door 室內的;in-door-s 在室內;out-door 戶外的;out-door-s 在戶外;door-step 門階;door-way 門口
+=down|往下|英文自己的字
+down 往下;down-ward 向下的;down-wards 向下;down-town 市中心;down-stairs 樓下;down-load 下載;break-down 故障、崩潰
+=draw drag draf|拉|英文自己的字|畫圖是「拉出線條」；草稿（draft）是先「拉」個樣子出來
+draw 畫、拉;draw-er 抽屜;draw-ing 圖畫;draw-back 缺點;with-draw 撤回、提款;drag 拖;draf-t 草稿
+=drink drunk drown|喝、浸在水裡|英文自己的字
+drink 喝;drunk 喝醉的;drown 淹死
+=driv drif|推著走|英文自己的字|drift 是「被推著走」
+driv-e 開車;driv-er 司機;driv-e-way 車道;drif-t 漂流
+=drop drip|滴、掉|英文自己的字
+drop 掉落、一滴;drip 滴下
+=dry dri drough drain|乾|英文自己的字
+dry 乾的;dri-ed 乾燥的;dry-er 烘乾機;drough-t 乾旱;drain 排水
+=eld old|老|英文自己的字|比較級的母音變成 e：old、elder
+old 老的;eld-er 年長的;eld-er-ly 年老的
+=earth|地、土|英文自己的字
+earth 地球、泥土;earth-quak-e 地震
+=east|東方、日出|英文自己的字|Easter（復活節）也是它
+east 東方;east-ern 東方的;East-er 復活節
+=end|結束|英文自己的字
+end 結束;end-ing 結局;end-less 無盡的;week-end 週末
+=ever ev|永遠、任何時候|英文自己的字|never 是 not ＋ ever
+ever 曾經;ev-er-y 每個;n-ever 從不;for9-ever 永遠;what-ever 無論什麼;when-ever 無論何時;how-ever 然而;ever-green 常綠的;n2-ever-the9-less 儘管如此;ever_chang-ing 不斷變化的
+=eye|眼睛|英文自己的字|窗戶（window）是「風的眼睛」
+eye 眼睛;eye-brow 眉毛;eye-lash 睫毛;eye-lid 眼皮;eye-sight 視力;eye-sore 礙眼的東西
+=fall|掉下|英文自己的字
+fall 掉下、秋天;rain-fall 降雨量;wat-er-fall 瀑布
+=far fur|遠|英文自己的字|further 原本是 forth（往前）的比較級，後來也當成 far 的比較級用
+far 遠的;far-ther9 更遠;fur-ther9 更進一步;fur-ther9-more 此外
+=fast|牢固|英文自己的字|快（fast）是「緊緊跟著」；禁食（fast）是「守得很牢」
+fast 快的;fast-en 繫緊;fast-en-er 扣件;break-fast 早餐
+=feed food fost|食物、餵|英文自己的字|名詞 oo，動詞 ee，和 blood／bleed 一樣
+food 食物;feed 餵;feed-back 回饋;fost-er 培育、收養
+=fire|火|英文自己的字
+fire 火;fire-man 消防員;fire-work 煙火;fire-crack-er 鞭炮;fire-plac-e 壁爐;fire-proof 防火的
+=flow flood float fleet flut|流、漂|英文自己的字
+flow 流動;flood 洪水;float 漂浮;fleet 艦隊;over-flow 溢出;flut-t-er 飄動
+=fly fligh|飛|英文自己的字
+fly 飛、蒼蠅;fligh-t 飛行、班機;butter-fly 蝴蝶;dragon-fly 蜻蜓
+=foot|腳|英文自己的字|複數 feet 把母音換掉
+foot 腳;foot-ball 足球;bare-foot 赤腳的;foot-print 腳印;foot-not-e 註腳
+=fore for|前面|英文自己的字
+be9-fore 在…之前;be9-fore-hand 事先;fore-head 額頭;fore-see 預見;fore-cast 預報;for-ward 向前;for-wards 向前;for-m-er 從前的
+=free|自由|英文自己的字
+free 自由的、免費的;free-dom 自由;free-way 高速公路;care-free 無憂無慮的
+=freez frost froz|結冰|英文自己的字
+freez-e 結冰;freez-er 冷凍庫;frost 霜;froz-en 冷凍的
+=friend|朋友|英文自己的字
+friend 朋友;friend-ly 友善的;friend-ship 友誼;eco_friend-ly 環保的;us-er_friend-ly 好用的
+=fright|害怕|英文自己的字
+fright 驚嚇;fright-en 使害怕;fright-en-ing 嚇人的
+=full fill ful|滿|英文自己的字
+full 滿的;fill 裝滿;ful-fill 實現;ful-fill-ment 實現
+=gather gether|聚在一起|英文自己的字
+gather 聚集;gather-ing 聚會;to-gether 一起;al-to-gether 完全、總共
+=get|拿到|英文自己的字|forget 是「沒拿住」
+get 得到;for-get 忘記;for-get-ful 健忘的
+=giv gif|給|英文自己的字|名詞把 v 變成 f；forgive 是「完全放掉」
+giv-e 給;gif-t 禮物、天賦;gif-t-ed 有天賦的;for-giv-e 原諒
+=go|走|英文自己的字
+go 去;a9-go 以前;under-go 經歷;out-go-ing 外向的
+=good gos|好|英文自己的字|gospel 是「好消息」（good ＋ spell 說的話）
+good 好的;good-s 商品;gos-pel 福音
+=ground|地面|英文自己的字
+ground 地面;back-ground 背景;play-ground 遊樂場;under-ground 地下的;ground-break-ing 開創性的
+=grow grass green graz|長、綠|英文自己的字|會長的草，就是綠的
+grow 生長;grow-th 成長;green 綠色的;green-house 溫室;ever-green 常綠的;grass 草;grass-y 長滿草的;grass-hopper 蚱蜢;graz-e 吃草
+=hand|手|英文自己的字
+hand 手;hand-ful 一把;hand-y 方便的;hand-le 處理、把手;hand-some 英俊的;hand-writ-ing 筆跡;hand-i-craft 手工藝;be9-fore-hand 事先;hand-i-cap 障礙
+=hard|硬、難|英文自己的字
+hard 硬的、難的;hard-ly 幾乎不;hard-en 變硬;hard-ship 艱難;hard-ware 硬體;hard-y 耐寒的、強壯的
+=hav|有|英文自己的字|behave 是「把自己拿好」
+hav-e 有;be-hav-e 表現;be-hav-ior9 行為
+=head|頭|英文自己的字
+head 頭;a6-head 在前面;fore-head 額頭;head-line 頭條;over-head 在頭頂上的;head-quart-er-s 總部
+=hear|聽|英文自己的字
+hear 聽見;over-hear 無意中聽到;hear-ing 聽力
+=heart|心|英文自己的字|和拉丁文的 cord（心）是同源的親戚
+heart 心;heart-y 熱誠的;heart-break 心碎
+=heat hot|熱|英文自己的字
+hot 熱的;heat 熱;heat-er 暖氣機
+=high heigh|高|英文自己的字
+high 高的;heigh-t 高度;heigh-t-en 加強;high-ly 非常;high-light 強調;high-way 公路;high_tech 高科技的
+=hold|拿住|英文自己的字
+hold 握住;hold-er 持有者;up-hold 維護;house-hold 家庭;with-hold 保留
+=hol|洞、空的|英文自己的字
+hol-e 洞;hol-low9 空心的
+=home|家|英文自己的字
+home 家;home-work 功課;home-town 家鄉;home-land 祖國;home-sick 想家的
+=hous hus house|房子|英文自己的字|husband 本來是「一家之主」
+house 房子;house-hold 家庭;house-wife 家庭主婦;house-work 家事;house-keeper 管家;hous-ing 住宅;hus-band9 丈夫;green-house 溫室;light-house 燈塔;ware-house 倉庫
+=in inn|裡面|英文自己的字
+in 在…裡;inn-er 裡面的;inn 小旅館;in-side 裡面;in-to 進入;in-ward 向內的;with-in 在…之內;in-land 內陸的;in-put 輸入;in-sight 洞察力
+=kin kind king|家族、種類|英文自己的字|king 本來是「家族的代表」；和拉丁文的 gen（種類）是同源的親戚
+kin 親戚;kind 種類、親切的;man-kind 人類;human-kind 人類;king 國王;king-dom 王國;kind-ness 仁慈
+=land|陸地|英文自己的字
+land 陸地;land-lord 房東;land-lad-y 女房東;land-mark 地標;land-scape9 風景;land-slid-e 山崩;main-land 大陸;home-land 祖國;in-land 內陸的
+=lat last|晚|英文自己的字|last 是 latest 縮短的
+lat-e 晚的;lat-er 後來;lat-t-er 後者的;lat-e-ly 最近;lat-est9 最新的;last 最後的
+=law|法律|英文自己的字
+law 法律;law-yer 律師;law-ful 合法的;law-suit 訴訟;law-mak-er 立法者;out-law 歹徒
+=lay lie|放、躺|英文自己的字|lie 是自己躺，lay 是把東西放下
+lie 躺;lay 放置;lay-er 一層;lay-out 版面設計
+=lead|帶路|英文自己的字
+lead 帶領;lead-er 領導者;lead-er-ship 領導力;mis-lead 誤導;lead-ing 主要的
+=learn lore|學|英文自己的字
+learn 學習;learn-ed 有學問的;learn-ing 學習;folk-lore 民間傳說
+=lend loan|借|英文自己的字
+lend 借出;loan 貸款
+=less les leas|較少|英文自己的字
+less 較少的;less-en 減少;leas-t 最少的;un9-less 除非;les-t 以免;none-the9-less 儘管如此
+=life live liv|活|英文自己的字|名詞是 f，動詞是 v
+life 生命;live 活、現場的;a6-live 活著的;live-ly 活潑的;liv-ing 活的、生計;live-l-i-hood 生計;live-stock 家畜;life-long 終身的;life-tim-e 一生;life-boat 救生艇;life-guard 救生員;life-styl-e 生活方式;wild-life 野生動物
+=light|光|英文自己的字|和拉丁文的 luc（光）是同源的親戚
+light 光;light-en 變亮、減輕;en-light-en 啟發;en-light-en-ment 啟發;light-ning9 閃電;high-light 強調;flash-light 手電筒;spot-light 聚光燈;light-house 燈塔;twi-light 暮光
+=like|一樣|英文自己的字|喜歡（like）本來是「合意、相合」
+like 像、喜歡;like-ly 可能的;like-l-i-hood 可能性;like-wis-e 同樣地;a6-like 相似的;un-like 不像;dis-like 不喜歡;child-like 天真的
+=lift loft|往上、空中|英文自己的字
+lift 舉起;loft-y 崇高的;shop-lift 在商店偷東西
+=lord lad loaf|麵包|英文自己的字|lord 本來是「看守麵包的人」，lady 是「揉麵包的人」
+loaf 一條麵包;lord 領主;lad-y 女士;land-lord 房東;land-lad-y 女房東
+=look|看|英文自己的字
+look 看;out-look 展望;over-look 忽略、俯瞰
+=los loos|鬆開、失去|英文自己的字
+los-e 失去;los-s 損失;los-er 輸家;loos-e 鬆的;loos-en 放鬆
+=love lov|愛|英文自己的字
+love 愛;love-ly 可愛的;lov-er 情人;be-lov-ed 心愛的
+=low|低|英文自己的字
+low 低的;low-er 較低的、降低;be9-low 在…下面
+=may might main|能力、力量|英文自己的字
+may 可以;may-be 也許;might 力量、可能;might-y 強大的;main 主要的;main-land 大陸;main-stream 主流
+=man wom|人|英文自己的字|woman 本來是 wife ＋ man
+man 人、男人;wom-an 女人;man-kind 人類;chair-man 主席;fire-man 消防員;fresh-man 大一新生;lay-man 外行人;sales-man 推銷員;spok-es9-man 發言人;fisher-man 漁夫;anchor-man 主播;sport-s-man 運動員
+=mid|中間|英文自己的字|和拉丁文的 medi（中間）是同源的親戚
+mid-dle9 中間;mid-st 中間;a6-mid 在…之中;a6-mid-st 在…之中;mid-night 午夜;mid-term 期中考;mid-day 正午
+=moon mon month|月亮|英文自己的字|一個月就是月亮圓缺一次；星期一是「月亮日」
+moon 月亮;month 月;month-ly 每月的;Mon-day 星期一;honey-moon 蜜月
+=more most|更多|英文自己的字
+more 更多的;most 最多的;most-ly 大多;more-over 此外;fur-ther9-more 此外;al-most 幾乎;ut-most 極度的
+=name|名字|英文自己的字|和拉丁文的 nomin（名字）是同源的親戚
+name 名字;name-ly 也就是;nick9-name 綽號
+=near neigh nex|近|英文自己的字|鄰居（neighbor）是「住在附近的人」
+near 近的;near-ly 幾乎;near-by 附近的;near-sight-ed 近視的;nex-t 下一個;neigh-bor9 鄰居;neigh-bor9-hood 鄰近地區
+=neck|脖子|英文自己的字
+neck 脖子;neck-lace 項鍊;neck-tie 領帶
+=night|夜|英文自己的字
+night 夜晚;mid-night 午夜;over-night 一夜之間;night-mare9 惡夢;night-in9-gale9 夜鶯
+=nos|鼻子|英文自己的字
+nos-e 鼻子;nos-tril 鼻孔
+=n no naught|不、沒有|英文自己的字|英文一大堆「不」都是 n 開頭
+no 不;no-t 不;n-one 一個也沒有;n-ever 從不;n-or 也不;n-either 兩者都不;no-thing 沒有東西;no-body 沒有人;no-where 沒有地方;naught-y 頑皮的
+=nut|堅果|英文自己的字
+nut 堅果;pea-nut 花生;wal9-nut 核桃;chest9-nut 栗子;dough-nut 甜甜圈;coco9-nut 椰子
+=one on lon onc an|一|英文自己的字|alone 是 all ＋ one；lonely 是 alone 掉了前面的 a
+one 一;onc-e 一次;on-ly 只有;al-one 獨自;lon-e 單獨的;lon-e-ly 寂寞的;lon-e-some 寂寞的;n-one 一個也沒有;an-other 另一個
+=out ut|外面|英文自己的字
+out 外面;out-er 外面的;out-side 外面;out-sid-er 局外人;out-door 戶外的;out-come 結果;out-put 產量;out-let 出口、暢貨中心;out-fit 全套服裝;out-law 歹徒;out-set 開端;out-ward 向外的;out-wards 向外;out-right 徹底的;out-skirt-s 郊外;out-stand-ing 傑出的;with-out 沒有;through-out 遍及;ut-t-er 完全的、說出;ut-most 極度的
+=over|在上面、過度|英文自己的字
+over 在…上面;over-all 整體的;over-come 克服;over-do 做得過火;over-eat 吃太多;over-flow 溢出;over-head 在頭頂上的;over-hear 無意中聽到;over-lap 重疊;over-look 忽略、俯瞰;over-night 一夜之間;over-sea-s 在國外;over-sleep 睡過頭;over-tak-e 超過;over-throw 推翻;over-whelm9 壓倒;over-work 過度工作;over-coat 大衣;more-over 此外
+=own ow ough|擁有、欠|英文自己的字|欠（owe）是「手上有別人的東西」
+own 擁有;own-er 擁有者;own-er-ship 所有權;ow-e 欠;ough-t 應該;co_own-er 共同擁有者
+=play|玩|英文自己的字
+play 玩、戲劇;play-er 選手;play-ful 愛玩的;play-ground 遊樂場;play-wright 劇作家
+=rain|雨|英文自己的字
+rain 雨;rain-y 下雨的;rain-bow 彩虹;rain-fall 降雨量
+=ris rais rear|升起、舉起|英文自己的字|rise 是自己升起，raise 是把東西舉起
+ris-e 上升;a9-ris-e 出現;rais-e 舉起、養育;rear 養育
+=read ridd|讀、猜|英文自己的字
+read 閱讀;read-er 讀者;ridd-le 謎語
+=rich|有錢|英文自己的字
+rich 富有的;rich-es 財富;en-rich 使豐富;en-rich-ment 豐富
+=rid road raid|騎、路|英文自己的字|路是「騎馬走的」，突襲（raid）是「騎馬去搶」
+rid-e 騎、乘;road 路;raid 突襲;rail-road 鐵路
+=right|對、直|英文自己的字|和拉丁文的 rect（直）是同源的親戚
+right 對的、右邊、權利;up-right 直立的;out-right 徹底的;copy-right 版權
+=rob|搶|英文自己的字|長袍（robe）本來是「搶來的衣服」
+rob 搶劫;rob-b-er 強盜;rob-b-ery 搶劫;rob-e 長袍;ward-rob-e 衣櫥
+=sea|海|英文自己的字
+sea 海;sea-gull 海鷗;sea-weed 海草;over-sea-s 在國外;sea-port 海港
+=see sight|看見|英文自己的字
+see 看見;sight 視力、景象;sight-see-ing 觀光;fore-see 預見;in-sight 洞察力;eye-sight 視力;near-sight-ed 近視的;short-sight-ed 短視的
+=seek sak|找、追求|英文自己的字|forsake 是「不再追求」
+seek 尋求;sak-e 緣故;for-sak-e 遺棄
+=self|自己|英文自己的字
+self 自己;self-ish 自私的;self_con-fid-ence 自信;self_esteem 自尊
+=sell sale sales|賣|英文自己的字
+sell 賣;sale 銷售、特價;sales-man 推銷員;sales-person 推銷員;whol-e-sale 批發的
+=sit seat set sett sadd|坐、放|英文自己的字|sit 是自己坐，set 是把東西放好
+sit 坐;seat 座位;set 放置、一組;sett-le 定居、解決;sett-le-ment 定居地、解決;sett-l-er 移民;set-t-ing 背景;set-back 挫折;up-set 難過的;out-set 開端;sadd-le 馬鞍;baby_sit 當臨時保母
+=short shar shir skir scor|切、剪短|英文自己的字|shirt 和 skirt 本來是同一個字，都是「剪短的衣服」；分數（score）是「刻一刀一刀來算」
+short 短的;short-en 縮短;short-age 短缺;short-ly 不久;short-s 短褲;short-coming 缺點;short_term 短期的;shar-e 分享、一份;shir-t 襯衫;skir-t 裙子;scor-e 分數
+=shoot shot shut|射、快速推|英文自己的字
+shoot 射擊;shot 射擊;shut 關上;shut-t-er 百葉窗、快門;shut-t-le 接駁車
+=side|旁邊|英文自己的字
+side 邊;be9-side 在旁邊;be9-side-s 此外;in-side 裡面;out-side 外面;a6-side 在旁邊;side-walk 人行道;along-side 在…旁邊;countr-y-side 鄉間
+=sing song|唱|英文自己的字
+sing 唱;sing-er 歌手;song 歌
+=sleep|睡|英文自己的字
+sleep 睡;a6-sleep 睡著的;sleep-y 想睡的;over-sleep 睡過頭
+=slid sled sleigh|滑|英文自己的字
+slid-e 滑;sled 雪橇;sled-ge 雪橇;sleigh 雪橇;land-slid-e 山崩;mud-slid-e 土石流
+=slip slop|滑|英文自己的字
+slip 滑倒;slip-p-er 拖鞋;slip-p-ery 滑的;slop-e 斜坡
+=speak speech spok|說|英文自己的字
+speak 說;speak-er 演講者、喇叭;speech 演講;loud-speak-er 擴音器;spok-es9-man 發言人;spok-es9-person 發言人
+=spell pel|說的話|英文自己的字
+spell 拼字、咒語;spell-ing 拼字;gos-pel 福音
+=spin spid|紡、轉|英文自己的字|蜘蛛是「紡絲的」
+spin 旋轉;spid-er 蜘蛛
+=spring|跳出來|英文自己的字|春天是植物「跳出來」，泉水是水「跳出來」
+spring 春天、泉水;off-spring 後代
+=stand stead|站|英文自己的字|和拉丁文的 sta（站）是同源的親戚
+stand 站;under-stand 了解;under-stand-able 可理解的;mis-under-stand 誤解;with-stand 抵抗;out-stand-ing 傑出的;stand-point 立場;stead-y 穩定的;in-stead 代替
+=stick stitch steak|刺、插住|英文自己的字|牛排（steak）是「插在棍子上烤的肉」
+stick 棍子、黏住;stick-y 黏的;stitch 縫;steak 牛排;lip-stick 口紅;chop-stick 筷子
+=stock|樹幹、存貨|英文自己的字
+stock 存貨、股票;stock-ing 長襪;live-stock 家畜
+=strong streng string|強、拉緊|英文自己的字
+strong 強壯的;streng-th 力量;streng-th-en 加強;string 細繩
+=strik strok streak|打、劃過|英文自己的字
+strik-e 打擊、罷工;strok-e 中風、一筆;streak 條紋
+=sun|太陽|英文自己的字
+sun 太陽;sun-n-y 晴朗的;Sun-day 星期日
+=swear swer|發誓|英文自己的字|answer 本來是「發誓反駁」
+swear 發誓、咒罵;an9-swer 回答
+=tak|拿|古北歐文 taka
+tak-e 拿;over-tak-e 超過;under-tak-e 承擔;mis-tak-e 錯誤
+=tell tale talk|說|英文自己的字|母音一直換：tell、tale、talk
+tell 告訴;tell-er 銀行櫃員;tale 故事;talk 說話;talk-at-ive 愛說話的
+=teach tok|指出來|英文自己的字|教是「指給人看」，token 是「用來表示的東西」
+teach 教;teach-er 老師;tok-en 代幣、象徵
+=ten teen|十|英文自己的字
+ten 十;teen 青少年;teen-age 青少年的;teen-ag-er 青少年;thir-teen 十三;four-teen 十四;fif-teen 十五;six-teen 十六;seven-teen 十七;eigh9-teen 十八;nine-teen 十九
+=think thank though|想|英文自己的字|謝謝（thank）是「把你想在心裡」
+think 想;though-t 想法;though-t-ful 體貼的;thank 感謝;thank-ful 感謝的
+=thr thir|三|英文自己的字
+thr-ee 三;thir-d 第三;thir-teen 十三;thir-ty 三十
+=through thorough thrill tril|穿過|英文自己的字|鼻孔（nostril）是「鼻子的洞」；thrill 是「刺穿」的感覺
+through 穿過;through-out 遍及;break-through 突破;thorough 徹底的;thrill 使興奮;thrill-er 驚悚片;nos-tril 鼻孔
+=throw thread|扭、丟|英文自己的字|本來是「扭」：線（thread）是扭出來的
+throw 丟;over-throw 推翻;thread 線
+=tim tid|時間|英文自己的字|潮水（tide）是照時間來的；tidy 本來是「準時的」
+tim-e 時間;tim-er 計時器;tid-e 潮水;tid-y 整齊的;any-tim-e 任何時候;some-tim-e 某個時候;some-tim-es 有時候;life-tim-e 一生;over-tim-e 加班;mean-tim-e 同時;pas-tim-e 消遣
+=town|城鎮|英文自己的字
+town 城鎮;down-town 市中心;home-town 家鄉
+=trad tread|踩、走過的路|英文自己的字|貿易是「常常走的那條路」
+trad-e 貿易;trad-er 商人;trad-ing 貿易;trad-e-mark 商標;tread 踩
+=tru trust truc tree|堅固、可靠|英文自己的字|像樹（tree）一樣站得穩，就是可靠
+tru-e 真的;tru-th 真相;tru-th-ful 誠實的;trust 信任;dis-trust 不信任;trust-worth-y 值得信賴的;tree 樹;truc-e 休戰
+=under|下面|英文自己的字
+under 在…下面;under-go 經歷;under-ground 地下的;under-line 畫底線;under-ly-ing 潛在的;under-min-e 暗中破壞;under-neath 在…底下;under-stand 了解;under-tak-e 承擔;under-wear 內衣
+=up|往上|英文自己的字
+up 往上;up-p-er 上面的;up-on 在…之上;up-bring-ing 教養;up-dat-e 更新;up-grad-e 升級;up-hold 維護;up-load 上傳;up-right 直立的;up-set 難過的;up-stairs 樓上;up-ward 向上的;up-wards 向上
+=wak watch|醒著、看守|英文自己的字|和拉丁文的 vig（醒著）是同源的親戚
+wak-e 醒來;a6-wak-e 醒著的;a6-wak-en 喚醒;wak-en 喚醒;watch 看、手錶
+=walk|走路|英文自己的字
+walk 走路;side-walk 人行道;jay9-walk 任意穿越馬路
+=war|戰爭|日耳曼語
+war 戰爭;war-fare 戰爭;war-r-ior9 戰士
+=ware|貨物、用品|英文自己的字
+ware 用品;ware-house 倉庫;hard-ware 硬體;soft-ware 軟體;glass-ware 玻璃器皿
+=warm|溫暖|英文自己的字
+warm 溫暖的;warm-th 溫暖;warm-ing 暖化
+=wat wet wash|水|英文自己的字
+wat-er 水;wat-er-fall 瀑布;wat-er-melon 西瓜;wat-er-tight 防水的;wet 濕的;wash 洗
+=way weigh wag|路、載運|英文自己的字|和拉丁文的 veh（載）是同源的親戚；weigh 本來是「抬起來」
+way 路、方法;a6-way 離開;al-way-s 總是;sub-way 地鐵;high-way 公路;free-way 高速公路;driv-e-way 車道;door-way 門口;hall-way 走廊;any-way 反正;weigh 秤重;weigh-t 重量;wag-on 四輪馬車
+=well wel weal|好|英文自己的字
+well 好好地;weal-th 財富;weal-th-y 富有的;wel-fare 福利;fare-well 告別
+=weav web|織|英文自己的字
+weav-e 編織;web 網;web-sit-e 網站
+=wed|結婚、立約|英文自己的字
+wed 結婚;wed-d-ing 婚禮;new-ly-wed 新婚的人
+=wid|寬|英文自己的字
+wid-e 寬的;wid-th 寬度;wid-en 加寬;wid-e-spread 普遍的
+=wild|野生|英文自己的字
+wild 野生的;wild-er9-ness 荒野;wild-life 野生動物
+=will|願意|英文自己的字|和拉丁文的 vol（意願）是同源的親戚
+will 將、意志;will-ing 願意的
+=wind|風|英文自己的字|窗戶（window）是「風的眼睛」（wind ＋ eye）
+wind 風;wind-y 風大的;wind-ow 窗戶;wind-shield 擋風玻璃
+=with|對著、跟|英文自己的字|本來是「對著」，所以 withstand 是「對著站」
+with 跟…一起;with-in 在…之內;with-out 沒有;with-draw 撤回、提款;with-stand 抵抗;with-hold 保留
+=work wright|工作、做|英文自己的字|劇作家（playwright）是「做戲的人」，不是 write
+work 工作;work-er 工人;work-shop 工作坊;home-work 功課;house-work 家事;fire-work 煙火;frame-work 架構;net-work 網路;over-work 過度工作;play-wright 劇作家
+=worth wor|值得、價值|英文自己的字|worship 是 worth ＋ ship，覺得對方很有價值
+worth 值得;worth-y 值得的;worth-whil-e 值得做的;wor-ship 崇拜;trust-worth-y 值得信賴的;not-e-worth-y 值得注意的
+=writ|寫|英文自己的字
+writ-e 寫;writ-er 作家;hand-writ-ing 筆跡
+=young youth|年輕|英文自己的字
+young 年輕的;youth 青春;youth-ful 年輕的;young-ster 年輕人
+*gl|發亮|記憶用：開頭的聲音一樣
+gl-ow 發光;gl-eam 閃爍;gl-itter 閃閃發光;gl-isten 閃耀;gl-are 刺眼的光、瞪;gl-ass 玻璃;gl-impse 瞥見;gl-ance 瞥一眼;gl-amour 魅力
+*sn|鼻子、嘴|記憶用：開頭的聲音一樣
+sn-eeze 打噴嚏;sn-ore 打鼾;sn-ort 噴鼻息;sn-iff 嗅;sn-arl 咆哮;sn-eer 冷笑;sn-ack 點心
+*wr|扭、彎|記憶用：開頭的聲音一樣，這幾個字的字源也都和「扭」有關
+wr-ing 擰;wr-ench 扭傷、扳手;wr-inkle 皺紋;wr-estle 摔角;wr-eath 花圈;wr-ist 手腕;wr-ong 錯的;wr-ap 包
+*cr|碎裂、擠壓的聲音|記憶用：開頭的聲音一樣
+cr-ack 裂開;cr-ash 撞毀;cr-unch 嘎吱地咬;cr-unchy 鬆脆的;cr-ush 壓碎;cr-umble 粉碎;cr-umb 碎屑;cr-isp 脆的;cr-ispy 酥脆的;cr-eak 發出嘎吱聲;cr-acker 薄脆餅乾
+*sw|擺動、揮動|記憶用：開頭的聲音一樣
+sw-ing 搖擺;sw-ay 搖動;sw-eep 掃;sw-im 游泳;sw-itch 開關、切換;sw-ift 迅速的
+*fl|快速動、飄動|記憶用：開頭的聲音一樣
+fl-ap 拍動;fl-ip 翻轉;fl-ick 輕彈;fl-icker 閃爍;fl-utter 飄動;fl-ing 扔;fl-ash 閃光;fl-ee 逃走
+*umble|含糊、搖晃、隆隆|記憶用：結尾的聲音一樣
+m-umble 含糊地說;gr-umble 抱怨;r-umble 隆隆作響;st-umble 絆倒;t-umble 跌倒;cr-umble 粉碎
+*ash|撞擊、快速|記憶用：結尾的聲音一樣
+cr-ash 撞毀;sm-ash 砸碎;cl-ash 衝突;spl-ash 濺起;d-ash 猛衝;sl-ash 砍;fl-ash 閃光;l-ash 鞭打
+*sl|滑、鬆垮|記憶用：開頭的聲音一樣
+sl-ide 滑;sl-ip 滑倒;sl-ope 斜坡;sl-ump 暴跌、倒下;sl-oppy 馬虎的;sl-ippery 滑的
+=hap happ|運氣、碰巧|英文自己的字|開心（happy）本來是「運氣好」；發生（happen）是「碰巧」
+happ-y 快樂的;happ-i-ness 快樂;un-happ-y 不快樂的;happ-en 發生;per-hap-s 或許
+=yard gard gart chard|圍起來的園子|英文自己的字
+yard 院子;gard-en9 花園;gard-en9-er 園丁;kinder9-gart-en9 幼稚園;or9-chard 果園;court-yard 庭院;vin-e-yard 葡萄園
+=craft|技術、船|英文自己的字
+craft 手工藝;hand-i-craft 手工藝;air-craft 飛行器;spac-e-craft 太空船;craft-s-man 工匠
+=ship equip|船|英文自己的字|裝備（equip）本來是「幫船裝好東西」
+ship 船;ship-ment 運送;equip 裝備;equip-ment 設備;spac-e-ship 太空船
+=bid|出價、命令|英文自己的字|forbid 是「命令你離開」
+bid 出價;for-bid 禁止
+=herd|一群牲口|英文自己的字
+herd 一群;shep-herd 牧羊人
+=net|網|英文自己的字
+net 網;net-work 網路;inter-net 網際網路
+=mak|做|英文自己的字
+mak-e 製造;mak-er 製造者;mak-e-up 化妝;law-mak-er 立法者;troubl-e-mak-er 惹麻煩的人
+=call|叫|英文自己的字
+call 叫、打電話;re-call 回想
+=fresh|新鮮|英文自己的字
+fresh 新鮮的;re-fresh 使恢復精神;re-fresh-ment 茶點;fresh-man 大一新生
+=sham|羞恥|英文自己的字
+sham-e 羞恥;sham-e-ful 可恥的;a9-sham-ed 感到羞愧的
+=whil|一段時間|英文自己的字
+whil-e 當…時;mean-whil-e 同時;a9-whil-e 片刻;worth-whil-e 值得做的
+=maid|少女|英文自己的字|美人魚（mermaid）的 mer 是「海」
+maid 女僕;maid-en 少女;mer9-maid 美人魚
+=pack|包|英文自己的字
+pack 打包;pack-age 包裹;pack-et 小包;back-pack 背包;un-pack 打開行李
+=scatter shatter|散開|英文自己的字|scatter 和 shatter 本來是同一個字
+scatter 散布;shatter 粉碎
+=slay slaugh|殺|英文自己的字
+slay 殺死;slaugh-ter9 屠殺
+=stretch straigh|拉直|英文自己的字|straight 本來是 stretch 的過去分詞
+stretch 伸展;straigh-t 直的;straigh-t-en 弄直;straigh-t-for-ward 直截了當的
+=stray|走失|英文自己的字
+stray 走失的;a9-stray 迷路
+=brew broth bread|發酵、煮|英文自己的字
+bread 麵包;brew 釀造、泡;broth 肉湯
+=doom deem|判斷、判決|英文自己的字|字尾 -dom（freedom、kingdom）也是它變來的
+deem 認為;doom 厄運
+=thie thef|偷|英文自己的字|名詞的 f 前面，母音變短
+thie-f 小偷;thef-t 偷竊
+=fold|摺|英文自己的字
+fold 摺疊;un-fold 展開;fold-er 資料夾
+=lock|鎖|英文自己的字
+lock 鎖;un-lock 打開;lock-er 置物櫃
+=forth ford|往前|英文自己的字|afford 本來是「把事情往前推、辦到」
+forth 往前;af9-ford 負擔得起;af9-ford-able 負擔得起的;forth-com-ing 即將到來的
+=gain|對面|英文自己的字
+a9-gain 再一次;a9-gain-st 反對、靠著
+=eve|傍晚、前夕|英文自己的字
+eve 前夕;eve-ning9 傍晚
+=god gos good|神|英文自己的字|再見（good-bye）是 God be with ye（神與你同在）縮短的；gossip 本來是「教父、教母」，熟人聚在一起就會聊天
+god 神;god-d-ess 女神;gos-sip9 八卦;good_bye 再見
+=thriv thrif|興旺|英文自己的字|省錢（thrift）才會興旺
+thriv-e 興旺;thrif-t 節儉;thrif-t-y 節儉的
+=quak|搖晃|英文自己的字
+quak-e 震動;earth-quak-e 地震
+=shad|影子|英文自己的字
+shad-e 陰涼處;shad-ow 影子;shad-y 陰涼的;over-shad-ow 使相形失色
+=slav|奴隸|英文自己的字|本來是指斯拉夫人（Slav），中世紀很多人被抓去當奴隸
+slav-e 奴隸;slav-ery 奴隸制度;en-slav-e 奴役
+=lot lott|籤|英文自己的字|以前用抽籤分東西，分到的那一份就是 lot
+lot 許多、一塊地;lott-ery 樂透;al-lot 分配
+=lodg lobb|小屋|日耳曼語；古法文 loge|經過古法文變成 loge
+lodg-e 投宿、小屋;lodg-ing 住處;lobb-y 大廳
+*cl|夾緊、抓住|記憶用：開頭的聲音一樣
+cl-ing 緊抓;cl-asp 緊握;cl-utch 抓緊;cl-amp 夾住;cl-ench 握緊;cl-ip 夾子;cl-imb 爬
+*str|細長、拉長|記憶用：開頭的聲音一樣
+str-ap 帶子;str-ip 長條、剝去;str-ipe 條紋;str-and 一縷;str-aw 稻草、吸管;str-oll 散步;str-ide 大步走
+*scr|刮、抓|記憶用：開頭的聲音一樣
+scr-atch 抓、刮;scr-ape 刮;scr-ub 擦洗;scr-ap 碎片;scr-amble 攀爬、炒蛋
+*spr|散開、噴出|記憶用：開頭的聲音一樣
+spr-ay 噴;spr-inkle 灑;spr-ead 散開;spr-awl 蔓延;spr-int 短跑衝刺
+*ump|鼓起來的一塊、撞|記憶用：結尾的聲音一樣
+b-ump 碰撞、腫塊;l-ump 腫塊;st-ump 樹樁;d-ump 丟棄;j-ump 跳;p-ump 抽水
+*ap|拍打的聲音|記憶用：結尾的聲音一樣
+cl-ap 拍手;sl-ap 打耳光;t-ap 輕拍;sn-ap 啪一聲折斷;fl-ap 拍動
+*ink|眨、閃|記憶用：結尾的聲音一樣
+bl-ink 眨眼;w-ink 眨一隻眼
+*irl url|轉圈|記憶用：結尾的聲音一樣
+wh-irl 旋轉;c-url 捲曲
+*sh|發抖、搖|記憶用：開頭的聲音一樣
+sh-ake 搖;sh-iver 發抖;sh-udder 打寒顫
+=cake cook|蛋糕|英文自己的字；荷蘭文 koek|cookie 是「小蛋糕」，和 cook（煮）沒有關係
+cake 蛋糕;cook-ie9 餅乾;pan9-cake 薄煎餅

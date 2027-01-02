@@ -116,7 +116,7 @@ const MERGE = (() => {
     const sum = (M, T, B = 0) => b ? Math.max(0, M + T - B) : Math.max(M, T);      /* 次數：兩台各自多出來的加在一起 */
     const day = (M, T, B) => M.map((n, i) => sum(n, T[i], B?.[i])), pair = (M, T, B) => M[0] === T[0] ? [M[0], sum(M[1], T[1], B?.[0] === M[0] ? B[1] : 0)] : M[0] > T[0] ? M : T, set = (M, T) => b ? M : T;      /* 設定：兩邊都改過，用手上這台的；第一次接上，用帳號裡的 */
     const conf = (M, T, B) => ({ n: one(B?.n, M.n, T.n, set), x: one(B?.x, M.x, T.x, pair), t: one(B?.t, M.t, T.t, pair) });
-    const o = { ...conf(m, t, b), c: map(b?.c, m.c, t.c, card), d: map(b?.d, m.d, t.d, day), g: map(b?.g, m.g, t.g, conf) }; for (const k of ['s', 'f', 'a', 'o', 'gone']) o[k] = one(b?.[k], m[k], t[k], set); return o;
+    const o = { ...conf(m, t, b), c: map(b?.c, m.c, t.c, card), d: map(b?.d, m.d, t.d, day), g: map(b?.g, m.g, t.g, conf) }; for (const k of ['s', 'f', 'a', 'o', 'w', 'gone']) o[k] = one(b?.[k], m[k], t[k], set); return o;
   }
 
   /* ---------- 練習題的作答：{ q 每一題, c 檢核表, last 上次讀到哪一節 } ---------- */
@@ -480,6 +480,89 @@ const FILES = (() => {
   }
   return { read };
 })();
+/* 字根：一個單字屬於哪幾個字根、怎麼拆、一堆單字怎麼照字根分組。只有計算，不碰畫面（tests/roots.mjs 直接測它）。
+   資料是 assets/cloze-roots.txt，由 src/roots.py 從 src/roots/ 產生，第一次用到才下載。畫面在 98-roots.js。 */
+const ROOTS = (() => {
+  const bare = s => s.replace(/\d/g, ''), cut = s => s.split(/[-_+]/), spell = s => bare(s).replace(/-/g, '').replace(/_/g, '-').replace(/\+/g, ' ');      /* in2-con-sist-ent → inconsistent；_ 是真的連字號，+ 是空格 */
+  const key = s => s.normalize('NFD').toLowerCase().replace(/[^a-z]/g, '');                                                                           /* 查字用：self-esteem、résumé、Monday 都只留小寫字母 */
+  let T = null, memo = new Map();
+
+  /* ---------- 讀資料 ---------- */
+  function parse(text) {
+    const pre = new Map(), suf = new Map(), com = new Map(), fams = [], at = new Map(); let part = '', F;
+    for (const l of text.split('\n')) {
+      if (!l) continue; if (l[0] === '#') { part = l.slice(1); continue } const p = l.split('|');
+      if (part === '字首') { const [h, v] = p[0].split(':'); for (const x of [h, ...v.split(' ')]) if (x) pre.set(x.replace('~', ''), { b: bare(h), t: bare(x.replace('~', '')), old: x[0] === '~', m: p[1], o: p[2] || '', n: p[3] || '' }) }
+      else if (part === '字尾') p[0].split(' ').forEach(x => suf.set(x, { m: p[2], o: p[1] })); else if (part === '其他') p[0].split(' ').forEach(x => com.set(x, { m: p[1], o: p[2] || '' }));
+      else if (l[0] === '=' || l[0] === '*') { const v = p[0].slice(1).split(' '); fams.push(F = { i: fams.length, aid: l[0] === '*', v, t: bare(v[0]), all: [...new Set(v.map(bare))], m: p[1], o: p[2], n: p[3] || '', w: [] }) }
+      else for (const x of l.split(';')) { const i = x.indexOf(' '), e = { F, n: F.w.length, s: x.slice(0, i), g: x.slice(i + 1) }, k = key(e.w = spell(e.s)); F.w.push(e); (at.get(k) || at.set(k, []).get(k)).push(e) }
+    }
+    T = { pre, suf, com, fams, at }; memo = new Map(); return T;
+  }
+
+  /* ---------- 查一個字 ---------- */
+  /* 卡片上的英文不一定只有一個字：拿掉括號、斜線後面的、前面的 to 和 a */
+  const main = w => w.replace(/[（(\[【].*?[)）\]】]/g, ' ').split(/[/／,，;；、~…]|\bor\b/)[0].trim().replace(/^(to|be|a|an|the)\s+(?=\S)/i, '').replace(/\s+/g, ' ');
+  /* 表裡沒有的，看是不是表裡的字加了字尾或字首：[字尾, 換回去的字母, 剩下至少幾個字母]。太短的不猜，才不會把 recent 當成 re- ＋ cent */
+  const ENDS = [['s', '', 3], ['es', '', 3], ['ies', 'y', 3], ['ed', '', 3], ['ed', 'e', 3], ['ied', 'y', 3], ['ing', '', 3], ['ing', 'e', 3], ['ly', '', 4], ['ily', 'y', 4], ['ally', '', 4], ['ably', 'able', 4], ['ibly', 'ible', 4], ['ness', '', 3], ['iness', 'y', 3], ['less', '', 3], ['ful', '', 3], ['iful', 'y', 3], ['ment', '', 4], ['er', '', 5], ['er', 'e', 5], ['or', '', 5], ['or', 'e', 5], ['able', '', 4], ['able', 'e', 4], ['ability', 'able', 4], ['ibility', 'ible', 4], ['ity', '', 5], ['ity', 'e', 5], ['al', '', 5], ['al', 'e', 5], ['ive', '', 5], ['ive', 'e', 5], ['ion', '', 5], ['ion', 'e', 5], ['ation', '', 5], ['ation', 'e', 5], ['ization', 'ize', 5], ['ize', '', 5], ['ism', '', 5], ['ist', '', 5], ['ship', '', 4], ['hood', '', 4]];
+  const HEADS = [['un', 4], ['non', 4], ['dis', 4], ['mis', 4], ['over', 4], ['under', 4], ['inter', 4], ['super', 4], ['anti', 4], ['self', 4], ['semi', 4], ['multi', 4], ['sub', 5], ['pre', 5], ['re', 6]];
+  function look(k, deep = 2, need = 0) {      /* need：表裡那個字至少要幾個字母 */
+    const e = k.length >= need && T.at.get(k); if (e) return e.map(x => ({ F: x.F, n: x.n, s: x.s })); if (!deep || k.length < 5) return null;
+    for (const [end, back, min] of ENDS) {
+      if (!k.endsWith(end)) continue; const stem = k.slice(0, -end.length); if (stem.length < min) continue;
+      const h = look(stem + back, deep - 1, need) || (!back && /([b-df-hj-np-tv-z])\1$/.test(stem) && stem.length > 3 && look(stem.slice(0, -1), deep - 1, need)); if (h) return h.map(x => ({ ...x, n: x.n + .5, s: join(x.s, stem) + '-' + end }));
+    }
+    for (const [x, min] of HEADS) if (k.startsWith(x) && k.length - x.length >= min) { const h = look(k.slice(x.length), deep - 1, min); if (h) return h.map(y => ({ ...y, n: y.n + .5, s: x + '-' + y.s })) }
+    return null;
+  }
+  /* 把原來那個字的拆法改成新的拼法：describe 的 de-scrib-e 遇到 describing，變成 de-scrib */
+  function join(s, stem) {
+    const out = []; let left = stem; for (const x of cut(s)) { const t = key(bare(x)); let i = 0; while (i < t.length && t[i] === left[i]) i++; if (!i) break; out.push(i === t.length ? x : left.slice(0, i) + (/\d/.test(x) ? x.slice(-1) : '')); left = left.slice(i); if (i < t.length) break }
+    if (left) out.push(left + '9'); return out.join('-');
+  }
+  /* 傳回 { l: [{ F 字根, n 在那一組裡的位置, s 拆法 }…] }；查不到是 null。真的字根優先，只有聲音像的（記憶用）沒有別的才用 */
+  function of(w) {
+    if (!T) return null; const c = memo.get(w); if (c !== undefined) return c; const m = main(w), h = m && m.length < 40 ? look(key(m), /\s/.test(m) ? 0 : 2) : null, real = h?.filter(x => !x.F.aid), l = real?.length ? real : h;
+    const r = l ? { l } : null; memo.set(w, r); return r;
+  }
+
+  /* ---------- 怎麼拆 ---------- */
+  /* 每一段：{ t 拼法, k 種類（p 字首、r 字根、s 字尾、c 別的字、'' 沒有單獨的意思）, m 意思, o 來源或詞性, n 怎麼變來的 } */
+  function parts(h) {
+    const { s, F: first } = h.l[0], S = cut(s), fs = h.l.filter(x => x.s === s).map(x => x.F), got = new Map(); if (first.aid) return [];
+    for (const F of fs) { const i = S.findIndex((x, i) => !got.has(i) && F.v.includes(x.toLowerCase())); if (i >= 0) got.set(i, F) } const a = Math.min(...got.keys()), z = Math.max(...got.keys());
+    return S.map((x, i) => {
+      const t = bare(x), v = x.toLowerCase(), F = got.get(i); if (F) return { t, k: 'r', m: F.m, o: F.o, n: '', F }; if (x.endsWith('9')) return { t, k: '', m: '' };
+      const P = i < z && (t.length > 1 || S.slice(0, i).every(y => T.pre.has(y.toLowerCase()))) && T.pre.get(v), Z = i > a && T.suf.get(v), C = T.com.get(v);      /* 只有一個母音的（acr-o-bat 的 o），前面全部都是字首才算字首，不然只是連接用的 */
+      if (P) return { t, k: 'p', m: P.m, o: P.o, n: [P.t !== P.b && `原形是 ${P.b}-，${P.old ? '後來變成' : `在 ${S[i + 1][0]} 前面寫成`} ${P.t}-`, P.n].filter(Boolean).join('；') };
+      return Z ? { t, k: 's', m: Z.m, o: Z.o, n: '' } : C ? { t, k: 'c', m: C.m, o: C.o, n: '' } : { t, k: '', m: '' };
+    });
+  }
+
+  /* 卡片上的英文裡，哪一段是這個字根：[從第幾個字, 到第幾個字]。x 是 of() 裡的一筆 */
+  function span(w, x) {
+    const m = main(w), o = w.indexOf(m), S = cut(x.s), i = S.findIndex(y => x.F.v.includes(y.toLowerCase())), a = S.slice(0, i).reduce((n, y) => n + key(bare(y)).length, 0), z = a + key(bare(S[i])).length, at = [];
+    for (let j = 0; j < m.length; j++) if (key(m[j])) at.push(o + j); return o < 0 || at[z - 1] === undefined ? null : [at[a], at[z - 1] + 1];
+  }
+
+  /* ---------- 分組 ---------- */
+  const by = { n: (a, b) => b.l.length - a.l.length || name(a, b), a: (a, b) => name(a, b) }, name = (a, b) => a.F.t < b.F.t ? -1 : a.F.t > b.F.t ? 1 : a.F.i - b.F.i;
+  /* list 是任何東西，word 取出它的英文。傳回 { fams: [{ F, l }…] 一個字有兩個字根就兩邊都放, aid 記憶用的那幾組, rest 查不到的單字, ph 片語 } */
+  function group(list, word, how = 'n') {
+    const G = new Map(), rest = [], ph = [];
+    for (const x of list) { const w = word(x), h = of(w); if (!h) (/\s/.test(main(w)) ? ph : rest).push(x); else for (const y of h.l) (G.get(y.F) || G.set(y.F, []).get(y.F)).push([y.n, x]) }
+    const all = [...G].map(([F, l]) => ({ F, l: l.sort((a, b) => a[0] - b[0]).map(x => x[1]) })).sort(by[how]); return { fams: all.filter(g => !g.F.aid), aid: all.filter(g => g.F.aid), rest, ph };
+  }
+  /* 排成一列，背的時候用：每張只出現一次，放在字最多的那一組 */
+  function line(list, word, how = 'n') {
+    const g = group(list, word, how), size = new Map(), home = new Map(); [...g.fams, ...g.aid].forEach(x => { for (const c of x.l) if (!home.has(c) || x.l.length > size.get(home.get(c))) home.set(c, x.F); size.set(x.F, x.l.length); });
+    return [...g.fams, ...g.aid].flatMap(x => x.l.filter(c => home.get(c) === x.F)).concat(g.rest, g.ph);
+  }
+
+  /* ---------- 下載 ---------- */
+  let wait; const load = () => T ? Promise.resolve(T) : wait ??= fetch(document.documentElement.dataset.roots).then(r => r.ok ? r.text() : Promise.reject(Error(r.status))).then(parse).catch(e => { wait = null; throw e });
+  return { parse, load, of, parts, span, group, line, main, key, spell, by, get on() { return !!T }, get fams() { return T ? T.fams : [] } };
+})();
 /* 存在這台裝置上的東西。三種：
    NOTE  localStorage 的一筆紀錄（作答、單字卡的進度）
    STORE 匯入的單字，在 IndexedDB，一組一筆：{ id, name, at 建立的時間, up 最後修改, g: [小組名稱], c: [[代號, 第幾個小組, 英文, 音標／詞性, 中文, 例句, 例句翻譯, 備註], …] }。全部是純文字，例句裡的 ==…== 是這個單字的位置
@@ -691,16 +774,16 @@ const COVER = (() => {
 /* 單字卡：每天的份量、背的時候蓋住整個畫面的卡片、「單字卡」那一頁（#sP）。
    卡片分成一組一組：第一組是各節的片語（直接讀 .ph>li，由 build.py 產生），其他是匯入的（內容在 08-store.js，匯入的畫面在 98-import.js）。
    下次什麼時候再出現由 05-srs.js 算。進度存在 localStorage 的 cloze-p，和作答紀錄分開。app.js 換頁時呼叫 CARDS.show()。
-   範圍寫成一個字串：'' 全部、'ph' 一組、'ph/31' 一組裡的一個小組（片語的小組就是節次）。 */
+   範圍寫成一個字串：'' 全部、'own' 全部匯入的、'ph' 一組、'ph/31' 一組裡的一個小組（片語的小組就是節次）。 */
 const CARDS = (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const KEY = document.documentElement.dataset.key, MINE = KEY + '-p', PH = 'ph';
   const AHEAD = 20;                     /* 沒有別的卡時，20 分鐘內要出現的學習卡先拿出來，和 Anki 一樣 */
   const SOLID = 7;                      /* 間隔幾天以上算「記牢了」 */
   const today = () => SRS.dayOf(Date.now());
-  /* c 每張卡的紀錄、d 每天 [新的, 複習, 按重來]、s 先背哪些片語、f 卡片正面、a 自動唸、h 用過朗讀、v 牌組改過幾次、gone 學測片語刪掉了（內容在各節裡，進度留著，隨時放得回來）、o 一次背全部的順序（r 打散、o 照順序）、z 刪掉了、還沒告訴雲端的牌組、u 同步用的記號（見 99-cloud.js）。
+  /* c 每張卡的紀錄、d 每天 [新的, 複習, 按重來]、s 先背哪些片語、f 卡片正面、a 自動唸、h 用過朗讀、v 牌組改過幾次、gone 學測片語刪掉了（內容在各節裡，進度留著，隨時放得回來）、o 一次背全部的順序（r 打散、o 照順序、g 照字根）、w 每天新單字的順序（o 照加入的順序、g 照字根）、z 刪掉了、還沒告訴雲端的牌組、u 同步用的記號（見 99-cloud.js）。
      每一組各有 n 每天新的、x [哪一天, 多加幾個]、t [哪一天, 已經拿了幾個]：片語的放在最外層，匯入的放在 g[組的代號] */
-  const blank = () => ({ c: {}, d: {}, x: [0, 0], t: [0, 0], n: 20, g: {}, s: 'all', f: 'en', a: '0', gone: 0, o: 'r' }), mem = { ...blank(), t: undefined, h: 0, v: 0 }; let full = false;
+  const blank = () => ({ c: {}, d: {}, x: [0, 0], t: [0, 0], n: 20, g: {}, s: 'all', f: 'en', a: '0', gone: 0, o: 'r', w: 'o' }), mem = { ...blank(), t: undefined, h: 0, v: 0 }; let full = false;
   const book = NOTE(MINE, mem, (b, m, t) => ({ ...MERGE.cards(b && { ...blank(), ...b }, m, { ...blank(), ...t }), h: m.h || t.h, v: Math.max(m.v, t.v || 0), z: { ...t.z, ...m.z }, u: t.u }));
   const load = () => { book.read(); mem.t ??= [today(), mem.d[today()]?.[0] || 0] }; load();
   const save = () => { try { book.write(); full = false } catch (e) { full = true } CLOUD.touch() };
@@ -713,11 +796,14 @@ const CARDS = (() => {
   /* 匯入的：照檔案裡的順序。存的是純文字，要用的時候才變成 HTML */
   function dress(D) {
     const cards = D.c.map(([u, n, ...own]) => ({ u, k: D.id, n: String(n), own, y: '', s: voice.get(own[0]) ? [voice.get(own[0])] : [], get w() { return esc(own[0]) }, get p() { return esc(own[1]) }, get m() { return esc(own[2]) }, get e() { return esc(own[3]).replace(/==(.+?)==/g, '<mark>$1</mark>') }, get t() { return esc(own[4]) }, get x() { return esc(own[5]) } })), used = new Set(cards.map(c => c.n));
-    return { id: D.id, name: D.name, cards, order: cards, groups: D.g.map((name, n) => ({ n: String(n), name })).filter(g => used.has(g.n)) };
+    return { id: D.id, name: D.name, cards, order: mem.w === 'g' && ROOTS.on ? ROOTS.line(cards, word) : cards, groups: D.g.map((name, n) => ({ n: String(n), name })).filter(g => used.has(g.n)) };
   }
+  const word = c => c.own[0];
   const own = new Map(); let decks = [BASE], all = phrases, seen = 0, lost = false;
   const rebuild = () => { decks = [...(mem.gone ? [] : [BASE]), ...[...own.values()].sort((a, b) => a.at - b.at).map(dress)]; all = decks.flatMap(D => D.cards) };
   const fetchOwn = () => STORE.all().then(l => { own.clear(); l.forEach(D => own.set(D.id, D)); lost = false; seen = mem.v; rebuild() }, () => { lost = true }).then(() => refresh()); let loaded;
+  /* 每天新的要照字根出現時，先把字根資料拿好；拿不到就照加入的順序，不擋著 */
+  let asked = 0; const sorted = () => { if (mem.w !== 'g' || !own.size || ROOTS.on || Date.now() - asked < 60e3) return null; asked = Date.now(); return Promise.race([ROOTS.load().then(() => { rebuild(); refresh() }, () => { }), new Promise(ok => setTimeout(ok, 3000))]) };
   const deckOf = k => decks.find(D => D.id === k), of = n => phrases.filter(c => c.n === n);
 
   const rec = c => mem.c[c.u];
@@ -767,12 +853,13 @@ const CARDS = (() => {
   const hint = w => w.replace(/[A-Za-z]+(?:'s)?(?:-ing)?|[&<>]/g, x => /^[&<>]$/.test(x) ? esc(x) : /^(V|V-ing|sb|sth|one's)$/.test(x) ? x : `<span class="fc-l">${x[0]}${'<i></i>'.repeat(x.replace(/'s$/, '').length - 1)}</span>`);      /* 中文 → 英文：只給每個字的第一個字母 */
   const holes = e => e.replace(/<mark>(.*?)<\/mark>/g, (_, x) => `<span class="blank e" style="min-width:${Math.max(2.4, x.length * .52).toFixed(1)}em"></span>`);
   const place = c => { const D = deckOf(c.k), g = D.groups.find(g => g.n === c.n); return c.own ? esc(D.name) + (D.groups.length > 1 && g ? '　' + esc(g.name) : '') : `第 ${c.n} 節　${g.name}` };
+  const rootOf = c => { const h = ROOTS.of(c.own[0]); return h ? ROOTVIEW.how(h) : '' };      /* 匯入的單字：in- 往內 ＋ spect 看 */
   function face(c, f, open) {
     if (f === 'cz' && !c.e.includes('<mark>')) f = 'zh'; if (f === 'zh' && !c.m) f = 'en';      /* 匯入的不一定有例句：例句填空改成看中文想英文 */
     const [W, , M, , , X] = c.own || [], big = !c.own ? '' : W.length > 60 ? ' l2' : W.length > 24 ? ' l1' : '', many = (s, n) => s && (s.includes('\n') || s.length > n) ? ' lg' : '', P = (k, h, c = '') => h ? `<p class="${k}${c}">${h}</p>` : '';      /* 匯入的可能很長：字縮小、靠左 */
-    const w = P('fc-w en', c.w + sayBtn(c, 'w', c.own ? '唸單字' : '唸片語'), big), p = P('fc-p', c.p), y = P('fc-y', c.y), m = P('fc-m', c.m, many(M, 40)), t = P('fc-t', c.t), x = P('fc-x', c.x, many(X, 56)), e = c.e ? P('fc-e en', c.e + sayBtn(c, 'e', '唸例句')) : '';
+    const w = P('fc-w en', c.w + sayBtn(c, 'w', c.own ? '唸單字' : '唸片語'), big), p = P('fc-p', c.p), y = P('fc-y', c.y), m = P('fc-m', c.m, many(M, 40)), t = P('fc-t', c.t), x = P('fc-x', c.x, many(X, 56)), R = open && c.own ? P('fc-r', rootOf(c)) : '', e = c.e ? P('fc-e en', c.e + sayBtn(c, 'e', '唸例句')) : '';
     const clue = !open && (!W || READ.latin(W)) ? `<p class="fc-h en" aria-label="開頭的字母">${hint(W ?? c.w)}</p>` : '';
-    const [q, a] = f === 'zh' ? [m + clue, w + p + y + e + t + x] : f === 'cz' ? [(open ? e : P('fc-e en', holes(c.e))) + t, w + p + y + m + x] : [w + p, y + m + e + t + x];
+    const [q, a] = f === 'zh' ? [m + clue, w + p + R + y + e + t + x] : f === 'cz' ? [(open ? e : P('fc-e en', holes(c.e))) + t, w + p + R + y + m + x] : [w + p, y + m + R + e + t + x];
     return `<div class="fc fc-${f}"><div class="fc-q">${q}</div>${open ? `<div class="fc-a">${a}<p class="fc-s">${place(c)}</p></div>` : ''}</div>`;
   }
 
@@ -783,7 +870,7 @@ const CARDS = (() => {
     const box = document.createElement('div'); box.className = 'ses' + (x.run ? ' all' : ''); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', name);
     box.innerHTML = '<header class="ses-top"><button type="button" class="ses-x" aria-label="結束"></button><p class="ses-n"></p><button type="button" class="ses-u" aria-label="回到上一張" disabled></button><i class="ses-p"></i></header><div class="ses-card" aria-live="polite"></div><footer class="ses-act"></footer>';
     LAYER.open(box, () => { hush(); ses = null; refresh(); CLOUD.soon() }); ses = { box, undo: [], ...x };
-    $('.ses-x', box).addEventListener('click', LAYER.close); $('.ses-u', box).addEventListener('click', undo);
+    $('.ses-x', box).addEventListener('click', LAYER.close); $('.ses-u', box).addEventListener('click', undo); if (own.size) ROOTS.load().then(() => { if (ses?.stage === 'back' && ses.box === box) draw(true, true) }, () => { });
     box.addEventListener('click', e => { if (!ses) return; const b = e.target.closest('[data-say]'); if (b) { e.stopPropagation(); speak(ses.c, b.dataset.say); return } if (ses.stage === 'front' && e.target.closest('.ses-card')) flip() });
     ask();
   }
@@ -809,9 +896,9 @@ const CARDS = (() => {
     const at = !c ? -1 : !rec(c) ? 0 : rec(c)[0] === 2 ? 2 : 1, rest = count[0] + count[1] + count[2];
     N.innerHTML = ['新的', '學習中', '複習'].map((t, i) => `<span class="${'nlr'[i]}${i === at ? ' on' : ''}"><b class="num">${count[i]}</b>${t}</span>`).join(''); bar(ses.n / Math.max(1, ses.n + rest));
   }
-  function draw(open) {
-    const { box, c } = ses; top(); const card = $('.ses-card', box), was = open && $('.fc-q', card)?.getBoundingClientRect().top; card.innerHTML = face(c, mem.f, open); card.scrollTop = 0; mark(on);
-    if (open && !Cloze.still.matches) { const q = $('.fc-q', card), dy = was - q.getBoundingClientRect().top; q.animate?.([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 340, easing: 'cubic-bezier(.22,.61,.21,1)' }) }      /* 翻面時，正面的字滑到上面，答案在下面出現 */
+  function draw(open, still) {
+    const { box, c } = ses; top(); const card = $('.ses-card', box), was = open && !still && $('.fc-q', card)?.getBoundingClientRect().top; card.innerHTML = face(c, mem.f, open); card.scrollTop = 0; mark(on);
+    if (open && !still && !Cloze.still.matches) { const q = $('.fc-q', card), dy = was - q.getBoundingClientRect().top; q.animate?.([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 340, easing: 'cubic-bezier(.22,.61,.21,1)' }) }      /* 翻面時，正面的字滑到上面，答案在下面出現 */
   }
   function ask(c = ses.run ? card(ses.run.q[0]) : pick()) {
     hush(); if (!c) return ses.run ? finish() : end(); ses.c = c; ses.stage = 'front'; draw(false); if (ses.run) warm(...ses.run.q.slice(0, 4).map(card)); else { const p = piles(ses.s); warm(c, ...[...p.N.values()].flatMap(n => n.slice(0, 2)), ...p.R.slice(0, 2)) } const act = $('.ses-act', ses.box);
@@ -856,9 +943,10 @@ const CARDS = (() => {
   }
   /* ---------- 一次背全部 ----------
      選好範圍，每一張都背到，不管每天幾個、也不管時間到了沒。按「不熟」的隔幾張再出現，記得了才算過。結果也算進進度，規則在 SRS.pass。
-     還沒背完的存在 localStorage 的 cloze-r，離開再回來可以接著背：{ s 範圍, t 範圍的名稱, n 一共幾張, q 剩下的代號（第一個就是現在這張）, bad 按過不熟的 } */
+     還沒背完的存在 localStorage 的 cloze-r，離開再回來可以接著背：{ s 範圍, t 範圍的名稱, n 一共幾張, q 剩下的代號（第一個就是現在這張）, bad 按過不熟的 }。
+     只背一個字根的那幾張時多一個 once：不存，才不會把上次還沒背完的蓋掉 */
   const RUN = KEY + '-r', GAP = 8, card = u => all.find(c => c.u === u), busy = d => due(d, true);
-  const keep = r => { try { if (r) localStorage.setItem(RUN, JSON.stringify(r)); else localStorage.removeItem(RUN) } catch (e) { full = true } };
+  const keep = r => { if (r?.once) return; try { if (r) localStorage.setItem(RUN, JSON.stringify(r)); else localStorage.removeItem(RUN) } catch (e) { full = true } };
   /* 上次沒背完的。牌組可能刪掉了、單字可能改過，找不到的就跳過 */
   function rest() {
     let r; try { r = JSON.parse(localStorage.getItem(RUN)) } catch (e) { } if (!r) return null; const has = new Map(all.map(c => [c.u, c])), q = r.q.filter(u => has.has(u) && rec(has.get(u))?.[0] !== 9);
@@ -866,23 +954,30 @@ const CARDS = (() => {
   }
   /* 範圍裡的卡。f：x 還沒背的、b 背過的、w 不熟的（忘過、按過困難、正在學的）。按過「早就會了」的都不算；ph/past 是考過的片語 */
   const WHICH = [['', '全部'], ['x', '還沒背的'], ['b', '背過的'], ['w', '不熟的']];
-  const pool = (s = '', f = '') => { const [k, g] = s.split('/'); return all.filter(c => { const r = rec(c); return (!k || c.k === k) && (!g || (g === 'past' ? c.past : c.n === g)) && r?.[0] !== 9 && (f === 'x' ? !r : f === 'b' ? !!r : f === 'w' ? !!r && (r[6] > 0 || r[0] !== 2 || r[3] < 250) : true) }) };
+  const within = (s = '') => { const [k, g] = s.split('/'); return all.filter(c => (!k || c.k === k || (k === 'own' && c.own)) && (!g || (g === 'past' ? c.past : c.n === g))) };
+  const pool = (s, f = '') => within(s).filter(c => { const r = rec(c); return r?.[0] !== 9 && (f === 'x' ? !r : f === 'b' ? !!r : f === 'w' ? !!r && (r[6] > 0 || r[0] !== 2 || r[3] < 250) : true) });
   /* 範圍的選單：全部牌組 → 每一組 → 裡面的小組 */
-  const ranges = () => [...(decks.length > 1 ? [['', '全部牌組', 0]] : []), ...decks.flatMap(D => [[D.id, D.name, 0], ...(D === BASE ? [['ph/past', '考過的片語', 1]] : []), ...(D.groups.length > 1 ? D.groups.map(g => [`${D.id}/${g.n}`, D === BASE ? `第 ${g.n} 節　${g.name}` : g.name || '沒有名稱', 1]) : [])])];
-  function choose(s) {
-    if (ses || !decks.length) return; load(); const R = rest(), b = LAYER.sheet('一次背全部'), L = ranges(), seg = (id, name, items) => `<div class="al-r"><span id="al-${id}">${name}</span><div class="seg" role="group" aria-labelledby="al-${id}" data-al="${id}">${items.map(([v, t]) => `<button type="button" data-w="${v}">${t}</button>`).join('')}</div></div>`; let f = '';
+  const ranges = () => [...(decks.length > 1 ? [['', '全部牌組', 0]] : []), ...(own.size > 1 && !mem.gone ? [['own', '全部匯入的單字', 0]] : []), ...decks.flatMap(D => [[D.id, D.name, 0], ...(D === BASE ? [['ph/past', '考過的片語', 1]] : []), ...(D.groups.length > 1 ? D.groups.map(g => [`${D.id}/${g.n}`, D === BASE ? `第 ${g.n} 節　${g.name}` : g.name || '沒有名稱', 1]) : [])])];
+  /* how：從「照字根排列」進來的，先幫他選好照字根，只用這一次，不改掉平常選的順序 */
+  function choose(s, how) {
+    if (ses || !decks.length) return; load(); let o = how || mem.o; const R = rest(), b = LAYER.sheet('一次背全部'), L = ranges(), seg = (id, name, items) => `<div class="al-r"><span id="al-${id}">${name}</span><div class="seg" role="group" aria-labelledby="al-${id}" data-al="${id}">${items.map(([v, t]) => `<button type="button" data-w="${v}">${t}</button>`).join('')}</div></div>`; let f = '';
     $('.sh-in', b).innerHTML = (R ? `<div class="al-last"><p><b>上次還沒背完</b><span>${esc(R.t)}。背過 ${R.n - R.q.length} 張，還有 ${R.q.length} 張。</span></p><button type="button" class="btn">接著背</button></div>` : '')
-      + `<div class="al-r"><label for="al-s">範圍</label><select id="al-s">${L.map(([v, t, sub]) => `<option value="${v}">${sub ? '　' : ''}${esc(t)}（${pool(v).length} 張）</option>`).join('')}</select></div>${seg('f', '要背哪些', WHICH)}${seg('o', '順序', [['r', '打散'], ['o', '照順序']])}
+      + `<div class="al-r"><label for="al-s">範圍</label><select id="al-s">${L.map(([v, t, sub]) => `<option value="${v}">${sub ? '　' : ''}${esc(t)}（${pool(v).length} 張）</option>`).join('')}</select></div>${seg('f', '要背哪些', WHICH)}${seg('o', '順序', [['r', '打散'], ['o', '照順序'], ['g', '照字根']])}
 <p class="im-p">範圍裡的每一張都會背到，不受每天幾個的限制。按「不熟」的，隔幾張會再出現，到記得為止。</p><p class="im-p">結果會算進進度：記得的過幾天再複習，不熟的這幾天就會再看到。背到一半可以離開，下次接著背。</p>`;
-    $('.ses-act', b).innerHTML = `<button type="button" class="btn${R ? ' ghost' : ''}"></button>`; const sel = $('select', b), go = $('.ses-act .btn', b); sel.value = L.some(x => x[0] === s) ? s : L[0][0];
-    const show = () => { const n = pool(sel.value, f).length; go.disabled = !n; go.textContent = n ? `${R ? '重新開始' : '開始'}，一共 ${n} 張` : '沒有這種卡片'; $$('.seg button', b).forEach(x => x.setAttribute('aria-pressed', String(x.dataset.w === (x.parentNode.dataset.al === 'f' ? f : mem.o)))) };
-    sel.addEventListener('change', show); $$('.seg button', b).forEach(x => x.addEventListener('click', () => { if (x.parentNode.dataset.al === 'f') f = x.dataset.w; else { mem.o = x.dataset.w; save() } show() }));
-    go.addEventListener('click', () => sweep(pool(sel.value, f), sel.value, L.find(x => x[0] === sel.value)[1] + (f ? '，' + WHICH.find(x => x[0] === f)[1] : ''), mem.o === 'r')); $('.al-last .btn', b)?.addEventListener('click', () => frame('一次背全部', { run: R }));
+    $('.ses-act', b).innerHTML = `<p class="im-err al-no" role="alert"></p><button type="button" class="btn${R ? ' ghost' : ''}"></button>`; const sel = $('select', b), go = $('.ses-act .btn', b); sel.value = L.some(x => x[0] === s) ? s : L[0][0];
+    const some = () => !!own.size && !sel.value.startsWith(PH), now = () => o === 'g' && !some() ? 'o' : o;      /* 片語沒有字根，照順序 */
+    const show = () => { const n = pool(sel.value, f).length; $('.al-no', b).textContent = ''; $('[data-w=g]', b).disabled = !some(); go.disabled = !n; go.textContent = n ? `${R ? '重新開始' : '開始'}，一共 ${n} 張` : '沒有這種卡片'; $$('.seg button', b).forEach(x => x.setAttribute('aria-pressed', String(x.dataset.w === (x.parentNode.dataset.al === 'f' ? f : now())))) };
+    sel.addEventListener('change', show); $$('.seg button', b).forEach(x => x.addEventListener('click', () => { if (x.parentNode.dataset.al === 'f') f = x.dataset.w; else { o = mem.o = x.dataset.w; save() } show() }));
+    go.addEventListener('click', async () => {
+      if (now() === 'g' && !ROOTS.on) { go.disabled = true; try { await ROOTS.load() } catch (e) { } if (!b.isConnected) return; go.disabled = false; if (!ROOTS.on) { $('.al-no', b).textContent = '讀不到字根資料。連上網路再試一次，或先選別的順序。'; return } }
+      sweep(pool(sel.value, f), sel.value, L.find(x => x[0] === sel.value)[1] + (f ? '，' + WHICH.find(x => x[0] === f)[1] : ''), now());
+    }); $('.al-last .btn', b)?.addEventListener('click', () => frame('一次背全部', { run: R }));
     LAYER.open(b); show(); $('.al-last .btn', b)?.focus({ preventScroll: true }) ?? $('.ses-x', b).focus({ preventScroll: true });
   }
-  function sweep(cards, s, t, mix) {
-    const q = cards.map(c => c.u); if (mix) for (let i = q.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [q[i], q[j]] = [q[j], q[i]] }
-    const run = { s, t, n: q.length, q, bad: [] }; keep(run); frame('一次背全部', { run });
+  /* how：r 打散、o 照順序、g 照字根。片語沒有字根，放在最後 */
+  function sweep(cards, s, t, how, once) {
+    if (how === 'g' && ROOTS.on) cards = [...ROOTS.line(cards.filter(c => c.own), word, ROOTVIEW.order), ...cards.filter(c => !c.own)]; const q = cards.map(c => c.u); if (how === 'r') for (let i = q.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [q[i], q[j]] = [q[j], q[i]] }
+    const run = { s, t, n: q.length, q, bad: [] }; if (once) run.once = 1; keep(run); frame(once ? t : '一次背全部', { run });
   }
   const snap = d => { const { c, run, undo } = ses; undo.push({ c, r: rec(c), d, day: mem.d[d] && [...mem.d[d]], t: conf(c.k).t, q: [...run.q], bad: [...run.bad] }); if (undo.length > 50) undo.shift() };
   function unsnap() {
@@ -894,10 +989,10 @@ const CARDS = (() => {
     run.q.shift(); if (!ok) { day[2]++; if (!run.bad.includes(c.u)) run.bad.push(c.u); run.q.splice(GAP, 0, c.u) } save(); keep(run); ask(); if (full) toast('進度存不下來：這台裝置給網站的空間滿了。');
   }
   function finish() {
-    const { box, run } = ses, bad = run.bad.map(card).filter(Boolean), tom = due(today() + 1); ses.stage = 'end'; ses.c = null; keep(null); top();
-    $('.ses-card', box).innerHTML = `<div class="ses-end"><h2>全部背完了。</h2><p>一共 ${run.n} 張，${bad.length ? `不熟的 ${bad.length} 張。` : '每一張都記得。'}${tom ? `明天有 ${tom} 個要複習。` : ''}</p>${bad.length ? `<h3>這一輪不熟的</h3><ul>${bad.slice(0, 60).map(c => `<li><b class="en">${c.w}</b><span>${c.m}</span></li>`).join('')}</ul>${bad.length > 60 ? '<p>先列前 60 張。</p>' : ''}` : ''}</div>`; $('.ses-card', box).scrollTop = 0;
-    const act = $('.ses-act', box); act.innerHTML = `${bad.length ? `<button type="button" class="btn ghost ses-more">再背一次不熟的 ${bad.length} 張</button>` : ''}<button type="button" class="btn ses-ok">先到這裡</button>`;
-    $('.ses-ok', act).addEventListener('click', LAYER.close); $('.ses-more', act)?.addEventListener('click', () => sweep(bad, run.s, run.t.replace(/，這一輪不熟的$/, '') + '，這一輪不熟的', true)); $('.ses-ok', act).focus({ preventScroll: true });
+    const { box, run } = ses, bad = run.bad.map(card).filter(Boolean), tom = due(today() + 1); ses.stage = 'end'; ses.c = null; if (!run.once) keep(null); top();
+    $('.ses-card', box).innerHTML = `<div class="ses-end"><h2>${run.once ? '這一組背完了。' : '全部背完了。'}</h2><p>一共 ${run.n} 張，${bad.length ? `不熟的 ${bad.length} 張。` : '每一張都記得。'}${tom ? `明天有 ${tom} 個要複習。` : ''}</p>${bad.length ? `<h3>這一輪不熟的</h3><ul>${bad.slice(0, 60).map(c => `<li><b class="en">${c.w}</b><span>${c.m}</span></li>`).join('')}</ul>${bad.length > 60 ? '<p>先列前 60 張。</p>' : ''}` : ''}</div>`; $('.ses-card', box).scrollTop = 0;
+    const act = $('.ses-act', box); act.innerHTML = `${bad.length ? `<button type="button" class="btn ghost ses-more">再背一次不熟的 ${bad.length} 張</button>` : ''}<button type="button" class="btn ses-ok">${run.once ? '回到字根排列' : '先到這裡'}</button>`;
+    $('.ses-ok', act).addEventListener('click', run.once ? () => ROOTVIEW.back() : LAYER.close); $('.ses-more', act)?.addEventListener('click', () => sweep(bad, run.s, run.t.replace(/，這一輪不熟的$/, '') + '，這一輪不熟的', 'r', run.once)); $('.ses-ok', act).focus({ preventScroll: true });
   }
 
   addEventListener('keydown', e => {
@@ -933,7 +1028,7 @@ ${D.groups.length > 1 ? `<ol class="cd-decks">${D.groups.map(g => `<li data-n="$
     const box = $('.dk-act', li), D = own.get(li.dataset.k);      /* 學測片語沒有 D */
     box.innerHTML = mode === 'name' ? `<label for="dk-name">這一組的名稱</label><input id="dk-name" type="text" maxlength="60" autocomplete="off" enterkeyhint="done"><button type="button" class="on" data-do="named">儲存</button><button type="button" data-do="keep">取消</button>`
       : mode === 'drop' ? `<p>${D ? `這 ${D.c.length} 個單字和它們的進度都會刪掉。` : '每天要背的就不會再有片語。進度會留著，之後想背可以再放回來。'}</p><button type="button" class="bad" data-do="dropped">確定刪除</button><button type="button" data-do="keep">先不要</button>`
-      : `${D ? '<button type="button" data-do="browse">看全部的卡</button><button type="button" data-do="name">改名</button>' : ''}<button type="button" class="del" data-do="drop">刪除</button>`;
+      : `${D ? '<button type="button" data-do="browse">看全部的卡</button><button type="button" data-do="roots">照字根排列</button><button type="button" data-do="name">改名</button>' : ''}<button type="button" class="del" data-do="drop">刪除</button>`;
     if (mode === 'name') { const i = $('input', box); i.value = D.name; i.focus(); i.select(); i.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); $('[data-do=named]', box).click() } }) } else if (mode) $('button', box).focus();
   }
   /* 今天到哪一天背得完，趕不上考試就建議怎麼調 */
@@ -971,7 +1066,7 @@ ${D.groups.length > 1 ? `<ol class="cd-decks">${D.groups.map(g => `<li data-n="$
     const P = $('#sP'), p = piles(), n = fresh(p), sum = n + p.L.length + p.R.length, log = mem.d[p.d], begun = Object.keys(mem.c).length > 0, go = $('.cd-go', P), tom = due(p.d + 1);
     $$('.cd-now dd', P).forEach((x, i) => x.textContent = [n, p.L.length, p.R.length][i]);
     go.hidden = !sum && !unseen(p); go.classList.toggle('ghost', !sum); go.textContent = sum ? (log ? '繼續背' : '開始背') : '再背 10 個新的'; go.dataset.more = sum ? '' : 1;
-    const R = rest(); $('.cd-all', P).hidden = !decks.length; $('.cd-all', P).textContent = '一次背全部' + (R ? `，還有 ${R.q.length} 張` : '');
+    const R = rest(); $('.cd-all', P).hidden = !decks.length; $('.cd-w', P).hidden = !own.size; $('.cd-all', P).textContent = '一次背全部' + (R ? `，還有 ${R.q.length} 張` : '');
     $('.cd-say', P).textContent = full ? '進度存不下來：這台裝置給網站的空間滿了。先到下面存一份備份檔。' : !decks.length ? '還沒有牌組。匯入自己的單字，或把學測片語放回來。' : !begun ? '看到正面，先自己想答案，再翻面對。' : !sum ? `今天背完了。${tom ? `明天有 ${tom} 個要複習。` : ''}` : log ? `今天學了 ${log[0]} 個新的，複習了 ${log[1]} 個。` : '';
     $('.cd-ios', P).hidden = !(/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) || navigator.standalone || matchMedia('(display-mode:standalone)').matches;
     $('.dk-lost', P).hidden = !lost; $('.dk-re', P).hidden = !mem.gone; const z = $('.dk-bin', P); z.hidden = !bin; z.innerHTML = bin ? `<span>刪掉了「${esc(bin.D.name)}」。</span><button type="button" data-do="undrop">復原</button>` : ''; panels(); $$('.seg[data-set]', P).forEach(g => $$('button', g).forEach(b => b.setAttribute('aria-pressed', String(mem[g.dataset.set] === b.dataset.v))));
@@ -991,17 +1086,17 @@ ${D.groups.length > 1 ? `<ol class="cd-decks">${D.groups.map(g => `<li data-n="$
   /* ---------- 按鈕 ---------- */
   document.addEventListener('click', e => {
     const b = e.target.closest('button'); if (b && !ses) {
-      const d = b.dataset, li = b.closest('.dk'), k = b.closest('[data-k]')?.dataset.k, late = (b.matches('.cd-go') || d.deck || 'all' in d) && CLOUD.ready();
+      const d = b.dataset, li = b.closest('.dk'), k = b.closest('[data-k]')?.dataset.k, late = (b.matches('.cd-go') || d.deck || 'all' in d) && (CLOUD.ready() || sorted());
       if (late) { if (b.ariaBusy !== 'true') { b.ariaBusy = 'true'; late.then(() => { b.ariaBusy = null; if (b.isConnected && b.offsetParent && !LAYER.on) b.click() }) } return }      /* 剛打開，別台裝置的進度還沒拿到：等一下再開始 */
       if (b.matches('.cd-go')) { if (d.more) extra(10); start() }
       else if (d.do === 'undrop') undrop(); else if (d.do === 'rejoin') rejoin(); else if ('all' in d) choose(d.all);
       else if (b.matches('.dk-h')) { unfolded = unfolded === k ? '' : k; act(li); panels() }
       else if (d.deck) { if (mem.gone && d.deck.startsWith(PH)) rejoin(); if (d.more) extra(10, d.deck); start(d.deck) }
       else if (d.step) { const C = conf(k); C.n = Math.min(100, Math.max(0, C.n + +d.step)); save(); if (cur === 'P') page(); tally() }
-      else if (d.v && b.closest('[data-set]')) { mem[b.closest('[data-set]').dataset.set] = d.v; save(); page(); tally() }
+      else if (d.v && b.closest('[data-set]')) { const k = b.closest('[data-set]').dataset.set; mem[k] = d.v; save(); if (k === 'w') { rebuild(); sorted() } page(); tally() }
       else if (d.back) { delete mem.c[d.back]; save(); refresh() }
       else if (d.look) IMPORT.browse(d.look.split('.')[0], all.find(c => c.u === d.look)?.own[0]);
-      else if (li && d.do === 'browse') IMPORT.browse(k);
+      else if (li && d.do === 'browse') IMPORT.browse(k); else if (d.do === 'roots') ROOTVIEW.open(li ? k : '');
       else if (li && /^(name|drop|keep)$/.test(d.do)) { act(li, d.do === 'keep' ? '' : d.do); if (d.do === 'keep') $('.dk-act [data-do=drop]', li).focus() }
       else if (li && d.do === 'named') { const D = own.get(k), v = $('input', li).value.trim(); if (v && v !== D.name) put({ ...D, name: v }).catch(() => { $('label', li).textContent = '存不下來，再試一次。' }); else act(li) }
       else if (li && d.do === 'dropped') drop(k).catch(() => { $('.dk-act p', li).textContent = '刪不掉，重新整理之後再試一次。' });
@@ -1029,8 +1124,8 @@ ${D.groups.length > 1 ? `<ol class="cd-decks">${D.groups.map(g => `<li data-n="$
   const give = () => { const o = {}; for (const k in blank()) o[k] = mem[k]; return o };
   /* 換成合好的：C 進度、R 還沒背完的、L 全部的牌組。正在背的時候也會來：手上這張沒有變就不動它 */
   async function take(C, R, L) {
-    const old = new Map(own), c = ses?.c, r = c && JSON.stringify(rec(c)), { gone } = mem; Object.assign(mem, C); own.clear(); L.forEach(D => own.set(D.id, D)); const put = L.filter(D => old.get(D.id) !== D), del = [...old.keys()].filter(k => !own.has(k));
-    if (put.length || del.length || mem.gone !== gone) { seen = ++mem.v; rebuild() } if (mem.z) for (const k in mem.z) if (own.has(k)) delete mem.z[k]; if (!ses?.run) keep(R); save();
+    const old = new Map(own), c = ses?.c, r = c && JSON.stringify(rec(c)), { gone, w } = mem; Object.assign(mem, C); own.clear(); L.forEach(D => own.set(D.id, D)); const put = L.filter(D => old.get(D.id) !== D), del = [...old.keys()].filter(k => !own.has(k));
+    if (put.length || del.length || mem.gone !== gone || mem.w !== w) { seen = ++mem.v; rebuild(); sorted() } if (mem.z) for (const k in mem.z) if (own.has(k)) delete mem.z[k]; if (!ses?.run || ses.run.once) keep(R); save();
     if (!ses) refresh(); else if (ses.stage !== 'end') { const q = ses.run; if (q) { const n = q.q.length; q.q = q.q.filter(card); q.n -= n - q.q.length } const now = card(c.u); if (!now || JSON.stringify(rec(now)) !== r) ask(); else { ses.c = now; if (!q) { const p = piles(ses.s); ses.count = [fresh(p, left), p.L.length, p.R.length] } top() } }
     if (!lost) { for (const D of put) await STORE.put(D); for (const k of del) await STORE.del(k) }      /* 讀不到 IndexedDB 的時候只放在記憶體裡，不去動它 */
   }
@@ -1042,8 +1137,8 @@ ${D.groups.length > 1 ? `<ol class="cd-decks">${D.groups.map(g => `<li data-n="$
   const refresh = () => { tally(); if (!cur) return; show(cur); if (part(cur)) COVER.opener(cur) };
   const again = () => { if (ses) return; load(); if (mem.v !== seen) fetchOwn(); else refresh() };      /* 可能在另一個分頁背過、匯入過，先讀最新的 */
   document.addEventListener('visibilitychange', () => { if (!document.hidden) again() }); addEventListener('storage', e => { if (e.key === MINE) again() });
-  rebuild(); tally(); loaded = fetchOwn();
-  return { show, part, start, put, drop, move, unfold, when, kind, rec, mem, blank, save, give, take, latest, get run() { try { return ses?.run || JSON.parse(localStorage.getItem(RUN)) } catch (e) { return null } }, get studying() { return !!ses }, get been() { return all.filter(been).length }, total: phrases.length, past: phrases.filter(c => c.past).length, get daily() { return mem.gone ? 0 : mem.n }, get phrases() { return !mem.gone }, get own() { return [...own.values()].sort((a, b) => a.at - b.at) }, raw: k => own.get(k), card: u => all.find(c => c.u === u) };
+  rebuild(); tally(); loaded = fetchOwn(); loaded.then(sorted);
+  return { show, part, start, choose, sweep, within, put, drop, move, unfold, when, kind, rec, mem, blank, save, give, take, latest, get run() { try { return ses?.run && !ses.run.once ? ses.run : JSON.parse(localStorage.getItem(RUN)) } catch (e) { return null } }, get studying() { return !!ses }, get been() { return all.filter(been).length }, total: phrases.length, past: phrases.filter(c => c.past).length, get daily() { return mem.gone ? 0 : mem.n }, get phrases() { return !mem.gone }, get own() { return [...own.values()].sort((a, b) => a.at - b.at) }, raw: k => own.get(k), card: u => all.find(c => c.u === u) };
 })();
 /* 匯入單字的畫面，和「看全部的卡」（查、改、加、刪）。
    讀檔在 06-read.js、07-files.js，存檔在 08-store.js，進度在 97-cards.js，蓋住整個畫面的那一層在 09-layer.js。 */
@@ -1193,6 +1288,86 @@ const IMPORT = (() => {
   }
   document.addEventListener('click', e => { if (e.target.closest('[data-im]')) open() });
   return { open, browse, code, merge, unique };
+})();
+/* 「照字根排列」的畫面：同一個字根的單字排在一起，點開看來源和拆法，可以只背那一組。
+   查字根、拆字、分組在 07-roots.js，背的流程在 97-cards.js，蓋住整個畫面的那一層在 09-layer.js。 */
+const ROOTVIEW = (() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], esc = s => String(s).replace(/[&<>"]/g, x => `&#${x.charCodeAt()};`);
+  const ALL = '*', FEW = 12;      /* ALL：不看自己的單字，看整張字根表 */
+  const fresh = () => ({ s: '', q: '', open: new Set(), y: 0 }); let st = { ...fresh(), how: 'n' }, box, groups = [], timer;
+
+  /* ---------- 一個字怎麼拆 ---------- */
+  const shape = p => p.k === 'p' ? p.t + '-' : p.k === 's' ? '-' + p.t : p.t, KIND = { p: '字首', r: '字根', s: '字尾', c: '' }, short = p => p.k === 's' ? p.o : p.m;
+  /* 一行：in- 往內、在…上 ＋ spect 看 ＋ -ion 名詞。卡片背面也用它 */
+  const how = h => ROOTS.parts(h).filter(p => p.m).map(p => `<span><b class="en">${esc(shape(p))}</b> ${esc(short(p))}</span>`).join('<i>＋</i>');
+  /* 單字，字根塗上螢光筆 */
+  function paint(w, x) { const r = ROOTS.span(w, x); return r ? esc(w.slice(0, r[0])) + '<mark>' + esc(w.slice(...r)) + '</mark>' + esc(w.slice(r[1])) : esc(w) }
+  /* 點開一個字：每一段的意思、來源，和它怎麼變成這個樣子 */
+  const table = (h, F) => '<dl class="rt-d">' + ROOTS.parts(h).filter(p => p.m).map(p => { const more = p.k === 's' || p.F === F && F ? '' : [p.o, p.n].filter(Boolean).join('。'); return `<div><dt><b class="en">${esc(shape(p))}</b><small>${KIND[p.k]}</small></dt><dd>${p.k === 's' ? esc(p.o) + '，' : ''}${esc(p.m)}${more ? `<small>${esc(more)}</small>` : ''}${p.F && p.F !== F ? `<button type="button" data-to="${p.F.i}">看這個字根的其他字</button>` : ''}</dd></div>` }).join('') + '</dl>';
+
+  /* ---------- 哪些字、怎麼分組 ---------- */
+  /* 一列要用的東西：自己的卡片和字根表裡的字，都變成 { w 英文, m 中文, c 卡片, e 字根表的那一筆 } */
+  const mine = c => ({ w: c.own[0], m: c.own[2].split('\n')[0] || c.own[3].replace(/==/g, ''), c }), entry = e => ({ w: e.w, m: e.g, e });
+  const hit = (x, F) => ROOTS.of(x.w)?.l.find(y => y.F === F) || (x.e && { F, s: x.e.s });
+  function gather() {
+    const all = st.s === ALL, list = all ? [] : CARDS.within(st.s).map(mine), q = st.q.trim().toLowerCase();
+    const g = all ? { fams: ROOTS.fams.filter(F => !F.aid).map(F => ({ F, l: F.w.map(entry) })), aid: ROOTS.fams.filter(F => F.aid).map(F => ({ F, l: F.w.map(entry) })), rest: [], ph: [] } : ROOTS.group(list, x => x.w, st.how); if (all) { g.fams.sort(ROOTS.by[st.how]); g.aid.sort(ROOTS.by[st.how]) }
+    const has = x => x.w.toLowerCase().includes(q) || x.m.toLowerCase().includes(q), low = y => y.w.toLowerCase();
+    /* 找東西的時候，越像的排越前面：字根本身、意思剛好一樣、字剛好一樣，最後才是中文裡有提到的。-1 是不像 */
+    const rank = ({ F, l }) => F.all.includes(q) || F.m.split('、').includes(q) || l.some(y => low(y) === q) ? 0 : F.all.some(v => v.startsWith(q)) || F.m.includes(q) ? 1 : l.some(y => low(y).startsWith(q)) ? 2 : l.some(has) ? 3 : q.length > 2 && F.w.some(e => low(e).startsWith(q)) ? 4 : -1;
+    const sift = l => !q ? l : l.map(x => [rank(x), x]).filter(x => x[0] >= 0).sort((a, b) => a[0] - b[0]).map(x => x[1]), n = all ? ROOTS.fams.reduce((a, F) => a + F.w.length, 0) : list.length;
+    return { n, fams: sift(g.fams), aid: sift(g.aid), rest: g.rest.filter(x => !q || has(x)).sort((a, b) => a.w.toLowerCase() < b.w.toLowerCase() ? -1 : 1), ph: g.ph.filter(x => !q || has(x)), q };
+  }
+  const many = l => { const s = l.slice(0, 14).map(x => esc(x.w)).join('、'); return s + (l.length > 14 ? '…' : '') };
+  const line = (x, i) => `<li data-i="${i}"><button type="button" class="rt-h" aria-expanded="false">${x.F ? `<span class="rt-k"><b class="en">${esc(x.F.t)}</b><span>${esc(x.F.m)}</span></span>` : `<span class="rt-k"><b>${x.t}</b></span>`}<span class="rt-n num">${x.l.length}</span><span class="rt-w en">${many(x.l)}</span></button><div class="rt-b" hidden></div></li>`;
+
+  /* ---------- 畫出來 ---------- */
+  function draw() {
+    if (!box) return; const g = gather(), say = $('.rt-say', box), split = st.how === 'n' && !g.q, two = split ? g.fams.filter(x => x.l.length > 1) : g.fams, one = split ? g.fams.filter(x => x.l.length < 2) : [];
+    const parts = [[one.length && two.length ? '兩個字以上的' : '', two], ['只有一個字的', one], ['聲音一樣，可以一起記的', g.aid], ['沒有字根的', [...(g.rest.length ? [{ t: '單字', l: g.rest }] : []), ...(g.ph.length ? [{ t: '片語', l: g.ph }] : [])]]].filter(x => x[1].length); groups = parts.flatMap(x => x[1]); let i = 0;
+    const left = g.rest.length + g.ph.length, count = g.fams.length + g.aid.length;
+    say.textContent = g.q ? (groups.length ? `找到 ${count} 組。` : '找不到。換個字根、英文或中文試試。') : st.s === ALL ? `學測範圍的字根 ${g.fams.length} 組。` : !g.n ? '這一組還沒有單字。' : `排成 ${count} 組。${left ? `沒有字根的 ${left} 個在最後。` : ''}`;
+    $('.rt-in', box).innerHTML = parts.map(([t, l]) => (t ? `<h3>${t}</h3>` : '') + `<ul class="rt">${l.map(x => line(x, i++)).join('')}</ul>`).join('');
+    $$('.rt-top .seg button', box).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.how === st.how))); const act = $('.ses-act', box); act.hidden = st.s === ALL || !g.n;
+    groups.forEach((x, j) => { if (st.open.has(id(x)) || (g.q && count && count <= 3 && x.F)) toggle($(`.rt>li[data-i="${j}"]`, box), true) });
+  }
+  const id = x => x.F ? x.F.i : x.t;
+  /* 一個字一列。x.c 是自己的卡片，右邊寫下次什麼時候背。拆得開的才能點 */
+  function row(x, F) {
+    const h = F && hit(x, F), P = h && !F.aid ? { l: same(x, h) } : null, t = x.c ? CARDS.when(x.c) : '', many = P && ROOTS.parts(P).filter(p => p.m).length > 1;
+    const h2 = `<b class="en">${h ? paint(x.w, h) : esc(x.w)}</b><span>${esc(x.m)}</span>${many ? `<span class="rt-how">${how(P)}</span>` : ''}${t ? `<small class="ph-k" data-k="${CARDS.kind(x.c)}">${t}</small>` : ''}`;
+    return `<li>${many ? `<button type="button" class="rt-r" aria-expanded="false">${h2}</button>` : `<div class="rt-r">${h2}</div>`}</li>`;
+  }
+  const same = (x, h) => { const l = ROOTS.of(x.w)?.l || []; return [h, ...l.filter(y => y.F !== h.F && y.s === h.s)] };
+  function toggle(li, on = $('.rt-h', li).getAttribute('aria-expanded') !== 'true') {
+    const x = groups[+li.dataset.i], b = $('.rt-b', li); $('.rt-h', li).setAttribute('aria-expanded', String(on)); li.classList.toggle('on', on); b.hidden = !on; if (on) st.open.add(id(x)); else st.open.delete(id(x)); if (!on || b.childElementCount) return;
+    const { F, l } = x, todo = l.filter(y => y.c && CARDS.rec(y.c)?.[0] !== 9), alias = F ? F.all.slice(1).filter(v => !v.startsWith(F.t)) : [], got = new Set(l.map(y => ROOTS.key(ROOTS.main(y.w)))), others = F && !F.aid && st.s !== ALL ? F.w.filter(e => !got.has(ROOTS.key(e.w))) : [];
+    b.innerHTML = (F ? `<dl class="rt-i">${F.aid ? '' : `<div><dt>來源</dt><dd>${esc(F.o)}</dd></div>`}${alias.length ? `<div><dt>也寫成</dt><dd class="en">${alias.map(esc).join('、')}</dd></div>` : ''}${F.n ? `<div><dt>說明</dt><dd>${F.n.split('；').map(t => `<p>${esc(t)}</p>`).join('')}</dd></div>` : ''}${F.aid ? '<div><dt>記憶用</dt><dd>不是真的字根，只是聲音一樣、意思也接近，放在一起比較好記。</dd></div>' : ''}</dl>` : x.t === '單字' ? '<p class="im-p">多半是英文自己的字，拆不出字根。</p>' : '')
+      + '<ul class="rt-c"></ul><button type="button" class="btn ghost rt-more"></button>' + (others.length ? '<h4>同字根的其他字</h4><p class="rt-o"></p>' : '') + (todo.length ? `<button type="button" class="btn ghost rt-go">背這 ${todo.length} 個</button>` : '');
+    const ul = $('.rt-c', b), more = $('.rt-more', b); let n = 0; const add = () => { ul.insertAdjacentHTML('beforeend', l.slice(n, n + 60).map(y => row(y, F)).join('')); n += 60; more.hidden = n >= l.length; more.textContent = `再看 ${Math.min(60, l.length - n)} 個` }; add(); more.addEventListener('click', () => { const k = n; add(); $$('.rt-r', ul)[k]?.focus({ preventScroll: true }) });
+    if (others.length) { const o = $('.rt-o', b), put = k => { o.innerHTML = others.slice(0, k).map(e => `<span><b class="en">${paint(e.w, { F, s: e.s })}</b> ${esc(e.g)}</span>`).join('') + (others.length > k ? `<button type="button">再看 ${others.length - k} 個</button>` : '') }; put(FEW); o.addEventListener('click', e => { if (e.target.closest('button')) put(1e4) }) }
+    ul.addEventListener('click', e => { const t = e.target.closest('[data-to]'); if (t) return jump(+t.dataset.to); const r = e.target.closest('button.rt-r'); if (!r) return; const i = [...ul.children].indexOf(r.parentNode), y = l[i], now = r.getAttribute('aria-expanded') !== 'true'; r.setAttribute('aria-expanded', String(now)); const d = $('.rt-d', r.parentNode); if (!now) d?.remove(); else if (!d) r.insertAdjacentHTML('afterend', table({ l: same(y, hit(y, F)) }, F)) });
+    $('.rt-go', b)?.addEventListener('click', () => CARDS.sweep(todo.map(y => y.c), st.s, F ? `${F.t} ${F.m}` : `沒有字根的${x.t}`, 'o', true));
+  }
+  /* 跳到另一個字根 */
+  function jump(i) {
+    if (st.q) { st.q = $('input', box).value = ''; draw() } const k = groups.findIndex(x => x.F?.i === i), li = k >= 0 && $(`.rt>li[data-i="${k}"]`, box); if (!li) return; toggle(li, true); const m = $('.sh-main', box); m.scrollTop += li.getBoundingClientRect().top - m.getBoundingClientRect().top - 12; $('.rt-h', li).focus({ preventScroll: true });
+  }
+
+  /* ---------- 打開 ---------- */
+  function open(s = '', again) {
+    const own = CARDS.own, n = own.reduce((a, D) => a + D.c.length, 0); if (!again) st = { ...fresh(), how: st.how, s: !own.length ? ALL : s || (own.length > 1 ? 'own' : own[0].id) };
+    const b = box = LAYER.sheet('照字根排列'); b.classList.add('rts');
+    $('.sh-in', b).innerHTML = `${own.length ? '' : '<div class="al-last"><p><b>還沒有匯入單字</b><span>匯入之後，會照字根排在這裡。現在先看整張字根表。</span></p><button type="button" class="btn" data-im="open">匯入單字</button></div>'}<div class="rt-top"><select aria-label="範圍">${own.length > 1 ? `<option value="own">全部匯入的單字（${n} 個）</option>` : ''}${own.map(D => `<option value="${D.id}">${esc(D.name)}（${D.c.length} 個）</option>`).join('')}<option value="${ALL}">整張字根表</option></select><input type="search" aria-label="找字根、英文或中文" placeholder="找字根、英文或中文" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="search"><div class="seg" role="group" aria-label="順序"><button type="button" data-how="n">字多的在前</button><button type="button" data-how="a">照字母</button></div></div><p class="im-p rt-say" role="status">讀取中…</p><div class="rt-in"></div>`;
+    $('.ses-act', b).innerHTML = '<button type="button" class="btn">照這個順序背</button>'; $('.ses-act', b).hidden = true;
+    const pick = $('select', b), find = $('input', b); pick.value = [...pick.options].some(o => o.value === st.s) ? st.s : pick.options[0].value; st.s = pick.value; find.value = st.q; if (pick.options.length < 2) pick.hidden = true;
+    pick.addEventListener('change', () => { st.s = pick.value; st.open.clear(); draw() }); find.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => { st.q = find.value; draw() }, 180) });
+    $('.rt-top .seg', b).addEventListener('click', e => { const x = e.target.closest('button'); if (x) { st.how = x.dataset.how; draw() } }); $('.rt-in', b).addEventListener('click', e => { const h = e.target.closest('.rt-h'); if (h) toggle(h.parentNode) });
+    $('.ses-act .btn', b).addEventListener('click', () => CARDS.choose(st.s, 'g'));
+    LAYER.open(b, () => { clearTimeout(timer); st.y = $('.sh-main', b).scrollTop; box = null }); $('.ses-x', b).focus({ preventScroll: true });
+    return ROOTS.load().then(() => { if (box !== b) return; draw(); if (again) $('.sh-main', b).scrollTop = st.y }, () => { if (box === b) $('.rt-say', b).textContent = '讀不到字根資料。連上網路，再打開一次。' });
+  }
+  return { open, back: () => open(st.s, true), how, get order() { return st.how } };      /* order：上面選的順序，照字根背的時候也照它 */
 })();
 /* 換手機、備份：每張卡的進度、匯入的單字、練習題的作答紀錄，合成一串文字。能壓縮就壓縮（開頭是 C1.），不能就原樣（C0.）。
    存成檔案和複製出來的是同一串。還原時，裡面有的換成裡面的；這台裝置上另外匯入的單字和它們的進度會留著。 */

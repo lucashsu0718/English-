@@ -1,0 +1,254 @@
+# 組合字裡常見的另一半：拼法（空格隔開） | 意思 | 來源
+# 拆出來的部分不在字首表、字尾表，也不是那個字所屬的字根時，用這張表解釋。
+act | 做 | 拉丁 agere
+aero air | 空氣 | 希臘 aer
+agri | 田地 | 拉丁 ager
+ang | 角 | 拉丁 angulus
+arche | 最初的 | 希臘 arkhe
+aristo | 最好的 | 希臘 aristos
+astr | 星星 | 希臘 astron
+bari | 重、低沉 | 希臘 barys
+bio | 生命 | 希臘 bios
+bond | 遊蕩 | 拉丁
+bureau | 辦公桌 | 法文
+centri | 中心 | 希臘 kentron
+corn | 角 | 拉丁 cornu
+cycle | 輪子、圓 | 希臘 kyklos
+demo | 人民 | 希臘 demos
+electro | 電 | 希臘 elektron
+fact fic fer | 做 | 拉丁 facere
+form | 形狀 | 拉丁 forma
+gen | 產生 | 希臘 genos
+grad | 步、級 | 拉丁 gradus
+graph | 寫、畫 | 希臘 graphein
+helio | 太陽 | 希臘 helios
+herbi | 草 | 拉丁 herba
+horti | 花園 | 拉丁 hortus
+hydro | 水 | 希臘 hydor
+kilo | 一千 | 希臘
+legis | 法律 | 拉丁 lex
+log | 說、學問 | 希臘 logos
+manu | 手 | 拉丁 manus
+mega | 巨大 | 希臘
+metr | 測量 | 希臘 metron
+micro | 小 | 希臘
+pen | 幾乎 | 拉丁 paene
+phil | 愛 | 希臘 philos
+photo | 光 | 希臘 phos
+physi | 身體 | 希臘 physis
+psych | 心靈 | 希臘 psykhe
+radio | 光線、電波 | 拉丁 radius
+sim | 一個 | 拉丁 simplus
+stereo | 立體、固定 | 希臘 stereos
+stetho | 胸部 | 希臘 stethos
+sui | 自己 | 拉丁 sui
+therm | 熱 | 希臘 thermos
+xeno | 外國人 | 希臘 xenos
+along | 沿著 |
+anchor | 主持、固定 |
+any | 任何 |
+arm | 手臂 |
+baby | 寶寶 |
+ball | 球 |
+be | 是 |
+birth | 出生 |
+blue | 藍色 |
+board | 板子 |
+boat | 船 |
+body | 身體 |
+bone | 骨頭 |
+book | 書 |
+bow | 弓 |
+break | 打破 |
+bring | 帶來 |
+broad | 廣 |
+brow | 眉毛 |
+brush | 刷子 |
+bullet | 子彈 |
+butter | 奶油 |
+by | 旁邊 |
+bye | 再見 |
+card | 卡片 |
+case | 盒子 |
+chair | 椅子 |
+check | 支票 |
+child | 小孩 |
+chop | 快 |
+clock | 時鐘 |
+cloth | 布 |
+coast | 海岸 |
+coat | 外套 |
+coming | 來 |
+copy | 複製 |
+crack | 裂開 |
+craft | 船、交通工具 |
+cup | 杯子 |
+cur | 短 |
+cut | 切 |
+daughter | 女兒 |
+day | 日子 |
+dead | 死 |
+dough | 麵團 |
+dragon | 龍 |
+drug | 藥 |
+ear | 耳朵 |
+eat | 吃 |
+either | 其中一個 |
+father | 父親 |
+fif | 五 |
+fill | 裝滿 |
+finger | 手指 |
+fire | 火 |
+fisher | 漁夫 |
+fit | 合身 |
+flash | 閃光 |
+folk | 民間 |
+foot | 腳 |
+forth | 往前 |
+four | 四 |
+frame | 框架 |
+fresh | 新的 |
+friend | 朋友 |
+glass | 玻璃 |
+guard | 看守 |
+guide | 引導 |
+gull | 鷗 |
+hair | 頭髮 |
+hall | 大廳 |
+hand | 手 |
+head | 頭 |
+here | 這裡 |
+high | 高 |
+honey | 蜂蜜 |
+hopper | 跳的東西 |
+how | 怎麼 |
+human | 人類 |
+keeper | 看管的人 |
+key | 按鍵 |
+kill | 殺 |
+lace | 帶子 |
+land | 陸地 |
+lap | 疊 |
+large | 大 |
+lash | 睫毛 |
+law | 法律 |
+lay | 一般的 |
+lid | 蓋子 |
+life | 生活、生命 |
+lift | 拉提 |
+light | 光 |
+like | 一樣 |
+lip | 嘴唇 |
+load | 裝載 |
+long | 長 |
+loud | 大聲 |
+ma | 媽 |
+mail | 郵件 |
+maker | 製造的人 |
+mark | 記號 |
+mate | 夥伴 |
+melon | 瓜 |
+mid | 中間 |
+mother | 母親 |
+mud | 泥巴 |
+neath | 下面 |
+net | 網 |
+new | 新 |
+news | 新聞 |
+nine | 九 |
+none | 沒有 |
+noon | 中午 |
+off | 離開 |
+on | 在…上 |
+other | 其他 |
+out | 外面 |
+over | 翻過去 |
+pa | 爸 |
+pack | 包包 |
+paper | 紙 |
+pea | 豌豆 |
+person | 人 |
+piece | 作品 |
+pin | 針 |
+pipe | 管子 |
+place | 地方 |
+plane | 飛機 |
+proof | 防止 |
+put | 放 |
+quake | 震動 |
+ready | 準備好 |
+road | 路 |
+robe | 長袍 |
+room | 房間 |
+rubber | 橡膠 |
+safe | 安全 |
+sea | 海 |
+see | 看 |
+seven | 七 |
+sex | 性別 |
+shep | 羊 |
+shield | 盾 |
+shop | 店 |
+short | 短 |
+sick | 生病 |
+sid | 邊 |
+side | 邊 |
+single | 單一 |
+six | 六 |
+skirt | 邊緣 |
+sky | 天空 |
+smart | 聰明 |
+smith | 鐵匠 |
+so | 這樣 |
+soft | 軟 |
+some | 某個 |
+son | 兒子 |
+sore | 痛 |
+space | 太空 |
+speed | 速度 |
+spoon | 湯匙 |
+spot | 點 |
+spread | 散開 |
+stairs | 樓梯 |
+stand | 站 |
+step | 步、後來組成的 |
+stone | 石頭 |
+stream | 水流 |
+taker | 拿的人 |
+taking | 承受 |
+tape | 帶子 |
+tender | 看管的人 |
+there | 那裡 |
+thing | 東西 |
+though | 雖然 |
+tie | 領帶 |
+tight | 緊 |
+time | 時間 |
+to | 到 |
+tooth | 牙齒 |
+track | 軌道 |
+trade | 貿易 |
+treat | 對待 |
+up | 往上 |
+violet | 紫色 |
+war | 戰爭 |
+water | 水 |
+way | 路 |
+wear | 穿 |
+web | 網路 |
+weed | 草 |
+week | 星期 |
+well | 好好地 |
+what | 什麼 |
+wheel | 輪子 |
+when | 何時 |
+where | 哪裡 |
+while | 一段時間 |
+whol | 整個 |
+wide | 廣 |
+wife | 妻子 |
+word | 字 |
+work | 工作 |
+worthy | 值得的 |
+writ | 寫 |
+yard | 院子 |

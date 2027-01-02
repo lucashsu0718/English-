@@ -11,7 +11,7 @@
 """
 import hashlib, html, json, re, sys
 from pathlib import Path
-import config, figs, layout, say
+import config, figs, layout, roots, say
 
 SRC = Path(__file__).resolve().parent
 ROOT = SRC.parent
@@ -325,13 +325,13 @@ def main():
     join('sims.js', 'sims', 'js'); join('cloze.js', 'ui', 'js'); join('cloze.css', 'ui', 'css')
     secs = load(); groups = grouped(secs); qs = [q for S in secs.values() for i in S['items'] for q in i['qs']]
     n = sum(1 for i in secs if i.isdigit()); ph = sum(len(S['ph']) for S in secs.values()); content = body(secs, groups, n, len(qs)); toc = layout.toc(groups, label)
-    (ASSETS / 'cloze-phrases.txt').write_text(anki(secs), 'utf8')
+    (ASSETS / 'cloze-phrases.txt').write_text(anki(secs), 'utf8'); nr, nw = roots.build(ASSETS / 'cloze-roots.txt')
     count = '、'.join(f'{i}:{sum(len(x["qs"]) for x in S["items"])}' for i, S in secs.items() if S['items'])
-    print(f'{n} 節，{len(qs)} 題（{count}），{ph} 個片語，其中 {sum(1 for S in secs.values() for c in S["ph"] if c["years"])} 個標了年度')
+    print(f'{n} 節，{len(qs)} 題（{count}），{ph} 個片語，其中 {sum(1 for S in secs.values() for c in S["ph"] if c["years"])} 個標了年度；字根 {nr} 組，{nw} 個字')
     if '--no-font' not in sys.argv: layout.headline_font(content + toc)
     page = layout.frame(content, toc, config.desc(n, len(qs), ph), url); (ROOT / 'index.html').write_text(page, 'utf8')
     # 離線要用的檔案：樣式與程式的網址帶版本號，內容變了才會重新下載
-    versioned = ('cloze.css', 'cloze-sans.woff2', 'cloze-sans-italic.woff2', 'cloze-tc.woff2', 'sims.js', 'cloze.js', 'app.js'); plain = ('icon.svg', 'licenses.txt')
+    versioned = ('cloze.css', 'cloze-sans.woff2', 'cloze-sans-italic.woff2', 'cloze-tc.woff2', 'sims.js', 'cloze.js', 'app.js', 'cloze-roots.txt'); plain = ('icon.svg', 'licenses.txt')
     files = ['./', *map(url, versioned), *(f'assets/{x}' for x in plain), 'manifest.webmanifest']
     sw = (SRC / 'sw.js').read_text('utf8'); stamp = hashlib.sha1((page + sw + ''.join(map(ver, plain))).encode()).hexdigest()[:10]
     (ROOT / 'sw.js').write_text(sw.replace('__VERSION__', stamp).replace('__FILES__', json.dumps(files)), 'utf8')

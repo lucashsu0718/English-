@@ -15,7 +15,7 @@ const MERGE = (() => {
     const sum = (M, T, B = 0) => b ? Math.max(0, M + T - B) : Math.max(M, T);      /* 次數：兩台各自多出來的加在一起 */
     const day = (M, T, B) => M.map((n, i) => sum(n, T[i], B?.[i])), pair = (M, T, B) => M[0] === T[0] ? [M[0], sum(M[1], T[1], B?.[0] === M[0] ? B[1] : 0)] : M[0] > T[0] ? M : T, set = (M, T) => b ? M : T;      /* 設定：兩邊都改過，用手上這台的；第一次接上，用帳號裡的 */
     const conf = (M, T, B) => ({ n: one(B?.n, M.n, T.n, set), x: one(B?.x, M.x, T.x, pair), t: one(B?.t, M.t, T.t, pair) });
-    const o = { ...conf(m, t, b), c: map(b?.c, m.c, t.c, card), d: map(b?.d, m.d, t.d, day), g: map(b?.g, m.g, t.g, conf) }; for (const k of ['s', 'f', 'a', 'o', 'gone']) o[k] = one(b?.[k], m[k], t[k], set); return o;
+    const o = { ...conf(m, t, b), c: map(b?.c, m.c, t.c, card), d: map(b?.d, m.d, t.d, day), g: map(b?.g, m.g, t.g, conf) }; for (const k of ['s', 'f', 'a', 'o', 'w', 'gone']) o[k] = one(b?.[k], m[k], t[k], set); return o;
   }
 
   /* ---------- 練習題的作答：{ q 每一題, c 檢核表, last 上次讀到哪一節 } ---------- */

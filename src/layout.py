@@ -84,8 +84,8 @@ def cards(secs):
     home = ('<aside class="cd-home" data-login="0"><h2>登入，換手機也接得上</h2><p>現在的進度只存在這台裝置裡。登入之後會自動存到雲端，手機和電腦都一樣。</p><p class="cd-ios" hidden>先不登入的話，把這一頁加到主畫面再開始背：iPhone 的 Safari 會把一陣子沒打開的網站資料清掉，主畫面上的 App 不會。</p><a class="btn ghost" href="#sU" data-go="U">登入或註冊</a></aside>' if config.CLOUD
             else '<aside class="cd-home cd-ios"><h2>先加到主畫面，再開始背</h2><p>進度存在這台裝置裡。iPhone 的 Safari 會把一陣子沒打開的網站資料清掉，主畫面上的 App 不會跟著清。按分享鈕，選「加入主畫面」，之後都從那個圖示打開。</p></aside>')
     move = '<p data-login="0">登入之後，進度、匯入的單字和作答紀錄會自動同步。換手機只要在新的那一台登入，就接得起來。</p><p class="cd-do" data-login="0"><a class="btn" href="#sU" data-go="U">登入或註冊</a></p><p data-login="1" hidden>已經登入 <b class="me-mail"></b>，進度、匯入的單字和作答紀錄會自動同步。換手機只要在新的那一台登入，就接得起來。</p>' if config.CLOUD else ''
-    return f"""<div class="text cards" data-d="今天背完了。這一輪背完了。這一節背完了。這一組背完了。全部背完了。匯入好了。讀到個讀不出單字放進哪一組這叫什麼">
-<div class="cd-now"><dl><div class="cd-n"><dt>新的</dt><dd class="num">0</dd></div><div class="cd-l"><dt>學習中</dt><dd class="num">0</dd></div><div class="cd-r"><dt>複習</dt><dd class="num">0</dd></div></dl><button type="button" class="btn cd-go">開始背</button><button type="button" class="btn ghost cd-all" data-all="">一次背全部</button><p class="cd-say" role="status"></p></div>
+    return f"""<div class="text cards" data-d="今天背完了。這一輪背完了。這一節背完了。這一組背完了。全部背完了。匯入好了。讀到個讀不出單字放進哪一組這叫什麼兩個字以上的只有一個聲音一樣，可以一起記的沒有字根片語同其他這一輪不熟的">
+<div class="cd-now"><dl><div class="cd-n"><dt>新的</dt><dd class="num">0</dd></div><div class="cd-l"><dt>學習中</dt><dd class="num">0</dd></div><div class="cd-r"><dt>複習</dt><dd class="num">0</dd></div></dl><button type="button" class="btn cd-go">開始背</button><div class="cd-two"><button type="button" class="btn ghost cd-all" data-all="">一次背全部</button><button type="button" class="btn ghost" data-do="roots">照字根排列</button></div><p class="cd-say" role="status"></p></div>
 {home}
 <h2><span>牌組</span></h2>
 <div class="dk-top" aria-hidden="true"><span class="n">新的</span><span class="l">學習中</span><span class="r">複習</span></div>
@@ -102,7 +102,8 @@ def cards(secs):
 <button type="button" class="btn ghost dk-re" data-do="rejoin" hidden>把學測片語放回來</button>
 <h2><span>怎麼背</span></h2>
 <div class="cd-set">{seg('f', '卡片正面', (('en', '英文'), ('zh', '中文'), ('cz', '例句填空')))}
-{seg('a', '自動唸出來', (('0', '不要'), ('1', '翻面時唸')))}</div>
+{seg('a', '自動唸出來', (('0', '不要'), ('1', '翻面時唸')))}
+{seg('w', '新單字的順序', (('o', '照加入的順序'), ('g', '照字根'))).replace('class="cd-row"', 'class="cd-row cd-w" hidden')}</div>
 <h2><span>背到哪裡</span></h2>
 <div class="cd-far"><div class="cd-bar" role="img"><i class="k"></i><i class="r"></i><i class="l"></i></div><ul class="cd-key"><li class="k"><span>記牢了</span><b class="num">0</b></li><li class="r"><span>複習中</span><b class="num">0</b></li><li class="l"><span>學習中</span><b class="num">0</b></li><li class="x"><span>還沒背</span><b class="num">{len(ph)}</b></li></ul><p class="note">「記牢了」是間隔拉長到 7 天以上的，和按了「早就會了」的。</p></div>
 <div class="cd-week" hidden><h3>接下來七天要複習的</h3><ol></ol></div>
@@ -162,7 +163,7 @@ def frame(content, toc, desc, url):
     cloud = f' data-cloud="{config.CLOUD[0]}" data-pub="{config.CLOUD[1]}"' if config.CLOUD else ''
     door = '<a class="to-u" href="#sU" data-go="U" aria-label="登入"><span class="me-t">登入</span></a>' if config.CLOUD else ''; row = '<li><a href="#sU" data-go="U"><span class="n"></span><span class="t me-t">登入</span><span class="pg me-pg"></span></a></li>' if config.CLOUD else ''
     return f"""<!DOCTYPE html>
-<html lang="zh-Hant-TW" class="nojs" data-key="{config.KEY}"{cloud}>
+<html lang="zh-Hant-TW" class="nojs" data-key="{config.KEY}" data-roots="{url("cloze-roots.txt")}"{cloud}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">

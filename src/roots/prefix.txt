@@ -1,0 +1,98 @@
+# 字首表。一行一個字首：
+#   原形: 變化形 變化形 …… | 意思 | 來源 | 補充（可空）
+# 變化形前面有 ~ 的，是經過古法文（或別的語言）才變成那樣的；沒有 ~ 的，是因為後面接的字母才變的。
+# 後面帶數字的（in2、a2……）是拼法一樣、來源不一樣的字首，顯示時會把數字拿掉。
+# 拆法裡後面帶 9 的（sec-ond9）是「沒有單獨意思的部分」，顯示時不加解釋。
+ab: abs a3 ~ad3 | 離開、從 | 拉丁 |
+ad: ac af ag al an ap ar as at a ab2 | 往、向 | 拉丁 | 也常只是加強語氣
+ambi: amb am | 兩邊、周圍 | 拉丁 |
+amphi: | 兩邊 | 希臘 |
+ana: an3 | 往上、分開來 | 希臘 |
+ante: anti2 ant2 ~an4 ~anc | 在前面 | 拉丁 |
+anti: ant | 反對、對抗 | 希臘 |
+an2: a2 | 沒有、不 | 希臘 | 在子音前面只寫 a-
+a6: | 在…上 | 古英文 on- |
+all2: | 別的 | 希臘 allos |
+apo: ap2 | 離開 | 希臘 |
+arch: archi | 首要的 | 希臘 |
+auto: aut | 自己 | 希臘 |
+be: | 使、完全 | 古英文 |
+be2: | 由、因為（by） | 古英文 |
+bene: ben beni | 好 | 拉丁 |
+bi: bin ba | 兩個 | 拉丁 |
+by: | 旁邊 | 古英文 |
+cata: cat cath | 往下、完全 | 希臘 |
+circum: circu | 周圍 | 拉丁 |
+com: con col cor co ~coun ~cou | 一起、完全 | 拉丁 |
+contra: contro ~counter ~contr ~cont | 相反、對抗 | 拉丁 |
+de: | 往下、離開 | 拉丁 | 也有「完全」或「相反」的意思
+dia: di3 | 穿過、之間 | 希臘 |
+di2: | 兩個 | 希臘 |
+dis: di dif ~de2 ~des | 分開、不 | 拉丁 |
+down: | 往下 | 古英文 |
+dys: | 壞、困難 | 希臘 |
+em2: en4 | 在…裡 | 希臘 | 原形是 en-，在 p、b、m 前面寫 em-
+en: em | 使、進入 | 拉丁 in-，經過古法文變成 en- |
+epi: ep eph | 在上面、之後 | 希臘 |
+equi: equ | 相等 | 拉丁 |
+e2: | 沒有意思 | 古法文 | 拉丁文 sp-、st-、sc- 開頭的字，到了古法文前面會多一個 e
+ex: e ef ec ~es ~s2 ~is ~a4 ~as2 | 往外、出來 | 拉丁 | 也有「完全」的意思
+ec2: ex2 | 在外面 | 希臘 | 原形是 ek-、ex-
+extra: extro | 超出…外面 | 拉丁 |
+eu: | 好 | 希臘 |
+for: | 完全、離開 | 古英文 |
+for2: | 外面、越過界線 | 拉丁 foris，經過古法文變成 for- |
+fore: | 前面、預先 | 古英文 |
+hemi: | 一半 | 希臘 |
+hetero: | 不同的 | 希臘 |
+homo2: | 相同的 | 希臘 |
+hyper: | 超過 | 希臘 |
+hypo: hyp | 在下面 | 希臘 |
+in: im il ir | 往內、在…上 | 拉丁 |
+in2: im2 il2 ir2 i2 ig2 ~en2 | 不 | 拉丁 |
+infra: | 在下面 | 拉丁 |
+inter: intel ~enter ~entre | 在…之間 | 拉丁 |
+intro: | 往裡面 | 拉丁 |
+mal: male mali | 壞 | 拉丁 |
+meta: met meth | 之後、改變 | 希臘 |
+mis: | 錯誤地 | 古英文 |
+mis2: | 不好地 | 拉丁 minus，經過古法文變成 mes-、mis- |
+mono: mon2 | 一個 | 希臘 |
+multi: | 多 | 拉丁 |
+ne: neg2 n2 | 不 | 拉丁 |
+non: | 不、非 | 拉丁 |
+of2: | 工作 | 拉丁 opus |
+ob: oc of op o os2 | 對著、擋在前面 | 拉丁 |
+omni: | 全部 | 拉丁 |
+out: | 超過、外面 | 古英文 |
+over: | 過度、在上面 | 古英文 |
+pan: | 全部 | 希臘 |
+para: par2 | 旁邊 | 希臘 |
+para2: | 擋住、保護 | 義大利文 parare |
+per: pel ~par ~pil | 穿過、徹底 | 拉丁 |
+peri: | 周圍 | 希臘 |
+poly: | 多 | 希臘 |
+post: | 在後面 | 拉丁 |
+pre: | 在前面、預先 | 拉丁 prae- |
+pro: prod pr ~pur ~por ~prof2 | 往前、代替 | 拉丁 |
+pro2: pr2 | 在前面 | 希臘 |
+proto: | 最先的 | 希臘 |
+re: red ~ren ~r | 回來、再一次 | 拉丁 | 也常只是加強語氣
+re2: | 事物 | 拉丁 res |
+retro: | 往回 | 拉丁 |
+se: | 分開、沒有 | 拉丁 |
+self: | 自己 | 古英文 |
+semi: | 一半 | 拉丁 |
+sub: suc suf sug sum2 sup sur2 sus su ~sou | 在下面 | 拉丁 | 也有「往上」或「接著」的意思
+super: supr ~sur ~sover ~sopr | 在上面、超過 | 拉丁 |
+syn: sym syl sy | 一起 | 希臘 |
+tele: | 遠 | 希臘 |
+tri: | 三個 | 拉丁、希臘 |
+trans: tran tra ~tres | 穿過、到另一邊 | 拉丁 |
+ultra: | 超過 | 拉丁 |
+un: | 不、相反的動作 | 古英文 |
+un2: | 一個 | 拉丁 unus |
+under: | 在下面、不足 | 古英文 |
+up: | 往上 | 古英文 |
+vice: | 代替的、副的 | 拉丁 |
+with: | 對著、離開 | 古英文 |

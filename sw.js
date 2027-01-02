@@ -1,6 +1,6 @@
 /* 離線用：網頁先抓新的，抓不到才用存好的；樣式與程式的網址帶版本號，存過就直接用。
    網站根目錄的 sw.js 由 src/build.py 產生。快取是整個網域共用的，所以只清自己（cloze- 開頭）的舊版本；語音檔另外放，更新網站時不用重抓。 */
-const NAME = 'cloze-7a7eb45252', SAY = 'cloze-say', FILES = ["./", "assets/cloze.css?v=d324c270", "assets/cloze-sans.woff2?v=73a84aa0", "assets/cloze-sans-italic.woff2?v=73c6a9d1", "assets/cloze-tc.woff2?v=7c7fa2a5", "assets/sims.js?v=d51218ad", "assets/cloze.js?v=4fe4aeda", "assets/app.js?v=9eab8902", "assets/icon.svg", "assets/licenses.txt", "manifest.webmanifest"];
+const NAME = 'cloze-76bb185453', SAY = 'cloze-say', FILES = ["./", "assets/cloze.css?v=2d0a4cba", "assets/cloze-sans.woff2?v=73a84aa0", "assets/cloze-sans-italic.woff2?v=73c6a9d1", "assets/cloze-tc.woff2?v=10b82cb9", "assets/sims.js?v=d51218ad", "assets/cloze.js?v=23f9878f", "assets/app.js?v=9eab8902", "assets/cloze-roots.txt?v=0bd891fb", "assets/icon.svg", "assets/licenses.txt", "manifest.webmanifest"];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(NAME).then(c => c.addAll(FILES))) });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('cloze-') && n !== NAME && n !== SAY).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

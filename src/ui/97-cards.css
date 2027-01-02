@@ -64,7 +64,8 @@
 .cd-now dd{margin:0;font-weight:700;font-size:clamp(3rem,15vw,4.6rem);line-height:1.05;letter-spacing:-.045em}
 .cd-n dd{color:var(--cd-n)}.cd-l dd{color:var(--cd-l)}.cd-r dd{color:var(--cd-r)}
 .cd-go{width:100%;max-width:26rem;min-height:3.6rem;margin-top:1.4rem;font-size:1.15rem}
-.cd-all{width:100%;max-width:26rem;min-height:3.4rem;margin-top:.7rem}
+.cd-two{display:flex;flex-wrap:wrap;gap:.7rem;max-width:26rem;margin:.7rem auto 0}
+.cd-two .btn{flex:1 1 auto;min-height:3.4rem;padding-inline:1rem;white-space:nowrap}
 .cd-all[hidden]{display:none}
 .cd-say{min-height:1.5em;margin:.9rem 0 0;font-size:.95rem;line-height:1.55;color:var(--fg2);text-wrap:balance}
 .cd-home{margin:1rem calc(var(--read-out)*-1) 0;padding:1.25rem 1.25rem 1.35rem;border-radius:1.5rem;box-shadow:inset 0 0 0 1px var(--line)}

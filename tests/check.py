@@ -1,4 +1,4 @@
-"""整站檢查：每一節都打開、每一題都作答一次、互動文意選填做一次、把片語背完一天、播一次朗讀、匯入各種檔案的單字、刪除牌組、一次背全部、登入和同步（tests/login.py），量四種螢幕寬度有沒有左右捲動，也看主控台有沒有錯誤。
+"""整站檢查：每一節都打開、每一題都作答一次、互動文意選填做一次、把片語背完一天、播一次朗讀、匯入各種檔案的單字、刪除牌組、一次背全部、照字根排列、登入和同步（tests/login.py），量四種螢幕寬度有沒有左右捲動，也看主控台有沒有錯誤。
 
 用法（在儲存庫根目錄）：python3 tests/check.py
 需要 Python 的 Playwright：pip install playwright && playwright install chromium
@@ -12,6 +12,15 @@ ROOT = Path(__file__).resolve().parent.parent
 CHROME = '/usr/bin/google-chrome' if Path('/usr/bin/google-chrome').exists() else None
 HOME = 'http://localhost:8765/'
 SPY = 'window._a = []; const _o = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { if (!_a.includes(this)) _a.push(this); return _o.call(this) }'      # 記下網頁播了哪個聲音
+HEADS = '''addEventListener('DOMContentLoaded', () => { const S = new Set(), go = () => { for (const e of document.querySelectorAll('h1,h2,h3,h4,.d,.eyebrow,.run,.gt,.cap')) { const t = e.textContent; if (t && !S.has(t)) { S.add(t); if (getComputedStyle(e).fontFamily.includes('Cloze TC')) _head(t) } } }; new MutationObserver(go).observe(document.body, { childList: true, subtree: true, characterData: true }); go() })'''      # 記下畫面上出現過的每一個標題
+
+def glyphs(heads, bad):
+    """標題字型只收用到的字。JavaScript 產生的標題，字要寫在 src/layout.py 的 data-d 裡，漏了那個字就會換成別的字型"""
+    try: from fontTools.ttLib import TTFont
+    except ImportError: return print('沒裝 fonttools，跳過標題字型的檢查')
+    have = set(TTFont(ROOT / 'assets' / 'cloze-tc.woff2').getBestCmap()); miss = {c: t for t in heads for c in t if c > '\u2e7f' and ord(c) not in have}
+    if miss: bad.append('標題字型少了：' + '、'.join(f'{c}（{t.strip()[:20]}）' for c, t in miss.items()))
+    print(f'標題檢查了 {len(heads)} 個')
 
 def audio_files(bad):
     """每個片語和例句都有語音檔，也沒有多出來的"""
@@ -163,7 +172,7 @@ async def imports(ctx, pg, bad):
 
     # 更新前就在背的人：進度、每天幾個、今天背了幾個都要接得上
     day = await pg.evaluate('SRS.dayOf(Date.now())'); u = await pg.evaluate("document.querySelector('.ph>li').dataset.u"); await pg.evaluate(f"STORE.swap([]).then(() => localStorage.setItem('cloze-p', JSON.stringify({{ c: {{ '{u}': [2, {day}, 3, 250, 0, 4, 0] }}, d: {{ {day}: [5, 3, 1] }}, x: [{day}, 10], n: 30, s: 'past', f: 'zh', a: '1', h: 1 }})))"); await pg.reload(wait_until='networkidle'); await pg.wait_for_timeout(300)
-    ok('舊的進度接得上', await nums('.cd-now dd') == [35, 0, 1], await nums('.cd-now dd')); ok('舊的設定接得上', await pg.evaluate("[...document.querySelectorAll('[data-set] [aria-pressed=true]')].map(b => b.dataset.v).join()") == 'past,zh,1')
+    ok('舊的進度接得上', await nums('.cd-now dd') == [35, 0, 1], await nums('.cd-now dd')); ok('舊的設定接得上', await pg.evaluate("[...document.querySelectorAll('[data-set] [aria-pressed=true]')].map(b => b.dataset.v).join()") == 'past,zh,1,o')
     # 另一個分頁匯入的，回到這一頁就看得到
     p2 = await ctx.new_page(); await p2.goto(HOME + '#sP', wait_until='networkidle'); await p2.click('[data-im]'); await p2.fill('#im-t', 'kite 風箏'); await p2.wait_for_timeout(420); await p2.click('.im-go'); await p2.wait_for_selector('.im-end'); await p2.close(); await pg.wait_for_timeout(400); ok('兩個分頁', [x['w'] for x in await own()] == [['kite']] and await pg.locator('.dk').count() == 2)
     for w in (320, 360, 768, 1440):
@@ -242,22 +251,63 @@ async def sweeping(pg, bad):
     for w in (320, 360, 1440): await pg.set_viewport_size(dict(width=w, height=800)); await pg.click('.cd-all'); ok(f'{w}px 左右不會捲動', await pg.evaluate("(() => { const m = document.querySelector('.sh-main'); return m.scrollWidth <= m.clientWidth && [...document.querySelectorAll('.al-r .seg button')].every(b => b.scrollWidth <= b.clientWidth + 1) })()")); await leave()
     await pg.set_viewport_size(dict(width=390, height=844)); print(f'一次背全部檢查了 {n_ok[0]} 項')
 
+async def rooted(pg, bad):
+    """照字根排列：沒有單字時看整張表、分組、拆法、跳到另一個字根、搜尋、只背一個字根、照字根的順序背、每天新的照字根、卡片背面、讀不到資料"""
+    n_ok = [0]
+    def ok(name, cond, more=''):
+        n_ok[0] += 1
+        if not cond: bad.append(f'字根：{name} {more}')
+    mem = lambda: pg.evaluate("JSON.parse(localStorage.getItem('cloze-p') || '{}')"); word = lambda: pg.evaluate("document.querySelector('.ses .fc-w').firstChild.textContent"); say = lambda: pg.inner_text('.rt-say')
+    fams = lambda: pg.evaluate("[...document.querySelectorAll('.rt>li')].map(x => x.querySelector('.rt-k').innerText.replace(/\\s+/g, ' ') + ' ' + x.querySelector('.rt-n').textContent)")
+    async def leave(): await pg.click('.ses-x'); await pg.wait_for_timeout(420)
+    async def find(q): await pg.fill('.rt-top input', q); await pg.wait_for_timeout(320)
+    async def head(t): await pg.evaluate("t => [...document.querySelectorAll('.rt-h')].find(x => x.querySelector('b').textContent === t).click()", t); await pg.wait_for_timeout(60)
+    async def run(g, most=40):      # 一路背到底，傳回出現的順序
+        got = []
+        while await pg.locator('.ses-go').count() and len(got) < most: got.append(await word()); await pg.click('.ses-go'); await pg.click(f'.ses [data-g="{g}"]')
+        return got
+    await pg.set_viewport_size(dict(width=390, height=844)); await pg.evaluate("localStorage.clear(); STORE.swap([])"); await pg.goto(HOME + '#sP'); await pg.reload(wait_until='networkidle'); await pg.wait_for_timeout(300)
+    # 還沒匯入：整張字根表，可以找，也可以從這裡去匯入
+    ok('沒有匯入的單字，就不用選新單字的順序', await pg.locator('.cd-w').is_hidden()); await pg.click('.cd-two [data-do=roots]'); await pg.wait_for_selector('.rt li'); n = await pg.evaluate('ROOTS.fams.length'); ok('整張字根表', await pg.locator('.rt>li').count() == n > 900 and (await say()).startswith('學測範圍的字根') and await pg.locator('.rts .ses-act').is_hidden(), await say())
+    await find('發光'); ok('用中文找：意思一樣的在最前面', (await fams())[0].startswith('splend 發光'), (await fams())[:3]); await find('spect'); ok('只有一組就直接打開', len(await fams()) == 1 and await pg.locator('.rt-h[aria-expanded=true]').count() == 1); await find('zzzz'); ok('找不到', (await say()).startswith('找不到'))
+    await pg.click('.rts [data-im]'); await pg.wait_for_timeout(420); await pg.fill('#im-t', 'take off 起飛\nrespect 尊重\nphotograph 照片\ndog 狗\ninspect 檢查\ngraph 圖表\nphoto 照片\nbiography 傳記\nglow 發光\nto expect (sth) 期待\n<b>bold</b> 粗體'); await pg.wait_for_timeout(420); await pg.fill('.im-n input', '字根'); await pg.click('.im-go'); await pg.wait_for_selector('.im-end'); await pg.click('.im-back'); await pg.wait_for_timeout(420); k = await pg.evaluate('CARDS.own[0].id')
+    # 分組：字多的在前、兩個字根的兩邊都有、聲音一樣的和沒有字根的在後面
+    await pg.click(f'.dk[data-k="{k}"] [data-do=roots]'); await pg.wait_for_selector('.rt li'); await pg.wait_for_timeout(100); ok('分組', await fams() == ['graph 寫、畫 3', 'spect 看 3', 'photo 光、顯現 2', 'bio 生命 1', 'gl 發亮 1', '單字 2', '片語 1'] and await say() == '排成 5 組。沒有字根的 3 個在最後。', [await fams(), await say()]); await pg.click('[data-how=a]'); ok('照字母', [x.split()[0] for x in (await fams())[:4]] == ['bio', 'graph', 'photo', 'spect'], await fams()); await pg.click('[data-how=n]')
+    await head('graph'); g = pg.locator('.rt>li').nth(0); ok('來源、也寫成、這一組的字', '希臘 graphein' in await g.inner_text() and 'gram' in await g.inner_text() and await g.locator('.rt-r>b').all_inner_texts() == ['graph', 'photograph', 'biography'] and await g.locator('.rt-r mark').all_inner_texts() == ['graph'] * 3, await g.locator('.rt-r>b').all_inner_texts())
+    await g.locator('button.rt-r').nth(0).click(); ok('一個字怎麼拆', [x.split('\n')[0] for x in await g.locator('.rt-d dt').all_inner_texts()] == ['photo', 'graph'], await g.locator('.rt-d dt').all_inner_texts()); await g.locator('.rt-d [data-to]').click(); await pg.wait_for_timeout(120); ok('跳到另一個字根', await pg.evaluate("document.activeElement.querySelector('b').textContent === 'photo' && document.activeElement.getAttribute('aria-expanded') === 'true' && Math.abs(document.activeElement.getBoundingClientRect().top - document.querySelector('.sh-main').getBoundingClientRect().top) < 30")); ok('自己沒有的字，也列出來', 'photographer' in await pg.locator('.rt>li').nth(2).locator('.rt-o').inner_text())
+    # 只背這一個字根：上次還沒背完的不能被蓋掉；背完回到原來的地方
+    await pg.evaluate(f"localStorage.setItem('cloze-r', JSON.stringify({{ s: '{k}', t: '字根', n: 9, q: [CARDS.own[0].c[3][0]], bad: [] }}))"); y = await pg.evaluate("document.querySelector('.sh-main').scrollTop"); await pg.locator('.rt>li').nth(1).locator('.rt-h').click(); await pg.evaluate("y => document.querySelector('.sh-main').scrollTop = y", y); await pg.evaluate("document.querySelectorAll('.rt>li')[1].querySelector('.rt-go').click()"); await pg.wait_for_timeout(450); ok('照字根表的順序，一共三張', await word() == 'inspect' and '3' in await pg.inner_text('.ses-n'), await word()); await pg.click('.ses-go'); ok('卡片背面寫怎麼拆', (await pg.inner_text('.ses .fc-r')).replace('\n', ' ') == 'in- 往內、在…上 ＋ spect 看', await pg.inner_text('.ses .fc-r')); await pg.click('.ses [data-g="3"]')
+    ok('剩下兩張', await run(3) == ['respect', 'to expect (sth)'] and '這一組背完了' in await pg.inner_text('.ses-end')); await pg.click('.ses-ok'); await pg.wait_for_timeout(450); ok('回到字根排列，打開的還開著、捲到一樣的地方', await pg.locator('.rt-h[aria-expanded=true]').count() == 3 and abs(await pg.evaluate("document.querySelector('.sh-main').scrollTop") - y) < 3, [y, await pg.evaluate("document.querySelector('.sh-main').scrollTop")]); ok('寫著什麼時候複習', '天' in await pg.locator('.rt>li').nth(1).locator('.ph-k').first.inner_text()); await leave(); ok('上次還沒背完的還在', await pg.inner_text('.cd-all') == '一次背全部，還有 1 張', await pg.inner_text('.cd-all')); ok('算進進度', len((await mem())['c']) == 3)
+    # 全部照字根的順序背；平常選的順序不變
+    await pg.evaluate("localStorage.clear()"); await pg.reload(wait_until='networkidle'); await pg.wait_for_timeout(300); await pg.click('.cd-two [data-do=roots]'); await pg.wait_for_selector('.rt li'); await pg.click('.rts .ses-act .btn'); await pg.wait_for_timeout(420); ok('選好照字根和範圍', await pg.locator('[data-al=o] [data-w=g]').get_attribute('aria-pressed') == 'true' and await pg.input_value('#al-s') == k); await pg.select_option('#al-s', 'ph'); ok('片語沒有字根，改成照順序', await pg.locator('[data-al=o] [data-w=g]').is_disabled() and await pg.locator('[data-al=o] [data-w=o]').get_attribute('aria-pressed') == 'true'); await pg.select_option('#al-s', k); await pg.click('.sheet .ses-act .btn'); await pg.wait_for_timeout(420)
+    line = ['graph', 'photograph', 'biography', 'inspect', 'respect', 'to expect (sth)', 'photo', 'glow', 'dog', 'bold', 'take off']; got = await run(3); ok('同一個字根連著出現，沒有字根的在最後', got == line, got); await pg.click('.ses-ok'); await pg.wait_for_timeout(420); await pg.click('.cd-all'); ok('平常選的順序沒有被改掉', await pg.locator('[data-al=o] [data-w=r]').get_attribute('aria-pressed') == 'true'); await leave()
+    # 每天新的單字照字根出現；換回來就照加入的順序
+    await pg.evaluate("localStorage.clear()"); await pg.reload(wait_until='networkidle'); await pg.wait_for_timeout(300); ok('新單字的順序，一開始照加入的順序', await pg.locator('.cd-w').is_visible() and await pg.locator('[data-set=w] [data-v=o]').get_attribute('aria-pressed') == 'true'); await pg.click('[data-set=w] [data-v=g]'); await pg.wait_for_function('ROOTS.on'); await pg.reload(wait_until='networkidle'); await pg.wait_for_function('ROOTS.on'); await pg.wait_for_timeout(300); await pg.evaluate(f"CARDS.unfold('{k}')"); await pg.click(f'.dk[data-k="{k}"] [data-deck]'); await pg.wait_for_timeout(420); got = await run(4); ok('重新整理之後也照字根', got == line and (await mem())['w'] == 'g', got); await pg.click('.ses-ok, .ses-x'); await pg.wait_for_timeout(420)
+    await pg.evaluate("localStorage.clear()"); await pg.reload(wait_until='networkidle'); await pg.wait_for_timeout(300); await pg.evaluate(f"CARDS.unfold('{k}')"); await pg.click(f'.dk[data-k="{k}"] [data-deck]'); await pg.wait_for_timeout(420); ok('沒有選就照加入的順序', await run(4, 3) == ['take off', 'respect', 'photograph']); await leave()
+    # 兩組一起看；資料讀不到要說清楚，也不能卡住別的
+    await pg.click('[data-im]'); await pg.fill('#im-t', 'spectator 觀眾\nbanana 香蕉'); await pg.wait_for_timeout(420); await pg.fill('.im-n input', '第二組'); await pg.click('.im-go'); await pg.wait_for_selector('.im-end'); await pg.click('.im-back'); await pg.wait_for_timeout(420); await pg.click('.cd-two [data-do=roots]'); await pg.wait_for_selector('.rt li'); ok('全部匯入的單字', await pg.inner_text('.rt-top select option:checked') == '全部匯入的單字（13 個）' and (await fams())[0] == 'spect 看 4', (await fams())[:2]); await leave()
+    await pg.route('**/cloze-roots.txt*', lambda r: r.abort()); await pg.reload(wait_until='networkidle'); await pg.wait_for_timeout(300); await pg.click('.cd-two [data-do=roots]'); await pg.wait_for_timeout(500); ok('讀不到字根資料', '讀不到字根資料' in await say(), await say()); await leave(); await pg.click('.cd-all'); await pg.select_option('#al-s', k); await pg.click('[data-al=o] [data-w=g]'); await pg.click('.sheet .ses-act .btn'); await pg.wait_for_timeout(300); ok('照字根背也會說讀不到', '讀不到字根資料' in await pg.inner_text('.al-no')); await pg.click('[data-al=o] [data-w=o]'); await pg.click('.sheet .ses-act .btn'); await pg.wait_for_timeout(420); ok('換成照順序就可以背', await word() == 'take off'); await pg.click('.ses-go'); ok('背面少一行，其他都在', await pg.locator('.ses .fc-r').count() == 0 and '起飛' in await pg.inner_text('.ses-card')); await leave(); await pg.unroute('**/cloze-roots.txt*')
+    await pg.evaluate("localStorage.clear()"); await pg.reload(wait_until='networkidle'); await pg.wait_for_timeout(300)
+    for w in (320, 360, 1440):
+        await pg.set_viewport_size(dict(width=w, height=800)); await pg.click('.cd-two [data-do=roots]'); await pg.wait_for_selector('.rt li'); await pg.select_option('.rt-top select', '*'); await head('spect'); await head('stat'); await pg.evaluate("document.querySelectorAll('.rt-b:not([hidden]) button.rt-r').forEach(b => b.click())"); await pg.wait_for_timeout(100); ok(f'{w}px 左右不會捲動', await pg.evaluate("(() => { const m = document.querySelector('.sh-main'); return m.scrollWidth <= m.clientWidth && [...document.querySelectorAll('.rt-top .seg button')].every(b => b.scrollWidth <= b.clientWidth + 1) })()")); await leave()
+    await pg.set_viewport_size(dict(width=390, height=844)); print(f'照字根排列檢查了 {n_ok[0]} 項')
+
 async def main():
     srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8765', '-d', str(ROOT)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
-    bad = []; audio_files(bad)
+    bad = []; heads = set(); audio_files(bad)
     try:
         async with async_playwright() as p:
             b = await p.chromium.launch(executable_path=CHROME, args=['--no-sandbox'])
             for w, h in [(360, 740), (390, 844), (768, 1024), (1440, 900)]:
-                ctx = await b.new_context(viewport={'width': w, 'height': h}, service_workers='block', permissions=['clipboard-read', 'clipboard-write']); await ctx.add_init_script(SPY); await ctx.route('**/*.supabase.co/**', lambda r: r.fulfill(status=200, body='{"code":"ok"}', content_type='application/json', headers={'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*'})); pg = await ctx.new_page(); errs = []      # 不要連到真的雲端
+                ctx = await b.new_context(viewport={'width': w, 'height': h}, service_workers='block', permissions=['clipboard-read', 'clipboard-write']); await ctx.add_init_script(SPY); await ctx.expose_function('_head', lambda t: heads.add(t)); await ctx.add_init_script(HEADS); await ctx.route('**/*.supabase.co/**', lambda r: r.fulfill(status=200, body='{"code":"ok"}', content_type='application/json', headers={'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*'})); pg = await ctx.new_page(); errs = []      # 不要連到真的雲端
                 pg.on('pageerror', lambda e: errs.append(str(e)))
                 pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
                 await pg.goto(HOME, wait_until='networkidle')
                 await sections(pg, w, bad)
-                if w == 390: await cloze(pg, bad); await cards(pg, bad); await imports(ctx, pg, bad); await removing(pg, bad); await sweeping(pg, bad)
-                bad += [f'{w}px 主控台：{e}' for e in errs]
+                if w == 390: await cloze(pg, bad); await cards(pg, bad); await imports(ctx, pg, bad); await removing(pg, bad); await sweeping(pg, bad); await rooted(pg, bad)
+                bad += [f'{w}px 主控台：{e}' for e in errs if 'ERR_FAILED' not in e]      # 測讀不到資料的時候，瀏覽器自己會寫一行
                 await ctx.close()
-            bad += await login.run(browser=b); await b.close()
+            glyphs(heads, bad); bad += await login.run(browser=b); await b.close()
     finally: srv.kill()
     print('\n'.join(bad) or '全部通過')
     return 1 if bad else 0

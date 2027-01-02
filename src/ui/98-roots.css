@@ -1,0 +1,67 @@
+/* 照字根排列（rt- 開頭）。外框和匯入單字一樣是 .ses.sheet；單字裡的字根用螢光筆塗起來，和空格旁邊決定詞形的字同一支筆。 */
+.rt-top{display:grid;gap:.7rem}
+.rt-top>[hidden]{display:none}
+.rt-top .seg{display:flex}
+.rt-top .seg button{flex:1 1 auto;padding:0 .55rem}
+.rts .al-last{margin-bottom:1.4rem}
+.rt-in h3{margin:2.2rem 0 .6rem}
+.rt,.rt-c{list-style:none;margin:0;padding:0}
+.rt-say+.rt-in>.rt:first-child{margin-top:1rem}
+.rt{border-bottom:1px solid var(--hair)}
+.rt>li{border-top:1px solid var(--hair)}
+.rt>li:not(.on){content-visibility:auto;contain-intrinsic-size:auto 5.267rem}      /* 字根表有九百多列，畫面外沒點開的先不排版。每一列一樣高，捲動位置才不會跑掉 */
+.rt-h:focus-visible{outline-offset:-3px}
+/* 一組：字根、意思、幾個字，下面是有哪些字 */
+.rt-h{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:.1rem .9rem;width:100%;min-height:4.6rem;padding:.85rem 1.6rem .9rem 0;border:0;background:none;color:var(--fg);text-align:start;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.rt-h::after{content:"";position:absolute;right:.25rem;top:1.55rem;width:.5rem;height:.5rem;border:solid var(--fg3);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .25s var(--ease),translate .25s var(--ease)}
+.rt-h[aria-expanded=true]::after{translate:0 .25rem;transform:rotate(-135deg)}
+.rt-k{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .7rem;min-width:0}
+.rt-k b{font:700 1.45rem/1.35 var(--display);letter-spacing:-.015em}
+.rt-k span{font-size:1.0625rem;line-height:1.5}
+.rt-n{font-weight:600;font-size:1.0625rem;color:var(--fg2)}
+.rt-w{grid-column:1/-1;overflow:hidden;font-size:.95rem;line-height:1.5;color:var(--fg2);text-overflow:ellipsis;white-space:nowrap}
+.rt-h[aria-expanded=true] .rt-w{display:none}
+.rt-b{padding:0 0 1.6rem}
+.rt-i{display:grid;gap:.35rem;margin:0 0 1rem;padding:.9rem 1.1rem 1rem;border-radius:1.1rem;background:var(--bg2)}
+.rt-i:empty{display:none}
+.rt-i div{display:grid;grid-template-columns:3.6rem minmax(0,1fr);gap:.6rem;font-size:.95rem;line-height:1.6}
+.rt-i dt{color:var(--fg2)}
+.rt-i dd,.rt-i p{margin:0}
+.rt-i p+p{margin-top:.2rem}
+/* 一個單字 */
+.rt-c>li{border-top:1px solid var(--hair)}
+.rt-c>li:first-child{border-top:0}
+.rt-r{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:.05rem 1rem;width:100%;min-height:3.6rem;padding:.7rem 0;border:0;background:none;color:var(--fg);text-align:start;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.rt-r>*{grid-column:1}
+.rt-r>b{font:600 1.15rem/1.45 var(--display);letter-spacing:-.005em;overflow-wrap:anywhere}
+.rt-r>span:nth-child(2){font-size:1rem;line-height:1.55}
+.rt-r>.ph-k{grid-column:2;grid-row:1;display:flex;align-items:center;gap:.4rem;font-size:.82rem;font-weight:600;color:var(--fg2);white-space:nowrap}
+.rt-how{display:flex;flex-wrap:wrap;gap:0 .45rem;font-size:.92rem;line-height:1.6;color:var(--fg2)}
+.rt-how b{font-weight:600;color:var(--fg)}
+.rt-how i{font-style:normal;color:var(--fg3)}
+/* 點開一個單字：每一段的意思和來源 */
+.rt-d{margin:0 0 1rem;padding:.3rem 1.1rem;border-radius:1.1rem;background:var(--bg2)}
+.rt-d div{display:grid;grid-template-columns:5.6rem minmax(0,1fr);gap:.8rem;padding:.7rem 0}
+.rt-d div+div{border-top:1px solid var(--hair)}
+.rt-d :is(dt,dd){margin:0;font-size:1rem;line-height:1.55}
+.rt-d dt b{display:block;font:600 1.1rem/1.45 var(--display)}
+.rt-d small{display:block;font-size:.88rem;line-height:1.55;color:var(--fg2)}
+.rt-d button,.rt-o button{min-height:2.75rem;padding:0;border:0;background:none;color:var(--accent);font:600 .95rem/1.2 var(--sans)}
+.rt-b h4{margin:1.3rem 0 .5rem;font-size:1.05rem}
+.rt-o{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem 1.1rem;margin:0;font-size:.98rem;line-height:1.7;color:var(--fg2)}
+.rt-o b{font-weight:600;color:var(--fg)}
+.rt-b .btn{width:100%;min-height:3.2rem;margin-top:1.2rem}
+.rt-b .btn[hidden]{display:none}
+.rts .ses-act[hidden]{display:none}
+/* 卡片背面的那一行 */
+.fc .fc-r{display:flex;flex-wrap:wrap;justify-content:center;gap:.1rem .5rem;margin-top:.9rem;font-size:1rem;line-height:1.6;color:var(--fg2)}
+.fc-r b{font-weight:600;color:var(--fg)}
+.fc-r i{font-style:normal;color:var(--fg3)}
+.fc .fc-w+.fc-r,.fc .fc-p+.fc-r{margin-top:.5rem}
+.fc-a .fc-r+.fc-e,.fc-a .fc-r+.fc-m{margin-top:1.1rem}
+@media (min-width:44rem){
+ .rt-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rt-top .seg{grid-column:1/-1;justify-self:start}.rt-top>select[hidden]+input{grid-column:1/-1}
+ .rt-b .btn{width:auto;min-width:16rem}
+}
+@media (prefers-reduced-motion:reduce){.rt-h::after{transition:none}}
+@media (forced-colors:active){.rt-h::after{forced-color-adjust:none}.rts mark{outline:1px solid}}

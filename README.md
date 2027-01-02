@@ -10,6 +10,8 @@
 
 自己的單字也能匯入，和片語一起背：在「單字卡」按「匯入單字」，貼上「英文 中文」一行一個的文字，或選檔案（文字檔、CSV、Excel、Word 的表格、Anki 的 `.apkg`，可以一次選很多個）。程式會自己認分隔符號、編碼和每一欄是什麼，認錯了可以改。匯入的單字分成一組一組，各自有每天的份量，可以改、加、刪；同樣的字再匯入一次是更新內容，進度不變。每一組都能刪掉，學測片語也可以（進度會留著，之後放得回來）。
 
+匯入的單字可以「照字根排列」：同一個字根的排在一起（spect「看」：inspect、respect、expect），點開看來源、每一段的意思和同字根的其他字。可以只背一個字根、照字根的順序把全部背一次，或讓每天的新單字照字根出現。沒有字根的排在最後。還沒匯入也能翻整張字根表，一共九百多組。
+
 外觀和 [solunar](https://github.com/lucashsu0718/solunar.github.io)、[Tides](https://github.com/lucashsu0718/tides) 同一套：首頁往下滑是介紹，各節一次顯示一節，作答紀錄、錯題本、搜尋和夜間配色都一樣。開過一次之後，離線也能用。
 
 不登入也能用全部的功能，進度存在裝置裡。用 email 和密碼登入之後，單字卡的進度、匯入的單字和作答紀錄會自動存到雲端，每台裝置都一樣：兩台都背過就合在一起，沒有網路的時候先留在裝置裡，連上再補。不想登入，也可以在「單字卡」那一頁存一份備份檔自己搬。
@@ -31,7 +33,7 @@
 python3 src/build.py
 ```
 
-只需要 Python 3。`index.html`、`sw.js`、`assets/cloze.css`、`assets/cloze.js`、`assets/sims.js` 是產生出來的，不要直接改。標題出現新的字時，程式會重做標題字型，需要 `pip install fonttools brotli`；沒裝也能用，新字會先用系統字型顯示。
+只需要 Python 3。`index.html`、`sw.js`、`assets/cloze.css`、`assets/cloze.js`、`assets/sims.js`、`assets/cloze-roots.txt` 是產生出來的，不要直接改。標題出現新的字時，程式會重做標題字型，需要 `pip install fonttools brotli`；沒裝也能用，新字會先用系統字型顯示。
 
 一節的第一行：
 
@@ -95,8 +97,9 @@ D. rewritten :: 學生是自己重寫，不是被重寫
 | `src/content/` | 各節觀念、題目、附錄 |
 | `src/figs/` | 圖：都是排好的字和格子，不畫插畫 |
 | `src/sims/` | 第 7 節的互動文意選填 |
-| `src/ui/` | 首頁的每一段、內頁樣式；`96-cloze.css` 是詞性標籤、空格、例句這些英文專用的元件；`05-srs.js` 是複習間隔的計算，`06-read.js`、`07-files.js` 讀匯入的文字和檔案，`08-store.js` 存匯入的單字，`97-cards.js` 是單字卡，`98-import.js` 是匯入的畫面，`99-backup.js` 是備份，`05-merge.js` 把兩台裝置的紀錄合在一起，`99-cloud.js` 登入和同步，`99-me.js` 是帳號那一頁 |
+| `src/ui/` | 首頁的每一段、內頁樣式；`96-cloze.css` 是詞性標籤、空格、例句這些英文專用的元件；`05-srs.js` 是複習間隔的計算，`06-read.js`、`07-files.js` 讀匯入的文字和檔案，`08-store.js` 存匯入的單字，`97-cards.js` 是單字卡，`98-import.js` 是匯入的畫面，`07-roots.js`、`98-roots.js` 是照字根排列，`99-backup.js` 是備份，`05-merge.js` 把兩台裝置的紀錄合在一起，`99-cloud.js` 登入和同步，`99-me.js` 是帳號那一頁 |
 | `supabase/` | 雲端的資料表、安全規則和函式 |
+| `src/roots/`、`src/roots.py` | 字根表，和檢查它、產生 `assets/cloze-roots.txt` 的程式（寫法在 `src/roots/README.md`） |
 | `src/config.py` | 網站名稱、網址、單元、雲端的網址和公開金鑰 |
 | `src/build.py`、`src/layout.py` | 組成 `index.html`，挑出標題字型要用的字 |
 | `assets/app.js` | 換節、作答、錯題本、搜尋 |
@@ -104,7 +107,7 @@ D. rewritten :: 學生是自己重寫，不是被重寫
 | `assets/vendor/` | 讀 Anki 的 `.apkg` 用的 [sql.js](https://github.com/sql-js/sql.js) 和 [fzstd](https://github.com/101arrowz/fzstd)（MIT 授權），選了 `.apkg` 才會下載 |
 | `assets/cloze-phrases.txt` | 同一份片語的 Anki 匯入檔（產生出來的） |
 | `tests/check.py`、`tests/login.py` | 整站檢查、登入和同步的檢查（`tests/files/` 是匯入用的範例檔） |
-| `tests/srs.mjs`、`tests/read.mjs`、`tests/merge.mjs` | 複習間隔、讀單字、合併紀錄的檢查 |
+| `tests/srs.mjs`、`tests/read.mjs`、`tests/merge.mjs`、`tests/roots.mjs` | 複習間隔、讀單字、合併紀錄、查字根的檢查 |
 
 ## 檢查
 
@@ -112,7 +115,7 @@ D. rewritten :: 學生是自己重寫，不是被重寫
 python3 tests/check.py
 ```
 
-會真的打開瀏覽器：每一節都打開、每一題都作答一次、互動文意選填做一次，把片語從頭背完一天、匯入各種檔案的單字、刪除牌組、一次背全部，再用幾個分開的瀏覽器當作手機和電腦，註冊、登入、各自背、各自匯入，看最後是不是一樣。也檢查四種螢幕寬度和主控台錯誤。需要 `pip install playwright && playwright install chromium`。
+會真的打開瀏覽器：每一節都打開、每一題都作答一次、互動文意選填做一次，把片語從頭背完一天、匯入各種檔案的單字、刪除牌組、一次背全部、照字根排列，再用幾個分開的瀏覽器當作手機和電腦，註冊、登入、各自背、各自匯入，看最後是不是一樣。也檢查四種螢幕寬度和主控台錯誤。需要 `pip install playwright && playwright install chromium`。
 
 登入的部分用的是測試裡的假雲端，不會碰到真的資料。要接到本機真正的 Supabase，先 `supabase start`，再把網址和公開金鑰給它：
 
@@ -120,14 +123,15 @@ python3 tests/check.py
 python3 tests/login.py http://127.0.0.1:54321 sb_publishable_…
 ```
 
-只檢查複習間隔算得對不對、各種貼法和檔案讀得對不對、兩台裝置合得對不對（需要 Node）：
+只檢查複習間隔算得對不對、各種貼法和檔案讀得對不對、兩台裝置合得對不對、字根查得對不對（需要 Node）：
 
 ```
 node tests/srs.mjs
 node tests/read.mjs
 node tests/merge.mjs
+node tests/roots.mjs
 ```
 
 ## 來源
 
-第 6 節的例句節錄自大學入學考試中心 113～115 學年度學科能力測驗英文考科，只節錄空格所在的句子，供非營利學習使用。其他文章、例句和練習題都是這個網站自己編寫的。片語的年度標記，100～112 整理自 [CP English〈歷屆學測、指考片語整理〉](https://hackmd.io/@CPEnglish/BkThjMZWu)，113～115 對照考卷。字型是 Inter 和 Noto Sans TC（SIL Open Font License），讀 Anki 牌組的程式是 sql.js 和 fzstd（MIT），授權全文在 `assets/licenses.txt`。
+第 6 節的例句節錄自大學入學考試中心 113～115 學年度學科能力測驗英文考科，只節錄空格所在的句子，供非營利學習使用。其他文章、例句和練習題都是這個網站自己編寫的。片語的年度標記，100～112 整理自 [CP English〈歷屆學測、指考片語整理〉](https://hackmd.io/@CPEnglish/BkThjMZWu)，113～115 對照考卷。字根的來源對照過[英文維基詞典](https://en.wiktionary.org/)，拆法和說明是自己寫的。字型是 Inter 和 Noto Sans TC（SIL Open Font License），讀 Anki 牌組的程式是 sql.js 和 fzstd（MIT），授權全文在 `assets/licenses.txt`。

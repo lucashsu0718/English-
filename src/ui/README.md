@@ -35,7 +35,8 @@ Cloze.add(() => {
 - `97-cards.js` 管一組一組的卡片：學測片語（讀各節的 `.ph>li`）和匯入的單字、每天的份量、`#sP` 那一頁、背的時候的全螢幕卡片。
 - `06-read.js` 把貼上的文字變成卡片：認分隔符號、編碼、標題列、每一欄是什麼。只有計算，改了之後跑 `node tests/read.mjs`。`07-files.js` 讀檔案（Excel、Word、Anki），`98-import.js` 是匯入和「看全部的卡」的畫面。匯入的內容一律當純文字，畫面上顯示前要跳脫（`esc`），不要直接放進 `innerHTML`。
 - 背的畫面有兩種背法，共用 `97-cards.js` 的 `frame()`、`ask()`、`flip()`：照時間背（`start()`、`press()`、`end()`），和「一次背全部」（`choose()`、`sweep()`、`tell()`、`finish()`，`ses.run` 有東西就是它）。後者的排程規則是 `SRS.pass`，還沒背完的順序存在 `localStorage` 的 `cloze-r`。
-- `09-layer.js` 是蓋住整個畫面的那一層，背卡片和匯入共用，手機按「返回」就會關掉。新的全螢幕畫面也用它。
+- `07-roots.js` 查一個字有哪些字根、怎麼拆、一堆字怎麼分組，只有計算；資料從 `src/roots/` 來，第一次用到才下載，還沒下載好的時候查什麼都是 `null`，用到的地方要能照常運作。改了之後跑 `node tests/roots.mjs`。`98-roots.js` 是「照字根排列」的畫面；只背一個字根用 `CARDS.sweep(…, true)`，這種不存進 `cloze-r`，才不會蓋掉上次還沒背完的。
+- `09-layer.js` 是蓋住整個畫面的那一層，背卡片、匯入和字根共用，手機按「返回」就會關掉。新的全螢幕畫面也用它。
 - 片語的朗讀用一個 `<audio>` 播 `assets/say/` 的檔案，一定要在點擊的當下呼叫 `play()`。不要改回 `speechSynthesis`：iPhone 開著靜音時它不會出聲。匯入的單字沒有語音檔，才用 `speechSynthesis`，而且先播一小段無聲的檔案，讓 iPhone 當成媒體聲音。`sw.js` 會把聽過的存起來，並回應 iPhone 要的 206 分段。
 - 進度在 `localStorage` 的 `cloze-p`。一張卡是 `[狀態, 到期, 間隔, 難易度, 步驟, 看過幾次, 忘過幾次]`，片語的代號是 6 碼，匯入的是「組的代號.字的代號」。匯入的單字內容在 IndexedDB 的 `cloze`。格式上線後不要改，改了舊的進度會讀不到。
 

@@ -1,0 +1,75 @@
+# 字尾表：拼法（空格隔開） | 詞性 | 意思
+ion tion sion ation ition cion ication ison | 名詞 | 動作或結果
+ment | 名詞 | 動作或結果
+ance ence anc enc | 名詞 | 動作、性質
+ice | 名詞 | 狀態、行為
+ade | 名詞 | 動作、東西
+ancy ency | 名詞 | 狀態、性質
+ity ety ty ti | 名詞 | 性質、狀態
+ness | 名詞 | 性質、狀態
+hood | 名詞 | 身分、時期
+ship | 名詞 | 身分、關係、能力
+dom | 名詞 | 狀態、領域
+th | 名詞 | 性質、動作
+ure ur ture | 名詞 | 動作或結果
+age | 名詞 | 動作、總稱、費用
+ism | 名詞 | 主義、行為
+ist | 名詞 | 做某事的人
+er ier yer | 名詞 | 做的人或東西
+or our tor | 名詞 | 做的人、東西，或一種狀態
+eer | 名詞 | 做某事的人
+ee | 名詞 | 被…的人
+ess ress | 名詞 | 女性
+ery ry | 名詞 | 地方、總稱、行為
+cy acy | 名詞 | 狀態、職位
+itude itud tude tud | 名詞 | 狀態
+ics | 名詞 | 學科
+logy ology | 名詞 | 學科
+um ium us is | 名詞 | 名詞的結尾（拉丁文、希臘文）
+mony | 名詞 | 狀態、結果
+cle cule cul ule icle | 名詞 | 小的東西
+et ette let | 名詞 | 小的東西
+el le | 名詞 | 小的東西、工具
+man | 名詞 | 人
+able ible uble ble | 形容詞 | 可以…的、值得…的
+ably ibly | 副詞 | 可以…地
+abil ibil bil | 形容詞 | 可以…的（-able、-ible 後面接 -ity 時的樣子）
+al ial ual | 形容詞或名詞 | 有關…的；接在動詞後面時是名詞
+ic tic atic etic | 形容詞或名詞 | 有關…的
+ique | 形容詞或名詞 | 有關…的（法文寫法）
+ical | 形容詞 | 有關…的
+ive ative itive tive iv tiv | 形容詞或名詞 | 有…性質的
+ous ious eous uous ose | 形容詞 | 充滿…的
+ful | 形容詞 | 充滿…的
+less | 形容詞 | 沒有…的
+ant ent | 形容詞或名詞 | 正在…的；做…的人或東西
+ary tary ari | 形容詞或名詞 | 有關…的；人、地方、東西
+ory | 形容詞或名詞 | 有…性質的；地方、東西
+ar | 形容詞或名詞 | 有關…的；人
+ile il | 形容詞 | 容易…的、有關…的
+ine | 形容詞或名詞 | 有關…的
+id | 形容詞 | 有…狀態的
+an ian ean ain | 形容詞或名詞 | …的；…的人
+ese | 形容詞或名詞 | …國的；…人、…語
+some | 形容詞 | 引起…的
+esque | 形容詞 | 有…風格的
+eur | 名詞 | 做的人（法文寫法）
+sis osis esis | 名詞 | 過程、狀態（希臘文）
+ia | 名詞 | 狀態、病（希臘文）
+ed | 形容詞 | 被…的、有…的
+ing | 形容詞或名詞 | 正在…的；…的動作
+y | 名詞或形容詞 | 狀態、行為；有…的
+ate | 動詞、形容詞或名詞 | 使、做；有…的
+at | 動詞 | 使、做（-ate 後面再接字尾，e 就不見了）
+fy | 動詞 | 使變成
+ize iz ise | 動詞 | 使…化
+ish | 動詞或形容詞 | 使、做；像…的
+en | 動詞或形容詞 | 使變成；…做的
+esc | 動詞 | 開始、漸漸
+ly | 副詞 | …地
+ward wards | 副詞或形容詞 | 往…方向
+wise | 副詞 | 以…方式
+ite | 形容詞、動詞或名詞 | 有…性質的
+ard | 名詞 | 做某事的人
+ster | 名詞 | 人
+ern | 形容詞 | 方向的
